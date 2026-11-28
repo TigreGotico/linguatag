@@ -132,7 +132,13 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands` and `cities` that it covers |
 | `scripts.json` | The 21 writing systems and the distance of each pair of script types |
 
-Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. `lects.json` has empty coverage lists. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose.
+Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
+
+- `regions` holds ISO 3166-2 subdivision codes, for example `BR-RS` or `PT-20`. Each code is a subdivision of the country in the lect tag.
+- `islands` and `cities` hold place names as the source writes them.
+- A place goes in a list only when a source names it. A lect with no named place keeps empty lists.
+
+The Portuguese lects take their places from the `notes` of the orthography2ipa specs at commit `35fdb66`. Each note cites the literature for its places, for example Cintra (1971) for the dialect zones of Portugal. The other lects have empty lists.
 
 [Data and licence](data-and-licence.md) shows how to rebuild the files.
 
