@@ -136,9 +136,10 @@ Each file names the orthography2ipa commit that it comes from in its `source` fi
 
 - `regions` holds ISO 3166-2 subdivision codes, for example `BR-RS` or `PT-20`. Each code is a subdivision of the country in the lect tag.
 - `islands` and `cities` hold place names as the source writes them.
-- A place goes in a list only when a source names it. A lect with no named place keeps empty lists.
+- A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
+- The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
 
-The Portuguese lects take their places from the `notes` of the orthography2ipa specs at commit `35fdb66`. Each note cites the literature for its places, for example Cintra (1971) for the dialect zones of Portugal. The other lects have empty lists.
+The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The other lects have empty lists.
 
 [Data and licence](data-and-licence.md) shows how to rebuild the files.
 

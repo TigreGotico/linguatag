@@ -185,14 +185,24 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
 
 
+def test_every_lect_place_cites_a_listed_work():
+    data = linguatag._bcp47._raw_data("lects.json")
+    for tag, entry in data["lects"].items():
+        places = entry["regions"] + entry["islands"] + entry["cities"]
+        assert sorted(data["refs"].get(tag, {})) == sorted(places), tag
+        for refs in data["refs"].get(tag, {}).values():
+            assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
+
+
 @pytest.mark.parametrize("tag, regions, islands, cities", [
     ("pt-BR-x-sul", ["BR-RS"], [], ["Porto Alegre"]),
-    ("pt-BR-x-floripa", ["BR-SC"], ["Ilha de Santa Catarina"], ["Florianópolis"]),
-    ("pt-PT-x-terceira", ["PT-20"], ["Terceira"], ["Angra do Heroísmo", "Praia da Vitória"]),
+    ("pt-BR-x-floripa", ["BR-SC"], [], ["Florianópolis"]),
+    ("pt-BR-x-norte", ["BR-PA", "BR-AC", "BR-AM"], [], ["Belém"]),
+    ("pt-PT-x-terceira", ["PT-20"], ["Terceira"], []),
     ("pt-PT-x-porto", [], [], ["Porto"]),
     ("pt-PT-x-medieval", [], [], []),
 ])
-def test_portuguese_lect_coverage_follows_the_orthography2ipa_notes(tag, regions, islands, cities):
+def test_portuguese_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
     assert (entry["regions"], entry["islands"], entry["cities"]) == (regions, islands, cities)
 
