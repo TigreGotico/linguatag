@@ -48,6 +48,15 @@ print(catalog_ids("ar-SA")["glottolog_code"])  # stan1318
 
 CLDR gives Egyptian Arabic 64 percent of Egypt and Cantonese 90 percent of Hong Kong. It gives Najdi Arabic 3 percent of Saudi Arabia, so `ar-SA` stays Arabic. `zh-HK` has the start year of `yue`, and the data holds none, so `temporal_distance` gives `None` for it.
 
+The other way round, an individual language with no node of its own reads the macrolanguage that CLDR folds it into, as `standardize_lang(tag, macro=True)` does. So Mandarin (`cmn`) reads Chinese, and Iranian Persian (`pes`) reads Persian:
+
+```python
+from linguatag import ancestry_similarity, family
+
+print(family("cmn"))                     # Sino-Tibetan > Sinitic
+print(ancestry_similarity("pes", "fa"))  # 1.0
+```
+
 ## Find a tag in other catalogs
 
 The tree models regional descent in more depth than Glottolog, so its shape can differ from the Glottolog tree. `catalog_ids` links each node to the other catalogs:

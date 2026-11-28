@@ -34,7 +34,8 @@ def _key(tag: str) -> str:
     tag when its spec carries a region, so ``gl`` reads ``gl-ES``. A script
     does not change the language, so ``ks-Arab`` reads ``ks`` when it has no
     node of its own. A region with no node of its own reads the language, so ``sr-RS``
-    reads ``sr`` and ``bn-IN`` reads ``bn``."""
+    reads ``sr`` and ``bn-IN`` reads ``bn``. A member language with no node
+    reads its CLDR macrolanguage, so ``cmn`` reads ``zh``."""
     tag = standardize_lang(tag)
     if tag in _nodes():
         return tag
@@ -54,6 +55,13 @@ def _key(tag: str) -> str:
         language = _key(parsed.language)
         if language in _nodes():
             return language
+    folded = standardize_lang(tag, macro=True)
+    if folded != tag:
+        # A member with no node of its own reads the language that CLDR folds
+        # it into: cmn reads zh.
+        macro = _key(folded)
+        if macro in _nodes():
+            return macro
     return tag
 
 
