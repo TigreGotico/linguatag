@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.1a1](https://github.com/TigreGotico/linguatag/tree/0.14.1a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.0a1...0.14.1a1)
+
+**Merged pull requests:**
+
+- fix: a member language with no node reads its CLDR macrolanguage [\#211](https://github.com/TigreGotico/linguatag/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.14.0a1](https://github.com/TigreGotico/linguatag/tree/0.14.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.5a1...0.14.0a1)
@@ -387,10 +395,6 @@
 ## [0.7.0a2](https://github.com/TigreGotico/linguatag/tree/0.7.0a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.0a1...0.7.0a2)
-
-**Merged pull requests:**
-
-- refactor: prefix internal modules with \_ [\#97](https://github.com/TigreGotico/linguatag/pull/97) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.0a1](https://github.com/TigreGotico/linguatag/tree/0.7.0a1) (2026-11-25)
 
