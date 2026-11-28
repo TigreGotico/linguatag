@@ -170,13 +170,41 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
     assert ancestors("aa") == ["bb", "aa"]
 
 
-def test_lects_hold_the_private_use_tags_of_the_genealogy_with_empty_coverage():
+def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
     assert len(lects) == 189
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
-    assert all(not (e["regions"] or e["islands"] or e["cities"]) for e in lects.values())
+
+
+def test_a_lect_region_is_a_subdivision_of_the_lect_country():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    for tag, entry in lects.items():
+        country = tag.split("-")[1]
+        assert all(code.startswith(country + "-") for code in entry["regions"]), tag
+
+
+def test_every_lect_place_cites_a_listed_work():
+    data = linguatag._bcp47._raw_data("lects.json")
+    for tag, entry in data["lects"].items():
+        places = entry["regions"] + entry["islands"] + entry["cities"]
+        assert sorted(data["refs"].get(tag, {})) == sorted(places), tag
+        for refs in data["refs"].get(tag, {}).values():
+            assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
+
+
+@pytest.mark.parametrize("tag, regions, islands, cities", [
+    ("pt-BR-x-sul", ["BR-RS"], [], ["Porto Alegre"]),
+    ("pt-BR-x-floripa", ["BR-SC"], [], ["Florianópolis"]),
+    ("pt-BR-x-norte", ["BR-PA", "BR-AC", "BR-AM"], [], ["Belém"]),
+    ("pt-PT-x-terceira", ["PT-20"], ["Terceira"], []),
+    ("pt-PT-x-porto", [], [], ["Porto"]),
+    ("pt-PT-x-medieval", [], [], []),
+])
+def test_portuguese_lect_coverage(tag, regions, islands, cities):
+    entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
+    assert (entry["regions"], entry["islands"], entry["cities"]) == (regions, islands, cities)
 
 
 @pytest.mark.parametrize("tag, ids", [
