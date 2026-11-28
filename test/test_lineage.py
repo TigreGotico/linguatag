@@ -311,3 +311,10 @@ def test_a_malformed_tag_has_no_lineage(tag):
 @pytest.mark.parametrize("tag", ["yue", "zh-HK", "yue-Latn-jyutping"])
 def test_cantonese_is_sinitic(tag):
     assert family(tag) == "Sino-Tibetan > Sinitic"
+
+
+# CLDR folds these members into their macrolanguage, and the data has no node of their own.
+@pytest.mark.parametrize("member, macro", [("cmn", "zh"), ("pes", "fa"), ("zsm", "ms"), ("ekk", "et"), ("npi", "ne")])
+def test_a_member_with_no_node_reads_its_macrolanguage(member, macro):
+    assert family(member) == family(macro) != ""
+    assert ancestry_similarity(member, macro) == 1.0
