@@ -1,7 +1,7 @@
 # linguatag
 
 <!-- agent-hint
-covers: what linguatag does, a quickstart, its place in the stack, and how to install it.
+covers: what linguatag does, a quickstart, and how to install it.
 source: linguatag/__init__.py:__all__, linguatag/_matching.py, linguatag/_regions.py, linguatag/_standardize.py, pyproject.toml
 generated: no
 verify: python scripts/check_doc_page.py README.md
@@ -24,12 +24,6 @@ print(closest_lang("de", ["fr", "it"]))                # None
 ```
 
 A bare tag means its motherland: `pt` is `pt-PT` and `en` is `en-GB`. `closest_lang` returns the candidate string as you gave it, or `None` when no candidate is near enough.
-
-## Where this fits
-
-Alone: tag normalisation and language matching for any program, with `from linguatag import closest_lang`.
-In the stack: the base library for language tags. text2spoken, scriptconv, phoonnx, orthography2ipa and ovos-spec-tools call it to pick a resource for a requested language. It calls no other stack library.
-Through scriptconv: `uv pip install --prerelease=allow "scriptconv[phonemizers]"`.
 
 <!-- agent-hint: the langcodes extra installs nothing. Do not add langcodes as a dependency. -->
 ## Install
@@ -58,6 +52,4 @@ Start with [Getting started](docs/getting-started.md), or see the [docs index](d
 
 ## Licence
 
-linguatag is under the Apache License 2.0. The parser and the distance code are a port of langcodes 3.5.1 (MIT). The data files hold CLDR data under the Unicode License v3, and IANA registry data under CC0.
-
-[NOTICE](NOTICE) and [LICENSE-CLDR](LICENSE-CLDR) give the full terms.
+Apache License 2.0. [Data and licence](docs/data-and-licence.md#licences) gives the terms of the ported code and the data.

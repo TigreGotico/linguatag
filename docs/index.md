@@ -25,6 +25,13 @@ This index lists the linguatag docs pages in reading order. linguatag reads BCP 
 | [Reference](reference.md) | The signature and one example of each name in `__all__` |
 | [Leader languages](leader-languages.md) | What `standardize_lang`, `maximize`, `default_region`, `family` and `catalog_ids` return for each leader tag, with the data source of each fact |
 
-The [README](../README.md) has the quickstart and the place of linguatag in the stack.
+The [README](../README.md) has the quickstart.
+
+## Place in the stack
+
+Alone: tag normalisation and language matching for any program, with `from linguatag import closest_lang`.
+In the stack: the base library for language tags. text2spoken, scriptconv, phoonnx, orthography2ipa and ovos-spec-tools call it to pick a resource for a requested language. It calls no other stack library.
+Through scriptconv: `uv pip install --prerelease=allow "scriptconv[phonemizers]"`.
+
 
 [AGENTS.md](../AGENTS.md) tells contributors how to test and what a pull request needs.
