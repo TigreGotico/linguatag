@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.20.0a1](https://github.com/TigreGotico/linguatag/tree/0.20.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.19.0a1...0.20.0a1)
+
+**Merged pull requests:**
+
+- fix: resolve doc check page path against the repo root [\#229](https://github.com/TigreGotico/linguatag/pull/229) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: the 26 CoLingPB survey points for pt-BR-x-paraiba [\#226](https://github.com/TigreGotico/linguatag/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.0a1](https://github.com/TigreGotico/linguatag/tree/0.19.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a2...0.19.0a1)
@@ -375,10 +384,6 @@
 ## [0.9.3a1](https://github.com/TigreGotico/linguatag/tree/0.9.3a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.2a1...0.9.3a1)
-
-**Merged pull requests:**
-
-- fix\(data\): a source for each checked lineage edge [\#114](https://github.com/TigreGotico/linguatag/pull/114) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.2a1](https://github.com/TigreGotico/linguatag/tree/0.9.2a1) (2026-11-26)
 

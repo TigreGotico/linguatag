@@ -369,3 +369,10 @@ def test_paraiba_cities_cite_the_colingpb_survey_points():
     entry = data["lects"]["pt-BR-x-paraiba"]
     assert len(entry["cities"]) == 26
     assert data["refs"]["pt-BR-x-paraiba"]["Cuité"] == ["CoLingPB n.d.: 4, 16"]
+
+
+def test_castelo_branco_is_in_the_beira_baixa_alto_alentejo_variety():
+    # Cintra 1971, PDF p. 14: Castelo-Branco and Portalegre are the main towns of one variety.
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert "Castelo Branco" in data["lects"]["pt-PT-x-alentejo"]["cities"]
+    assert "Castelo Branco" not in data["lects"]["pt-PT-x-beira"]["cities"]
