@@ -19,3 +19,10 @@ def test_the_page_matches_the_code(page):
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_doc_page.py"), page],
                             cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_a_root_relative_page_path_works_from_another_directory():
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_doc_page.py"), "docs/matching.md"],
+                            cwd=ROOT / "docs", capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout.startswith("OK ")
