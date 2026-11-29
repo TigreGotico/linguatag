@@ -34,11 +34,11 @@ def test_each_data_file_names_its_source(name, source):
 
 def test_a_caller_cannot_change_package_data():
     """The loader shares one read-only view, not a dict a caller can edit."""
-    data = load_data("lineage.json")
-    assert data is load_data("lineage.json")
+    data = load_data("genealogy.json")
+    assert data is load_data("genealogy.json")
     with pytest.raises(TypeError):
-        data["parents"]["pt-x-central"] = "pt-x-minhoto"
-    assert "pt-x-central" not in load_data("lineage.json")["parents"]
+        data["nodes"]["pt-x-central"] = {"parent": "pt-x-minhoto"}
+    assert "pt-x-central" not in load_data("genealogy.json")["nodes"]
     assert lect_steps("pt-x-central", "pt-x-minhoto") == 2
 
 
@@ -56,14 +56,14 @@ def test_a_caller_cannot_change_a_registry_record():
 
 
 def test_a_caller_can_still_copy_and_serialize_package_data():
-    data = load_data("lineage.json")
-    assert isinstance(data, dict) and isinstance(data["parents"], dict)
-    assert json.loads(json.dumps(data)) == json.loads((DATA / "lineage.json").read_text())
+    data = load_data("lects.json")
+    assert isinstance(data, dict) and isinstance(data["lects"], dict)
+    assert json.loads(json.dumps(data)) == json.loads((DATA / "lects.json").read_text())
     assert pickle.loads(pickle.dumps(data)) == data
     copied = copy.deepcopy(data)
     assert type(copied) is dict
-    copied["parents"]["pt-x-central"] = "pt-x-minhoto"
-    assert "pt-x-central" not in data["parents"]
+    copied["lects"]["pt-x-central"] = {}
+    assert "pt-x-central" not in data["lects"]
 
 
 # RFC 5646 section 2.1: `language = 2*3ALPHA ["-" extlang] / 4ALPHA / 5*8ALPHA`,

@@ -9,8 +9,7 @@ import linguatag._lects as lects
 from linguatag import (DEFAULT_MAX_LANGUAGE_DISTANCE, LECT_MODES, closest_lang,
                        lang_distance, lect_steps, lookup_tags)
 
-LINEAGE = json.loads((Path(lects.__file__).parent / "data" / "lineage.json")
-                     .read_text(encoding="utf-8"))
+PARENTS = lects._parents()
 
 # In the orthography2ipa specs, ars-SA-x-qassim and ars-SA-x-shamali have the
 # parent ars-SA (Najdi); ars-SA, ayn-YE and afb have the parent ar-x-peninsul;
@@ -70,7 +69,7 @@ def test_a_region_still_outweighs_a_dialect():
                         lects="standard") == "es-ES-x-andalusi-w"
 
 
-TAGS = sorted(LINEAGE["parents"]) + ["en", "pt-BR", "es-419", "ar", "arz", "eu", "an"]
+TAGS = sorted(tag for tag in PARENTS if "-x-" in tag) + ["en", "pt-BR", "es-419", "ar", "arz", "eu", "an"]
 
 
 @pytest.mark.parametrize("mode", LECT_MODES)
@@ -105,14 +104,14 @@ def test_an_unknown_mode_is_refused():
 
 
 def test_the_table_reaches_every_lect_ancestor_it_names():
-    parents = LINEAGE["parents"]
+    parents = PARENTS
     assert sum("-x-" in code for code in parents) >= 180
     assert DEFAULT_MAX_LANGUAGE_DISTANCE == 10
 
 
 def test_every_subtag_in_the_table_is_one_to_eight_alphanumerics():
     # BCP 47 section 2.1: a subtag is 1 to 8 alphanumeric characters
-    codes = set(LINEAGE["parents"]) | set(LINEAGE["parents"].values())
+    codes = set(PARENTS) | set(PARENTS.values())
     malformed = sorted(code for code in codes
                        if not all(1 <= len(subtag) <= 8 and subtag.isascii()
                                   and subtag.isalnum()
@@ -156,10 +155,10 @@ def test_default_mode_ties_msa_and_the_clades_on_the_first_candidate(catalogue):
     assert closest_lang("arb-x-zzz", catalogue) == tied[0]
 
 
-def test_the_lect_tree_agrees_with_the_genealogy():
-    nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert {tag: parent for tag, parent in LINEAGE["parents"].items()
-            if nodes[tag].get("parent") != parent} == {}
+def test_a_lect_meets_its_language_through_a_genealogy_node_above_it():
+    # ar-IQ-x-qeltu > ayp (North Mesopotamian Arabic) > ar-x-mashriqi
+    assert lect_steps("ar-IQ-x-qeltu", "ar-x-mashriqi") == 2
+    assert lect_steps("ar-TR-x-kinderib", "ar-x-mashriqi") == 2
 
 
 @pytest.mark.parametrize("tag, candidates, expected", [
