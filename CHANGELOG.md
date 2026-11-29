@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.15.0a1...0.16.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for the Colombian Spanish, Italian, Dutch, Danish and Alemannic lects [\#217](https://github.com/TigreGotico/linguatag/pull/217) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.15.0a1](https://github.com/TigreGotico/linguatag/tree/0.15.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.1a1...0.15.0a1)
@@ -380,17 +388,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.2a1...0.8.0a1)
 
-**Merged pull requests:**
-
-- feat: catalog\_ids gives the Glottolog and Wikidata ids of a tag [\#103](https://github.com/TigreGotico/linguatag/pull/103) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.2a1](https://github.com/TigreGotico/linguatag/tree/0.7.2a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.1a1...0.7.2a1)
-
-**Merged pull requests:**
-
-- fix\(data\): restore the regional pt-BR and ca-x-valencia parents [\#102](https://github.com/TigreGotico/linguatag/pull/102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.1a1](https://github.com/TigreGotico/linguatag/tree/0.7.1a1) (2026-11-26)
 
