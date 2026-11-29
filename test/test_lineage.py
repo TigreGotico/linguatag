@@ -182,6 +182,8 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     for tag, entry in lects.items():
         country = tag.split("-")[1]
+        if country == "x":  # no region subtag: any country
+            continue
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
 
 
@@ -201,8 +203,13 @@ def test_every_lect_place_cites_a_listed_work():
     ("pt-PT-x-terceira", ["PT-20"], ["Terceira"], []),
     ("pt-PT-x-porto", [], [], ["Porto"]),
     ("pt-PT-x-medieval", [], [], []),
+    ("es-CO-x-paisa", ["CO-ANT", "CO-CAL"], [], []),
+    ("it-IT-x-roma", [], [], ["Roma"]),
+    ("nl-BE-x-antwerp", ["BE-VAN"], [], ["Antwerp"]),
+    ("da-x-copenhag", [], [], ["Copenhagen"]),
+    ("nl-NL-x-polder", [], [], []),
 ])
-def test_portuguese_lect_coverage(tag, regions, islands, cities):
+def test_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
     assert (entry["regions"], entry["islands"], entry["cities"]) == (regions, islands, cities)
 
