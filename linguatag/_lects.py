@@ -2,10 +2,10 @@
 
 BCP-47 gives a private-use subtag no meaning, so the UTS #35 matching
 distance ignores it:
-``an-x-cheso``, ``an-x-ansotano`` and ``an`` are all at distance 0. ``data/lineage.json``
-places each lect in a tree, a dialect under its language and a sub-dialect
-under its dialect, cut to what lects need, and the number of steps between
-two tags in it is their nearness.
+``an-x-cheso``, ``an-x-ansotano`` and ``an`` are all at distance 0. The
+genealogy in ``data/genealogy.json`` places each lect in a tree, a dialect
+under its language and a sub-dialect under its dialect, and the number of
+steps between two tags in it is their nearness.
 
 A lect score is added to the language distance only when a caller asks for one,
 with one of two orders:
@@ -34,8 +34,10 @@ _FAR = 3
 _STANDARD_LAST = _FAR + 1
 
 
+@lru_cache(maxsize=1)
 def _parents() -> Dict[str, str]:
-    return _raw_data("lineage.json")["parents"]
+    nodes = _raw_data("genealogy.json")["nodes"]
+    return {tag: node["parent"] for tag, node in nodes.items() if node.get("parent")}
 
 
 def private_use(tag: str) -> Tuple[str, ...]:

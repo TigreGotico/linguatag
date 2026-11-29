@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how the lects argument orders tags that name a dialect with a private-use subtag.
-source: linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/lineage.json
+source: linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json
 generated: no
 verify: python scripts/check_doc_page.py docs/dialects.md
 see: matching.md, data-and-licence.md
@@ -75,7 +75,7 @@ print(lookup_tags("pt-PT-x-lisboa-foo"))  # ['pt-PT-x-lisboa-foo', 'pt-PT-x-lisb
 
 ## The dialect tree
 
-`linguatag/data/lineage.json` holds the tree. It is the part of the orthography2ipa spec tree that the lects need: each spec code with a private-use subtag, and its ancestors up to 4 levels above it. Its `source` field names the orthography2ipa commit that it comes from. [Data and licence](data-and-licence.md) shows how to rebuild it.
+The tree is the genealogy in `linguatag/data/genealogy.json`. Each tag in it has a `parent`. The lects are the tags with a private-use subtag. [Genealogy](genealogy.md) describes the file.
 
 ---
 [Index](index.md) · [← Matching](matching.md) · [Genealogy, place and time →](genealogy.md)
