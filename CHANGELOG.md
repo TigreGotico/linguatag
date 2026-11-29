@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0a1](https://github.com/TigreGotico/linguatag/tree/0.17.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.16.0a1...0.17.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for 17 more Spanish lects [\#219](https://github.com/TigreGotico/linguatag/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.15.0a1...0.16.0a1)
