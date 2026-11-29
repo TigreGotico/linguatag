@@ -358,10 +358,15 @@ def test_a_member_with_no_node_reads_its_macrolanguage(member, macro):
     assert ancestry_similarity(member, macro) == 1.0
 
 
-# Glottolog 5.4: Kanuri [kanu1279] is in Saharan [saha1256].
+# Glottolog 5.4: Kanuri-Kanembu [kanu1279] is in Saharan [saha1256].
 @pytest.mark.parametrize("tag", ["kr", "knc", "kau"])
 def test_kanuri_is_saharan(tag):
     assert family(tag) == "Saharan"
+
+
+def test_the_kanuri_edge_source_uses_the_glottolog_name():
+    sources = linguatag._bcp47._raw_data("genealogy.json")["sources"]
+    assert "Kanuri-Kanembu [kanu1279]" in sources["kr"]
 
 
 def test_paraiba_cities_cite_the_colingpb_survey_points():
