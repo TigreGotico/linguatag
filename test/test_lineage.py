@@ -101,6 +101,7 @@ def test_a_cited_period(tag, period):
     ("ar-TR-x-kinderib", "ayp", "Untergruppe der Mardin-Dialekte"), ("pt-BR", "pt-PT-x-medieval", "aportou ao Brasil"),
     ("pt-PT-x-medieval", "roa-x-galaico-pt", "virada do século 14 para o século 15"),
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
+    ("kr", "x-clade-saha1256", "kanu1279"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr", "Shekhawati"), ("wry", "mwr", "Merwari"),
 ])
 def test_a_lineage_edge_names_its_source(tag, parent, cited):
@@ -355,3 +356,9 @@ def test_cantonese_is_sinitic(tag):
 def test_a_member_with_no_node_reads_its_macrolanguage(member, macro):
     assert family(member) == family(macro) != ""
     assert ancestry_similarity(member, macro) == 1.0
+
+
+# Glottolog 5.4: Kanuri [kanu1279] is in Saharan [saha1256].
+@pytest.mark.parametrize("tag", ["kr", "knc", "kau"])
+def test_kanuri_is_saharan(tag):
+    assert family(tag) == "Saharan"
