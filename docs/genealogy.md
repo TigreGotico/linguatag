@@ -139,7 +139,7 @@ Each file names the orthography2ipa commit that it comes from in its `source` fi
 - A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
 - The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
 
-The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The other lects have empty lists.
+The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The Colombian Spanish, Italian, Dutch, Danish and Alemannic lects take their places from dialect classifications and studies of speakers: Montes Giraldo (1982) for Colombia, the *Enciclopedia dell'Italiano* for Italy, Lameli (2008, after Wiesinger 1983) for Alemannic. The other lects have empty lists.
 
 [Data and licence](data-and-licence.md) shows how to rebuild the files.
 
