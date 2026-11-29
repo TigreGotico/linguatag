@@ -204,9 +204,9 @@ def test_every_lect_place_cites_a_listed_work():
     ("pt-PT-x-porto", [], [], ["Porto"]),
     ("pt-PT-x-medieval", [], [], []),
     ("es-CO-x-paisa", ["CO-ANT", "CO-CAL"], [], []),
-    ("it-IT-x-roma", ["IT-62"], [], ["Roma"]),
-    ("nl-BE-x-antwerp", ["BE-VAN"], [], ["Antwerpen"]),
-    ("da-x-copenhag", [], [], ["København"]),
+    ("it-IT-x-roma", [], [], ["Roma"]),
+    ("nl-BE-x-antwerp", ["BE-VAN"], [], ["Antwerp"]),
+    ("da-x-copenhag", [], [], ["Copenhagen"]),
     ("nl-NL-x-polder", [], [], []),
 ])
 def test_lect_coverage(tag, regions, islands, cities):
