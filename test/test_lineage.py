@@ -361,4 +361,4 @@ def test_paraiba_cities_cite_the_colingpb_survey_points():
     data = linguatag._bcp47._raw_data("lects.json")
     entry = data["lects"]["pt-BR-x-paraiba"]
     assert len(entry["cities"]) == 26
-    assert data["refs"]["pt-BR-x-paraiba"]["Cuité"] == ["CoLingPB n.d.: 14-15"]
+    assert data["refs"]["pt-BR-x-paraiba"]["Cuité"] == ["CoLingPB n.d.: 4, 16"]
