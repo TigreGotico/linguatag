@@ -2,7 +2,8 @@
 
     python scripts/check_doc_page.py docs/matching.md
 
-Run it from the repository root. It checks:
+The page path is relative to the working directory or to the repository
+root. It checks:
 
 - Each python block of the page runs in its own ``python -I`` process and
   exits 0. Its output lines are the ``# output`` comments of its ``print(``
@@ -14,7 +15,8 @@ Run it from the repository root. It checks:
   page footers give. The links of README.md, AGENTS.md and each docs page are
   checked too.
 - docs/data-and-licence.md: the page holds the ``name | source`` line of each
-  file in linguatag/data.
+  file in linguatag/data. It does not check the ``extract_cldr.py`` output
+  block: that script downloads its sources, so its counts need the network.
 
 It exits 1 at the first mismatch, and 0 otherwise.
 """
@@ -61,6 +63,8 @@ def check_links(file: Path) -> int:
 
 
 page = Path(sys.argv[1])
+if not page.exists():
+    page = ROOT / page
 text = page.read_text(encoding="utf-8")
 checked = 0
 
