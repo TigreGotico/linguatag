@@ -5,6 +5,7 @@ of the function, worked out by hand.
 """
 import json
 import math
+import re
 from pathlib import Path
 
 import pytest
@@ -182,10 +183,16 @@ def test_lects_hold_the_private_use_tags_of_the_genealogy():
 def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     for tag, entry in lects.items():
-        country = tag.split("-")[1]
-        if country == "x":  # no region subtag: any country
+        match = re.match(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?-([A-Z]{2}|\d{3})(?:-|$)", tag)
+        if not match:  # no region subtag: any country
             continue
+        country = match.group(1)
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
+
+
+def test_alentejo_lect_name_follows_cintra():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    assert lects["pt-PT-x-alentejo"]["name"] == "Beira Baixa and Alto Alentejo Portuguese"
 
 
 def test_every_lect_place_cites_a_listed_work():

@@ -135,7 +135,7 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 
 - `regions` holds ISO 3166-2 subdivision codes, for example `BR-RS` or `PT-20`. When the lect tag has a region subtag, each code is a subdivision of that country. A tag with no region subtag, such as `de-x-alemanni`, takes the codes of each country where the source places the lect.
-- `islands` and `cities` hold place names as the source writes them.
+- `islands` and `cities` hold place names in the language of the source, in the current official spelling of that language. For example, a 1971 Portuguese source writes "Castelo-Branco", and the list holds "Castelo Branco". An English source keeps its English name, such as "Copenhagen".
 - A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
 - The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
 

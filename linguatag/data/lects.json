@@ -153,7 +153,7 @@
 "pt-BR-x-sp": {"name": "Paulistano Portuguese", "regions": [], "islands": [], "cities": ["São Paulo"]},
 "pt-BR-x-sul": {"name": "Sulista/Gaúcho Portuguese", "regions": ["BR-RS"], "islands": [], "cities": ["Porto Alegre"]},
 "pt-PT-x-acores": {"name": "Azorean Portuguese", "regions": ["PT-20"], "islands": [], "cities": []},
-"pt-PT-x-alentejo": {"name": "Alto Alentejo Portuguese", "regions": [], "islands": [], "cities": ["Portalegre", "Castelo Branco"]},
+"pt-PT-x-alentejo": {"name": "Beira Baixa and Alto Alentejo Portuguese", "regions": [], "islands": [], "cities": ["Portalegre", "Castelo Branco"]},
 "pt-PT-x-alfena": {"name": "Alfena Portuguese (vowel-breaking)", "regions": [], "islands": [], "cities": []},
 "pt-PT-x-algarve": {"name": "Algarvio Portuguese", "regions": ["PT-08"], "islands": [], "cities": []},
 "pt-PT-x-aveiro": {"name": "Beira Litoral Portuguese", "regions": [], "islands": [], "cities": []},
