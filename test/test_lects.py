@@ -212,3 +212,16 @@ def test_a_named_lect_outweighs_a_region_it_is_not_held_with(tag, expected, mode
     supported = sorted({t for t in [*_parents(), *_parents().values()] if t.lower().startswith("ast")})
     from linguatag._lects import private_use
     assert private_use(closest_lang(tag, supported, lects=mode)) == private_use(expected)
+
+
+def test_lect_places_gives_each_place_its_work():
+    places = linguatag.lect_places("pt_BR-x-sul")
+    assert places["regions"] == ["BR-RS"]
+    assert places["cities"] == ["Porto Alegre"]
+    assert places["refs"]["BR-RS"] == ["Nascentes 1955: 218"]
+    assert places["works"]["Nascentes 1955"].startswith("Nascentes, Antenor. 1955.")
+
+
+def test_lect_places_is_none_for_a_tag_that_is_not_a_lect():
+    assert linguatag.lect_places("pt-BR") is None
+    assert linguatag.lect_places("pt-PT-x-medieval")["regions"] == []

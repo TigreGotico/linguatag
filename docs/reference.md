@@ -129,6 +129,17 @@ print(lect_steps("pt-x-central", "pt-x-minhoto"))  # 2
 print(lect_steps("pt", "en"))                      # None
 ```
 
+`lect_places(tag: str) -> Optional[dict]` gives the places where a lect is spoken: `regions` (ISO 3166-2 codes), `islands` and `cities`. `refs` maps each place to its references, as `Author Year: page`. `works` maps each reference key to its full citation. It returns `None` when the tag is not a lect in the data.
+
+```python
+from linguatag import lect_places
+
+places = lect_places("pt-BR-x-sul")
+print(places["regions"])          # ['BR-RS']
+print(places["refs"]["BR-RS"])    # ['Nascentes 1955: 218']
+print(lect_places("pt-BR"))       # None
+```
+
 ## Genealogy, place and time
 
 `parent(tag: str) -> Optional[str]` gives the genealogical parent. `ancestors(tag: str) -> List[str]` gives the chain of parents, nearest first. `family(tag: str) -> str` and `family_path(tag: str) -> Tuple[str, ...]` give the family as text and as clade names. `catalog_ids(tag: str) -> Dict[str, Optional[str]]` gives the `glottolog_code` and `wikidata_qid` of a tag.

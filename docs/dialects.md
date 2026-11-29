@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how the lects argument orders tags that name a dialect with a private-use subtag.
-source: linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json
+source: linguatag/_lects.py:lect_places, linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json
 generated: no
 verify: python scripts/check_doc_page.py docs/dialects.md
 see: matching.md, data-and-licence.md
@@ -76,6 +76,18 @@ print(lookup_tags("pt-PT-x-lisboa-foo"))  # ['pt-PT-x-lisboa-foo', 'pt-PT-x-lisb
 ## The dialect tree
 
 The tree is the genealogy in `linguatag/data/genealogy.json`. Each tag in it has a `parent`. The lects are the tags with a private-use subtag. [Genealogy](genealogy.md) describes the file.
+
+## Where a lect is spoken
+
+`lect_places` gives the regions, islands and cities of a lect, and the work and page behind each place. A place is in the list only when a primary work names it. [Genealogy](genealogy.md) describes the source rule.
+
+```python
+from linguatag import lect_places
+
+places = lect_places("pt-PT-x-terceira")
+print(places["islands"])                # ['Terceira']
+print(places["refs"]["Terceira"])       # ['Mikołajczak 2014: PDF p. 7']
+```
 
 ---
 [Index](index.md) · [← Matching](matching.md) · [Genealogy, place and time →](genealogy.md)
