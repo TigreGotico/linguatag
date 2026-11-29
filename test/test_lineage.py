@@ -355,3 +355,10 @@ def test_cantonese_is_sinitic(tag):
 def test_a_member_with_no_node_reads_its_macrolanguage(member, macro):
     assert family(member) == family(macro) != ""
     assert ancestry_similarity(member, macro) == 1.0
+
+
+def test_paraiba_cities_cite_the_colingpb_survey_points():
+    data = linguatag._bcp47._raw_data("lects.json")
+    entry = data["lects"]["pt-BR-x-paraiba"]
+    assert len(entry["cities"]) == 26
+    assert data["refs"]["pt-BR-x-paraiba"]["Cuité"] == ["CoLingPB n.d.: 14-15"]
