@@ -1,12 +1,23 @@
 # Changelog
 
-## [0.20.1a1](https://github.com/TigreGotico/linguatag/tree/0.20.1a1) (2026-11-29)
+## [0.20.2a1](https://github.com/TigreGotico/linguatag/tree/0.20.2a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.19.0a1...0.20.1a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.1a1...0.20.2a1)
 
 **Merged pull requests:**
 
 - fix: Castelo Branco belongs to the Beira-Baixa and Alto-Alentejo variety [\#230](https://github.com/TigreGotico/linguatag/pull/230) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.1a1](https://github.com/TigreGotico/linguatag/tree/0.20.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.0a1...0.20.1a1)
+
+## [0.20.0a1](https://github.com/TigreGotico/linguatag/tree/0.20.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.19.0a1...0.20.0a1)
+
+**Merged pull requests:**
+
 - fix: resolve doc check page path against the repo root [\#229](https://github.com/TigreGotico/linguatag/pull/229) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: the 26 CoLingPB survey points for pt-BR-x-paraiba [\#226](https://github.com/TigreGotico/linguatag/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
@@ -377,10 +388,6 @@
 ## [0.9.4a1](https://github.com/TigreGotico/linguatag/tree/0.9.4a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.3a1...0.9.4a1)
-
-**Merged pull requests:**
-
-- fix\(data\): catalog ids for five deprecated codes [\#119](https://github.com/TigreGotico/linguatag/pull/119) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.3a1](https://github.com/TigreGotico/linguatag/tree/0.9.3a1) (2026-11-26)
 
