@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.22.1a1](https://github.com/TigreGotico/linguatag/tree/0.22.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.0a1...0.22.1a1)
+
+**Merged pull requests:**
+
+- fix: name the Alentejo lect after Cintra and parse the lect region subtag [\#242](https://github.com/TigreGotico/linguatag/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.22.0a1](https://github.com/TigreGotico/linguatag/tree/0.22.0a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.0a1...0.22.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.1a1...0.22.0a1)
+
+## [0.21.1a1](https://github.com/TigreGotico/linguatag/tree/0.21.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.0a1...0.21.1a1)
 
 **Merged pull requests:**
 
@@ -374,17 +386,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.7a1...0.9.8a1)
 
-**Merged pull requests:**
-
-- fix: Braga and Porto under Minho, Qeltu under Mashriqi Arabic [\#130](https://github.com/TigreGotico/linguatag/pull/130) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.9.7a1](https://github.com/TigreGotico/linguatag/tree/0.9.7a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.6a2...0.9.7a1)
-
-**Merged pull requests:**
-
-- fix: add\_nodes moves pass the family to descendants and roots drop it [\#128](https://github.com/TigreGotico/linguatag/pull/128) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.6a2](https://github.com/TigreGotico/linguatag/tree/0.9.6a2) (2026-11-26)
 
