@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.21.0a1](https://github.com/TigreGotico/linguatag/tree/0.21.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.3a1...0.21.0a1)
+
+**Merged pull requests:**
+
+- feat: Neuquén and Río Negro for the Patagonian Spanish lect [\#239](https://github.com/TigreGotico/linguatag/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: region rule for a lect with no region subtag; Glottolog name Kanuri-Kanembu [\#237](https://github.com/TigreGotico/linguatag/pull/237) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: places for the Córdoba, Patagonian and coastal Ecuadorian Spanish lects [\#236](https://github.com/TigreGotico/linguatag/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.3a1](https://github.com/TigreGotico/linguatag/tree/0.20.3a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.2a1...0.20.3a1)
@@ -373,17 +383,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.6a1...0.9.6a2)
 
-**Merged pull requests:**
-
-- test: cited value tests replace the frozen orthography2ipa fixture [\#126](https://github.com/TigreGotico/linguatag/pull/126) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.9.6a1](https://github.com/TigreGotico/linguatag/tree/0.9.6a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.5a1...0.9.6a1)
-
-**Merged pull requests:**
-
-- fix: add\_nodes accepts a null parent as a root [\#123](https://github.com/TigreGotico/linguatag/pull/123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.5a1](https://github.com/TigreGotico/linguatag/tree/0.9.5a1) (2026-11-26)
 
