@@ -211,6 +211,9 @@ def test_every_lect_place_cites_a_listed_work():
     ("nl-NL-x-polder", [], [], []),
     ("es-VE-x-zulia", ["VE-V"], [], ["Maracaibo"]),
     ("es-AR-x-cuyo", ["AR-J", "AR-M", "AR-D"], [], []),
+    ("es-AR-x-cordoba", ["AR-X"], [], ["Córdoba"]),
+    ("es-AR-x-patagoni", ["AR-U"], [], []),
+    ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
 ])
 def test_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
