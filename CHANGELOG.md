@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.0a1](https://github.com/TigreGotico/linguatag/tree/0.19.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a2...0.19.0a1)
+
+**Merged pull requests:**
+
+- feat: lect\_places gives the cited places of a lect [\#225](https://github.com/TigreGotico/linguatag/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.18.0a2](https://github.com/TigreGotico/linguatag/tree/0.18.0a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a1...0.18.0a2)
@@ -375,10 +383,6 @@
 ## [0.9.2a1](https://github.com/TigreGotico/linguatag/tree/0.9.2a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.1a3...0.9.2a1)
-
-**Merged pull requests:**
-
-- fix\(data\): start years from cited sources [\#111](https://github.com/TigreGotico/linguatag/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.1a3](https://github.com/TigreGotico/linguatag/tree/0.9.1a3) (2026-11-26)
 
