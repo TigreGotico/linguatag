@@ -177,3 +177,24 @@ def lect_score(desired: str, supported: str, mode: str) -> int:
     if offered and not wanted:
         return 1 + near
     return near if mode == "dialect" else 1 + near
+
+
+def lect_places(tag: str) -> Optional[dict]:
+    """The places where the lect ``tag`` is spoken, with the work behind each one.
+
+    The result holds ``regions`` (ISO 3166-2 codes), ``islands`` and ``cities``,
+    ``refs`` (each place to its ``"Author Year: page"`` references) and ``works``
+    (each reference key to its full citation). A list is empty when no primary
+    work names a place. ``None`` when ``tag`` is not a lect in the data.
+    """
+    data = _raw_data("lects.json")
+    tag = standardize_lang(tag)
+    entry = data["lects"].get(tag)
+    if entry is None:
+        return None
+    refs = data["refs"].get(tag, {})
+    keys = {ref.split(":")[0] for place_refs in refs.values() for ref in place_refs}
+    return {"regions": list(entry["regions"]), "islands": list(entry["islands"]),
+            "cities": list(entry["cities"]),
+            "refs": {place: list(place_refs) for place, place_refs in refs.items()},
+            "works": {key: data["works"][key] for key in sorted(keys)}}
