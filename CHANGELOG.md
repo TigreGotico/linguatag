@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.22.1a2](https://github.com/TigreGotico/linguatag/tree/0.22.1a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a1...0.22.1a2)
+
+**Merged pull requests:**
+
+- docs: complete pages, index, navigation and agent hints [\#249](https://github.com/TigreGotico/linguatag/pull/249) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.22.1a1](https://github.com/TigreGotico/linguatag/tree/0.22.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.0a1...0.22.1a1)
@@ -377,10 +385,6 @@
 ## [0.9.9a1](https://github.com/TigreGotico/linguatag/tree/0.9.9a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.8a1...0.9.9a1)
-
-**Merged pull requests:**
-
-- fix\(data\): Glottolog code for ett, sux node as an isolate [\#134](https://github.com/TigreGotico/linguatag/pull/134) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.8a1](https://github.com/TigreGotico/linguatag/tree/0.9.8a1) (2026-11-26)
 
