@@ -88,11 +88,6 @@ and section 4.6: "Private use subtags have no meaning outside the private
 agreement between the parties that intend to use or exchange language tags
 that employ them." So ``x-clade-abkh1242`` is not ``und`` and not ``x-foo``,
 and ``und-x-foo`` is not ``und``. Surrounding whitespace is ignored.
-
-Standardization, default regions and likely scripts come from
-:mod:`linguatag._bcp47`, and the distance from :mod:`linguatag._distance`.
-Both read the CLDR 49 and IANA data of this package, so the output does not
-depend on what else is installed.
 """
 from __future__ import annotations
 

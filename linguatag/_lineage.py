@@ -65,18 +65,13 @@ def _key(tag: str) -> str:
     return tag
 
 
-@lru_cache(maxsize=1)
-def _territory_members() -> Dict[str, Dict[str, float]]:
-    return _raw_data("territory_members.json")["members"]
-
-
 @lru_cache(maxsize=None)
 def _majority_member(macrolanguage: str, region: str) -> Optional[str]:
     """The individual language of ``macrolanguage`` that most of ``region``
     speaks, when CLDR gives it 50 percent or more and it has no ISO 639-1
     code: ``ar`` in ``EG`` is ``arz``, ``zh`` in ``HK`` is ``yue``, and
     ``ms`` in ``ID`` stays ``ms``."""
-    shares = _territory_members().get(region, {})
+    shares = _raw_data("territory_members.json")["members"].get(region, {})
     record = _raw_registry("language")
     language, share = max(((code, share) for code, share in shares.items()
                            # A member with an ISO 639-1 code (id, nb) is a

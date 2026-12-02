@@ -25,7 +25,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
-from linguatag._bcp47 import _raw_data
+from linguatag._bcp47 import _raw_data, is_region
 from linguatag._standardize import standardize_lang
 
 LECT_MODES = ("dialect", "standard")
@@ -114,7 +114,7 @@ def _without_region(tag: str) -> str:
     for index, part in enumerate(parts[1:3], start=1):
         if len(part) == 1:
             break
-        if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit()):
+        if is_region(part):
             return "-".join(parts[:index] + parts[index + 1:])
     return tag
 
