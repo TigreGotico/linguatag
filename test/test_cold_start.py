@@ -40,6 +40,27 @@ def test_a_tag_with_no_alias_builds_no_table(tag):
     assert "language_subtags.json" not in state["read"]
 
 
+def test_import_reads_no_data_file():
+    tree = str(DATA.parent.parent)
+    code = ("import pathlib\n"
+            "read = []\n"
+            "read_text = pathlib.Path.read_text\n"
+            "pathlib.Path.read_text = lambda self, *a, **k: read.append(self.name) or read_text(self, *a, **k)\n"
+            "import linguatag\n"
+            "print(read)")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                         check=True, cwd="/", env={"PYTHONPATH": tree})
+    assert out.stdout.strip() == "[]"
+
+
+@pytest.mark.parametrize("call", ["closest_lang('es-MX', ['es', 'es-419']) == 'es-419'",
+                                  "lang_distance('es-MX', 'es-419') == 4"])
+def test_a_first_match_reads_no_registry_of_languages(call):
+    read = _after(f"assert linguatag.{call}")["read"]
+    assert "language_subtags.json" not in read
+    assert "genealogy.json" not in read
+
+
 @pytest.mark.parametrize("call", ["default_region('pt') == 'PT'", "with_default_region('fr-CA') == 'fr-CA'",
                                   "likely_script('pt') == 'Latn'"])
 def test_a_bare_or_regional_tag_builds_no_table(call):
