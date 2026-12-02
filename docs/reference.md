@@ -130,6 +130,20 @@ print(closest_lang("en-AU", iter(["fr", "en-GB"])))     # en-GB
 print(closest_lang("en", []))                           # None
 ```
 
+`default_member(tag: str) -> Optional[str]` gives the member of a macrolanguage that stands for it, and `None` for any other tag. A cited choice in `data/default_members.json` comes first, then the member that CLDR folds into the macrolanguage.
+
+`macrolanguage_members(tag: str) -> FrozenSet[str]` gives the IANA individual languages of a macrolanguage, and an empty set for any other tag.
+
+```python
+from linguatag import default_member, macrolanguage_members
+
+print(default_member("mwr"))                   # rwr
+print(default_member("zh"))                    # cmn
+print(default_member("pt"))                    # None
+print(sorted(macrolanguage_members("mwr")))    # ['dhd', 'mtr', 'mve', 'rwr', 'swv', 'wry']
+print(macrolanguage_members("pt"))             # frozenset()
+```
+
 The page [Matching](matching.md) gives the steps and the tie rules.
 
 ## Dialects

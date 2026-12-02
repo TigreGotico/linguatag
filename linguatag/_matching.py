@@ -97,6 +97,7 @@ from typing import Optional, Sequence
 from linguatag._bcp47 import LanguageTagError, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import lect_score, region_free_lect, without_private_use
+from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, _members, cited_default, macro_distance
 from linguatag._regions import _with_likely_script, with_default_region
 from linguatag._standardize import (_preferred_values, _without_deprecated_language,
                                    _without_extlang, standardize_lang)
@@ -154,6 +155,8 @@ _ARABIC_FALLBACK_DISTANCE = 5
 _NOT_MANDARIN = frozenset(
     "cdo cjy cnp cpx csp czh czo gan hak hnm hsn luh mnp nan sjc wuu yue".split())
 _DIFFERENT_LANGUAGE_DISTANCE = 100
+# A member against its macrolanguage, and two members of one macrolanguage.
+_MACRO_MEMBER_DISTANCE = MACRO_MEMBER
 
 
 def _is_simplified(tag: str) -> bool:
@@ -267,6 +270,16 @@ def _language_distance(desired: str, supported: str) -> int:
     if a.lower() == b.lower():
         return 0
     distance = tag_distance(a, b)
+    if distance > DEFAULT_MAX_LANGUAGE_DISTANCE:
+        language_a, language_b = _language_subtag(a), _language_subtag(b)
+        macro = macro_distance(language_a, language_b)
+        if macro is not None:
+            # Script and region count as between two tags of one language. A
+            # member with no likely subtags (wry) states no script or region, so
+            # the smaller of the two directions charges only what both state.
+            subtags = min(tag_distance(language_b + a[len(language_a):], b),
+                          tag_distance(a, language_a + b[len(language_b):]))
+            distance = min(distance, macro + subtags)
     if _sinitic_against_mandarin(a, b):
         distance = max(distance, _DIFFERENT_LANGUAGE_DISTANCE)
     language = a.split("-")[0].lower()
@@ -365,15 +378,31 @@ def closest_lang(target: str, available: Sequence[str],
     :func:`lang_distance`. Examples are in ``docs/matching.md``."""
     target = target.strip()
     wanted = standardize_lang(target).casefold()
+    target_language = _language_subtag(target)
+    # Only a macrolanguage of default_members.json has a default member and an
+    # alias member (see docs/matching.md).
+    default = cited_default(target_language) if target_language in _members() else None
+    alias = _cldr_defaults().get(target_language) if default else None
     best: Optional[str] = None
     best_rank: Optional[tuple] = None
     for candidate in available:
         tag = candidate.strip()
         distance = lang_distance(target, tag)
+        language = _language_subtag(tag) if default else None
+        # CLDR folds the alias member into the macrolanguage at distance 0; the
+        # cited default member stands apart from it.
+        stands_apart = bool(default) and language == alias and alias != default
+        if stands_apart:
+            distance = max(distance, _MACRO_MEMBER_DISTANCE)
         if distance > max_distance:
             continue
+        by_lects = distance if lects is None else lang_distance(target, tag, lects)
+        if stands_apart:
+            by_lects = max(by_lects, _MACRO_MEMBER_DISTANCE)
         standard = standardize_lang(tag)
-        rank = (distance if lects is None else lang_distance(target, tag, lects),
+        rank = (by_lects,
+                bool(default) and language != target_language,
+                bool(default) and language != default,
                 standard.casefold() != wanted,
                 _is_other_code_of_language(target, tag),
                 _has_noncanonical_subtag(tag),
