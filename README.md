@@ -8,7 +8,7 @@ verify: python scripts/check_doc_page.py README.md
 see: docs/index.md, docs/getting-started.md, docs/reference.md, AGENTS.md
 -->
 
-linguatag reads BCP 47 language tags. It puts a tag in one canonical form and gives a bare tag its default region and its likely script. It also measures how near two tags are. It picks the best tag from a list of available tags. The package carries all its data: CLDR 49, the IANA Language Subtag Registry, and a genealogy of languages and dialects. A `sources` table in the data cites the parent links that have a checked source; most links have none.
+linguatag reads BCP 47 language tags. It puts a tag in one canonical form and gives a bare tag its default region and its likely script. It also measures how near two tags are. It picks the best tag from a list of available tags. The package carries all its data: CLDR 49, the IANA Language Subtag Registry, and a genealogy of languages and dialects. A `sources` table in the data records the source check of some parent links; most links have no record.
 
 Try it in the browser: [linguatag on Hugging Face](https://huggingface.co/spaces/TigreGotico/linguatag).
 
