@@ -225,3 +225,30 @@ def test_lect_places_gives_each_place_its_work():
 def test_lect_places_is_none_for_a_tag_that_is_not_a_lect():
     assert linguatag.lect_places("pt-BR") is None
     assert linguatag.lect_places("pt-PT-x-medieval")["regions"] == []
+
+
+@pytest.mark.parametrize("bare,regioned,lect", [
+    ("pt", "pt-PT", "pt-PT-x-porto"),
+    ("es", "es-ES", "es-ES-x-andaluz")])
+def test_a_bare_tag_uses_its_default_region_for_lects(bare, regioned, lect):
+    assert lect_steps(lect, regioned) is not None
+    assert lect_steps(lect, bare) == lect_steps(lect, regioned)
+    assert lect_steps(bare, lect) == lect_steps(regioned, lect)
+    assert (lang_distance(bare, lect, "dialect")
+            == lang_distance(regioned, lect, "dialect"))
+    assert (lang_distance(bare, lect, "standard")
+            == lang_distance(regioned, lect, "standard"))
+
+
+def test_a_bare_tag_gives_the_same_lect_places():
+    assert linguatag.lect_places("pt-x-porto") == linguatag.lect_places("pt-PT-x-porto")
+    assert linguatag.lect_places("pt-x-porto") is not None
+
+
+def test_a_bare_pt_porto_is_three_dialect_steps_away():
+    assert lang_distance("pt", "pt-PT-x-porto", "dialect") == 3
+
+
+def test_a_bare_tag_with_no_lects_in_its_default_region_is_unchanged():
+    assert lect_steps("fr-x-zzz", "fr") == 1
+    assert lang_distance("fr", "pt-PT-x-porto", "dialect") == 84

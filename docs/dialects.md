@@ -45,6 +45,16 @@ print(lang_distance("an-x-cheso", "an-x-ansotano", lects="standard"))  # 3
 | `"dialect"` | 4 | its steps, at most 3 |
 | `"standard"` | 1 | its steps plus 1, at most 4 |
 
+Two tags of one language that do not meet in the tree are tried again, and a language tag with no region is read with its default region. `lect_steps`, `lect_places` and `lang_distance` with `lects` give the same result for `pt` as for `pt-PT`:
+
+```python
+from linguatag import lang_distance, lect_steps
+
+print(lect_steps("pt", "pt-PT-x-porto"))                           # 2
+print(lang_distance("pt", "pt-PT-x-porto", lects="dialect"))       # 3
+print(lang_distance("pt-PT", "pt-PT-x-porto", lects="dialect"))    # 3
+```
+
 A request for the standard language scores a dialect of it by its steps plus 1, in both modes. `lang_distance` raises `ValueError` for a `lects` value other than `None`, `"dialect"` or `"standard"`. `closest_lang` computes the lect score only for a candidate within `max_distance`, so with no such candidate it returns `None` and does not raise:
 
 ```python
