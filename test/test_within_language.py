@@ -80,6 +80,9 @@ def test_random_calls_never_raise_and_stay_in_the_language():
     ("sr", ["cnr"], closest_lang("sr", ["cnr"])),
     ("zsm", ["ms"], "ms"),
     ("sh", ["sr-Latn", "hr", "bs"], "sr-Latn"),
+    ("in-ID", ["in", "id-ID"], "id-ID"),
+    ("id", ["in-ID", "id-Arab"], "in-ID"),
+    ("ajp-JO", ["ajp", "apc-JO"], "apc-JO"),
 ])
 def test_montenegrin_is_its_own_language(target, available, expected):
     assert closest_lang(target, available, within_language=True) == expected

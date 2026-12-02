@@ -390,13 +390,16 @@ def _stated_or_likely_script(tag: str) -> Optional[str]:
 def _own_language(tag: str) -> str:
     """The language subtag of ``tag`` for ``within_language``: the standardized
     one, except that a member of a macrolanguage that CLDR folds into another
-    member of the same macrolanguage (``cnr`` into ``sr``) stays itself."""
+    member of the same macrolanguage (``cnr`` into ``sr``) stays itself. A
+    deprecated code (``in``, ``ajp``) always folds."""
     written = _language_subtag(tag)
     folded = _language_subtag(standardize_lang(tag))
     if written == folded:
         return folded
-    macrolanguage = _raw_registry("language").get(written, {}).get("macrolanguage")
-    if macrolanguage and _raw_registry("language").get(folded, {}).get("macrolanguage") == macrolanguage:
+    record = _raw_registry("language").get(written, {})
+    macrolanguage = record.get("macrolanguage")
+    if (macrolanguage and "deprecated" not in record
+            and _raw_registry("language").get(folded, {}).get("macrolanguage") == macrolanguage):
         return written
     return folded
 
