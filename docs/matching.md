@@ -156,7 +156,7 @@ print(closest_lang("fr", ["fr", "fra"]))  # fr
 
 ## A macrolanguage and its members
 
-A listed macrolanguage and each of its members match. The distance is 4 for a member against its macrolanguage, where the CLDR distance is above 4. Two members keep their own distance. The rule covers the macrolanguages in a cited table, `data/default_members.json`. The table lists Marwari (`mwr`), whose members are `dhd`, `mtr`, `mve`, `rwr`, `swv` and `wry`:
+A listed macrolanguage and each of its members match. A member against its macrolanguage costs 4, plus the script and region cost of two tags of one language. So `mve` (Pakistan, Arabic script) is 58 from `mwr` (India, Devanagari), and `rwr` is 4. Two members keep their own distance. The rule covers the macrolanguages in a cited table, `data/default_members.json`. The table lists Marwari (`mwr`), whose members are `dhd`, `mtr`, `mve`, `rwr`, `swv` and `wry`:
 
 ```python
 from linguatag import closest_lang, lang_distance
