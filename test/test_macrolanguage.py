@@ -92,3 +92,25 @@ def test_a_cited_default_member_names_its_source():
     import linguatag
     data = json.loads((Path(linguatag.__file__).parent / "data" / "default_members.json").read_text("utf-8"))
     assert set(data["sources"]) == set(data["members"])
+
+
+def test_a_script_mismatch_still_costs_against_a_member():
+    assert lang_distance("mwr-Latn", "rwr") > lang_distance("mwr", "rwr")
+    assert closest_lang("mwr-Latn", ["rwr-Deva", "hi-Latn"]) is None
+
+
+def test_a_match_outside_the_table_reads_no_default_member_file():
+    import subprocess, sys
+    code = (
+        "import pathlib\n"
+        "reads = []\n"
+        "real = pathlib.Path.read_text\n"
+        "def spy(self, *a, **k):\n"
+        "    reads.append(self.name)\n"
+        "    return real(self, *a, **k)\n"
+        "pathlib.Path.read_text = spy\n"
+        "from linguatag import closest_lang\n"
+        "closest_lang('pt-BR', ['pt-PT', 'es'])\n"
+        "print('default_members.json' in reads)\n")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "False"

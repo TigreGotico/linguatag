@@ -102,7 +102,7 @@ from typing import Optional, Sequence
 from linguatag._bcp47 import LanguageTagError, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import lect_score, region_free_lect, without_private_use
-from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
+from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, _members, cited_default, macro_distance
 from linguatag._regions import _with_likely_script, with_default_region
 from linguatag._standardize import (_preferred_values, _without_deprecated_language,
                                    _without_extlang, standardize_lang)
@@ -276,9 +276,12 @@ def _language_distance(desired: str, supported: str) -> int:
         return 0
     distance = tag_distance(a, b)
     if distance > DEFAULT_MAX_LANGUAGE_DISTANCE:
-        macro = macro_distance(_language_subtag(a), _language_subtag(b))
+        language_a, language_b = _language_subtag(a), _language_subtag(b)
+        macro = macro_distance(language_a, language_b)
         if macro is not None:
-            distance = min(distance, macro)
+            # Script and region still count, as between two tags of one language.
+            same_language = language_b + a[len(language_a):]
+            distance = min(distance, macro + tag_distance(same_language, b))
     if _sinitic_against_mandarin(a, b):
         distance = max(distance, _DIFFERENT_LANGUAGE_DISTANCE)
     language = a.split("-")[0].lower()
@@ -380,7 +383,7 @@ def closest_lang(target: str, available: Sequence[str],
     target_language = _language_subtag(target)
     # Only a macrolanguage of default_members.json has a default member and an
     # alias member (see docs/matching.md).
-    default = cited_default(target_language)
+    default = cited_default(target_language) if target_language in _members() else None
     alias = _cldr_defaults().get(target_language) if default else None
     best: Optional[str] = None
     best_rank: Optional[tuple] = None

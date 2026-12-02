@@ -53,6 +53,9 @@ def default_member(tag: str) -> Optional[str]:
 def macro_distance(a: str, b: str) -> Optional[int]:
     """``MACRO_MEMBER`` for a listed macrolanguage against one of its members,
     else ``None``. Only the macrolanguages of ``default_members.json`` count."""
+    macrolanguages = _members()
+    if a not in macrolanguages and b not in macrolanguages:
+        return None
     codes = _raw_data("default_members.json")["member_codes"]
     if a in codes:
         return MACRO_MEMBER if b in codes[a] else None
