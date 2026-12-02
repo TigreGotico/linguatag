@@ -36,4 +36,4 @@ Each column comes from one call:
 | `mwr` | `mwr` | Deva | IN | IN | - | Indo-European > Indo-Iranian > Indo-Aryan | glottolog_code: no entry, wikidata_qid: Q56312 | aliases.json: CLDR 49, cldr-json cldr-core/supplemental/aliases.json<br>likely_subtags.json: CLDR 49, cldr-json cldr-core/supplemental/likelySubtags.json<br>genealogy.json: TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5 |
 
 ---
-[Index](index.md) · [← Reference](reference.md)
+[← Reference](reference.md) · [Home](index.md)

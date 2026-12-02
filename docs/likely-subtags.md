@@ -94,4 +94,4 @@ print(maximize("und"))    # None
 `maximize` returns a `LanguageTag`, or `None`. It replaces an encompassed language with its macrolanguage, as section 4.3 requires, so `cmn` becomes `zh`. It returns `None` for `und` and for a language with no CLDR entry. Because it uses CLDR alone, `en` gives `US`. Use `default_region` when you want the motherland. linguatag has no "remove likely subtags" call.
 
 ---
-[Index](index.md) · [← Parsing and normalising tags](parsing.md) · [Matching →](matching.md)
+[← Parsing and normalising tags](parsing.md) · [Home](index.md) · [Matching →](matching.md)

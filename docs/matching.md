@@ -135,6 +135,18 @@ print(lang_matches("ar", "arz"))                           # False
 
 Pass `max_distance=0` to accept exact matches only. `lang_matches(a, b)` is `lang_distance(a, b) <= max_distance`, so it is also one-way.
 
+## Fall back to a regional variant
+
+A request for a region that the list lacks gets the nearest regional variant. CLDR groups Mexican Spanish with Latin American Spanish, `es-419`, so `es-419` is at distance 4 and `es` and `es-ES` are at distance 5:
+
+```python
+from linguatag import closest_lang, lang_distance
+
+print(lang_distance("es-MX", "es-419"))                  # 4
+print(lang_distance("es-MX", "es-ES"))                   # 5
+print(closest_lang("es-MX", ["es", "es-419", "es-ES"]))  # es-419
+```
+
 ## Ties
 
 When two candidates have the same distance, `closest_lang` applies these rules in order:
@@ -230,4 +242,4 @@ print(lang_distance("lzh", "zh-Hant"))     # 14
 A bare `zh-Hant` is Taiwan, so a bare `lzh` is 14 from it. Fanti (`fat`) and Mandinka (`mnk`) match no other language, Akan (`ak`) and Mandingo (`man`) included. Twi (`tw`) is an alias of Akan, at distance 0.
 
 ---
-[Index](index.md) · [← Likely subtags and default regions](likely-subtags.md) · [Dialects →](dialects.md)
+[← Likely subtags and default regions](likely-subtags.md) · [Home](index.md) · [Dialects →](dialects.md)

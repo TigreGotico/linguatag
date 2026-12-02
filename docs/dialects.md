@@ -5,7 +5,7 @@ covers: how the lects argument orders tags that name a dialect with a private-us
 source: linguatag/_lects.py:lect_places, linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json
 generated: no
 verify: python scripts/check_doc_page.py docs/dialects.md
-see: matching.md, data-and-licence.md
+see: matching.md, lects.md, data-and-licence.md
 -->
 
 This page shows how to rank tags that differ only in a private-use dialect subtag. A private-use subtag can name a dialect, such as `an-x-cheso` or `pt-PT-x-porto`. BCP 47 gives such a subtag no meaning. By default it adds nothing to the distance, so `an-x-cheso` is as near to `an-x-ansotano` as to `an`.
@@ -75,7 +75,7 @@ print(lookup_tags("pt-PT-x-lisboa-foo"))  # ['pt-PT-x-lisboa-foo', 'pt-PT-x-lisb
 
 ## The dialect tree
 
-The tree is the genealogy in `linguatag/data/genealogy.json`. Each tag in it has a `parent`. The lects are the tags with a private-use subtag. [Genealogy](genealogy.md) describes the file.
+The tree is the genealogy in `linguatag/data/genealogy.json`. Each tag in it has a `parent`. The lects are the tags with a private-use subtag. [Lect tags](lects.md) lists every lect, and [Genealogy](genealogy.md) describes the file.
 
 ## Where a lect is spoken
 
@@ -90,4 +90,4 @@ print(places["refs"]["Terceira"])       # ['Mikołajczak 2014: PDF p. 7']
 ```
 
 ---
-[Index](index.md) · [← Matching](matching.md) · [Genealogy, place and time →](genealogy.md)
+[← Matching](matching.md) · [Home](index.md) · [Lect tags →](lects.md)

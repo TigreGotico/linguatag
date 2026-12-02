@@ -15,6 +15,8 @@ Inputs:
   Output: ``docs/figures/genealogy-families.svg``.
 - ``standardize_lang``, ``maximize``, ``default_region``, ``family`` and
   ``catalog_ids`` on the tags of ``LEADERS``. Output: ``docs/leader-languages.md``.
+- ``linguatag/data/lects.json`` with ``parent`` and ``lect_places``: the lect tags.
+  Output: ``docs/lects.md``.
 
 The SVG files hold no timestamp, so two runs write the same bytes. A run of
 ``--measure`` gives different numbers on each machine, so only ``--measure``
@@ -258,7 +260,7 @@ Each column comes from one call:
 %s
 
 ---
-[Index](index.md) · [← Reference](reference.md)
+[← Reference](reference.md) · [Home](index.md)
 """
 
 
@@ -287,7 +289,42 @@ def leader_languages() -> str:
     return LEADER_PAGE % "\n".join(lines)
 
 
-GENERATED_PAGES = {"leader-languages.md": leader_languages}
+LECT_PAGE = """# Lect tags
+
+<!-- agent-hint
+covers: every private-use lect tag that linguatag knows, with its name, its parent and the number of places that the data lists for it.
+source: scripts/docs_figures.py:lects, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
+generated: yes, by scripts/docs_figures.py
+verify: python scripts/docs_figures.py --check
+see: dialects.md, genealogy.md
+-->
+
+This page lists the %d lect tags in `linguatag/data/lects.json`. A lect tag is a language tag with a private-use `-x-` subtag that names a dialect, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+
+- **Parent** is the result of `parent`.
+- **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none.
+
+%s
+
+---
+[← Dialects](dialects.md) · [Home](index.md) · [Genealogy, place and time →](genealogy.md)
+"""
+
+
+def lects() -> str:
+    from linguatag import lect_places, parent
+
+    data = json.loads((DATA / "lects.json").read_text(encoding="utf-8"))["lects"]
+    tags = sorted(data)
+    lines = ["| Tag | Name | Parent | Places |", "| --- | --- | --- | --- |"]
+    for tag in tags:
+        info = lect_places(tag)
+        places = sum(len(info[key]) for key in ("regions", "islands", "cities"))
+        lines.append(f"| `{tag}` | {data[tag]['name']} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
+    return LECT_PAGE % (len(tags), "\n".join(lines))
+
+
+GENERATED_PAGES = {"leader-languages.md": leader_languages, "lects.md": lects}
 
 
 FIGURE_FILES = {"distance-ladder.svg": distance_ladder, "data-files.svg": data_files,

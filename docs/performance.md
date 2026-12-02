@@ -49,4 +49,4 @@ python scripts/docs_figures.py --measure
 The command times the calls in 7 fresh processes each and writes `docs/figures/timings.tsv`. `python scripts/docs_figures.py` then draws the figure from that file. `test/test_cold_start.py` checks which files a first call reads.
 
 ---
-[Index](index.md) · [← Data and licence](data-and-licence.md) · [Reference →](reference.md)
+[← Data and licence](data-and-licence.md) · [Home](index.md) · [Reference →](reference.md)

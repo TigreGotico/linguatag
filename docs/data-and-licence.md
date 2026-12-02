@@ -140,4 +140,4 @@ The four CLDR files hold Unicode CLDR release 49 data (cldr-json 49.0.0) under t
 [NOTICE](../NOTICE) gives the full text of each attribution.
 
 ---
-[Index](index.md) · [← Genealogy, place and time](genealogy.md) · [Performance →](performance.md)
+[← Genealogy, place and time](genealogy.md) · [Home](index.md) · [Performance →](performance.md)

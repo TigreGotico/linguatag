@@ -26,6 +26,8 @@ print(standardize_lang("sh"))         # sr-Latn
 print(standardize_lang("en-Latn"))    # en
 print(standardize_lang("cmn"))        # cmn
 print(standardize_lang("tgl"))        # tl
+print(standardize_lang("por-PT-x-porto"))  # pt-PT-x-porto
+print(standardize_lang("es-Latn-MX"))      # es-MX
 ```
 
 Each line applies one rule:
@@ -40,6 +42,8 @@ Each line applies one rule:
 | `en-Latn` | `en` | A script that the IANA registry suppresses for the language goes (RFC 5646 section 3.1.9). |
 | `cmn` | `cmn` | An encompassed language keeps its own code. It does not become its macrolanguage `zh`. |
 | `tgl` | `tl` | Tagalog stays `tl`. CLDR replaces it with Filipino, `fil`, and linguatag does not. |
+| `por-PT-x-porto` | `pt-PT-x-porto` | The language folds to its two-letter code, and every other subtag stays, the private-use dialect subtag too. |
+| `es-Latn-MX` | `es-MX` | The default script of the language goes, and the region stays. |
 | `tl-Latn-PH` | `tl-PH` | Tagalog stays `tl` with other subtags too, and `Latn`, its IANA Suppress-Script, goes. |
 
 `standardize_lang(tag, macro=True)` folds an individual language into its macrolanguage with the CLDR 49 macrolanguage rules. CLDR folds only the main member of a macrolanguage, so Mandarin becomes `zh` and Cantonese stays `yue`:
@@ -132,4 +136,4 @@ print(parse_tag("an-x-benasques", strict=False).private)  # x-benasques
 ```
 
 ---
-[Index](index.md) · [← Getting started](getting-started.md) · [Likely subtags and default regions →](likely-subtags.md)
+[← Getting started](getting-started.md) · [Home](index.md) · [Likely subtags and default regions →](likely-subtags.md)
