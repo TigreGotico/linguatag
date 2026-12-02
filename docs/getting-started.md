@@ -97,4 +97,4 @@ print(is_arabic_variety("fa"))                  # False
 Persian (`fa`) uses Arabic script but is a different language. Arabic is `ar`, each language that the IANA registry puts in the `ar` macrolanguage, and Hassaniyya (`mey`). The registry puts Hassaniyya in no macrolanguage, and Glottolog classifies it as Arabic. To ask whether an Arabic resource can serve a request, use `lang_distance` instead.
 
 ---
-[Index](index.md) · [Parsing and normalising tags →](parsing.md)
+[Home](index.md) · [Parsing and normalising tags →](parsing.md)

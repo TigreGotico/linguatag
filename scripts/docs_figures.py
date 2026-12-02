@@ -15,6 +15,8 @@ Inputs:
   Output: ``docs/figures/genealogy-families.svg``.
 - ``standardize_lang``, ``maximize``, ``default_region``, ``family`` and
   ``catalog_ids`` on the tags of ``LEADERS``. Output: ``docs/leader-languages.md``.
+- ``linguatag/data/lects.json`` with ``parent`` and ``lect_places``: the lect tags.
+  Output: ``docs/lects.md``.
 
 The SVG files hold no timestamp, so two runs write the same bytes. A run of
 ``--measure`` gives different numbers on each machine, so only ``--measure``
@@ -258,7 +260,7 @@ Each column comes from one call:
 %s
 
 ---
-[Index](index.md) · [← Reference](reference.md)
+[← Reference](reference.md) · [Home](index.md)
 """
 
 
@@ -287,7 +289,44 @@ def leader_languages() -> str:
     return LEADER_PAGE % "\n".join(lines)
 
 
-GENERATED_PAGES = {"leader-languages.md": leader_languages}
+LECT_PAGE = """# Lect tags
+
+<!-- agent-hint
+covers: every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
+source: scripts/docs_figures.py:lects, linguatag/data/genealogy.json, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
+generated: yes, by scripts/docs_figures.py
+verify: python scripts/docs_figures.py --check
+see: dialects.md, genealogy.md
+-->
+
+This page lists the %d lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+
+- **Parent** is the result of `parent`.
+- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
+
+%s
+
+---
+[← Dialects](dialects.md) · [Home](index.md) · [Genealogy, place and time →](genealogy.md)
+"""
+
+
+def lects() -> str:
+    from linguatag import lect_places, parent
+
+    data = json.loads((DATA / "lects.json").read_text(encoding="utf-8"))["lects"]
+    nodes = json.loads((DATA / "genealogy.json").read_text(encoding="utf-8"))["nodes"]
+    tags = sorted({tag for tag in nodes if "-x-" in tag} | set(data))
+    lines = ["| Tag | Name | Parent | Places |", "| --- | --- | --- | --- |"]
+    for tag in tags:
+        info = lect_places(tag)
+        places = sum(len(info[key]) for key in ("regions", "islands", "cities")) if info else 0
+        name = data[tag]["name"] if tag in data else "-"
+        lines.append(f"| `{tag}` | {name} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
+    return LECT_PAGE % (len(tags), "\n".join(lines))
+
+
+GENERATED_PAGES = {"leader-languages.md": leader_languages, "lects.md": lects}
 
 
 FIGURE_FILES = {"distance-ladder.svg": distance_ladder, "data-files.svg": data_files,
