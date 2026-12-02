@@ -13,7 +13,7 @@ ARABIC = ["ar", "arz-EG", "afb-AE", "apc-LB", "ar-SA"]
 
 @pytest.mark.parametrize("target, available, expected", [
     ("ar-ZZ", ARABIC, "ar"),
-    ("ar-FR", ARABIC, "ar"),
+    ("ar-FR", ARABIC, "ar-SA"),
     ("sr-Latn-RS", ["sr", "sr-Latn", "cnr"], "sr-Latn"),
     ("fat-GH", ["fat", "ak"], "fat"),
     ("als-AL", ["sq"], "sq"),
@@ -93,6 +93,9 @@ GERMAN = ["de-DE", "de-AT", "de-CH"]
     ("es-US", ["es-ES", "es-419"]),
     ("es-BR", ["es-ES", "es-419"]),
     ("es-CA", ["es-ES", "es-419"]),
+    ("es-US", ["es", "es-ES", "es-419", "es-MX"]),
+    ("pt-PT", ["pt", "pt-BR"]),
+    ("pt-BR", ["pt", "pt-BR"]),
     ("pt-419", ["pt-PT", "pt-BR"]),
     ("pt-CA", ["pt-PT", "pt-BR"]),
     ("pt-MX", ["pt-PT", "pt-BR"]),
