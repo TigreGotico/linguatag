@@ -417,6 +417,8 @@ def _closest_within_language(target: str, available: Sequence[str],
     in_script = [c for c in same if _stated_or_likely_script(c.strip()) == wanted_script]
     if wanted_script and in_script:
         same = in_script
+    elif _script_and_region(target)[0]:
+        return None
     script, region = _script_and_region(standard)
     named = [_script_and_region(standardize_lang(c.strip())) for c in same]
     parts = standard.split("-")
@@ -444,7 +446,7 @@ def _closest_within_language(target: str, available: Sequence[str],
             if (standardize_lang(candidate.strip()).casefold() == spelled.casefold()
                     and _within_limit(measured, candidate.strip(), max_distance, lects)):
                 return candidate
-    best = closest_lang(reduced, same, max_distance, lects)
+    best = closest_lang(target, same, max_distance, lects)
     if best is not None and _within_limit(measured, best.strip(), max_distance, lects):
         return best
     return None

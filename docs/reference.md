@@ -128,7 +128,7 @@ print(lang_distance("en-AU", "en-US"))                  # 5
 print(lang_matches("arz", "ar"))                        # True
 print(closest_lang("en-AU", iter(["fr", "en-GB"])))     # en-GB
 print(closest_lang("en", []))                           # None
-print(closest_lang("bs-Cyrl", ["bs", "sr"], within_language=True))  # bs
+print(closest_lang("bs-Cyrl", ["bs", "bs-Cyrl"], within_language=True))  # bs-Cyrl
 ```
 
 `default_member(tag: str) -> Optional[str]` gives the member of a macrolanguage that stands for it, and `None` for any other tag. A cited choice in `data/default_members.json` comes first, then the member that CLDR folds into the macrolanguage.
