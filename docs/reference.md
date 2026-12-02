@@ -118,7 +118,7 @@ print(maximize("und"))     # None
 
 `lookup_tags(tag: str) -> List[str]` gives the tags that RFC 4647 section 3.4 (Lookup) tries for `tag`, most specific first: one subtag goes at a time from the end, and a singleton goes with the subtag after it. See [Dialects](dialects.md).
 
-`closest_lang(target: str, available: Sequence[str], max_distance: int = 10, lects: Optional[str] = None) -> Optional[str]` returns the entry of `available` with the smallest distance, as written in the list. It returns `None` when no entry is within `max_distance`. `available` is read once, so an iterator works.
+`closest_lang(target: str, available: Sequence[str], max_distance: int = 10, lects: Optional[str] = None, *, within_language: bool = False) -> Optional[str]` returns the entry of `available` with the smallest distance, as written in the list. It returns `None` when no entry is within `max_distance`. With `within_language=True`, only the candidates of the requested language compete ([Matching](matching.md)). `available` is read once, so an iterator works.
 
 ```python
 from linguatag import DEFAULT_MAX_LANGUAGE_DISTANCE, closest_lang, lang_distance, lang_matches
@@ -128,6 +128,7 @@ print(lang_distance("en-AU", "en-US"))                  # 5
 print(lang_matches("arz", "ar"))                        # True
 print(closest_lang("en-AU", iter(["fr", "en-GB"])))     # en-GB
 print(closest_lang("en", []))                           # None
+print(closest_lang("bs-Cyrl", ["bs", "sr"], within_language=True))  # bs
 ```
 
 `default_member(tag: str) -> Optional[str]` gives the member of a macrolanguage that stands for it, and `None` for any other tag. A cited choice in `data/default_members.json` comes first, then the member that CLDR folds into the macrolanguage.
