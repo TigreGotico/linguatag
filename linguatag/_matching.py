@@ -365,9 +365,42 @@ def _is_other_code_of_language(target: str, candidate: str) -> bool:
             == _language_subtag(standardize_lang(target)))
 
 
+def _closest_within_language(target: str, available: Sequence[str],
+                             max_distance: int, lects: Optional[str]) -> Optional[str]:
+    candidates = list(available)
+    standard = standardize_lang(target.strip())
+    language = _language_subtag(standard)
+    same = [c for c in candidates
+            if _language_subtag(standardize_lang(c.strip())) == language]
+    if not same:
+        return closest_lang(target, candidates, max_distance, lects)
+    wanted = standard.casefold()
+    for candidate in same:
+        if standardize_lang(candidate.strip()).casefold() == wanted:
+            return candidate
+    named = [parse(standardize_lang(c.strip())) for c in same]
+    parsed = parse(standard)
+    drop = set()
+    if parsed.script and not any(
+            (t.script or "").casefold() == parsed.script.casefold() for t in named):
+        drop.add(parsed.script.casefold())
+    if parsed.region and not any(
+            (t.region or "").casefold() == parsed.region.casefold() for t in named):
+        drop.add(parsed.region.casefold())
+    parts = standard.split("-")
+    private = next((i for i, part in enumerate(parts) if part.casefold() == "x"), len(parts))
+    reduced = "-".join(part for i, part in enumerate(parts)
+                       if i == 0 or i >= private or part.casefold() not in drop)
+    for candidate in same:
+        if standardize_lang(candidate.strip()).casefold() == reduced.casefold():
+            return candidate
+    return closest_lang(reduced, same, max_distance, lects)
+
+
 def closest_lang(target: str, available: Sequence[str],
                  max_distance: int = DEFAULT_MAX_LANGUAGE_DISTANCE,
-                 lects: Optional[str] = None) -> Optional[str]:
+                 lects: Optional[str] = None, *,
+                 within_language: bool = False) -> Optional[str]:
     """The entry of ``available`` closest to ``target``, verbatim, or ``None``.
 
     The smallest :func:`lang_distance` at or below ``max_distance`` wins.
@@ -375,7 +408,12 @@ def closest_lang(target: str, available: Sequence[str],
     that does not use another code of the same language, then to one with no
     deprecated subtag, then to a CLDR paradigm locale, then to the first
     candidate. ``available`` is iterated once. ``lects`` is as for
-    :func:`lang_distance`. Examples are in ``docs/matching.md``."""
+    :func:`lang_distance`. With ``within_language=True`` only the candidates
+    of the language of ``target`` compete, and a script or region that none of
+    them names is dropped from ``target``. Examples are in
+    ``docs/matching.md``."""
+    if within_language:
+        return _closest_within_language(target, available, max_distance, lects)
     target = target.strip()
     wanted = standardize_lang(target).casefold()
     target_language = _language_subtag(target)

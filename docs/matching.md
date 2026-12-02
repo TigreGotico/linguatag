@@ -147,6 +147,30 @@ print(lang_distance("es-MX", "es-ES"))                   # 5
 print(closest_lang("es-MX", ["es", "es-419", "es-ES"]))  # es-419
 ```
 
+## Stay within the requested language
+
+By default a candidate of another language can win over a candidate of the requested language that names another script or region. Pass `within_language=True` to keep the answer in the requested language. Only the candidates of that language compete, and a script or region that none of them names is dropped from the request. With no candidate of the language, the result is the same as without the option.
+
+```python
+from linguatag import closest_lang
+
+bosnian = ["bs", "sr", "sr-Latn", "hr", "cnr"]
+print(closest_lang("bs-Cyrl", bosnian))                          # None
+print(closest_lang("bs-Cyrl", bosnian, within_language=True))    # bs
+print(closest_lang("pt-BR", ["pt", "pt-PT"], within_language=True))     # pt
+print(closest_lang("pt-BR", ["pt-PT", "pt-BR"], within_language=True))  # pt-BR
+print(closest_lang("sr-Latn-RS", ["sr", "sr-Latn", "cnr"], within_language=True))  # sr-Latn
+print(closest_lang("als-AL", ["sq"], within_language=True))      # sq
+```
+
+The steps, in order:
+
+1. A candidate that spells the requested tag wins.
+2. The script is dropped from the request when no candidate of the language names it. The region is dropped in the same way. Variants and private-use subtags stay. A candidate that spells the reduced tag wins.
+3. Otherwise the smallest distance from the reduced tag wins, as in the default call.
+
+The request is never expanded with likely subtags.
+
 ## Ties
 
 When two candidates have the same distance, `closest_lang` applies these rules in order:
