@@ -66,27 +66,32 @@ __all__ = ["is_paradigm", "tag_distance"]
 _Triple = Tuple[str, str, str]
 _Field = Tuple[bool, FrozenSet[str]]
 
-_MATCHING = _raw_data("language_matching.json")
-_CONTAINS = _raw_data("territory_containment.json")["contains"]
 _UNKNOWN = ("und", "Zzzz", "ZZ")
 # Holds a loader's pairs: 657 targets against 110 candidates make 72,270.
 _CACHE_SIZE = 1 << 17
 
 
+def _matching() -> dict:
+    return _raw_data("language_matching.json")
+
+
 @lru_cache(maxsize=None)
 def _contents(region: str) -> FrozenSet[str]:
     """The leaf regions inside ``region``, or ``region`` itself."""
-    if region not in _CONTAINS:
+    contains = _raw_data("territory_containment.json")["contains"]
+    if region not in contains:
         return frozenset({region})
-    return frozenset().union(*map(_contents, _CONTAINS[region]))
+    return frozenset().union(*map(_contents, contains[region]))
 
 
 # "it allows for + for union and - for set difference, but no precedence"
-_VARIABLES = {
-    name: reduce(lambda regions, term: (regions - _contents(term[1]) if term[0] == "-"
-                                        else regions | _contents(term[1])),
-                 re.findall(r"([+-]?)([^+-]+)", value), frozenset())
-    for name, value in _MATCHING["variables"].items()}
+@lru_cache(maxsize=None)
+def _variables() -> Dict[str, FrozenSet[str]]:
+    return {
+        name: reduce(lambda regions, term: (regions - _contents(term[1]) if term[0] == "-"
+                                            else regions | _contents(term[1])),
+                     re.findall(r"([+-]?)([^+-]+)", value), frozenset())
+        for name, value in _matching()["variables"].items()}
 
 
 def _field(pattern: str) -> _Field:
@@ -94,22 +99,27 @@ def _field(pattern: str) -> _Field:
     if pattern == "*":
         return (True, frozenset())
     if pattern.startswith("$!"):
-        return (True, _VARIABLES["$" + pattern[2:]])
-    return (False, _VARIABLES.get(pattern, frozenset({pattern})))
+        return (True, _variables()["$" + pattern[2:]])
+    return (False, _variables().get(pattern, frozenset({pattern})))
 
 
 # The languageMatch rules by number of fields, each list in data order.
-_RULES: Dict[int, List[Tuple[Tuple[_Field, ...], Tuple[_Field, ...], int, bool]]] = {
-    fields: [(tuple(map(_field, desired.split("-"))), tuple(map(_field, supported.split("-"))),
-              distance, oneway)
-             for desired, supported, distance, oneway in _MATCHING["rules"]
-             if desired.count("-") + 1 == fields]
-    for fields in (1, 2, 3)}
+@lru_cache(maxsize=None)
+def _rules() -> Dict[int, List[Tuple[Tuple[_Field, ...], Tuple[_Field, ...], int, bool]]]:
+    return {
+        fields: [(tuple(map(_field, desired.split("-"))), tuple(map(_field, supported.split("-"))),
+                  distance, oneway)
+                 for desired, supported, distance, oneway in _matching()["rules"]
+                 if desired.count("-") + 1 == fields]
+        for fields in (1, 2, 3)}
 
-# Regions a rule names as they are, such as ``GB`` in ``en_*_GB``.
-_NAMED_REGIONS = frozenset(
-    field for rule in _MATCHING["rules"] for side in rule[:2]
-    for field in side.split("-")[2:] if field != "*" and not field.startswith("$"))
+
+@lru_cache(maxsize=None)
+def _named_regions() -> FrozenSet[str]:
+    """Regions a rule names as they are, such as ``GB`` in ``en_*_GB``."""
+    return frozenset(
+        field for rule in _matching()["rules"] for side in rule[:2]
+        for field in side.split("-")[2:] if field != "*" and not field.startswith("$"))
 
 
 def _all_match(fields: Tuple[_Field, ...], subtags: Tuple[str, ...]) -> bool:
@@ -135,15 +145,17 @@ def _index(rules: list) -> Tuple[Dict[str, List[int]], List[int]]:
     return by_language, generic
 
 
-_INDEX = {fields: _index(rules) for fields, rules in _RULES.items()}
+@lru_cache(maxsize=None)
+def _indexes() -> Dict[int, Tuple[Dict[str, List[int]], List[int]]]:
+    return {fields: _index(rules) for fields, rules in _rules().items()}
 
 
 @lru_cache(maxsize=1 << 16)
 def _rules_for(fields: int, language: str) -> tuple:
     """The rules of ``fields`` fields, in data order, with a language field
     that matches ``language``: only these can match a pair that starts with it."""
-    by_language, generic = _INDEX[fields]
-    rules = _RULES[fields]
+    by_language, generic = _indexes()[fields]
+    rules = _rules()[fields]
     return tuple(rules[position] for position in sorted({*by_language.get(language, ()), *generic})
                  if _all_match(rules[position][0][:1], (language,))
                  or _all_match(rules[position][1][:1], (language,)))
@@ -163,20 +175,23 @@ def _rule_distance(desired: Tuple[str, ...], supported: Tuple[str, ...]) -> int:
 def _cluster(leaf: str) -> tuple:
     """The match variables and the named region that ``leaf`` falls in. The
     rules cannot tell two leaves of one cluster apart."""
-    return (frozenset(name for name, members in _VARIABLES.items() if leaf in members),
-            leaf if leaf in _NAMED_REGIONS else None)
+    return (frozenset(name for name, members in _variables().items() if leaf in members),
+            leaf if leaf in _named_regions() else None)
 
 
-# The first leaf of each cluster, so every region measures a cluster with the same leaf.
-_LEAVES: Dict[tuple, str] = {}
-for _leaf in sorted(_contents("001")):
-    _LEAVES.setdefault(_cluster(_leaf), _leaf)
+@lru_cache(maxsize=None)
+def _leaves() -> Dict[tuple, str]:
+    """The first leaf of each cluster, so every region measures a cluster with the same leaf."""
+    leaves: Dict[tuple, str] = {}
+    for leaf in sorted(_contents("001")):
+        leaves.setdefault(_cluster(leaf), leaf)
+    return leaves
 
 
 @lru_cache(maxsize=None)
 def _clusters(region: str) -> Tuple[str, ...]:
     """One leaf for each cluster that the leaves of ``region`` fall in."""
-    return tuple(dict.fromkeys(_LEAVES.get(_cluster(leaf), leaf) for leaf in sorted(_contents(region))))
+    return tuple(dict.fromkeys(_leaves().get(_cluster(leaf), leaf) for leaf in sorted(_contents(region))))
 
 
 @lru_cache(maxsize=8192)
@@ -219,7 +234,7 @@ def tag_distance(desired: str, supported: str) -> int:
 
 @lru_cache(maxsize=1)
 def _paradigms() -> FrozenSet[_Triple]:
-    return frozenset(map(_triple, _MATCHING["paradigm_locales"]))
+    return frozenset(map(_triple, _matching()["paradigm_locales"]))
 
 
 def is_paradigm(tag: str) -> bool:
