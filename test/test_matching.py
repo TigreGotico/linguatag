@@ -44,6 +44,13 @@ def _registry_extlangs():
             for subtag, record in _registry("extlang").items()]
 
 
+def test_the_registry_parametrize_lists_are_not_empty():
+    """An empty list makes pytest skip its cases without a failure."""
+    assert len(_registry_extlangs()) >= 258
+    assert len(_registry_deprecated("language")) >= 112
+    assert len(_registry_deprecated("region")) >= 6
+
+
 @pytest.mark.parametrize("prefix,subtag,preferred", _registry_extlangs())
 def test_an_extlang_tag_is_its_preferred_value(prefix, subtag, preferred):
     """RFC 5646 section 3.1.7: `zh-yue-Hant-HK` and `yue-Hant-HK` "ought to be

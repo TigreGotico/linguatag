@@ -31,11 +31,13 @@ def test_an_override_sets_the_default(language, region):
 
 def test_every_override_differs_from_cldr():
     """An override that CLDR already gives says nothing."""
+    assert len(OVERRIDES) == 5, "OVERRIDES must hold the five override languages"
     for language, (_, region) in OVERRIDES.items():
         assert cldr_49(language)[2] != region, language
 
 
 def test_every_override_script_is_the_one_its_region_writes():
+    assert len(OVERRIDES) == 5, "OVERRIDES must hold the five override languages"
     for language, (script, region) in OVERRIDES.items():
         assert cldr_49(f"{language}-{region}")[1] == script, language
 

@@ -207,12 +207,15 @@ def test_lects_hold_the_private_use_tags_of_the_genealogy():
 
 def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    checked = 0
     for tag, entry in lects.items():
         match = re.match(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?-([A-Z]{2}|\d{3})(?:-|$)", tag)
         if not match:  # no region subtag: any country
             continue
         country = match.group(1)
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
+        checked += 1
+    assert checked >= 101
 
 
 def test_alentejo_lect_name_follows_cintra():
@@ -222,11 +225,14 @@ def test_alentejo_lect_name_follows_cintra():
 
 def test_every_lect_place_cites_a_listed_work():
     data = linguatag._bcp47._raw_data("lects.json")
+    cited = 0
     for tag, entry in data["lects"].items():
         places = entry["regions"] + entry["islands"] + entry["cities"]
         assert sorted(data["refs"].get(tag, {})) == sorted(places), tag
         for refs in data["refs"].get(tag, {}).values():
             assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
+            cited += 1
+    assert cited >= 188
 
 
 @pytest.mark.parametrize("tag, regions, islands, cities", [
