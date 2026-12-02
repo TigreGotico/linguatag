@@ -1,12 +1,16 @@
 """Apply 13 single-value mutations to a copy of linguatag/data and run the
 tests against the copy. Every mutation must make at least one behavioural
 test fail. Snapshot and freshness tests catch every edit, so they are
-deselected. The run takes 3 to 5 minutes.
+deselected. The docs tests are deselected too: they run scripts with
+`python -I`, which imports the installed linguatag, not the copy. The run takes 3 to 5 minutes.
 
-    LINGUATAG_MUTATE=1 python scripts/mutate_data.py [--only N ...]
+    LINGUATAG_MUTATE=1 python scripts/mutate_data.py [--only LABEL ...]  (labels: 1 2a 2b 3 ... 13)
     LINGUATAG_MUTATE=1 pytest test/test_mutations.py
 
-Exit code 1 when a mutation survives that KNOWN_GAPS does not list.
+A mutation is killed when pytest exits with 1 and prints a FAILED line.
+Any other failing exit code (a collection or import error) is an ERROR, not
+a kill. Exit code 1 when a mutation survives that KNOWN_GAPS does not list,
+or when a run ends in ERROR.
 """
 import argparse
 import json
@@ -20,7 +24,8 @@ from pathlib import Path
 
 SNAPSHOT_TESTS = (
     "test/test_add_nodes.py::test_other_nodes_keep_their_bytes",
-    "test/test_docs.py::test_the_figures_are_fresh",
+    "test/test_docs.py",
+    "test/test_doc_pages.py",
     "test/test_cold_start.py::test_the_compiled_alias_rules_are_fresh",
 )
 
@@ -169,7 +174,7 @@ def run_tests(tmp: Path):
         cwd=tmp, env=env, capture_output=True, text=True,
     )
     failed = [line.split(" ", 1)[1].split(" - ")[0] for line in proc.stdout.splitlines()
-              if line.startswith(("FAILED", "ERROR"))]
+              if line.startswith("FAILED")]
     return proc.returncode, failed
 
 
@@ -185,7 +190,7 @@ def check_copy_is_used(tmp: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", type=int, help="mutation numbers 1-13")
+    parser.add_argument("--only", nargs="*", help="mutation labels, e.g. 10 2a 13")
     args = parser.parse_args()
     start = time.time()
     rows = []
@@ -197,7 +202,7 @@ def main():
         if code != 0:
             sys.exit(f"the unmutated copy fails its own tests: {failed[:3]}")
         for label, (filename, mutate) in zip(LABELS, MUTATIONS):
-            if args.only and int(str(label)[0]) not in args.only:
+            if args.only and str(label) not in args.only:
                 continue
             path = tmp / "linguatag" / "data" / filename
             original = path.read_bytes()
@@ -206,17 +211,19 @@ def main():
             path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
             code, failed = run_tests(tmp)
             path.write_bytes(original)
-            rows.append((label, filename, key, old, new, code != 0, failed))
-            print(f"{label}\t{filename}\t{key}\t{old!r}\t{new!r}\t{'yes' if code else 'NO'}\t{len(failed)} failing: "
+            status = "yes" if code == 1 and failed else "NO" if code == 0 else "ERROR"
+            rows.append((label, filename, key, old, new, status, failed))
+            print(f"{label}\t{filename}\t{key}\t{old!r}\t{new!r}\t{status}\t{len(failed)} failing: "
                   f"{', '.join(failed[:4])}", flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    survivors = [r for r in rows if not r[5]]
+    survivors = [r for r in rows if r[5] == "NO"]
+    errors = [r for r in rows if r[5] == "ERROR"]
     new_survivors = [r for r in survivors if str(r[0]) not in KNOWN_GAPS]
-    print(f"\n{len(rows)} mutations, {len(rows) - len(survivors)} killed, {len(survivors)} survived, {time.time() - start:.0f} s")
+    print(f"\n{len(rows)} mutations, {len(rows) - len(survivors) - len(errors)} killed, {len(survivors)} survived, {len(errors)} ERROR, {time.time() - start:.0f} s")
     for r in survivors:
         print(f"SURVIVED {r[0]} {r[1]} {r[2]}" + (f" (known gap: {KNOWN_GAPS[str(r[0])]})" if str(r[0]) in KNOWN_GAPS else ""))
-    sys.exit(1 if new_survivors else 0)
+    sys.exit(1 if new_survivors or errors else 0)
 
 
 if __name__ == "__main__":
