@@ -6,6 +6,7 @@
 
 **Merged pull requests:**
 
+- feat: closest\_lang can stay within the requested language [\#258](https://github.com/TigreGotico/linguatag/pull/258) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: family\_path top levels come from a fixed list [\#257](https://github.com/TigreGotico/linguatag/pull/257) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
