@@ -136,3 +136,12 @@ def test_stated_script_that_no_candidate_has_gives_none(target, available):
 ])
 def test_stated_script_that_a_candidate_has_wins(target, available, expected):
     assert closest_lang(target, available, within_language=True) == expected
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("sr_Latn", ["sr"], None),
+    ("sr_Latn_RS", ["sr", "cnr"], None),
+    ("und-Zzzz", ["und"], "und"),
+])
+def test_a_stated_script_is_read_from_any_spelling(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected

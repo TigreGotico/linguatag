@@ -417,7 +417,7 @@ def _closest_within_language(target: str, available: Sequence[str],
     in_script = [c for c in same if _stated_or_likely_script(c.strip()) == wanted_script]
     if wanted_script and in_script:
         same = in_script
-    elif _script_and_region(target)[0]:
+    elif (_script_and_region(target.replace("_", "-"))[0] or "z").casefold()[0] != "z":
         return None
     script, _ = _script_and_region(standard)
     named = [_script_and_region(standardize_lang(c.strip())) for c in same]
