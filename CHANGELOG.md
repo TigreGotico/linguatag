@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.3a1](https://github.com/TigreGotico/linguatag/tree/0.23.3a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.2a1...0.23.3a1)
+
+**Merged pull requests:**
+
+- fix: family\_path top levels come from a fixed list [\#257](https://github.com/TigreGotico/linguatag/pull/257) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.1a1...0.23.2a1)
@@ -365,17 +373,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.14a1...0.9.15a1)
 
-**Merged pull requests:**
-
-- fix\(data\): sources for the Catalan, Kinderib and pt-BR lineage edges [\#148](https://github.com/TigreGotico/linguatag/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.9.14a1](https://github.com/TigreGotico/linguatag/tree/0.9.14a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.13a1...0.9.14a1)
-
-**Merged pull requests:**
-
-- fix\(data\): Dhundari, Mewari, Shekhawati and Merwari under Marwari [\#147](https://github.com/TigreGotico/linguatag/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.13a1](https://github.com/TigreGotico/linguatag/tree/0.9.13a1) (2026-11-27)
 
