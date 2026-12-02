@@ -100,7 +100,7 @@ def test_a_script_mismatch_still_costs_against_a_member():
     assert closest_lang("mwr-Latn", ["rwr-Deva", "hi-Latn"]) is None
 
 
-def test_a_match_outside_the_table_reads_no_default_member_file():
+def test_a_match_outside_the_table_reads_no_registry_of_languages():
     import subprocess, sys
     code = (
         "import pathlib\n"
@@ -112,7 +112,7 @@ def test_a_match_outside_the_table_reads_no_default_member_file():
         "pathlib.Path.read_text = spy\n"
         "from linguatag import closest_lang\n"
         "closest_lang('pt-BR', ['pt-PT', 'es'])\n"
-        "print('default_members.json' in reads)\n")
+        "print('language_subtags.json' in reads)\n")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
 
