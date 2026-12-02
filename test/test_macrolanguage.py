@@ -74,6 +74,7 @@ def test_the_stored_member_list_is_the_iana_list():
 
     import linguatag
     data = json.loads((Path(linguatag.__file__).parent / "data" / "default_members.json").read_text("utf-8"))
+    assert list(data["member_codes"]) == ["mwr"]
     for macro, codes in data["member_codes"].items():
         assert frozenset(codes) == macrolanguage_members(macro)
         assert data["members"][macro] in codes

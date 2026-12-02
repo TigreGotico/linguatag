@@ -144,14 +144,16 @@ _PAIRS = [("en-CA", "en-US"), ("en-CA", "en-GB"), ("es-MX", "es-419"), ("sr-Latn
 _WITHOUT_LANGCODES = """
 import builtins, json, sys
 real_import = builtins.__import__
+refused = []
 def refuse(name, *args, **kwargs):
     if name == "langcodes" or name.startswith("langcodes."):
+        refused.append(name)
         raise ImportError(name)
     return real_import(name, *args, **kwargs)
 builtins.__import__ = refuse
 from linguatag import closest_lang, lang_distance
 pairs = json.loads(sys.argv[1])
-print(json.dumps([[lang_distance(a, b), closest_lang(a, [b, "en-US"])] for a, b in pairs]))
+print(json.dumps([[[lang_distance(a, b), closest_lang(a, [b, "en-US"])] for a, b in pairs], refused]))
 """
 
 
@@ -160,4 +162,6 @@ def test_the_distance_is_the_same_without_langcodes():
     here = [[lang_distance(a, b), closest_lang(a, [b, "en-US"])] for a, b in _PAIRS]
     without = subprocess.run([sys.executable, "-c", _WITHOUT_LANGCODES, json.dumps(_PAIRS)],
                              check=True, capture_output=True, text=True).stdout
-    assert json.loads(without) == here
+    results, refused = json.loads(without)
+    assert refused == [], "the library tried to import langcodes"
+    assert results == here

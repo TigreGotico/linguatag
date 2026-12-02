@@ -92,10 +92,12 @@ def test_every_deprecated_subtag_is_a_cldr_alias_type():
     aliases = json.loads((DATA / "aliases.json").read_text(encoding="utf-8"))
     registry = json.loads((DATA / "subtags.json").read_text(encoding="utf-8"))
     registry.update(json.loads((DATA / "language_subtags.json").read_text(encoding="utf-8")))
-    for kind in ("language", "script", "region", "variant"):
-        missing = [subtag for subtag, record in registry[kind].items()
-                   if "preferred" in record and ".." not in subtag and subtag not in aliases[kind]]
-        assert missing == [], kind
+    deprecated = {"language": 112, "script": 0, "region": 6, "variant": 1}
+    for kind, count in deprecated.items():
+        subtags = [subtag for subtag, record in registry[kind].items()
+                   if "preferred" in record and ".." not in subtag]
+        assert len(subtags) == count, kind
+        assert [subtag for subtag in subtags if subtag not in aliases[kind]] == [], kind
 
 
 def test_the_compiled_alias_rules_are_fresh():
