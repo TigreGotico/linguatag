@@ -1,8 +1,21 @@
 # Changelog
 
+## [0.23.5a2](https://github.com/TigreGotico/linguatag/tree/0.23.5a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a1...0.23.5a2)
+
+**Merged pull requests:**
+
+- docs: the README states that most genealogy links have no source record [\#272](https://github.com/TigreGotico/linguatag/pull/272) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: period and lineage-source tests read the public API and can fail [\#271](https://github.com/TigreGotico/linguatag/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a1](https://github.com/TigreGotico/linguatag/tree/0.23.5a1) (2026-12-02)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a2...0.23.5a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.4a1...0.23.5a1)
+
+## [0.23.4a1](https://github.com/TigreGotico/linguatag/tree/0.23.4a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a2...0.23.4a1)
 
 **Merged pull requests:**
 
@@ -366,10 +379,6 @@
 ## [0.9.18a1](https://github.com/TigreGotico/linguatag/tree/0.9.18a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.17a1...0.9.18a1)
-
-**Merged pull requests:**
-
-- fix: put Assamese and Oriya under Māgadhī Apabhraṃśa [\#157](https://github.com/TigreGotico/linguatag/pull/157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.17a1](https://github.com/TigreGotico/linguatag/tree/0.9.17a1) (2026-11-27)
 
