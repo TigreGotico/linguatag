@@ -391,3 +391,33 @@ def test_castelo_branco_is_in_the_beira_baixa_alto_alentejo_variety():
     data = linguatag._bcp47._raw_data("lects.json")
     assert "Castelo Branco" in data["lects"]["pt-PT-x-alentejo"]["cities"]
     assert "Castelo Branco" not in data["lects"]["pt-PT-x-beira"]["cities"]
+
+
+_NODES = json.loads((Path(linguatag.__file__).parent / "data" / "genealogy.json").read_text("utf-8"))["nodes"]
+_LEVELS = set(json.loads((Path(linguatag.__file__).parent / "data" / "family_levels.json").read_text("utf-8"))["levels"])
+# A creole class as `family` over the path of the lexifier language (docs/genealogy.md).
+_CREOLE_CLASS_NODES = {"cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"}
+
+
+def test_every_top_level_name_is_in_the_family_level_list():
+    outside = {code: family_path(code)[0] for code in _NODES
+               if family_path(code) and family_path(code)[0] not in _LEVELS}
+    assert outside == {}
+
+
+def test_every_listed_top_level_name_is_used():
+    used = {family_path(code)[0] for code in _NODES if family_path(code)}
+    assert sorted(_LEVELS - used) == []
+
+
+def test_family_is_the_joined_path_for_every_node_with_a_path():
+    differ = {code: (family(code), family_path(code)) for code in _NODES
+              if family_path(code) and family(code) != " > ".join(family_path(code))}
+    assert set(differ) == _CREOLE_CLASS_NODES
+    assert {family(code) for code in differ} == {"Spanish Creole"}
+
+
+def test_a_node_with_no_path_names_no_family():
+    named = {code: family(code) for code in _NODES
+             if not family_path(code) and family(code) in _LEVELS}
+    assert named == {}
