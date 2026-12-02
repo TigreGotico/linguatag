@@ -1,0 +1,12 @@
+{
+  "source": "Glottolog 5.4 and SIL ISO 639-3 macrolanguage table; CLDR 49 aliases.json is the fallback for default_member",
+  "members": {
+    "mwr": "rwr"
+  },
+  "member_codes": {
+    "mwr": ["dhd", "mtr", "mve", "rwr", "swv", "wry"]
+  },
+  "sources": {
+    "mwr": "Glottolog 5.4 marw1260 Marwari (India) [rwr]; SIL ISO 639-3 macrolanguage mwr has members dhd, mtr, mve, rwr, swv, wry"
+  }
+}

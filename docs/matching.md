@@ -154,6 +154,21 @@ print(closest_lang("fr", ["fra", "fr"]))  # fra
 print(closest_lang("fr", ["fr", "fra"]))  # fr
 ```
 
+## A macrolanguage and its members
+
+A listed macrolanguage and each of its members match. The distance is 4 for a member against its macrolanguage, where the CLDR distance is above 4. Two members keep their own distance. The rule covers the macrolanguages in a cited table, `data/default_members.json`. The table lists Marwari (`mwr`), whose members are `dhd`, `mtr`, `mve`, `rwr`, `swv` and `wry`:
+
+```python
+from linguatag import closest_lang, lang_distance
+
+print(lang_distance("rwr", "mwr"))                  # 4
+print(closest_lang("rwr", ["mwr"]))                 # mwr
+print(closest_lang("mwr", ["dhd", "rwr", "hi"]))    # rwr
+print(closest_lang("mwr", ["mwr", "rwr"]))          # mwr
+```
+
+A request for a macrolanguage goes to its default member (`default_member`), then to a candidate that spells the request. A candidate that is the macrolanguage code itself wins over every member. Every other macrolanguage keeps its CLDR distances.
+
 ## und and private-use tags
 
 A bare `und` names no language (RFC 5646 section 4.1). A script or region added to it says no more, so `und-Zzzz`, `und-ZZ` and `und-PT` all match `und`. Extensions and variants, such as `und-u-co-phonebk` and `und-1995`, are not locations and keep their own distance. A tag of private-use subtags only, such as `x-foo`, names only what its users agree on (section 4.6), and `und-x-foo` keeps its own identity. Surrounding whitespace is ignored. A collapsed tag or a private-use tag is 100 from a language tag:
