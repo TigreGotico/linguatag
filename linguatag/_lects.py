@@ -26,6 +26,7 @@ from functools import lru_cache
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
 from linguatag._bcp47 import _raw_data, is_region
+from linguatag._regions import with_default_region
 from linguatag._standardize import standardize_lang
 
 LECT_MODES = ("dialect", "standard")
@@ -150,12 +151,21 @@ def lookup_tags(tag: str) -> List[str]:
 
 
 def lect_steps(a: str, b: str) -> Optional[int]:
-    """Steps between two tags in the lect tree, or ``None`` when they do not meet."""
-    up_a = _ancestors(standardize_lang(a))
-    up_b = _ancestors(standardize_lang(b))
-    for steps_a, node in enumerate(up_a):
-        if node in up_b:
-            return steps_a + up_b.index(node)
+    """Steps between two tags in the lect tree, or ``None`` when they do not meet.
+
+    Two tags of one language that do not meet are tried again with the default
+    region of each tag that has no region and no private-use subtag, so that
+    ``pt`` meets ``pt-PT-x-porto`` as ``pt-PT`` does."""
+    tag_a, tag_b = standardize_lang(a), standardize_lang(b)
+    pairs = [(tag_a, tag_b)]
+    if tag_a.split("-")[0].lower() == tag_b.split("-")[0].lower():
+        pairs.append(tuple(tag if private_use(tag) else with_default_region(tag)
+                           for tag in (tag_a, tag_b)))
+    for first, second in pairs:
+        up_a, up_b = _ancestors(first), _ancestors(second)
+        for steps_a, node in enumerate(up_a):
+            if node in up_b:
+                return steps_a + up_b.index(node)
     return None
 
 
@@ -185,11 +195,15 @@ def lect_places(tag: str) -> Optional[dict]:
     The result holds ``regions`` (ISO 3166-2 codes), ``islands`` and ``cities``,
     ``refs`` (each place to its ``"Author Year: page"`` references) and ``works``
     (each reference key to its full citation). A list is empty when no primary
-    work names a place. ``None`` when ``tag`` is not a lect in the data.
+    work names a place. ``None`` when ``tag`` is not a lect in the data. A tag with no region that
+    the data does not hold is read with its default region.
     """
     data = _raw_data("lects.json")
     tag = standardize_lang(tag)
     entry = data["lects"].get(tag)
+    if entry is None:
+        tag = with_default_region(tag)
+        entry = data["lects"].get(tag)
     if entry is None:
         return None
     refs = data["refs"].get(tag, {})
