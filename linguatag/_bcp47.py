@@ -92,10 +92,7 @@ class _FrozenDict(dict):
     def _immutable(self, *args, **kwargs):
         raise TypeError("linguatag package data is read-only")
 
-    __setitem__ = __delitem__ = clear = pop = popitem = setdefault = update = _immutable
-
-    def __ior__(self, other):
-        raise TypeError("linguatag package data is read-only")
+    __setitem__ = __delitem__ = clear = pop = popitem = setdefault = update = __ior__ = _immutable
 
     def __reduce__(self):
         return (dict, (dict(self),))
@@ -126,12 +123,9 @@ def _raw_registry(kind: str) -> Dict[str, dict]:
 
 @lru_cache(maxsize=None)
 def load_data(name: str) -> dict:
-    """A read-only view of the JSON file ``name`` of ``linguatag/data``.
-
-    The view is made once and shared. A caller cannot change package data by
-    changing a returned mapping or sequence. It stays a dict, so JSON, copy
-    and pickle work; JSON arrays are tuples.
-    """
+    """A read-only view of the JSON file ``name`` of ``linguatag/data``,
+    made once and shared. It stays a dict, so JSON, copy and pickle work;
+    JSON arrays are tuples."""
     return _freeze(_raw_data(name))
 
 
@@ -441,10 +435,6 @@ def _compiled() -> dict:
     return _raw_data("alias_rules.json")
 
 
-def _legacy(macrolanguage: bool) -> Dict[str, str]:
-    return _compiled()["macrolanguage" if macrolanguage else "standard"]["legacy"]
-
-
 @lru_cache(maxsize=2)
 def _rules(macrolanguage: bool) -> Tuple[List[_Rule], Dict[str, List[int]]]:
     """The alias rules in UTS #35 Annex C order, and the positions of the
@@ -473,10 +463,10 @@ def _fields(tag: LanguageTag) -> List[Tuple[str, str]]:
 def _alias_keys() -> Tuple[FrozenSet[Tuple[str, str]], FrozenSet[str]]:
     """``(keys, wholes)``: every field and subtag that a rule of either
     :func:`_rules` table is indexed under, and every lowercase tag that a
-    legacy replacement of either :func:`_alias_table` can match whole. Both
-    are read from the data without building the tables, and may hold more
-    than the tables do, never less. The IANA Preferred-Values add no key: each
-    subtag that has one is a CLDR alias type too."""
+    legacy replacement can match whole. Read from the data without building
+    the tables; may hold more than the tables do, never less. The IANA
+    Preferred-Values add no key: each subtag that has one is a CLDR alias
+    type too."""
     aliases = _raw_data("aliases.json")
     replaced = [tag for tag, preferred in _whole_tags().items() if preferred]
     keys = set()
@@ -507,7 +497,7 @@ def _canonical(tag: LanguageTag, macrolanguage: bool) -> LanguageTag:
     if _has_no_alias(tag):
         return replace(tag, variants=tuple(sorted(set(tag.variants))),
                        extensions=tuple(sorted(tag.extensions)))
-    legacy = _legacy(macrolanguage)
+    legacy = _compiled()["macrolanguage" if macrolanguage else "standard"]["legacy"]
     whole = str(tag).lower()
     if whole in legacy and (not tag.extlangs or whole in _whole_tags()):
         tag = parse(legacy[whole])

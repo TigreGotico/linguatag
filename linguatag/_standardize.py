@@ -68,8 +68,8 @@ def standardize_lang(tag: str, macro: bool = False) -> str:
     White space around the tag is removed (RFC 5646 section 2.1). A string
     that is not a well-formed tag keeps its shape, with its language and
     extlang replaced and each subtag in its BCP-47 case. An empty subtag
-    (``pt-BR-``) makes a string that is no tag, and it matches nothing. The rules and
-    examples are in ``docs/parsing.md``.
+    (``pt-BR-``) makes a string that is no tag, and it matches nothing. The rules
+    and examples are in ``docs/parsing.md``.
 
     With ``macro``, an individual language that CLDR folds into its
     macrolanguage takes the macrolanguage: ``cmn`` is ``zh`` and ``arb`` is
