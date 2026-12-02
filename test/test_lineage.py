@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 
 import linguatag
+from linguatag._bcp47 import _raw_data
+from linguatag._lineage import _key
 from linguatag import (ancestors, ancestry_similarity, catalog_ids, family, family_path,
                        geographic_distance, parent, script_distance_by_name,
                        temporal_distance)
@@ -76,17 +78,40 @@ def test_script_distance_of_latin_and_cyrillic():
     assert script_distance_by_name("Latin", "Latin") == 0.0
 
 
-@pytest.mark.parametrize("tag, period", [
+_START_YEAR_ISSUE = "issue #269: cited start year under a key no call reads"
+
+
+def _period_row(tag, period):
+    """A cited period. A bare key that a call does not read has no value to compare."""
+    if tag in ("de", "es", "fr", "it", "nl"):
+        return pytest.param(tag, period, marks=pytest.mark.xfail(strict=True, reason=_START_YEAR_ISSUE))
+    return (tag, period)
+
+
+@pytest.mark.parametrize("tag, period", [_period_row(*row) for row in [
     ("mwl", [1609, None]), ("ca-x-valencia", [1343, None]), ("aat", [1350, None]),
     ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", None),
     ("pt-PT", [1214, None]), ("es", [900, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [790, None]),
     ("nl", [510, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
     ("kab", [1857, None]), ("es-CO", [1867, None]),
-])
+]])
 def test_a_cited_period(tag, period):
-    years = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))
-    assert years["years"].get(tag) == period
-    assert years["sources"][tag]
+    # Both periods are open-ended, so the distance to a probe follows from the
+    # two start years alone: 1 - (reference - later start) / (reference - earlier start).
+    probe, probe_start = ("hi", 1191) if tag == "kab" else ("kab", 1857)
+    if period is None:
+        assert temporal_distance(tag, probe) is None
+        return
+    reference = 2025
+    expected = 1 - (reference - max(period[0], probe_start)) / (reference - min(period[0], probe_start))
+    assert temporal_distance(tag, probe) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("tag", ["aae", "aat", "acm-IQ", "an-x-cheso", "bn", "ca-x-valencia", "da", "de", "es", "es-CO",
+                                 "fr", "hi", "it", "kab", "mwl", "mwr", "nl", "pt-BR", "pt-PT"])
+def test_a_period_record_has_a_source(tag):
+    sources = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]
+    assert sources[tag]
 
 
 @pytest.mark.parametrize("tag, parent, cited", [
@@ -322,9 +347,29 @@ def test_a_retired_variety_has_no_node():
     assert family("ar-TD-x-babalia") == ""
 
 
-def test_every_lineage_edge_has_a_source():
-    data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+def test_no_sourced_lineage_edge_is_not_found():
+    data = _raw_data("genealogy.json")
+    assert len(data["sources"]) == 66
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
+
+
+@pytest.mark.parametrize("tag", [
+    "pt", "hi", "bn", "mwr", "pt-BR",
+    *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
+                                                reason="issue #270: the parent edge has no source"))
+      for tag in ("es", "fr", "it", "de", "nl", "da", "kab", "es-CO")],
+])
+def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
+    data = _raw_data("genealogy.json")
+    assert parent(tag) is not None
+    assert data["sources"].get(_key(tag))
+
+
+@pytest.mark.parametrize("tag, start", [("de", 790), ("es", 900), ("fr", 842), ("it", 960), ("nl", 510)])
+def test_the_cited_start_year_is_in_the_times_data(tag, start):
+    # The cited year sits under the bare key; the calls read the region key (issue #269).
+    years = _raw_data("times.json")["years"]
+    assert start in [(years.get(key) or [None])[0] for key in (tag, _key(tag))]
 
 
 def test_one_node_holds_north_mesopotamian_arabic():
