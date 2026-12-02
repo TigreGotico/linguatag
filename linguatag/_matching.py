@@ -279,9 +279,12 @@ def _language_distance(desired: str, supported: str) -> int:
         language_a, language_b = _language_subtag(a), _language_subtag(b)
         macro = macro_distance(language_a, language_b)
         if macro is not None:
-            # Script and region still count, as between two tags of one language.
-            same_language = language_b + a[len(language_a):]
-            distance = min(distance, macro + tag_distance(same_language, b))
+            # Script and region count as between two tags of one language. A
+            # member with no likely subtags (wry) states no script or region, so
+            # the smaller of the two directions charges only what both state.
+            subtags = min(tag_distance(language_b + a[len(language_a):], b),
+                          tag_distance(a, language_a + b[len(language_b):]))
+            distance = min(distance, macro + subtags)
     if _sinitic_against_mandarin(a, b):
         distance = max(distance, _DIFFERENT_LANGUAGE_DISTANCE)
     language = a.split("-")[0].lower()

@@ -115,3 +115,9 @@ def test_a_match_outside_the_table_reads_no_default_member_file():
         "print('default_members.json' in reads)\n")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
+
+
+@pytest.mark.parametrize("member", ["dhd", "mtr", "mve", "rwr", "swv", "wry", "wry-Deva", "rwr-Latn"])
+@pytest.mark.parametrize("macro", ["mwr", "mwr-Latn", "mwr-IN", "mwr-Arab-PK"])
+def test_a_macrolanguage_distance_is_the_same_both_ways(macro, member):
+    assert lang_distance(macro, member) == lang_distance(member, macro)
