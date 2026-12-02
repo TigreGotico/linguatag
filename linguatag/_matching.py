@@ -92,13 +92,13 @@ and ``und-x-foo`` is not ``und``. Surrounding whitespace is ignored.
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Optional, Sequence
+from typing import Optional, Sequence, Tuple
 
 from linguatag._bcp47 import LanguageTagError, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import lect_score, region_free_lect, without_private_use
 from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, _members, cited_default, macro_distance
-from linguatag._regions import _with_likely_script, with_default_region
+from linguatag._regions import _with_likely_script, likely_script, with_default_region
 from linguatag._standardize import (_preferred_values, _without_deprecated_language,
                                    _without_extlang, standardize_lang)
 
@@ -365,36 +365,76 @@ def _is_other_code_of_language(target: str, candidate: str) -> bool:
             == _language_subtag(standardize_lang(target)))
 
 
+def _script_and_region(standard: str) -> Tuple[Optional[str], Optional[str]]:
+    """The script and region that a standardized tag states, read without
+    raising: subtags after a singleton are ignored."""
+    parts = standard.split("-")
+    end = next((i for i, part in enumerate(parts) if len(part) == 1), len(parts))
+    script = parts[1] if 1 < end and len(parts[1]) == 4 and parts[1].isalpha() else None
+    region = next((part for part in parts[1:min(end, 3)]
+                   if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit())),
+                  None)
+    return script, region
+
+
+def _stated_or_likely_script(tag: str) -> Optional[str]:
+    script = _script_and_region(standardize_lang(tag))[0]
+    return (script or likely_script(tag) or "").casefold() or None
+
+
 def _closest_within_language(target: str, available: Sequence[str],
                              max_distance: int, lects: Optional[str]) -> Optional[str]:
     candidates = list(available)
-    standard = standardize_lang(target.strip())
+    target = target.strip()
+    standard = standardize_lang(target)
     language = _language_subtag(standard)
     same = [c for c in candidates
             if _language_subtag(standardize_lang(c.strip())) == language]
     if not same:
         return closest_lang(target, candidates, max_distance, lects)
-    wanted = standard.casefold()
-    for candidate in same:
-        if standardize_lang(candidate.strip()).casefold() == wanted:
-            return candidate
-    named = [parse(standardize_lang(c.strip())) for c in same]
-    parsed = parse(standard)
-    drop = set()
-    if parsed.script and not any(
-            (t.script or "").casefold() == parsed.script.casefold() for t in named):
-        drop.add(parsed.script.casefold())
-    if parsed.region and not any(
-            (t.region or "").casefold() == parsed.region.casefold() for t in named):
-        drop.add(parsed.region.casefold())
+    wanted_script = _stated_or_likely_script(target)
+    in_script = [c for c in same if _stated_or_likely_script(c.strip()) == wanted_script]
+    if wanted_script and in_script:
+        same = in_script
+    script, region = _script_and_region(standard)
+    named = [_script_and_region(standardize_lang(c.strip())) for c in same]
     parts = standard.split("-")
-    private = next((i for i, part in enumerate(parts) if part.casefold() == "x"), len(parts))
-    reduced = "-".join(part for i, part in enumerate(parts)
-                       if i == 0 or i >= private or part.casefold() not in drop)
-    for candidate in same:
-        if standardize_lang(candidate.strip()).casefold() == reduced.casefold():
-            return candidate
-    return closest_lang(reduced, same, max_distance, lects)
+    end = next((i for i, part in enumerate(parts) if len(part) == 1), len(parts))
+    if script is None and wanted_script and any(
+            (n[0] or "").casefold() == wanted_script for n in named):
+        script = wanted_script.title()
+        parts.insert(1, script)
+        end += 1
+    drop = set()
+    if script and not any((n[0] or "").casefold() == script.casefold() for n in named):
+        drop.add(script.casefold())
+    if region and not any((n[1] or "").casefold() == region.casefold() for n in named):
+        drop.add(region.casefold())
+
+    def without(names):
+        return "-".join(part for i, part in enumerate(parts)
+                        if i == 0 or i >= end or part.casefold() not in names)
+
+    reduced = without(drop)
+    # A script that no candidate states is no reason to refuse a candidate; a region is.
+    measured = without(drop & {script.casefold()} if script else set())
+    for spelled in (without(set()), reduced):
+        for candidate in same:
+            if (standardize_lang(candidate.strip()).casefold() == spelled.casefold()
+                    and _within_limit(measured, candidate.strip(), max_distance, lects)):
+                return candidate
+    best = closest_lang(reduced, same, max_distance, lects)
+    if best is not None and _within_limit(measured, best.strip(), max_distance, lects):
+        return best
+    return None
+
+
+def _within_limit(target: str, tag: str, max_distance: int, lects: Optional[str]) -> bool:
+    if lang_distance(target, tag) > max_distance:
+        return False
+    if lects is not None:
+        lang_distance(target, tag, lects)
+    return True
 
 
 def closest_lang(target: str, available: Sequence[str],

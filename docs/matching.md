@@ -149,7 +149,7 @@ print(closest_lang("es-MX", ["es", "es-419", "es-ES"]))  # es-419
 
 ## Stay within the requested language
 
-By default a candidate of another language can win over a candidate of the requested language that names another script or region. Pass `within_language=True` to keep the answer in the requested language. Only the candidates of that language compete, and a script or region that none of them names is dropped from the request. With no candidate of the language, the result is the same as without the option.
+By default a candidate of another language can win over a candidate of the requested language that names another script or region. Pass `within_language=True` to keep the answer in the requested language. With no candidate of the language, the result is the same as without the option.
 
 ```python
 from linguatag import closest_lang
@@ -157,6 +157,7 @@ from linguatag import closest_lang
 bosnian = ["bs", "sr", "sr-Latn", "hr", "cnr"]
 print(closest_lang("bs-Cyrl", bosnian))                          # None
 print(closest_lang("bs-Cyrl", bosnian, within_language=True))    # bs
+print(closest_lang("zh-TW", ["zh-Hans", "zh-Hant"], within_language=True))  # zh-Hant
 print(closest_lang("pt-BR", ["pt", "pt-PT"], within_language=True))     # pt
 print(closest_lang("pt-BR", ["pt-PT", "pt-BR"], within_language=True))  # pt-BR
 print(closest_lang("sr-Latn-RS", ["sr", "sr-Latn", "cnr"], within_language=True))  # sr-Latn
@@ -165,11 +166,13 @@ print(closest_lang("als-AL", ["sq"], within_language=True))      # sq
 
 The steps, in order:
 
-1. A candidate that spells the requested tag wins.
-2. The script is dropped from the request when no candidate of the language names it. The region is dropped in the same way. Variants and private-use subtags stay. A candidate that spells the reduced tag wins.
-3. Otherwise the smallest distance from the reduced tag wins, as in the default call.
+1. Only the candidates of the language of the request compete.
+2. The request has a script: the script it states, else the likely script of its language (`zh-TW` is `Hant`). When at least one candidate has that script, stated or likely, only those candidates compete.
+3. A candidate that spells the request wins.
+4. The script is dropped from the request when no remaining candidate states it. The region is dropped in the same way. Variants and private-use subtags stay. A candidate that spells the reduced tag wins.
+5. Otherwise the smallest distance from the reduced tag wins, as in the default call.
 
-The request is never expanded with likely subtags.
+A candidate that wins in step 3, 4 or 5 must also be within `max_distance` of the request, measured with the script that no candidate states left out and the region kept. Otherwise the result is `None`. The option reads scripts and regions without raising, so a candidate such as `en-US-JennyNeural` or `eu-x-bizkaiera` is never an error. A `lects` value that is not valid raises `ValueError`, as in the default call. The request is never expanded with likely subtags to find a region.
 
 ## Ties
 
