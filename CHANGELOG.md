@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.23.4a1](https://github.com/TigreGotico/linguatag/tree/0.23.4a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a2...0.23.4a1)
+
+**Merged pull requests:**
+
+- fix: within\_language keeps the region for the nearest match and honours a stated script [\#268](https://github.com/TigreGotico/linguatag/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a bare language tag uses its default region in lect calls [\#265](https://github.com/TigreGotico/linguatag/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.3a2](https://github.com/TigreGotico/linguatag/tree/0.23.3a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a1...0.23.3a2)
+
 ## [0.23.3a1](https://github.com/TigreGotico/linguatag/tree/0.23.3a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.2a1...0.23.3a1)
@@ -361,10 +374,6 @@
 ## [0.9.17a1](https://github.com/TigreGotico/linguatag/tree/0.9.17a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.16a1...0.9.17a1)
-
-**Merged pull requests:**
-
-- fix: add the Middle Indo-Aryan stages [\#153](https://github.com/TigreGotico/linguatag/pull/153) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.16a1](https://github.com/TigreGotico/linguatag/tree/0.9.16a1) (2026-11-27)
 
