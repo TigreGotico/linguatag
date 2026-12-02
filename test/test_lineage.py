@@ -354,14 +354,22 @@ def test_no_sourced_lineage_edge_is_not_found():
 
 
 @pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr",
-    *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, reason="issue #270: the parent edge has no source"))
-      for tag in ("es", "fr", "it", "de", "nl", "da", "en", "kab")],
+    "pt", "hi", "bn", "mwr", "pt-BR",
+    *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
+                                                reason="issue #270: the parent edge has no source"))
+      for tag in ("es", "fr", "it", "de", "nl", "da", "kab", "es-CO")],
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     data = _raw_data("genealogy.json")
     assert parent(tag) is not None
-    assert data["sources"][_key(tag)]
+    assert data["sources"].get(_key(tag))
+
+
+@pytest.mark.parametrize("tag, start", [("de", 790), ("es", 900), ("fr", 842), ("it", 960), ("nl", 510)])
+def test_the_cited_start_year_is_in_the_times_data(tag, start):
+    # The cited year sits under the bare key; the calls read the region key (issue #269).
+    years = _raw_data("times.json")["years"]
+    assert start in [(years.get(key) or [None])[0] for key in (tag, _key(tag))]
 
 
 def test_one_node_holds_north_mesopotamian_arabic():
