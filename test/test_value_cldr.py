@@ -1,10 +1,14 @@
-"""Value tests whose expected values do not come from linguatag's data files.
+"""Value tests.
 
-Likely subtags: CLDR 49, common/supplemental/likelySubtags.xml (tag release-49).
-Script distance: the weights of the ``script_distance`` docstring and the rows of
-``linguatag/data/scripts.json``, summed by hand in each comment.
-Lects: the ``refs`` text of ``linguatag/data/lects.json`` and ISO 3166-2.
+``maximize``: expected values from CLDR 49, common/supplemental/likelySubtags.xml
+(tag release-49).
+``script_distance``: hand sums of the documented formula and the rows of
+``linguatag/data/scripts.json``, derived in each comment.
+``LECT_MODES``: the definitions in docs/dialects.md.
+``lect_places``: the expected values pin ``linguatag/data/lects.json``.
 """
+from pathlib import Path
+
 import pytest
 
 from linguatag import (LECT_MODES, lang_distance, lect_places, maximize,
@@ -92,14 +96,26 @@ def test_unknown_script_raises_key_error():
         script_distance_by_name("Latin", "Klingon")
 
 
-# docs/reference.md and docs/dialects.md: print(LECT_MODES) -> ('dialect', 'standard')
-def test_lect_modes_are_the_documented_tuple():
-    assert LECT_MODES == ("dialect", "standard")
+DOCS = Path(__file__).parent.parent / "docs" / "dialects.md"
 
 
-@pytest.mark.parametrize("mode", ["dialect", "standard"])
-def test_each_lect_mode_is_accepted(mode):
-    assert lang_distance("an-x-cheso", "an", lects=mode) in (4, 1)
+@pytest.mark.parametrize("mode", LECT_MODES)
+def test_each_lect_mode_is_listed_in_the_docs_table(mode):
+    assert f'| `"{mode}"` |' in DOCS.read_text(encoding="utf-8")
+
+
+# docs/dialects.md: a standard-language target scores 4 in "dialect" mode and 1
+# in "standard" mode; another dialect scores its steps in "dialect" mode and
+# its steps plus 1 in "standard" mode. The language distance is 0 for the same
+# language. an-x-cheso is 1 step from an and 2 steps from an-x-ansotano.
+@pytest.mark.parametrize("target,scores", [
+    ("an", {"dialect": 4, "standard": 1}),
+    ("an-x-ansotano", {"dialect": 2, "standard": 3}),
+])
+def test_lect_modes_score_as_documented(target, scores):
+    for mode in LECT_MODES:
+        assert lang_distance("an-x-cheso", target, lects=mode) == scores[mode]
+    assert scores["dialect"] != scores["standard"]
 
 
 def test_unknown_lect_mode_raises_value_error():
@@ -126,7 +142,9 @@ LECT_PLACES = [
 
 
 @pytest.mark.parametrize("tag,regions,islands,cities,refs", LECT_PLACES)
-def test_lect_places_match_the_cited_places(tag, regions, islands, cities, refs):
+def test_lect_places_pin_the_cited_entries(tag, regions, islands, cities, refs):
+    """The expected values are copied from the refs in lects.json. The test pins
+    the data against later change. It does not check the sources."""
     places = lect_places(tag)
     assert places["regions"] == regions
     assert places["islands"] == islands
