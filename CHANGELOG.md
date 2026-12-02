@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.1a1...0.23.2a1)
+
+**Merged pull requests:**
+
+- fix: a first match reads no registry of languages after the macrolanguage rule [\#260](https://github.com/TigreGotico/linguatag/pull/260) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.1a1](https://github.com/TigreGotico/linguatag/tree/0.23.1a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.0a1...0.23.1a1)
@@ -360,7 +368,6 @@
 **Merged pull requests:**
 
 - fix\(data\): sources for the Catalan, Kinderib and pt-BR lineage edges [\#148](https://github.com/TigreGotico/linguatag/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: ancestry\_similarity ranks a shared branch above a shared family [\#146](https://github.com/TigreGotico/linguatag/pull/146) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.14a1](https://github.com/TigreGotico/linguatag/tree/0.9.14a1) (2026-11-27)
 
