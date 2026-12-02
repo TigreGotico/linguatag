@@ -166,7 +166,7 @@ print(closest_lang("als-AL", ["sq"], within_language=True))      # sq
 
 The steps, in order:
 
-1. Only the candidates of the language of the request compete.
+1. Only the candidates of the language of the request compete. The language is the one after `standardize_lang`, with one exception: a member of a macrolanguage that CLDR folds into another member stays itself. So `cnr` (Montenegrin) is not Serbian here, and `closest_lang("sr-Latn-RS", ["sr", "cnr"], within_language=True)` is `sr`.
 2. The request has a script: the script it states, else the likely script of its language (`zh-TW` is `Hant`). When at least one candidate has that script, stated or likely, only those candidates compete.
 3. A candidate that spells the request wins.
 4. The script is dropped from the request when no remaining candidate states it. The region is dropped in the same way. Variants and private-use subtags stay. A candidate that spells the reduced tag wins.

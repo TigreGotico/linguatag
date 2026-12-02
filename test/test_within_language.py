@@ -70,3 +70,16 @@ def test_random_calls_never_raise_and_stay_in_the_language():
         same = [c for c in available if standardize_lang(c).split("-")[0].casefold() == language]
         if same:
             assert result is None or result in same
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("sr-Latn-RS", ["sr", "cnr"], "sr"),
+    ("sr-Cyrl-RS", ["sr-Cyrl-RS", "cnr"], "sr-Cyrl-RS"),
+    ("sr", ["cnr", "sr-Latn"], "sr-Latn"),
+    ("cnr", ["sr", "cnr-Latn"], "cnr-Latn"),
+    ("sr", ["cnr"], closest_lang("sr", ["cnr"])),
+    ("zsm", ["ms"], "ms"),
+    ("sh", ["sr-Latn", "hr", "bs"], "sr-Latn"),
+])
+def test_montenegrin_is_its_own_language(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected

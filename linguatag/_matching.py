@@ -94,7 +94,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Optional, Sequence, Tuple
 
-from linguatag._bcp47 import LanguageTagError, is_region, is_script, maximize, parse
+from linguatag._bcp47 import LanguageTagError, _raw_registry, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import lect_score, region_free_lect, without_private_use
 from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
@@ -387,14 +387,27 @@ def _stated_or_likely_script(tag: str) -> Optional[str]:
     return script.casefold() if script else None
 
 
+def _own_language(tag: str) -> str:
+    """The language subtag of ``tag`` for ``within_language``: the standardized
+    one, except that a member of a macrolanguage that CLDR folds into another
+    member of the same macrolanguage (``cnr`` into ``sr``) stays itself."""
+    written = _language_subtag(tag)
+    folded = _language_subtag(standardize_lang(tag))
+    if written == folded:
+        return folded
+    macrolanguage = _raw_registry("language").get(written, {}).get("macrolanguage")
+    if macrolanguage and _raw_registry("language").get(folded, {}).get("macrolanguage") == macrolanguage:
+        return written
+    return folded
+
+
 def _closest_within_language(target: str, available: Sequence[str],
                              max_distance: int, lects: Optional[str]) -> Optional[str]:
     candidates = list(available)
     target = target.strip()
     standard = standardize_lang(target)
-    language = _language_subtag(standard)
-    same = [c for c in candidates
-            if _language_subtag(standardize_lang(c.strip())) == language]
+    language = _own_language(target)
+    same = [c for c in candidates if _own_language(c.strip()) == language]
     if not same:
         return closest_lang(target, candidates, max_distance, lects)
     wanted_script = _stated_or_likely_script(target)
