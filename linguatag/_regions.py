@@ -183,8 +183,11 @@ def _with_likely_script(tag: str) -> str:
 
 
 def region_members(group: str) -> FrozenSet[str]:
-    """The ISO 3166-1 regions inside the CLDR territory group, or an empty set."""
+    """The two-letter region codes inside the CLDR territory group, or an empty
+    set. CLDR lists a few codes that ISO 3166-1 does not assign, such as ``XK``."""
     group = group.upper()
+    if not (group.isascii() and is_region(group)):
+        return frozenset()
     leaves = _contents(group)
     if leaves == {group}:
         return frozenset()

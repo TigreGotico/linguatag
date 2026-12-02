@@ -48,3 +48,23 @@ def test_members_of_world():
 def test_members_of_non_group():
     assert region_members("PT") == frozenset()
     assert region_members("XX") == frozenset()
+
+
+def test_the_world_has_257_region_codes_and_they_include_the_cldr_additions():
+    # CLDR 49 territoryContainment, entries with no status: 257 leaves under 001.
+    world = region_members("001")
+    assert len(world) == 257
+    assert {"XK", "AC", "CP", "CQ", "DG", "EA", "IC", "TA"} <= world
+
+
+def test_a_two_letter_code_can_be_a_group():
+    assert region_contains("EU", "PT")
+    assert not region_contains("EU", "GB")
+    assert len(region_members("EU")) == 27
+
+
+def test_a_malformed_group_is_not_looked_up():
+    from linguatag._distance import _contents
+    before = _contents.cache_info().currsize
+    assert region_members("not a region") == frozenset()
+    assert _contents.cache_info().currsize == before

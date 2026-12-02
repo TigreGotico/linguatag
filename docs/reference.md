@@ -65,7 +65,7 @@ print(likely_script("ar"))                 # Arab
 print(likely_script("und"))                # None
 ```
 
-`region_members(group: str) -> frozenset[str]` gives every ISO 3166-1 region inside a CLDR territory group, such as `419` (Latin America and the Caribbean), `150` (Europe) or `001` (the world). It reads the CLDR containment data and follows nested groups. It returns an empty set when `group` is not a group. The input is not case-sensitive.
+`region_members(group: str) -> frozenset[str]` gives every two-letter region code inside a CLDR territory group, such as `419` (Latin America and the Caribbean), `150` (Europe) or `001` (the world). The codes are the ones that CLDR lists. Most are ISO 3166-1 codes. CLDR also lists `XK` (Kosovo) and the reserved codes `AC`, `CP`, `CQ`, `DG`, `EA`, `IC` and `TA`. The two-letter codes `EU`, `EZ`, `UN` and `QO` are groups too. It reads the CLDR containment data and follows nested groups. It returns an empty set when `group` is not a group. The input is not case-sensitive.
 
 `region_contains(group: str, region: str) -> bool` is true when `region` is inside `group`, directly or through nested groups. A group does not contain itself, and a nested group is not a member.
 
