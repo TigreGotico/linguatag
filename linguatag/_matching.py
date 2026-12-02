@@ -378,8 +378,13 @@ def _script_and_region(standard: str) -> Tuple[Optional[str], Optional[str]]:
 
 
 def _stated_or_likely_script(tag: str) -> Optional[str]:
-    script = _script_and_region(standardize_lang(tag))[0]
-    return (script or likely_script(tag) or "").casefold() or None
+    """The script a tag states, else the likely script of its language and
+    region; subtags that are not a script or region do not matter."""
+    standard = standardize_lang(tag)
+    script, region = _script_and_region(standard)
+    if script is None:
+        script = likely_script("-".join(part for part in (standard.split("-")[0], region) if part))
+    return script.casefold() if script else None
 
 
 def _closest_within_language(target: str, available: Sequence[str],
