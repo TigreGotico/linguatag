@@ -12,10 +12,8 @@ ARABIC = ["ar", "arz-EG", "afb-AE", "apc-LB", "ar-SA"]
 
 
 @pytest.mark.parametrize("target, available, expected", [
-    ("bs-Cyrl", BOSNIAN, "bs"),
-    ("bs-Cyrl-BA", BOSNIAN, "bs"),
     ("ar-ZZ", ARABIC, "ar"),
-    ("ar-FR", ARABIC, "ar"),
+    ("ar-FR", ARABIC, "ar-SA"),
     ("sr-Latn-RS", ["sr", "sr-Latn", "cnr"], "sr-Latn"),
     ("fat-GH", ["fat", "ak"], "fat"),
     ("als-AL", ["sq"], "sq"),
@@ -73,7 +71,7 @@ def test_random_calls_never_raise_and_stay_in_the_language():
 
 
 @pytest.mark.parametrize("target, available, expected", [
-    ("sr-Latn-RS", ["sr", "cnr"], "sr"),
+    ("sr-Latn-RS", ["sr-Latn", "cnr"], "sr-Latn"),
     ("sr-Cyrl-RS", ["sr-Cyrl-RS", "cnr"], "sr-Cyrl-RS"),
     ("sr", ["cnr", "sr-Latn"], "sr-Latn"),
     ("cnr", ["sr", "cnr-Latn"], "cnr-Latn"),
@@ -85,4 +83,65 @@ def test_random_calls_never_raise_and_stay_in_the_language():
     ("ajp-JO", ["ajp", "apc-JO"], "apc-JO"),
 ])
 def test_montenegrin_is_its_own_language(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected
+
+
+GERMAN = ["de-DE", "de-AT", "de-CH"]
+
+
+@pytest.mark.parametrize("target, available", [
+    ("es-US", ["es-ES", "es-419"]),
+    ("es-BR", ["es-ES", "es-419"]),
+    ("es-CA", ["es-ES", "es-419"]),
+    ("es-US", ["es", "es-ES", "es-419", "es-MX"]),
+    ("pt-PT", ["pt", "pt-BR"]),
+    ("pt-BR", ["pt", "pt-BR"]),
+    ("pt-419", ["pt-PT", "pt-BR"]),
+    ("pt-CA", ["pt-PT", "pt-BR"]),
+    ("pt-MX", ["pt-PT", "pt-BR"]),
+    ("pt-US", ["pt-PT", "pt-BR"]),
+] + [(t, GERMAN) for t in ("de-419", "de-BR", "de-CA", "de-GB", "de-IN", "de-MX", "de-PT", "de-US")])
+def test_unstated_region_still_reaches_region_containment(target, available):
+    assert closest_lang(target, available, within_language=True) == closest_lang(target, available)
+
+
+@pytest.mark.parametrize("target, expected", [
+    ("es-US", "es-419"), ("es-BR", "es-419"), ("es-CA", "es-419"),
+    ("pt-419", "pt-BR"), ("pt-CA", "pt-BR"), ("pt-MX", "pt-BR"), ("pt-US", "pt-BR"),
+])
+def test_containment_values(target, expected):
+    available = ["es-ES", "es-419"] if target.startswith("es") else ["pt-PT", "pt-BR"]
+    assert closest_lang(target, available, within_language=True) == expected
+
+
+@pytest.mark.parametrize("target, available", [
+    ("hr-Cyrl", ["hr", "hr-Latn"]),
+    ("hi-Latn", ["hi"]),
+    ("ms-Arab", ["ms"]),
+    ("sd-Deva", ["sd"]),
+    ("uz-Cyrl", ["uz"]),
+    ("bal-Latn", ["bal"]),
+    ("bs-Cyrl", BOSNIAN),
+    ("sr-Latn-RS", ["sr", "cnr"]),
+])
+def test_stated_script_that_no_candidate_has_gives_none(target, available):
+    assert closest_lang(target, available, within_language=True) is None
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("uz-Cyrl", ["uz", "uz-Cyrl"], "uz-Cyrl"),
+    ("bal-Latn", ["bal", "bal-Latn"], "bal-Latn"),
+    ("ms-Arab", ["ms", "ms-Arab"], "ms-Arab"),
+    ("hi-Latn", ["hi", "hi-Latn"], "hi-Latn"),
+])
+def test_stated_script_that_a_candidate_has_wins(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("sr_Latn", ["sr"], None),
+    ("sr_Latn_RS", ["sr", "cnr"], None),
+    ("und-Zzzz", ["und"], "und"),
+])
+def test_a_stated_script_is_read_from_any_spelling(target, available, expected):
     assert closest_lang(target, available, within_language=True) == expected

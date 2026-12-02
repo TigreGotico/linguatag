@@ -156,7 +156,9 @@ from linguatag import closest_lang
 
 bosnian = ["bs", "sr", "sr-Latn", "hr", "cnr"]
 print(closest_lang("bs-Cyrl", bosnian))                          # None
-print(closest_lang("bs-Cyrl", bosnian, within_language=True))    # bs
+print(closest_lang("bs-Cyrl", bosnian, within_language=True))    # None
+print(closest_lang("bs-Cyrl", ["bs", "bs-Cyrl"], within_language=True))  # bs-Cyrl
+print(closest_lang("es-US", ["es-ES", "es-419"], within_language=True))  # es-419
 print(closest_lang("zh-TW", ["zh-Hans", "zh-Hant"], within_language=True))  # zh-Hant
 print(closest_lang("pt-BR", ["pt", "pt-PT"], within_language=True))     # pt
 print(closest_lang("pt-BR", ["pt-PT", "pt-BR"], within_language=True))  # pt-BR
@@ -166,11 +168,11 @@ print(closest_lang("als-AL", ["sq"], within_language=True))      # sq
 
 The steps, in order:
 
-1. Only the candidates of the language of the request compete. The language is the one after `standardize_lang`, with one exception: a member of a macrolanguage that CLDR folds into another member stays itself. So `cnr` (Montenegrin) is not Serbian here, and `closest_lang("sr-Latn-RS", ["sr", "cnr"], within_language=True)` is `sr`.
-2. The request has a script: the script it states, else the likely script of its language (`zh-TW` is `Hant`). When at least one candidate has that script, stated or likely, only those candidates compete.
+1. Only the candidates of the language of the request compete. The language is the one after `standardize_lang`, with one exception: a member of a macrolanguage that CLDR folds into another member stays itself. So `cnr` (Montenegrin) is not Serbian here, and `closest_lang("sr-Latn-RS", ["sr-Latn", "cnr"], within_language=True)` is `sr-Latn`.
+2. The request has a script: the script it states, else the likely script of its language (`zh-TW` is `Hant`). When at least one candidate has that script, stated or likely, only those candidates compete. When the request states the script and no candidate has it, the result is `None`: `closest_lang("hr-Cyrl", ["hr", "hr-Latn"], within_language=True)` is `None`. A script that the request does not state (`zh-TW` is `Hant`) is only a preference. With no candidate of that script, all candidates of the language compete.
 3. A candidate that spells the request wins.
-4. The script is dropped from the request when no remaining candidate states it. The region is dropped in the same way. Variants and private-use subtags stay. A candidate that spells the reduced tag wins.
-5. Otherwise the smallest distance from the reduced tag wins, as in the default call.
+4. The script is dropped from the request when no remaining candidate states it. The region, variants and private-use subtags stay. A candidate that spells the reduced tag wins.
+5. Otherwise the smallest distance from the request wins, as in the default call on the candidates that remain, within `max_distance` of the request without the dropped script. The request keeps its region, so the region containment of the default call applies: `closest_lang("es-US", ["es-ES", "es-419"], within_language=True)` is `es-419`.
 
 A candidate that wins in step 3, 4 or 5 must also be within `max_distance` of the request, measured with the script that no candidate states left out and the region kept. Otherwise the result is `None`. The option reads scripts and regions without raising, so a candidate such as `en-US-JennyNeural` or `eu-x-bizkaiera` is never an error. A `lects` value that is not valid raises `ValueError`, as in the default call. The request is never expanded with likely subtags to find a region.
 

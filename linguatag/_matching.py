@@ -417,7 +417,9 @@ def _closest_within_language(target: str, available: Sequence[str],
     in_script = [c for c in same if _stated_or_likely_script(c.strip()) == wanted_script]
     if wanted_script and in_script:
         same = in_script
-    script, region = _script_and_region(standard)
+    elif (_script_and_region(target.replace("_", "-"))[0] or "z").casefold()[0] != "z":
+        return None
+    script, _ = _script_and_region(standard)
     named = [_script_and_region(standardize_lang(c.strip())) for c in same]
     parts = standard.split("-")
     end = next((i for i, part in enumerate(parts) if len(part) == 1), len(parts))
@@ -429,23 +431,19 @@ def _closest_within_language(target: str, available: Sequence[str],
     drop = set()
     if script and not any((n[0] or "").casefold() == script.casefold() for n in named):
         drop.add(script.casefold())
-    if region and not any((n[1] or "").casefold() == region.casefold() for n in named):
-        drop.add(region.casefold())
 
     def without(names):
         return "-".join(part for i, part in enumerate(parts)
                         if i == 0 or i >= end or part.casefold() not in names)
 
     reduced = without(drop)
-    # A script that no candidate states is no reason to refuse a candidate; a region is.
-    measured = without(drop & {script.casefold()} if script else set())
     for spelled in (without(set()), reduced):
         for candidate in same:
             if (standardize_lang(candidate.strip()).casefold() == spelled.casefold()
-                    and _within_limit(measured, candidate.strip(), max_distance, lects)):
+                    and _within_limit(reduced, candidate.strip(), max_distance, lects)):
                 return candidate
-    best = closest_lang(reduced, same, max_distance, lects)
-    if best is not None and _within_limit(measured, best.strip(), max_distance, lects):
+    best = closest_lang(target, same, max_distance, lects)
+    if best is not None and _within_limit(reduced, best.strip(), max_distance, lects):
         return best
     return None
 
