@@ -8,7 +8,8 @@ from linguatag._lineage import (ancestors, ancestry_similarity, catalog_ids, fam
                                geographic_distance, parent, temporal_distance)
 from linguatag._matching import (DEFAULT_MAX_LANGUAGE_DISTANCE, closest_lang,
                                 is_arabic_variety, lang_distance, lang_matches)
-from linguatag._regions import OVERRIDES, default_region, likely_script, with_default_region
+from linguatag._regions import (OVERRIDES, default_region, likely_script, region_contains,
+                               region_members, with_default_region)
 from linguatag._standardize import standard_tag, standardize_lang
 from linguatag._writing_systems import script_distance, script_distance_by_name, script_features
 
@@ -37,6 +38,8 @@ __all__ = [
     "maximize",
     "parent",
     "parse_tag",
+    "region_contains",
+    "region_members",
     "script_distance",
     "script_distance_by_name",
     "script_features",

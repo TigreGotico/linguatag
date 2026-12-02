@@ -14,12 +14,14 @@ region, `001`, as CLDR spells it.
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Dict, Optional, Tuple
+from typing import Dict, FrozenSet, Optional, Tuple
 
 from linguatag._bcp47 import LanguageTagError, _raw_data, is_region, is_script, maximize, parse
+from linguatag._distance import _contents
 from linguatag._standardize import standardize_lang
 
-__all__ = ["OVERRIDES", "default_region", "likely_script", "with_default_region"]
+__all__ = ["OVERRIDES", "default_region", "likely_script", "region_contains", "region_members",
+           "with_default_region"]
 
 #: Language -> (script, region) of its default, where the region is not the
 #: CLDR likely region. The script is the one that region writes the language
@@ -178,3 +180,17 @@ def _with_likely_script(tag: str) -> str:
         return tag
     parts = tag.split("-")
     return "-".join([parts[0], likely, *parts[1:]])
+
+
+def region_members(group: str) -> FrozenSet[str]:
+    """The ISO 3166-1 regions inside the CLDR territory group, or an empty set."""
+    group = group.upper()
+    leaves = _contents(group)
+    if leaves == {group}:
+        return frozenset()
+    return frozenset(region for region in leaves if len(region) == 2)
+
+
+def region_contains(group: str, region: str) -> bool:
+    """Whether ``region`` is inside the CLDR territory ``group``, at any depth."""
+    return region.upper() in region_members(group)

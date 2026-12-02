@@ -65,6 +65,21 @@ print(likely_script("ar"))                 # Arab
 print(likely_script("und"))                # None
 ```
 
+`region_members(group: str) -> frozenset[str]` gives every ISO 3166-1 region inside a CLDR territory group, such as `419` (Latin America and the Caribbean), `150` (Europe) or `001` (the world). It reads the CLDR containment data and follows nested groups. It returns an empty set when `group` is not a group. The input is not case-sensitive.
+
+`region_contains(group: str, region: str) -> bool` is true when `region` is inside `group`, directly or through nested groups. A group does not contain itself, and a nested group is not a member.
+
+```python
+from linguatag import region_contains, region_members
+
+print(region_contains("419", "MX"))  # True
+print(region_contains("019", "CO"))  # True
+print(region_contains("419", "ES"))  # False
+print(len(region_members("419")))    # 52
+print(sorted(region_members("419"))[:5])  # ['AG', 'AI', 'AR', 'AW', 'BB']
+print(region_members("PT"))          # frozenset()
+```
+
 `language_scope(tag: str) -> Optional[str]` gives the IANA scope of the primary language subtag: `"language"`, `"macrolanguage"`, `"collection"` (a language family), `"special"` (`mul`, `und`, `zxx`, `mis`) or `"private-use"`. It returns `None` for a subtag that the IANA registry does not hold, such as the retired ISO 639-3 code `mol`. Give the subtag as the registry spells it: `pt`, not `por`.
 
 ```python
