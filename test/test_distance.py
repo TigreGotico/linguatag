@@ -142,15 +142,16 @@ def test_a_private_use_tag_is_not_und():
 _PAIRS = [("en-CA", "en-US"), ("en-CA", "en-GB"), ("es-MX", "es-419"), ("sr-Latn", "hr"),
           ("gsw", "de"), ("nb", "no"), ("ar-EG", "ar"), ("zh-HK", "zh-TW"), ("zzz", "en")]
 _WITHOUT_LANGCODES = """
-import builtins, json, sys
-real_import = builtins.__import__
+import json, sys
 refused = []
-def refuse(name, *args, **kwargs):
-    if name == "langcodes" or name.startswith("langcodes."):
-        refused.append(name)
-        raise ImportError(name)
-    return real_import(name, *args, **kwargs)
-builtins.__import__ = refuse
+class Refuse:
+    def find_spec(self, name, path=None, target=None):
+        if name == "langcodes" or name.startswith("langcodes."):
+            refused.append(name)
+            raise ImportError(name)
+for name in [name for name in sys.modules if name == "langcodes" or name.startswith("langcodes.")]:
+    del sys.modules[name]
+sys.meta_path.insert(0, Refuse())
 from linguatag import closest_lang, lang_distance
 pairs = json.loads(sys.argv[1])
 print(json.dumps([[[lang_distance(a, b), closest_lang(a, [b, "en-US"])] for a, b in pairs], refused]))

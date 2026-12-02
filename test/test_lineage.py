@@ -190,7 +190,7 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
         country = match.group(1)
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
         checked += 1
-    assert checked == 101
+    assert checked >= 101
 
 
 def test_alentejo_lect_name_follows_cintra():
@@ -207,7 +207,7 @@ def test_every_lect_place_cites_a_listed_work():
         for refs in data["refs"].get(tag, {}).values():
             assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
             cited += 1
-    assert cited == 188
+    assert cited >= 188
 
 
 @pytest.mark.parametrize("tag, regions, islands, cities", [

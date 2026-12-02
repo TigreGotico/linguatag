@@ -195,15 +195,16 @@ TAGS = ["en", "en_us", "pt", "zh-TW", "zh-Hant", "yue", "ar", "arb", "ar-EG", "k
         "eng", "zh-yue", "zh-min-nan", "sgn-US", "i-klingon", "x-foo", "und-Arab", "hyw", "lzh",
         "mey-SN", "gl-x-central", "zh-HK-HiuMaanNeural", "en--US", "tl", "cmn", "bh"]
 _WITHOUT_LANGCODES = """
-import builtins, json, sys
-real_import = builtins.__import__
+import json, sys
 refused = []
-def refuse(name, *args, **kwargs):
-    if name == "langcodes" or name.startswith("langcodes."):
-        refused.append(name)
-        raise ImportError(name)
-    return real_import(name, *args, **kwargs)
-builtins.__import__ = refuse
+class Refuse:
+    def find_spec(self, name, path=None, target=None):
+        if name == "langcodes" or name.startswith("langcodes."):
+            refused.append(name)
+            raise ImportError(name)
+for name in [name for name in sys.modules if name == "langcodes" or name.startswith("langcodes.")]:
+    del sys.modules[name]
+sys.meta_path.insert(0, Refuse())
 from linguatag import default_region, is_arabic_variety, likely_script, standardize_lang, with_default_region
 functions = (standardize_lang, default_region, with_default_region, likely_script, is_arabic_variety)
 print(json.dumps([[[f(tag) for f in functions] for tag in sys.argv[1:]], refused]))
