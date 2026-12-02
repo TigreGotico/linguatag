@@ -97,7 +97,7 @@ from typing import Optional, Sequence, Tuple
 from linguatag._bcp47 import LanguageTagError, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import lect_score, region_free_lect, without_private_use
-from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, _members, cited_default, macro_distance
+from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
 from linguatag._regions import _with_likely_script, likely_script, with_default_region
 from linguatag._standardize import (_preferred_values, _without_deprecated_language,
                                    _without_extlang, standardize_lang)
@@ -464,7 +464,7 @@ def closest_lang(target: str, available: Sequence[str],
     target_language = _language_subtag(target)
     # Only a macrolanguage of default_members.json has a default member and an
     # alias member (see docs/matching.md).
-    default = cited_default(target_language) if target_language in _members() else None
+    default = cited_default(target_language)
     alias = _cldr_defaults().get(target_language) if default else None
     best: Optional[str] = None
     best_rank: Optional[tuple] = None

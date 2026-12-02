@@ -1,8 +1,24 @@
 # Changelog
 
+## [0.23.1a1](https://github.com/TigreGotico/linguatag/tree/0.23.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.0a1...0.23.1a1)
+
+**Merged pull requests:**
+
+- fix: a macrolanguage and its members match, and a tie goes to the default member [\#253](https://github.com/TigreGotico/linguatag/pull/253) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.0a1](https://github.com/TigreGotico/linguatag/tree/0.23.0a1) (2026-12-02)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a2...0.23.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a4...0.23.0a1)
+
+## [0.22.1a4](https://github.com/TigreGotico/linguatag/tree/0.22.1a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a3...0.22.1a4)
+
+## [0.22.1a3](https://github.com/TigreGotico/linguatag/tree/0.22.1a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a2...0.22.1a3)
 
 **Merged pull requests:**
 
@@ -260,7 +276,6 @@
 
 - fix: an unknown region or extlang takes the default region [\#177](https://github.com/TigreGotico/linguatag/pull/177) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs: an empty subtag makes no tag and matches nothing [\#175](https://github.com/TigreGotico/linguatag/pull/175) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: add a generated leader-languages page [\#140](https://github.com/TigreGotico/linguatag/pull/140) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.5a1](https://github.com/TigreGotico/linguatag/tree/0.10.5a1) (2026-11-27)
 
@@ -359,10 +374,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.12a1...0.9.13a1)
 
-**Merged pull requests:**
-
-- fix\(data\): sources for 10 Portuguese lineage edges [\#139](https://github.com/TigreGotico/linguatag/pull/139) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.9.12a1](https://github.com/TigreGotico/linguatag/tree/0.9.12a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.11a1...0.9.12a1)
@@ -370,11 +381,6 @@
 ## [0.9.11a1](https://github.com/TigreGotico/linguatag/tree/0.9.11a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.10a2...0.9.11a1)
-
-**Merged pull requests:**
-
-- fix\(data\): Marwari \(mwr\) node, with rwr and mve under it [\#143](https://github.com/TigreGotico/linguatag/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: a region with no node reads the language's lineage [\#141](https://github.com/TigreGotico/linguatag/pull/141) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.10a2](https://github.com/TigreGotico/linguatag/tree/0.9.10a2) (2026-11-26)
 
