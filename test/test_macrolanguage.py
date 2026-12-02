@@ -35,7 +35,8 @@ def test_member_and_macrolanguage(target, available, expected):
 def test_distances_are_fixed_values():
     assert lang_distance("rwr", "mwr") == 4
     assert lang_distance("rwr", "mve") == 134
-    assert lang_distance("mve", "mwr") == 4
+    assert lang_distance("mve", "mwr") == 58  # mve-Arab-PK against mwr-Deva-IN: the script still counts
+    assert lang_distance("mve-Deva-IN", "mwr") == 4
     assert lang_distance("rwr", "hi") == 80
 
 
