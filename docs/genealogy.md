@@ -24,7 +24,7 @@ print(family("pt-PT-x-porto"))            # Indo-European > Italic > Romance > I
 print(family_path("pt-PT-x-porto"))       # ('Indo-European', 'Italic', 'Romance', 'Ibero-Romance')
 ```
 
-`family_path` lists the clade names above the tag, broadest first. Its first name is the top-level family, and each later name is a narrower group inside the one before. A tag with a one-name path has no narrower group in the data. `family` is the same names joined with ` > ` for most tags. A few creoles give a creole class as `family` and keep the path of their lexifier language:
+`family_path` lists the clade names above the tag, broadest first. Its first name is the broadest group in the data. That group is a language family, or one of the Glottolog groups `Sign Language`, `Bookkeeping` and `Unattested`. Each later name is a narrower group inside the one before. A tag with a one-name path has no narrower group in the data. `family` is the same names joined with ` > ` for most tags. Two cases differ. A tag with a `family` such as `Isolate`, `Constructed` or `Creole` has an empty path. A few creoles give a creole class as `family` and keep the path of their lexifier language:
 
 ```python
 from linguatag import family, family_path

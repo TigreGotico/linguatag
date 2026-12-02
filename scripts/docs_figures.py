@@ -292,17 +292,17 @@ def leader_languages() -> str:
 LECT_PAGE = """# Lect tags
 
 <!-- agent-hint
-covers: every private-use lect tag that linguatag knows, with its name, its parent and the number of places that the data lists for it.
-source: scripts/docs_figures.py:lects, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
+covers: every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
+source: scripts/docs_figures.py:lects, linguatag/data/genealogy.json, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
 generated: yes, by scripts/docs_figures.py
 verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the %d lect tags in `linguatag/data/lects.json`. A lect tag is a language tag with a private-use `-x-` subtag that names a dialect, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the %d lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
-- **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none.
+- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
 
 %s
 
@@ -315,12 +315,14 @@ def lects() -> str:
     from linguatag import lect_places, parent
 
     data = json.loads((DATA / "lects.json").read_text(encoding="utf-8"))["lects"]
-    tags = sorted(data)
+    nodes = json.loads((DATA / "genealogy.json").read_text(encoding="utf-8"))["nodes"]
+    tags = sorted({tag for tag in nodes if "-x-" in tag} | set(data))
     lines = ["| Tag | Name | Parent | Places |", "| --- | --- | --- | --- |"]
     for tag in tags:
         info = lect_places(tag)
-        places = sum(len(info[key]) for key in ("regions", "islands", "cities"))
-        lines.append(f"| `{tag}` | {data[tag]['name']} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
+        places = sum(len(info[key]) for key in ("regions", "islands", "cities")) if info else 0
+        name = data[tag]["name"] if tag in data else "-"
+        lines.append(f"| `{tag}` | {name} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
     return LECT_PAGE % (len(tags), "\n".join(lines))
 
 

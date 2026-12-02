@@ -1,20 +1,21 @@
 # Lect tags
 
 <!-- agent-hint
-covers: every private-use lect tag that linguatag knows, with its name, its parent and the number of places that the data lists for it.
-source: scripts/docs_figures.py:lects, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
+covers: every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
+source: scripts/docs_figures.py:lects, linguatag/data/genealogy.json, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
 generated: yes, by scripts/docs_figures.py
 verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the 189 lect tags in `linguatag/data/lects.json`. A lect tag is a language tag with a private-use `-x-` subtag that names a dialect, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the 196 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
-- **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none.
+- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
 
 | Tag | Name | Parent | Places |
 | --- | --- | --- | --- |
+| `aeb-x-judeo` | - | `aeb-TN` | - |
 | `afb-SA-x-dawasir` | Dawāsir Arabic (Dammam, Eastern Province) | `afb-SA-x-sharqiya` | - |
 | `afb-SA-x-sharqiya` | Eastern Saudi (Sharqiyya) Arabic | `afb` | - |
 | `an-x-ansotano` | Ansotano Aragonese (Ansó valley) | `an` | - |
@@ -66,6 +67,7 @@ This page lists the 189 lect tags in `linguatag/data/lects.json`. A lect tag is 
 | `da-x-copenhag` | Danish (Copenhagen / Rigsdansk) | `da` | 1 |
 | `de-x-alemanni` | Alemannic German | `de-CH` | 4 |
 | `en-GB-x-scotland` | Scottish English | `en-GB` | - |
+| `enm-x-yola` | - | `enm` | - |
 | `es-AR-x-cordoba` | Cordobés Spanish | `es-AR` | 2 |
 | `es-AR-x-cuyo` | Cuyano Spanish | `es-AR` | 3 |
 | `es-AR-x-litoral` | Litoraleño (Guaranític) Spanish | `es-AR` | - |
@@ -126,6 +128,10 @@ This page lists the 189 lect tags in `linguatag/data/lects.json`. A lect tag is 
 | `gl-ES-x-reintegr` | Galician (reintegrationist orthography) | `gl-ES` | - |
 | `gmh-x-wikt` | Middle High German (Wiktionary title-form spelling) | `gmh` | - |
 | `hak-Latn-x-phak-fa-su` | Hakka Chinese — Phák-fa-sṳ | `hak` | - |
+| `inc-x-magadhi` | - | `sa` | - |
+| `inc-x-magadhi-apabhram` | - | `inc-x-magadhi` | - |
+| `inc-x-owr` | - | `psu-x-apabhram` | - |
+| `inc-x-takka` | - | `sa` | - |
 | `ine-x-italic` | Proto-Italic | `x-clade-ital1284` | - |
 | `it-IT-x-abruzzo` | Abruzzese | `x-clade-italorom` | 1 |
 | `it-IT-x-calabria` | Calabrian | `x-clade-italorom` | 1 |
@@ -152,6 +158,7 @@ This page lists the 189 lect tags in `linguatag/data/lects.json`. A lect tag is 
 | `nl-NL-x-limburg` | Limburg Standard Dutch (Netherlands) | `nl-NL` | 1 |
 | `nl-NL-x-polder` | Polder Dutch (Netherlands) | `nl-NL` | - |
 | `oc-x-aranes` | Aranese (Gascon Occitan) | `oc` | - |
+| `psu-x-apabhram` | - | `psu` | - |
 | `pt-BR-x-bahia` | Bahian Portuguese | `pt-BR` | 3 |
 | `pt-BR-x-caipira` | Caipira Portuguese | `pt-BR` | 1 |
 | `pt-BR-x-ce` | Cearense Portuguese | `pt-BR` | 2 |
