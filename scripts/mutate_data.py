@@ -1,9 +1,12 @@
 """Apply 13 single-value mutations to a copy of linguatag/data and run the
-tests against the copy. Every mutation must make at least one test fail.
+tests against the copy. Every mutation must make at least one behavioural
+test fail. Snapshot and freshness tests catch every edit, so they are
+deselected. The run takes 3 to 5 minutes.
 
-    python scripts/mutate_data.py [--only N ...]
+    LINGUATAG_MUTATE=1 python scripts/mutate_data.py [--only N ...]
+    LINGUATAG_MUTATE=1 pytest test/test_mutations.py
 
-Exit code 1 when a mutation survives.
+Exit code 1 when a mutation survives that KNOWN_GAPS does not list.
 """
 import argparse
 import json
@@ -14,6 +17,20 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+SNAPSHOT_TESTS = (
+    "test/test_add_nodes.py::test_other_nodes_keep_their_bytes",
+    "test/test_docs.py::test_the_figures_are_fresh",
+    "test/test_cold_start.py::test_the_compiled_alias_rules_are_fresh",
+)
+
+# mutation label -> reason no behavioural test fails
+KNOWN_GAPS = {
+    "1": "the es-AR ancestor weights cite no source, so a test has no value independent of the file",
+    "2a": "the pt-BR-x-sp start year cites no source (no row in times.json sources)",
+    "6": "the type distances in scripts.json cite no source",
+    "9": "aliases.json reaches standardize only through the compiled alias_rules.json, which only the freshness test checks",
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "linguatag" / "data"
@@ -146,16 +163,14 @@ def build_copy(tmp: Path):
 
 def run_tests(tmp: Path):
     env = {**os.environ, "PYTHONPATH": str(tmp)}
+    deselect = [arg for test in SNAPSHOT_TESTS for arg in ("--deselect", test)]
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-x", "--tb=no", "-rf", "-p", "no:cacheprovider", "test"],
+        [sys.executable, "-m", "pytest", "-q", "--tb=no", "-rf", "-p", "no:cacheprovider", *deselect, "test"],
         cwd=tmp, env=env, capture_output=True, text=True,
     )
-    first = ""
-    for line in proc.stdout.splitlines():
-        if line.startswith(("FAILED", "ERROR")):
-            first = line.split(" ", 1)[1].split(" - ")[0]
-            break
-    return proc.returncode, first
+    failed = [line.split(" ", 1)[1].split(" - ")[0] for line in proc.stdout.splitlines()
+              if line.startswith(("FAILED", "ERROR"))]
+    return proc.returncode, failed
 
 
 def check_copy_is_used(tmp: Path):
@@ -178,9 +193,9 @@ def main():
     try:
         build_copy(tmp)
         check_copy_is_used(tmp)
-        code, first = run_tests(tmp)
+        code, failed = run_tests(tmp)
         if code != 0:
-            sys.exit(f"the unmutated copy fails its own tests: {first}")
+            sys.exit(f"the unmutated copy fails its own tests: {failed[:3]}")
         for label, (filename, mutate) in zip(LABELS, MUTATIONS):
             if args.only and int(str(label)[0]) not in args.only:
                 continue
@@ -189,17 +204,19 @@ def main():
             data = json.loads(original)
             key, old, new = mutate(data)
             path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-            code, first = run_tests(tmp)
+            code, failed = run_tests(tmp)
             path.write_bytes(original)
-            rows.append((label, filename, key, old, new, code != 0, first))
-            print(f"{label}\t{filename}\t{key}\t{old!r}\t{new!r}\t{'yes' if code else 'NO'}\t{first}", flush=True)
+            rows.append((label, filename, key, old, new, code != 0, failed))
+            print(f"{label}\t{filename}\t{key}\t{old!r}\t{new!r}\t{'yes' if code else 'NO'}\t{len(failed)} failing: "
+                  f"{', '.join(failed[:4])}", flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     survivors = [r for r in rows if not r[5]]
+    new_survivors = [r for r in survivors if str(r[0]) not in KNOWN_GAPS]
     print(f"\n{len(rows)} mutations, {len(rows) - len(survivors)} killed, {len(survivors)} survived, {time.time() - start:.0f} s")
     for r in survivors:
-        print(f"SURVIVED {r[0]} {r[1]} {r[2]}")
-    sys.exit(1 if survivors else 0)
+        print(f"SURVIVED {r[0]} {r[1]} {r[2]}" + (f" (known gap: {KNOWN_GAPS[str(r[0])]})" if str(r[0]) in KNOWN_GAPS else ""))
+    sys.exit(1 if new_survivors else 0)
 
 
 if __name__ == "__main__":
