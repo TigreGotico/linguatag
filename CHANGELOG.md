@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a8...0.23.5a9)
+
+**Merged pull requests:**
+
+- fix: Dutch and the other West Germanic languages share the West Germanic node with German [\#286](https://github.com/TigreGotico/linguatag/pull/286) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a8](https://github.com/TigreGotico/linguatag/tree/0.23.5a8) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a7...0.23.5a8)
@@ -364,10 +372,6 @@
 ## [0.10.5a1](https://github.com/TigreGotico/linguatag/tree/0.10.5a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.4a1...0.10.5a1)
-
-**Merged pull requests:**
-
-- fix\(data\): latest bounds, the qəltu groups and the Hindi start year [\#172](https://github.com/TigreGotico/linguatag/pull/172) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.4a1](https://github.com/TigreGotico/linguatag/tree/0.10.4a1) (2026-11-27)
 
