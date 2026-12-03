@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.0a1](https://github.com/TigreGotico/linguatag/tree/0.25.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.24.0a1...0.25.0a1)
+
+**Merged pull requests:**
+
+- feat: add the Massachusetts and California emigrant lects pt-US-x-micaelen, pt-US-x-mineiro, pt-US-x-calif [\#300](https://github.com/TigreGotico/linguatag/pull/300) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.24.0a1](https://github.com/TigreGotico/linguatag/tree/0.24.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.7a1...0.24.0a1)
@@ -354,10 +362,6 @@
 ## [0.13.0a1](https://github.com/TigreGotico/linguatag/tree/0.13.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.12.0a1...0.13.0a1)
-
-**Merged pull requests:**
-
-- feat: standardize\_lang\(macro=True\) folds into the macrolanguage [\#184](https://github.com/TigreGotico/linguatag/pull/184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.12.0a1](https://github.com/TigreGotico/linguatag/tree/0.12.0a1) (2026-11-27)
 
