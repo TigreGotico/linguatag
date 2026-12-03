@@ -141,6 +141,8 @@ The four CLDR files hold Unicode CLDR release 49 data (cldr-json 49.0.0) under t
 
 `subtags.json` and `language_subtags.json` hold data from the IANA Language Subtag Registry. IANA and the IETF Trust dedicate their rights in the protocol registries to the public domain under CC0 1.0.
 
+The Glottolog codes, families and levels in `genealogy.json`, `family_levels.json` and `default_members.json`, and the test snapshot `test/data/glottolog_iso_codes.json`, come from Glottolog 5.4: Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank, Glottolog 5.4, Max Planck Institute for Evolutionary Anthropology, under the Creative Commons Attribution 4.0 International licence (<https://creativecommons.org/licenses/by/4.0/>).
+
 [NOTICE](../NOTICE) gives the full text of each attribution.
 
 ---
