@@ -112,12 +112,14 @@ def test_a_period_record_has_a_source(tag):
     ("pt-PT-x-coimbra", "pt-PT", "a montante de Coimbra"), ("pt-PT-x-terceira", "pt-PT", "Terceira Island"),
     ("pt-BR-x-mg", "pt-BR", "sub-falar mineiro"), ("pt-BR-x-ce", "pt-BR", "Ceará (Fortaleza)"),
     ("pt-BR-x-paraiba", "pt-BR", "Paraíba (João Pessoa)"), ("pt-BR-x-recife", "pt-BR", "dialeto recifense"),
-    ("mwr", "inc-x-owr", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
+    ("mwr", "x-clade-raja1256", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
     ("ca-x-nord", "ca-x-medieval", "només tenia dos dialectes"), ("ca-x-occident", "ca-x-medieval", "només tenia dos dialectes"),
     ("ar-TR-x-kinderib", "ayp", "Untergruppe der Mardin-Dialekte"), ("pt-BR", "pt-PT-x-medieval", "aportou ao Brasil"),
     ("pt-PT-x-medieval", "roa-x-galaico-pt", "virada do século 14 para o século 15"),
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
     ("kr", "x-clade-saha1256", "kanu1279"),
+    ("raj", "x-clade-raja1256", "guja1255"), ("x-clade-raja1256", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
+    ("bgq", "x-clade-raja1256", "bagr1243"), ("gju", "x-clade-raja1256", "guja1253"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr", "Shekhawati"), ("wry", "mwr", "Merwari"),
 ])
 def test_a_lineage_edge_names_its_source(tag, parent, cited):
@@ -358,7 +360,7 @@ def test_braga_and_porto_are_minhoto_varieties(tag):
 
 
 @pytest.mark.parametrize("tag, stage", [
-    ("hi", "psu-x-apabhram"), ("bn", "inc-x-magadhi-apabhram"), ("mwr", "inc-x-owr"), ("gu", "inc-x-owr"),
+    ("hi", "psu-x-apabhram"), ("bn", "inc-x-magadhi-apabhram"), ("gu", "inc-x-owr"),
     ("as", "inc-x-magadhi-apabhram"), ("or", "inc-x-magadhi-apabhram"),
     ("mr", "pmh"), ("pa", "inc-x-takka"),
 ])
@@ -401,7 +403,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 81
+    assert len(data["sources"]) == 95
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -560,3 +562,14 @@ def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
     assert "PDF p. 129 (printed p. 127): «a maneira especial como as assimila e modifica a grande maioria dos "\
            "falantes de português, pelo menos na Califórnia»" in data["sources"]["pt-US-x-calif"]
     assert lect["works"]["Parreira 1971-75"].startswith("Parreira, Miguel Abreu de Castro. 1971-75.")
+
+
+def test_rajasthani_sits_with_its_members_not_directly_under_sanskrit():
+    # Glottolog 5.4 raja1256-classification puts Rajasthani under Gujarati-Rajasthani [guja1255],
+    # and Marwari (marw1260), Dhundari (dhun1238) and Merwari (merw1238) inside it.
+    assert "x-clade-raja1256" in ancestors("raj")
+    assert "x-clade-raja1256" in ancestors("mwr")
+    assert "x-clade-raja1256" in ancestors("bgq")
+    assert "inc-x-owr" in ancestors("mwr")
+    assert ancestry_similarity("raj", "mwr") > ancestry_similarity("raj", "hi")
+    assert ancestry_similarity("raj", "mwr") > ancestry_similarity("mwr", "hi")
