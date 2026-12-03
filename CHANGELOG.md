@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.23.5a4](https://github.com/TigreGotico/linguatag/tree/0.23.5a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a3...0.23.5a4)
+
+**Merged pull requests:**
+
+- test: repair tests that pass on any data [\#274](https://github.com/TigreGotico/linguatag/pull/274) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a3](https://github.com/TigreGotico/linguatag/tree/0.23.5a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a2...0.23.5a3)
+
+## [0.23.5a2](https://github.com/TigreGotico/linguatag/tree/0.23.5a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a1...0.23.5a2)
+
+**Merged pull requests:**
+
+- docs: the README states that most genealogy links have no source record [\#272](https://github.com/TigreGotico/linguatag/pull/272) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: period and lineage-source tests read the public API and can fail [\#271](https://github.com/TigreGotico/linguatag/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a1](https://github.com/TigreGotico/linguatag/tree/0.23.5a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.4a1...0.23.5a1)
@@ -362,10 +383,6 @@
 ## [0.9.19a1](https://github.com/TigreGotico/linguatag/tree/0.9.19a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.18a1...0.9.19a1)
-
-**Merged pull requests:**
-
-- fix: give pmh to Māhārāṣṭrī and add the Marathi and Punjabi stages [\#160](https://github.com/TigreGotico/linguatag/pull/160) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.18a1](https://github.com/TigreGotico/linguatag/tree/0.9.18a1) (2026-11-27)
 
