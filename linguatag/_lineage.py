@@ -139,36 +139,51 @@ def _data_ancestors(tag: str) -> List[Tuple[str, float]]:
     return resolved
 
 
+_REFERENCE_YEAR = 2025
+
+
 def _period(tag: str) -> Optional[List[Optional[int]]]:
     return _raw_data("times.json")["years"].get(tag)
 
 
-def _temporal_decay(ancestor: str, descendant: str, halflife: float) -> float:
-    """The factor ``exp(-gap / halflife)`` for the years between the end of an
-    ancestor and the start of its descendant, or 1.0 when either has no period."""
-    old, new = _period(ancestor), _period(descendant)
-    if old is None or new is None:
+def _split_year(down_a: Tuple[str, ...], down_b: Tuple[str, ...]) -> Optional[int]:
+    """The year two lineages part: the earliest start year of the first node
+    with a period on each path, read from the shared ancestor down. Each path
+    lists its nodes from the one under the ancestor down to the tag."""
+    years = []
+    for down in (down_a, down_b):
+        for node in down:
+            period = _period(node)
+            if period is not None:
+                years.append(period[0])
+                break
+    return min(years) if years else None
+
+
+def _split_factor(down_a: Tuple[str, ...], down_b: Tuple[str, ...],
+                  halflife: float, reference_year: int) -> float:
+    split = _split_year(down_a, down_b)
+    if split is None or split >= reference_year:
         return 1.0
-    gap = new[0] - (old[1] if old[1] is not None else old[0])
-    return 1.0 if gap <= 0 else math.exp(-gap / halflife)
+    return math.exp(-(reference_year - split) / halflife)
 
 
 @lru_cache(maxsize=256)
-def _weights(tag: str, max_depth: int, temporal: bool, halflife: float) -> Dict[str, float]:
-    """The best path weight from ``tag`` to each of its ancestors: the product
-    of the weights along the path, the largest over all paths."""
+def _weights(tag: str, max_depth: int) -> Dict[str, Tuple[float, Tuple[str, ...]]]:
+    """For each ancestor of ``tag``, the best path weight (the product of the
+    link weights, the largest over all paths) and the nodes of that path from
+    the ancestor's child down to ``tag``."""
     nodes, result = _nodes(), {}
-    queue = deque([(tag, 1.0, 0, tag)])
+    queue = deque([(tag, 1.0, 0, (tag,))])
     while queue:
-        current, weight, depth, descendant = queue.popleft()
+        current, weight, depth, below = queue.popleft()
         if depth > max_depth or current not in nodes:
             continue
         for code, link_weight in _data_ancestors(current):
-            decay = _temporal_decay(code, descendant, halflife) if temporal and code in nodes else 1.0
-            path = weight * link_weight * decay
-            if code not in result or path > result[code]:
-                result[code] = path
-                queue.append((code, path, depth + 1, code if code in nodes else descendant))
+            path = weight * link_weight
+            if code not in result or path > result[code][0]:
+                result[code] = (path, below)
+                queue.append((code, path, depth + 1, (code,) + below))
     return result
 
 
@@ -176,25 +191,42 @@ def ancestry_similarity(a: str, b: str, max_depth: int = 10,
                         temporal_decay: bool = True, decay_halflife: float = 2000.0) -> float:
     """How strongly two tags are linked by descent, from 0.0 to 1.0.
 
-    1.0 is the same tag and 0.0 no traceable link. Typical values: 0.7 to 0.95
-    for two dialects of one language, 0.2 to 0.75 for two languages of one
-    branch, and below 0.1 for two branches of one family. The weights are those of the ancestors in
-    ``genealogy.json``. ``max_depth`` counts the levels above each tag that the
-    trace follows. With ``temporal_decay``, a path loses weight with the years
-    between an ancestor and its descendant, so an old shared ancestor counts
-    for less than a recent one.
+    1.0 is the same tag and 0.0 no traceable link. Often 0.35 to 1.0
+    for two dialects of one language (``ast-x-pasiego`` and ``ast-x-occident``
+    give 0.119), 0.15 to 0.75 for two languages of one branch (``it`` and ``ro``
+    give 0.136), and below 0.15 for two branches of one family (``de`` and
+    ``ru`` give 0.239). The weights are those of the
+    ancestors in ``genealogy.json``. ``max_depth`` counts the levels above each
+    tag that the trace follows. With ``temporal_decay``, the similarity through a shared
+    ancestor loses weight with the years since the two lineages split, so
+    two lineages that parted long ago count for less than two that parted
+    recently. The split year is the earliest start year of the nodes under the
+    shared ancestor on the two paths; the factor is 1.0 when none has a period.
+    The paths are the best-weight paths to the ancestor.
     """
-    a, b = _key(a), _key(b)
+    return _similarity(_key(a), _key(b), max_depth, temporal_decay, decay_halflife)
+
+
+@lru_cache(maxsize=4096)
+def _similarity(a: str, b: str, max_depth: int, temporal_decay: bool, decay_halflife: float) -> float:
     if a == b:
         return 1.0
-    paths_a = _weights(a, max_depth, temporal_decay, decay_halflife)
-    paths_b = _weights(b, max_depth, temporal_decay, decay_halflife)
-    shared = paths_a.keys() & paths_b.keys()
-    best = max((paths_a[c] * paths_b[c] for c in shared), default=0.0)
+    paths_a = _weights(a, max_depth)
+    paths_b = _weights(b, max_depth)
+
+    def factor(down_a, down_b):
+        return _split_factor(down_a, down_b, decay_halflife, _REFERENCE_YEAR) if temporal_decay else 1.0
+
+    best = 0.0
+    for c in paths_a.keys() & paths_b.keys():
+        (weight_a, down_a), (weight_b, down_b) = paths_a[c], paths_b[c]
+        best = max(best, weight_a * weight_b * factor(down_a, down_b))
     if a in paths_b:
-        return max(paths_b[a], best)
+        weight, down = paths_b[a]
+        best = max(best, weight * factor((), down))
     if b in paths_a:
-        return max(paths_a[b], best)
+        weight, down = paths_a[b]
+        best = max(best, weight * factor(down, ()))
     return min(best, 1.0)
 
 
@@ -218,7 +250,7 @@ def geographic_distance(a: str, b: str, normalize: bool = True) -> Optional[floa
     return km / (math.pi * _EARTH_RADIUS_KM) if normalize else km
 
 
-def temporal_distance(a: str, b: str, reference_year: int = 2025) -> Optional[float]:
+def temporal_distance(a: str, b: str, reference_year: int = _REFERENCE_YEAR) -> Optional[float]:
     """One minus the share of time that two tags are both spoken, from 0.0 to 1.0.
 
     A tag with no end year is spoken until ``reference_year``. The result is

@@ -90,13 +90,15 @@ A key with the value `None` means that the catalog has no entry for the variety.
 ```python
 from linguatag import ancestry_similarity
 
-print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.7381
-print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.4131
-print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.0817
+print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.5926
+print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.334
+print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.1297
 print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
 ```
 
-A path also loses weight with the years between an ancestor and its descendant, with a half-life of 2,000 years (`decay_halflife`). So an old shared ancestor, such as Proto-Indo-European for Portuguese and German, counts for less than a recent one, such as Hispanic Latin for Portuguese and Spanish. `temporal_decay=False` turns this off. The argument `max_depth` limits the levels that the trace follows above each tag.
+The similarity through a shared ancestor also loses weight with the years since the two lineages split. The split year is the earlier start year of the two nodes directly under the shared ancestor. A node with no start year hands the choice to the next node down its path. The factor is `exp(-(2025 - split) / 2000)`, so the half-life is 2,000 years (`decay_halflife`) and the reference year is 2025. The factor is 1.0 when no node has a start year. So Portuguese and German, which split in Proto-Indo-European, count for less than Portuguese and Spanish, which split in Hispanic Latin. A living standard does not penalise its own lects: `de-AT` and `de` split in 1800, and their factor is 0.89. `temporal_decay=False` turns the factor off. The paths are the best-weight paths to the shared ancestor. The argument `max_depth` limits the levels that the trace follows above each tag.
+
+The values often fall between 0.35 and 1.0 for two dialects of one language, between 0.15 and 0.75 for two languages of one branch, and below 0.15 for two branches of one family. Exceptions exist: `ast-x-pasiego` and `ast-x-occident` give 0.119, `it` and `ro` give 0.136, and `de` and `ru` give 0.239.
 
 `geographic_distance` gives the great-circle distance of the points of two tags. A point stands for an area, so trust the number for dialects of one language and not for a language spoken on several continents. It returns `None` when a tag has no point:
 
