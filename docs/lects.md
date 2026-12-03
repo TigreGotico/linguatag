@@ -8,7 +8,7 @@ verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the 196 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
@@ -121,6 +121,7 @@ This page lists the 196 lect tags of linguatag: each tag with a private-use `-x-
 | `gem-x-north` | Proto-North Germanic (Proto-Norse) | `x-clade-nort3160` | - |
 | `gem-x-north-west` | Proto-Northwest Germanic | `x-clade-nort3152` | - |
 | `gem-x-suebi` | Suebi (Germanic) | `x-clade-west2793` | - |
+| `gem-x-west` | - | `x-clade-west2793` | - |
 | `gl-ES-x-central` | Central Galician | `gl-ES` | - |
 | `gl-ES-x-eonavia` | Eonavian (Galician-Asturian, gallego-asturiano) | `gl-ES` | - |
 | `gl-ES-x-occident` | Western Galician | `gl-ES` | - |

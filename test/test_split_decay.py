@@ -31,10 +31,10 @@ def test_a_regional_lect_is_closest_to_its_parent_language(regional, language, s
     # de-DE is the only parent of de-AT (weight 1.0). The shared node is de-DE itself, so
     # only de-AT lies under it: split 1800 (de-AT), factor exp(-225/2000) = 0.89360.
     ("de-AT", "de", 0.8935973),
-    # Shared ancestor gem. de-DE -> goh 0.92 -> gem-x-north-west 1.0 -> gem 1.0; nl-NL -> gem 0.9.
-    # Entries gem-x-north-west (100) and nl-NL (510): split 100, factor exp(-1925/2000) = 0.38190.
-    # 0.92 * 0.9 * 0.38190 = 0.31624.
-    ("de", "nl", 0.3162437),
+    # Shared ancestor gem-x-west. de-DE -> goh 0.92 -> gem-x-west 1.0; nl-NL -> odt 0.9 -> gem-x-west 1.0.
+    # Entries goh (750) and nl-NL (510; odt has no period): split 510, factor exp(-1515/2000) = 0.46868.
+    # 0.92 * 0.9 * 0.46868 = 0.38820.
+    ("de", "nl", 0.3881971),
     # Shared ancestor gem-x-north-west. de-DE -> goh 0.92; is -> non 0.95 -> gem-x-north 1.0.
     # Entries goh (750) and gem-x-north (200): split 200, factor exp(-1825/2000) = 0.40148.
     # 0.92 * 0.95 * 0.40148 = 0.35093.
@@ -76,3 +76,23 @@ def test_no_period_on_either_path_gives_no_split_year():
 def test_temporal_decay_off_keeps_the_link_weights():
     assert ancestry_similarity("de-AT", "de", temporal_decay=False) == 1.0
     assert ancestry_similarity("pt-PT", "pt-BR", temporal_decay=False) == pytest.approx(0.85)
+
+
+WEST_GERMANIC = ("de", "nl")
+OTHER_GERMANIC = ("is", "da")
+
+
+@pytest.mark.parametrize("decay", [
+    True,
+    pytest.param(False, marks=pytest.mark.xfail(
+        strict=True, reason="without decay de/is is 0.92*0.95 and de/nl is 0.92*0.9: the nl-NL weight decides")),
+])
+def test_west_germanic_languages_are_closer_to_each_other_than_to_north_germanic(decay):
+    for a, b in (WEST_GERMANIC, WEST_GERMANIC[::-1]):
+        for other in OTHER_GERMANIC:
+            assert ancestry_similarity(a, b, temporal_decay=decay) > ancestry_similarity(a, other, temporal_decay=decay)
+
+
+@pytest.mark.parametrize("decay", [True, False])
+def test_spanish_is_closer_to_portuguese_than_to_italian(decay):
+    assert ancestry_similarity("es", "pt", temporal_decay=decay) > ancestry_similarity("es", "it", temporal_decay=decay)
