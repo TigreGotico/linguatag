@@ -70,12 +70,12 @@ This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-
 | `enm-x-yola` | - | `enm` | - |
 | `es-AR-x-cordoba` | Cordobés Spanish | `es-AR` | 2 |
 | `es-AR-x-cuyo` | Cuyano Spanish | `es-AR` | 3 |
-| `es-AR-x-litoral` | Litoraleño (Guaranític) Spanish | `es-AR` | - |
+| `es-AR-x-litoral` | Litoraleño (Guaranític) Spanish | `es-AR` | 2 |
 | `es-AR-x-norte` | Northwest Argentine Spanish | `es-AR` | 2 |
 | `es-AR-x-patagoni` | Patagonian Spanish | `es-AR` | 3 |
 | `es-BO-x-andino` | Andean Bolivian Spanish | `es-BO` | 3 |
 | `es-BO-x-camba` | Camba (Lowland) Bolivian Spanish | `es-BO` | 1 |
-| `es-CL-x-andino` | Northern Andean Chilean Spanish | `es-CL` | - |
+| `es-CL-x-andino` | Northern Andean Chilean Spanish | `es-CL` | 2 |
 | `es-CL-x-chilote` | Chilote Spanish | `es-CL` | 1 |
 | `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-ES` | 9 |
 | `es-CO-x-llanero` | Llanero (Eastern Plains) Spanish | `es-CO` | 3 |
