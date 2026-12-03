@@ -34,7 +34,7 @@ from typing import Optional, Sequence, Tuple
 
 from linguatag._bcp47 import LanguageTagError, _raw_registry, is_region, is_script, maximize, parse
 from linguatag._distance import is_paradigm, tag_distance
-from linguatag._lects import lect_score, region_free_lect, without_private_use
+from linguatag._lects import LECT_MODES, lect_score, region_free_lect, without_private_use
 from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
 from linguatag._regions import _with_likely_script, likely_script, with_default_region
 from linguatag._standardize import (_preferred_values, _without_deprecated_language,
@@ -328,6 +328,8 @@ def _own_language(tag: str) -> str:
 
 def _closest_within_language(target: str, available: Sequence[str],
                              max_distance: int, lects: Optional[str]) -> Optional[str]:
+    if lects is not None and lects not in LECT_MODES:
+        raise ValueError(f"lects must be one of {LECT_MODES} or None, not {lects!r}")
     candidates = list(available)
     target = target.strip()
     standard = standardize_lang(target)
