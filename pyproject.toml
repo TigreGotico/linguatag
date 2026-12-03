@@ -29,6 +29,9 @@ test = ["pytest"]
 Homepage = "https://github.com/TigreGotico/linguatag"
 Repository = "https://github.com/TigreGotico/linguatag"
 
+[tool.pytest.ini_options]
+markers = ["slow: runs the whole suite many times"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["linguatag*"]
