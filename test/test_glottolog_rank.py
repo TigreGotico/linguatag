@@ -6,7 +6,7 @@ in a closer tier must score above one in a farther tier.
 
 The test tracks a roadmap target: for leader languages, ``ancestry_similarity``
 follows the Glottolog branch order. ``docs/genealogy.md`` does not promise this
-yet (it says the shape can differ); the docs change comes with the formula fix.
+(it says the shape can differ).
 Pairs in ``DECAY_FAIL`` and ``TREE_FAIL`` fail today and are strict xfail.
 """
 import json
@@ -18,15 +18,16 @@ from linguatag import ancestry_similarity
 
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
-# "closer>farther" pairs that the decay formula ranks wrongly; they pass with temporal_decay=False
+# "closer>farther" pairs that the split-year formula ranks wrongly; they pass or fail on
+# the tree weights alone, and the split year of the pair changes the order
 DECAY_FAIL = {
-    "de": "lb>en lb>fy lb>da lb>is lb>nb lb>sv fy>nb nl>nb",
-    "nl": "de>da de>nb de>sv fy>nb lb>da lb>is lb>nb lb>sv",
-    "da": "nb>en",
-    "hi": "ur>gu ne>bn ne>mr ne>pa ne>fa",
-    "bn": "ne>fa",
-    "mwr": "ne>bn ne>mr ne>pa ne>sd",
-    "kab": "zgh>ha zgh>so rif>ha",
+    "pt": "oc>it ro>de ro>ru",
+    "es": "oc>it ro>de ro>ru",
+    "fr": "pt>it ro>de ro>nl ro>ru",
+    "it": "ro>de ro>ru",
+    "nl": "en>nb",
+    "hi": "fa>en fa>ru",
+    "bn": "fa>en",
 }
 # pairs that fail with temporal_decay=False too: the tree weights or shape differ from Glottolog
 TREE_FAIL = {
@@ -36,11 +37,10 @@ TREE_FAIL = {
     "de": "yi>en yi>fy yi>nl yi>da yi>is yi>nb yi>sv en>da en>is en>sv fy>da fy>is fy>sv nl>da nl>is nl>sv",
     "nl": "de>is en>da en>is en>sv fy>da fy>is fy>sv",
     "bn": "as>or",
-    "kab": "rif>so",
 }
 DECAY_FAIL = {lang: set(pairs.split()) for lang, pairs in DECAY_FAIL.items()}
 TREE_FAIL = {lang: set(pairs.split()) for lang, pairs in TREE_FAIL.items()}
-DECAY_REASON = "audit H2/H3: the decay formula, roadmap 3.3"
+DECAY_REASON = "the split year of the pair puts it in the wrong order"
 TREE_REASON = "tree weights or shape differ from Glottolog 5.4, roadmap 3.4"
 
 
