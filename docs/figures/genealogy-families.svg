@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t d">
-<title id="t">7,687 genealogy nodes in 232 families</title>
-<desc id="d">Nodes of genealogy.json for each top-level family: Atlantic-Congo 1,365, Austronesian 1,241, Indo-European 788, Sino-Tibetan 446, Afro-Asiatic 399, Nuclear Trans New Guinea 311, Otomanguean 177, Austroasiatic 157, Sign Language 156, Pama-Nyungan 108, Tai-Kadai 89, Bookkeeping 88, 220 other families 1,995, no family 367.</desc>
+<title id="t">7,704 genealogy nodes in 232 families</title>
+<desc id="d">Nodes of genealogy.json for each top-level family: Atlantic-Congo 1,365, Austronesian 1,241, Indo-European 798, Sino-Tibetan 446, Afro-Asiatic 406, Nuclear Trans New Guinea 311, Otomanguean 177, Austroasiatic 157, Sign Language 156, Pama-Nyungan 108, Tai-Kadai 89, Bookkeeping 88, 220 other families 1,995, no family 367.</desc>
 <text x="220" y="37" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">Atlantic-Congo</text>
 <rect x="230" y="20" width="287.4" height="22" fill="#4C8DD6"/>
 <text x="525.4" y="37" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">1,365</text>
@@ -8,14 +8,14 @@
 <rect x="230" y="50" width="261.3" height="22" fill="#4C8DD6"/>
 <text x="499.3" y="67" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">1,241</text>
 <text x="220" y="97" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">Indo-European</text>
-<rect x="230" y="80" width="165.9" height="22" fill="#4C8DD6"/>
-<text x="403.9" y="97" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">788</text>
+<rect x="230" y="80" width="168.0" height="22" fill="#4C8DD6"/>
+<text x="406.0" y="97" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">798</text>
 <text x="220" y="127" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">Sino-Tibetan</text>
 <rect x="230" y="110" width="93.9" height="22" fill="#4C8DD6"/>
 <text x="331.9" y="127" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">446</text>
 <text x="220" y="157" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">Afro-Asiatic</text>
-<rect x="230" y="140" width="84.0" height="22" fill="#4C8DD6"/>
-<text x="322.0" y="157" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">399</text>
+<rect x="230" y="140" width="85.5" height="22" fill="#4C8DD6"/>
+<text x="323.5" y="157" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">406</text>
 <text x="220" y="187" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">Nuclear Trans New Guinea</text>
 <rect x="230" y="170" width="65.5" height="22" fill="#4C8DD6"/>
 <text x="303.5" y="187" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">311</text>
