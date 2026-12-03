@@ -1,57 +1,28 @@
 """The CLDR language matching distance between two language tags.
 
-UTS #35 (revision 79, CLDR 49), section 4.4 "Language Matching", gives the
-matching distance MD between two locales:
+UTS #35 (revision 79, CLDR 49) section 4.4: maximize each locale with Likely
+Subtags, then for each of language, script and region that differs, add the
+distance of the first ``languageMatch`` rule that matches, in data order. A
+rule may be one-way, and ``*`` matches any field. The rules, the match
+variables and the territory containment are read from ``linguatag/data``
+(written by ``scripts/extract_cldr.py``).
 
-    To find the matching distance (MD) between any two locales, perform the
-    following steps:
-    - Maximize each locale using Likely Subtags.
-      - und is a special case: see below.
-    - Set the match-distance MD to 0
-    - For each subtag in {language, script, region}
-      - If respective subtags in each language tag are identical, remove the
-        subtag from each (logically) and continue.
-      - Traverse the languageMatching data until a match is found.
-        - * matches any field.
-        - A matchVariable is matched as in Language Matching Variables.
-        - If the oneway flag is false, then the match can go both ways; if
-          it's true, then it only matches one direction.
-      - Add the distance attribute value to MD.
-      - Remove the subtag from each (logically)
-    - Return MD
+``und`` is not maximized (section 4.3 allows this). A language with no likely
+subtags (``zzz``) keeps the subtags it has. A missing script is ``Zzzz`` and a
+missing region ``ZZ``.
 
-The rules and the match variables are the ``written-new`` data of CLDR 49,
-in their order, and the regions of a macroregion come from CLDR 49 territory
-containment. Both are read from ``linguatag/data`` (written by
-``scripts/extract_cldr.py``), never from an installed package.
+A macroregion in a tag (``419``, ``001``) is in each match-variable cluster
+that holds one of the regions it contains. Its region distance is the largest
+over those clusters, as ICU's ``LocaleDistance`` measures it, so ``ar-001`` is
+5 from ``ar-MA``.
 
-``und``: "if the desired base language is und, the language matcher should
-not apply likely subtags to it." Section 4.3 lets an implementation exclude
-``und`` from Add Likely Subtags, and :func:`linguatag._bcp47.maximize` does,
-so a supported ``und`` is not maximized either. A language with no likely
-subtags (``zzz``) keeps the subtags it has. A missing script is ``Zzzz`` and
-a missing region ``ZZ``, the CLDR codes for an unknown script and region.
+Paradigm locales (``en-GB``, ``es-419``) do not change the distance.
+:func:`is_paradigm` lets :func:`linguatag.closest_lang` prefer one of two
+candidates at the same distance.
 
-Match variables: "When the set is interpreted, then macrolanguages are
-(logically) transformed into a list of their contents, so “053+GB” →
-“AU+GB+NF+NZ”. This is done recursively", and "we use 019 for all of the
-Americas in the variables above, because en-US should be in the same cluster
-as es-419 and its contents." A macroregion in a tag (``419``, ``001``) is in
-each cluster that holds one of the regions it contains. Its region distance
-is the largest distance over those clusters, as ICU's ``LocaleDistance``
-measures it, so ``ar-001`` is 5 from ``ar-MA``: ``001`` holds regions inside
-and outside ``$maghreb``.
-
-Paradigm locales: "These are locales that are preferred within a cluster.
-So when matching desired=[en-SA] against [en-GU en en-IN en-GB], the value
-en-GB is returned." They do not change the distance. :func:`is_paradigm`
-tells :func:`linguatag.closest_lang` which of two candidates at the same
-distance to prefer.
-
-Ported from langcodes 3.5.1 (``language_distance.py`` and
-``Language.distance``), Copyright (C) 2021 Robyn Speer, MIT License; see
-NOTICE. Every rule, the region rules included, comes from the CLDR 49 data.
-The rules for ``sh`` match no tag, because canonical ``sh`` is ``sr-Latn``.
+Ported from langcodes 3.5.1 (``language_distance.py``), Copyright (C) 2021
+Robyn Speer, MIT License; see NOTICE. The rules for ``sh`` match no tag,
+because canonical ``sh`` is ``sr-Latn``.
 """
 from __future__ import annotations
 
@@ -71,10 +42,6 @@ _UNKNOWN = ("und", "Zzzz", "ZZ")
 _CACHE_SIZE = 1 << 17
 
 
-def _matching() -> dict:
-    return _raw_data("language_matching.json")
-
-
 @lru_cache(maxsize=None)
 def _contents(region: str) -> FrozenSet[str]:
     """The leaf regions inside ``region``, or ``region`` itself."""
@@ -91,7 +58,7 @@ def _variables() -> Dict[str, FrozenSet[str]]:
         name: reduce(lambda regions, term: (regions - _contents(term[1]) if term[0] == "-"
                                             else regions | _contents(term[1])),
                      re.findall(r"([+-]?)([^+-]+)", value), frozenset())
-        for name, value in _matching()["variables"].items()}
+        for name, value in _raw_data("language_matching.json")["variables"].items()}
 
 
 def _field(pattern: str) -> _Field:
@@ -109,7 +76,7 @@ def _rules() -> Dict[int, List[Tuple[Tuple[_Field, ...], Tuple[_Field, ...], int
     return {
         fields: [(tuple(map(_field, desired.split("-"))), tuple(map(_field, supported.split("-"))),
                   distance, oneway)
-                 for desired, supported, distance, oneway in _matching()["rules"]
+                 for desired, supported, distance, oneway in _raw_data("language_matching.json")["rules"]
                  if desired.count("-") + 1 == fields]
         for fields in (1, 2, 3)}
 
@@ -118,7 +85,7 @@ def _rules() -> Dict[int, List[Tuple[Tuple[_Field, ...], Tuple[_Field, ...], int
 def _named_regions() -> FrozenSet[str]:
     """Regions a rule names as they are, such as ``GB`` in ``en_*_GB``."""
     return frozenset(
-        field for rule in _matching()["rules"] for side in rule[:2]
+        field for rule in _raw_data("language_matching.json")["rules"] for side in rule[:2]
         for field in side.split("-")[2:] if field != "*" and not field.startswith("$"))
 
 
@@ -234,7 +201,7 @@ def tag_distance(desired: str, supported: str) -> int:
 
 @lru_cache(maxsize=1)
 def _paradigms() -> FrozenSet[_Triple]:
-    return frozenset(map(_triple, _matching()["paradigm_locales"]))
+    return frozenset(map(_triple, _raw_data("language_matching.json")["paradigm_locales"]))
 
 
 def is_paradigm(tag: str) -> bool:
