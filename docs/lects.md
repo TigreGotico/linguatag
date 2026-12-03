@@ -8,7 +8,7 @@ verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the 216 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the 214 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
@@ -53,13 +53,11 @@ This page lists the 216 lect tags of linguatag: each tag with a private-use `-x-
 | `ayn-YE-x-manakha` | Manākhi Arabic | `ayn-YE` | - |
 | `ber-x-kabyle-atlas` | Kabyle-Atlas Berber | `ber` | - |
 | `bn-x-central` | Central or Standard Bengali | `bn-x-occident` | 1 |
-| `bn-x-chakma` | Chākmā (Bengali, Chittagong Hill Tracts) | `bn-x-south-eastern` | - |
 | `bn-x-eastern` | Eastern Bengali (Standard Eastern, Dacca) | `bn-x-oriental` | 1 |
 | `bn-x-eastern-central` | East-Central Bengali | `bn-x-eastern` | 3 |
 | `bn-x-northern` | Northern Bengali | `bn-x-occident` | - |
 | `bn-x-occident` | Western branch of Bengali | `bn` | - |
 | `bn-x-oriental` | Eastern branch of Bengali | `bn` | - |
-| `bn-x-rajbang` | Rājbangśī (Bengali) | `bn-x-oriental` | 1 |
 | `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | - |
 | `bn-x-south-western` | South-Western Bengali | `bn-x-occident` | - |
 | `bn-x-western` | Western Bengali | `bn-x-occident` | - |

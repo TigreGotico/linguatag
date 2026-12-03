@@ -190,7 +190,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 208
+    assert len(lects) == 206
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -217,9 +217,7 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
     ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
     ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
-    ("bn-x-rajbang", "Rājbangśī (Bengali)", "bn-x-oriental", ["Rangpur"]),
     ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", []),
-    ("bn-x-chakma", "Chākmā (Bengali, Chittagong Hill Tracts)", "bn-x-south-eastern", []),
 ])
 def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
@@ -233,8 +231,8 @@ def test_kabyle_lect_refs_carry_page_and_quote():
         "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
     assert refs["hi-x-hindosta"]["Ambala"] == [
         "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
-    assert refs["bn-x-rajbang"]["Rangpur"] == [
-        "Grierson 1903: 18 «spoken in Rangpur and the Districts to the east and north, called Rājbangśī»"]
+    assert refs["bn-x-central"]["Hooghly"] == [
+        "Grierson 1903: 18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"]
 
 
 def test_alentejo_lect_name_follows_cintra():
