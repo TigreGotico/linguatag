@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.23.5a8](https://github.com/TigreGotico/linguatag/tree/0.23.5a8) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a7...0.23.5a8)
+
+**Merged pull requests:**
+
+- fix: temporal decay counts the years since two lineages split [\#285](https://github.com/TigreGotico/linguatag/pull/285) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a7](https://github.com/TigreGotico/linguatag/tree/0.23.5a7) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a5...0.23.5a7)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a6...0.23.5a7)
+
+## [0.23.5a6](https://github.com/TigreGotico/linguatag/tree/0.23.5a6) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a5...0.23.5a6)
 
 **Merged pull requests:**
 
@@ -361,17 +373,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.3a1...0.10.4a1)
 
-**Merged pull requests:**
-
-- fix\(data\): cited start years for 12 leader languages [\#169](https://github.com/TigreGotico/linguatag/pull/169) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.10.3a1](https://github.com/TigreGotico/linguatag/tree/0.10.3a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.2a1...0.10.3a1)
-
-**Merged pull requests:**
-
-- fix\(data\): ayp is the North Mesopotamian Arabic node [\#168](https://github.com/TigreGotico/linguatag/pull/168) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.2a1](https://github.com/TigreGotico/linguatag/tree/0.10.2a1) (2026-11-27)
 
