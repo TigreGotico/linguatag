@@ -222,7 +222,31 @@ def test_every_lect_place_cites_a_listed_work():
         for refs in data["refs"].get(tag, {}).values():
             assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
             cited += 1
-    assert cited >= 188
+    assert cited >= 192
+
+
+@pytest.mark.parametrize("tag, place, ref", [
+    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF pp. 14–15 «a região do Barlavento algarvio» … "
+                                 "«não ultrapassa Monchique ao Norte, nem Alvor a ocidente»"),
+    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF p. 3 «c) o subdialecto do Algarve»"),
+    ("pt-BR-x-floripa", "BR-SC", "Seara & Sosa 2017: 51 «Esse falar é característico, principalmente, de "
+                                 "regiões não urbanas de Florianópolis, a capital de Santa Catarina»"),
+    ("pt-BR-x-pr", "BR-PR", "Nascentes 1955: 218 «o sulista, compreendendo São Paulo, Paraná, Santa Catarina…» "
+                            "(Paraná is part of the sulista subfalar)"),
+    ("de-x-alemanni", "DE-BW", "Klausmann 2020: 391 «Oberrhein-Alemannischen, das zwischen Rastatt und "
+                               "Freiburg gesprochen wird»"),
+    ("es-CL-x-andino", "CL-AP", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
+                                "características…»"),
+    ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
+                                "características…»"),
+    ("es-AR-x-litoral", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+                                "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
+    ("es-AR-x-litoral", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+                                "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
+])
+def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert ref in data["refs"][tag][place]
 
 
 @pytest.mark.parametrize("tag, regions, islands, cities", [
@@ -242,6 +266,11 @@ def test_every_lect_place_cites_a_listed_work():
     ("es-AR-x-cordoba", ["AR-X"], [], ["Córdoba"]),
     ("es-AR-x-patagoni", ["AR-U", "AR-Q", "AR-R"], [], []),
     ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
+    ("es-CL-x-andino", ["CL-AP", "CL-TA"], [], []),
+    ("es-AR-x-litoral", ["AR-W", "AR-N"], [], []),
+    ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
+    ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
+    ("pt-PT-x-algarve", ["PT-08"], [], []),
 ])
 def test_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]

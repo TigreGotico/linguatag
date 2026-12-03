@@ -71,18 +71,10 @@ def _split(tag: str) -> Tuple[str, Optional[str], Optional[str], bool]:
 
 @lru_cache(maxsize=4096)
 def default_region(tag: str) -> Optional[str]:
-    """The region `tag` names, or the one it defaults to.
-
-    A tag with a region returns it: `default_region("pt-BR")` is `BR`. A tag
-    with none returns its default: `en` is `GB`, `zh-Hant` is `TW`, `ar` is
-    `001`. A script with no entry of its own takes its language's region,
-    unless an override writes the language in another script. The tag is
-    standardized first, so `en_GB` and deprecated and three-letter codes
-    (`iw`, `eng`) all work, and an encompassed language that CLDR replaces
-    with its macrolanguage takes the region of the macrolanguage: `cmn` is
-    `CN` and `arb`, Modern Standard Arabic, is `001`. `None` means no region
-    applies: the language is unknown or `und`, or the tag is not a language
-    tag.
+    """The region `tag` names, or the one it defaults to: `pt-BR` is `BR`, `en`
+    is `GB`, `zh-Hant` is `TW`, `ar` is `001`, `cmn` is `CN`. The tag is
+    standardized first. `None` when no region applies: an unknown language,
+    `und` or a string that is not a language tag.
     """
     tag = tag.strip()
     try:
@@ -110,12 +102,9 @@ def default_region(tag: str) -> Optional[str]:
 
 @lru_cache(maxsize=4096)
 def with_default_region(tag: str) -> str:
-    """`tag`, standardized, with its default region inserted.
-
-    `en` becomes `en-GB`, `zh-Hant` becomes `zh-Hant-TW` and `en_us` becomes
-    `en-US`. A variant or a private-use subtag stays after the region:
-    `gl-x-central` becomes `gl-ES-x-central`. A tag with no default region is
-    returned standardized and otherwise unchanged.
+    """`tag`, standardized, with its default region inserted: `en` is `en-GB`,
+    `zh-Hant` is `zh-Hant-TW`, `gl-x-central` is `gl-ES-x-central`. A tag with
+    no default region is returned standardized.
     """
     tag = standardize_lang(tag)
     _, script, region, _ = _split(tag)
@@ -130,16 +119,10 @@ def with_default_region(tag: str) -> str:
 
 
 def likely_script(tag: str) -> Optional[str]:
-    """The ISO 15924 script that `tag` is written in: the script subtag of the
-    tag, or else the script that CLDR 49 likely-subtags gives for the language
-    in its default region.
-
-    `zh-TW` is `Hant` and `zh` is `Hans`, as CLDR gives `zh_Hant_TW` and
-    `zh_Hans_CN`; `sr-ME` is `Latn`, `pa-PK` is `Arab`, `hyw` is `Armn` and
-    `ku-IQ` is `Arab`. A bare tag takes its default region first
-    (:func:`with_default_region`), so `yue` is `yue-CN` and `Hans`. None for a
-    tag that is not a language tag, for a language that CLDR does not know
-    (`zzz`) or `und`, or when no script is known.
+    """The ISO 15924 script of `tag`: its script subtag, else the CLDR 49 likely
+    script of its language in its default region (`zh-TW` is `Hant`, `zh` is
+    `Hans`, `pa-PK` is `Arab`). `None` for a string that is not a language tag,
+    for `und` and for an unknown language.
     """
     tag = tag.strip()
     try:
@@ -155,13 +138,9 @@ def likely_script(tag: str) -> Optional[str]:
 
 
 def _with_likely_script(tag: str) -> str:
-    """`tag`, standardized and region-expanded, with the script that CLDR 49
-    expects for it (:func:`likely_script`).
-
-    `mey-DZ` is `mey-Arab-DZ` and `mey-SN` is `mey-Latn-SN`, as CLDR gives
-    `mey_Arab_DZ` and `mey_Latn_SN`; `hyw-AM` is `hyw-Armn-AM` and `lzh-TW` is
-    `lzh-Hant-TW`, as CLDR 49 gives `hyw_Armn_AM` and `lzh_Hant_CN`. A tag
-    that names a script, or one with no likely script, is returned unchanged.
+    """`tag` with its default region and its likely script: `mey-DZ` is
+    `mey-Arab-DZ`, `lzh-TW` is `lzh-Hant-TW`. A tag that names a script, or has
+    no likely script, is returned unchanged.
     """
     _, script, _, extended = _split(tag)
     if script or extended:

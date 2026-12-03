@@ -142,8 +142,10 @@ def language_scope(tag: str) -> Optional[str]:
     ``"language"``, ``"macrolanguage"``, ``"collection"`` (a family such as
     ``itc``), ``"special"`` (``mul``, ``und``, ``zxx``, ``mis``) or
     ``"private-use"``. ``None`` when the registry has no such subtag, as for
-    the retired ISO 639-3 code ``mol``."""
-    base = tag.strip().replace("_", "-").split("-")[0].lower()
+    the retired ISO 639-3 code ``mol``. A grandfathered or redundant tag gives
+    the scope of its preferred value: ``i-klingon`` is ``tlh``, ``language``."""
+    text = tag.strip().replace("_", "-").lower()
+    base = (_whole_tags().get(text) or text).split("-")[0]
     record = _raw_registry("language").get(base)
     if record is None:
         return "private-use" if len(base) == 3 and "qaa" <= base <= "qtz" else None
@@ -203,6 +205,8 @@ def _parse_rest(subtags: List[str], language: Optional[str],
     while index < len(subtags) and _is_variant(subtags[index]):
         variants.append(subtags[index])
         index += 1
+    if len(set(variants)) != len(variants):
+        raise LanguageTagError("a variant appears twice")
     while index < len(subtags):
         singleton = subtags[index]
         if len(singleton) != 1:

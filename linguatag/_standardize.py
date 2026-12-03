@@ -73,19 +73,12 @@ def _fold(tag: str) -> str:
 @lru_cache(maxsize=4096)
 def standardize_lang(tag: str, macro: bool = False) -> str:
     """The canonical form of ``tag`` (RFC 5646 section 4.5), from the CLDR 49
-    alias rules and the IANA registry.
+    alias rules and the IANA registry. Rules and examples: ``docs/parsing.md``.
 
-    White space around the tag is removed (RFC 5646 section 2.1). A string
-    that is not a well-formed tag keeps its shape, with its language and
-    extlang replaced and each subtag in its BCP-47 case. An empty subtag
-    (``pt-BR-``) makes a string that is no tag, and it matches nothing. The rules
-    and examples are in ``docs/parsing.md``.
-
-    With ``macro``, an individual language that CLDR folds into its
-    macrolanguage takes the macrolanguage: ``cmn`` is ``zh`` and ``arb`` is
-    ``ar``. CLDR folds only the main member of a macrolanguage, so ``yue``
-    stays ``yue``. A fold drops the private-use subtags of the member:
-    ``cmn-x-beijing`` is ``zh``."""
+    A string that is not a well-formed tag keeps its shape, with its language
+    and extlang replaced and each subtag in BCP-47 case. With ``macro``, an
+    individual language that CLDR folds into its macrolanguage takes it
+    (``cmn`` is ``zh``, ``cmn-x-beijing`` is ``zh``); ``yue`` stays ``yue``."""
     tag = _posix_to_tag(tag.strip())
     language, sep, rest = tag.replace("_", "-").partition("-")
     try:

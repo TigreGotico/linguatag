@@ -30,12 +30,9 @@ def _nodes() -> Dict[str, dict]:
 
 @lru_cache(maxsize=4096)
 def _key(tag: str) -> str:
-    """The data key of ``tag``. The data keys a language by its default-region
-    tag when its spec carries a region, so ``gl`` reads ``gl-ES``. A script
-    does not change the language, so ``ks-Arab`` reads ``ks`` when it has no
-    node of its own. A region with no node of its own reads the language, so ``sr-RS``
-    reads ``sr`` and ``bn-IN`` reads ``bn``. A member language with no node
-    reads its CLDR macrolanguage, so ``cmn`` reads ``zh``."""
+    """The data key of ``tag``: ``gl`` reads ``gl-ES`` (keyed by default-region
+    tag), ``ks-Arab`` reads ``ks`` and ``sr-RS`` reads ``sr`` when they have no
+    node of their own, and ``cmn`` reads its macrolanguage ``zh``."""
     tag = standardize_lang(tag)
     if tag in _nodes():
         return tag
@@ -57,8 +54,6 @@ def _key(tag: str) -> str:
             return language
     folded = standardize_lang(tag, macro=True)
     if folded != tag:
-        # A member with no node of its own reads the language that CLDR folds
-        # it into: cmn reads zh.
         macro = _key(folded)
         if macro in _nodes():
             return macro
@@ -67,15 +62,12 @@ def _key(tag: str) -> str:
 
 @lru_cache(maxsize=None)
 def _majority_member(macrolanguage: str, region: str) -> Optional[str]:
-    """The individual language of ``macrolanguage`` that most of ``region``
-    speaks, when CLDR gives it 50 percent or more and it has no ISO 639-1
-    code: ``ar`` in ``EG`` is ``arz``, ``zh`` in ``HK`` is ``yue``, and
-    ``ms`` in ``ID`` stays ``ms``."""
+    """The member of ``macrolanguage`` with no ISO 639-1 code that 50 percent or
+    more of ``region`` speaks: ``ar`` in ``EG`` is ``arz``, ``zh`` in ``HK`` is ``yue``."""
     shares = _raw_data("territory_members.json")["members"].get(region, {})
     record = _raw_registry("language")
     language, share = max(((code, share) for code, share in shares.items()
-                           # A member with an ISO 639-1 code (id, nb) is a
-                           # standard language of its own, not a lect.
+                           # a member with an ISO 639-1 code (id, nb) is a standard language, not a lect
                            if len(code) == 3
                            and record.get(code, {}).get("macrolanguage") == macrolanguage),
                           key=lambda item: item[1], default=(None, 0))
@@ -117,9 +109,8 @@ def catalog_ids(tag: str) -> Dict[str, Optional[str]]:
 
 
 def _data_ancestors(tag: str) -> List[Tuple[str, float]]:
-    """The weighted ancestors of ``tag`` with each clade node replaced by the
-    nearest ancestor above it that is not a clade. A clade has no phonology and
-    adds nothing to a genealogical distance."""
+    """The weighted ancestors of ``tag``, each clade replaced by the nearest
+    non-clade ancestor above it."""
     nodes = _nodes()
     node = nodes[tag]
     links = node.get("ancestors") or ([[node["parent"], "parent", 1.0]] if "parent" in node else [])
@@ -160,14 +151,6 @@ def _split_year(down_a: Tuple[str, ...], down_b: Tuple[str, ...]) -> Optional[in
     return min(years) if years else None
 
 
-def _split_factor(down_a: Tuple[str, ...], down_b: Tuple[str, ...],
-                  halflife: float, reference_year: int) -> float:
-    split = _split_year(down_a, down_b)
-    if split is None or split >= reference_year:
-        return 1.0
-    return math.exp(-(reference_year - split) / halflife)
-
-
 @lru_cache(maxsize=256)
 def _weights(tag: str, max_depth: int) -> Dict[str, Tuple[float, Tuple[str, ...]]]:
     """For each ancestor of ``tag``, the best path weight (the product of the
@@ -191,18 +174,13 @@ def ancestry_similarity(a: str, b: str, max_depth: int = 10,
                         temporal_decay: bool = True, decay_halflife: float = 2000.0) -> float:
     """How strongly two tags are linked by descent, from 0.0 to 1.0.
 
-    1.0 is the same tag and 0.0 no traceable link. Often 0.35 to 1.0
-    for two dialects of one language (``ast-x-pasiego`` and ``ast-x-occident``
-    give 0.119), 0.15 to 0.75 for two languages of one branch (``it`` and ``ro``
-    give 0.136), and below 0.15 for two branches of one family (``de`` and
-    ``ru`` give 0.239). The weights are those of the
-    ancestors in ``genealogy.json``. ``max_depth`` counts the levels above each
-    tag that the trace follows. With ``temporal_decay``, the similarity through a shared
-    ancestor loses weight with the years since the two lineages split, so
-    two lineages that parted long ago count for less than two that parted
-    recently. The split year is the earliest start year of the nodes under the
-    shared ancestor on the two paths; the factor is 1.0 when none has a period.
-    The paths are the best-weight paths to the ancestor.
+    1.0 is the same tag and 0.0 no traceable link. The weights are those of the
+    ancestors in ``genealogy.json``, along the best-weight paths;
+    ``max_depth`` counts the levels above each tag that the trace follows. With
+    ``temporal_decay``, a shared ancestor loses weight with the years since
+    the two lineages split (the earliest start year of the nodes under that
+    ancestor), with half-life ``decay_halflife``; the factor is 1.0 when no
+    node has a period. ``it`` and ``ro`` give 0.136, ``de`` and ``ru`` 0.239.
     """
     return _similarity(_key(a), _key(b), max_depth, temporal_decay, decay_halflife)
 
@@ -215,7 +193,12 @@ def _similarity(a: str, b: str, max_depth: int, temporal_decay: bool, decay_half
     paths_b = _weights(b, max_depth)
 
     def factor(down_a, down_b):
-        return _split_factor(down_a, down_b, decay_halflife, _REFERENCE_YEAR) if temporal_decay else 1.0
+        if not temporal_decay:
+            return 1.0
+        split = _split_year(down_a, down_b)
+        if split is None or split >= _REFERENCE_YEAR:
+            return 1.0
+        return math.exp(-(_REFERENCE_YEAR - split) / decay_halflife)
 
     best = 0.0
     for c in paths_a.keys() & paths_b.keys():

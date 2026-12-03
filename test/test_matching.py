@@ -836,3 +836,8 @@ def test_macro_folds_an_individual_language_into_its_macrolanguage(tag, expected
 @pytest.mark.parametrize("tag", ["cmn", "arb", "swh"])
 def test_the_default_keeps_the_individual_language(tag):
     assert standardize_lang(tag) == tag
+
+
+def test_within_language_rejects_an_unknown_lects_mode_on_an_exact_spelling():
+    with pytest.raises(ValueError, match=r"lects must be one of \('dialect', 'standard'\) or None, not 'bogus'"):
+        closest_lang("pt-BR", ["pt-BR", "pt-PT"], within_language=True, lects="bogus")
