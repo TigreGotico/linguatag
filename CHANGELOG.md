@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.2a1](https://github.com/TigreGotico/linguatag/tree/0.25.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.1a1...0.25.2a1)
+
+**Merged pull requests:**
+
+- fix: stop pko, xbr and nrm from naming other languages [\#307](https://github.com/TigreGotico/linguatag/pull/307) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.1a1](https://github.com/TigreGotico/linguatag/tree/0.25.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.0a1...0.25.1a1)
@@ -362,10 +370,6 @@
 ## [0.13.1a1](https://github.com/TigreGotico/linguatag/tree/0.13.1a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.0a1...0.13.1a1)
-
-**Merged pull requests:**
-
-- fix: a region before a lect keeps the lect [\#188](https://github.com/TigreGotico/linguatag/pull/188) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.0a1](https://github.com/TigreGotico/linguatag/tree/0.13.0a1) (2026-11-27)
 
