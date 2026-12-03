@@ -226,7 +226,7 @@ def test_every_lect_place_cites_a_listed_work():
 
 
 @pytest.mark.parametrize("tag, place, ref", [
-    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF p. 15 «a região do Barlavento algarvio» … "
+    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF pp. 14–15 «a região do Barlavento algarvio» … "
                                  "«não ultrapassa Monchique ao Norte, nem Alvor a ocidente»"),
     ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF p. 3 «c) o subdialecto do Algarve»"),
     ("pt-BR-x-floripa", "BR-SC", "Seara & Sosa 2017: 51 «Esse falar é característico, principalmente, de "
