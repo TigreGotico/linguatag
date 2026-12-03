@@ -100,6 +100,8 @@ print(lang_distance("en", "fr"))             # 84
 
 Two regions of one language are 4 apart, or 5 when CLDR puts them in two clusters. Canada is in the US English cluster. Every English region outside that cluster is 3 from `en-GB`, so `en-AU` is 3 from `en-GB` and 4 from `en-NZ`. Two scripts of one language are 50 apart unless a CLDR rule gives less, as for Serbian. Two languages are 80 apart unless a rule gives less, as for Norwegian Bokmål and Norwegian. A differing region adds to the script or language distance, so `zh-Hans` (China) and `zh-Hant` (Taiwan) are 54 apart.
 
+A bare region tag such as `pt-US` matches by the CLDR 49 `$americas` rule: it is 4 from `pt-BR` and 5 from `pt-PT`. That is a match between written locales, not a claim about speech. Use a lect tag, such as `pt-US-x-micaelen`, for a spoken variety ([Dialects](dialects.md)).
+
 The distance is not symmetric. CLDR has one-way rules, so a speaker of Swiss German accepts German, but not the reverse:
 
 ```python

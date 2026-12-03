@@ -190,7 +190,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 206
+    assert len(lects) == 209
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -249,7 +249,7 @@ def test_every_lect_place_cites_a_listed_work():
         for refs in data["refs"].get(tag, {}).values():
             assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
             cited += 1
-    assert cited >= 192
+    assert cited >= 194
 
 
 @pytest.mark.parametrize("tag, place, ref", [
@@ -401,7 +401,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 78
+    assert len(data["sources"]) == 81
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -530,3 +530,33 @@ def test_a_node_with_no_path_names_no_family():
     named = {code: family(code) for code in _NODES
              if not family_path(code) and family(code) in _LEVELS}
     assert named == {}
+
+
+@pytest.mark.parametrize("tag, parent, name, city, ref", [
+    ("pt-US-x-micaelen", "pt-PT-x-sao-miguel", "New England Azorean Portuguese (Micaelense)", "Cambridge",
+     "Silva 2008: PDF p. 4 (journal p. 6) «preserve a majority of the dialect’s acoustic characteristics», "
+     "said of the minority of speakers whose social network stays in the Micaelense sub-community in the "
+     "United States"),
+    ("pt-US-x-mineiro", "pt-BR-x-mg", "Brazilian Portuguese of Massachusetts", "Framingham",
+     "Espíndola 2014: PDF p. 19 «A maioria dos brasileiros que vivem em Framingham são mineiros e, desses, 40% "
+     "são de Governador Valadares». Neither source describes the phonology of these speakers, so the parent "
+     "rests on the stated origin of the emigrants"),
+])
+def test_the_us_emigrant_lects(tag, parent, name, city, ref):
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert linguatag.parent(tag) == parent
+    assert data["lects"][tag]["name"] == name
+    assert data["lects"][tag]["cities"] == [city]
+    assert ref in data["refs"][tag][city]
+    assert linguatag.lang_distance("pt-US", "pt-BR") == 4
+
+
+def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
+    data = linguatag._bcp47._raw_data("genealogy.json")
+    lect = linguatag._bcp47._raw_data("lects.json")
+    assert linguatag.parent("pt-US-x-calif") == "pt-PT-x-acores"
+    assert lect["lects"]["pt-US-x-calif"] == {"name": "California Azorean Portuguese", "regions": [],
+                                              "islands": [], "cities": []}
+    assert "PDF p. 129 (printed p. 127): «a maneira especial como as assimila e modifica a grande maioria dos "\
+           "falantes de português, pelo menos na Califórnia»" in data["sources"]["pt-US-x-calif"]
+    assert lect["works"]["Parreira 1971-75"].startswith("Parreira, Miguel Abreu de Castro. 1971-75.")
