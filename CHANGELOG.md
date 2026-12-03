@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.23.5a10](https://github.com/TigreGotico/linguatag/tree/0.23.5a10) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a9...0.23.5a10)
+
+**Merged pull requests:**
+
+- refactor: trim docstrings and one-caller helpers in linguatag [\#296](https://github.com/TigreGotico/linguatag/pull/296) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: cite the Glottolog parent of each leader-language edge [\#295](https://github.com/TigreGotico/linguatag/pull/295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: cite the lect region records and add regions for the andino and litoral Spanish lects [\#294](https://github.com/TigreGotico/linguatag/pull/294) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: tag parser edge cases \(repeated variant, lookup singleton, whole-tag scope\) [\#292](https://github.com/TigreGotico/linguatag/pull/292) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a8...0.23.5a9)
@@ -352,10 +363,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a3...0.10.6a1)
 
-**Merged pull requests:**
-
-- fix: Tagalog stays tl with a region or script [\#176](https://github.com/TigreGotico/linguatag/pull/176) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.10.5a3](https://github.com/TigreGotico/linguatag/tree/0.10.5a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a2...0.10.5a3)
@@ -363,11 +370,6 @@
 ## [0.10.5a2](https://github.com/TigreGotico/linguatag/tree/0.10.5a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a1...0.10.5a2)
-
-**Merged pull requests:**
-
-- fix: an unknown region or extlang takes the default region [\#177](https://github.com/TigreGotico/linguatag/pull/177) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: an empty subtag makes no tag and matches nothing [\#175](https://github.com/TigreGotico/linguatag/pull/175) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.5a1](https://github.com/TigreGotico/linguatag/tree/0.10.5a1) (2026-11-27)
 
