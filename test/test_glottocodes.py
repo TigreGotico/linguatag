@@ -11,11 +11,7 @@ GENEALOGY = Path(__file__).parents[1] / "linguatag" / "data" / "genealogy.json"
 
 # tag -> (code in genealogy.json, reason it stays)
 PINNED = {
-    "ikt": ("copp1244", "node is Inuinnaqtun, a dialect; Glottolog gives ikt to Western Canadian Inuktitut"),
     "nrf": ("norm1245", "node is Norman (Q33850); Glottolog gives nrf to Jerriais"),
-    "nrm": ("norm1245", "node is Norman (Q33850); ISO nrm is Narom, a Borneo language"),
-    "pko": ("kore1284", "node is the Koreanic family; ISO pko is Pokoot, a Nilotic language"),
-    "xbr": ("bryt1239", "node is the Brythonic family; ISO xbr is Kambera, an Austronesian language"),
     "doi": ("dogr1250", "both language level; Glottolog gives the macrolanguage code indo1311"),
     "idb": ("sril1245", "both language level; not a level defect"),
     "rom": ("vlax1238", "both language level; Glottolog gives the macrolanguage code roma1329"),
@@ -37,3 +33,23 @@ def test_pinned_exceptions_still_differ():
     for tag, (code, _) in PINNED.items():
         assert nodes[tag]["glottolog_code"] == code
         assert expected[tag] != code
+
+
+def test_family_nodes_are_clades_not_iso_tags():
+    nodes = json.loads(GENEALOGY.read_text())["nodes"]
+    for tag in ("pko", "xbr", "nrm"):
+        assert tag not in nodes
+    assert nodes["x-clade-kore1284"]["glottolog_code"] == "kore1284"
+    assert nodes["x-clade-bryt1239"]["glottolog_code"] == "bryt1239"
+
+
+def test_clade_ancestors():
+    from linguatag import ancestors
+    assert ancestors("ko") == ["x-clade-kore1284"]
+    for tag in ("br", "cy", "kw"):
+        assert ancestors(tag)[:2] == ["x-clade-bryt1239", "cel"]
+
+
+def test_ikt_is_the_language_level_inuktitut_node():
+    nodes = json.loads(GENEALOGY.read_text())["nodes"]
+    assert nodes["ikt"]["glottolog_code"] == "west2618"
