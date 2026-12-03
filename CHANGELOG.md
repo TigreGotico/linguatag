@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.23.7a1](https://github.com/TigreGotico/linguatag/tree/0.23.7a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.6a1...0.23.7a1)
+
+**Merged pull requests:**
+
+- fix: cite Grierson for the mwr default member [\#293](https://github.com/TigreGotico/linguatag/pull/293) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.6a1](https://github.com/TigreGotico/linguatag/tree/0.23.6a1) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a9...0.23.6a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a10...0.23.6a1)
+
+## [0.23.5a10](https://github.com/TigreGotico/linguatag/tree/0.23.5a10) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a9...0.23.5a10)
 
 **Merged pull requests:**
 

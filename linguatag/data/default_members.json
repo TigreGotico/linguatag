@@ -7,6 +7,6 @@
     "mwr": ["dhd", "mtr", "mve", "rwr", "swv", "wry"]
   },
   "sources": {
-    "mwr": "Glottolog 5.4 marw1260 Marwari (India) [rwr]; SIL ISO 639-3 macrolanguage mwr has members dhd, mtr, mve, rwr, swv, wry"
+    "mwr": "SIL ISO 639-3 macrolanguage mwr has members dhd, mtr, mve, rwr, swv, wry; Grierson, Linguistic Survey of India Vol IX part 2 (1908), p.16: «Standard Marwari is spoken in the centre of the Marwar State» (the same page places Marwar in the Rajputana State of Marwar-Mallani, so Marwari (India), rwr)"
   }
 }
