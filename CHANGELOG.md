@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.23.5a5](https://github.com/TigreGotico/linguatag/tree/0.23.5a5) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a4...0.23.5a5)
+
+**Merged pull requests:**
+
+- test: value tests from CLDR 49 and the cited lect sources [\#280](https://github.com/TigreGotico/linguatag/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a4](https://github.com/TigreGotico/linguatag/tree/0.23.5a4) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a3...0.23.5a4)
@@ -375,10 +383,6 @@
 ## [0.10.0a1](https://github.com/TigreGotico/linguatag/tree/0.10.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.19a1...0.10.0a1)
-
-**Merged pull requests:**
-
-- feat: language\_scope reads the IANA scope of a language subtag [\#163](https://github.com/TigreGotico/linguatag/pull/163) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.9.19a1](https://github.com/TigreGotico/linguatag/tree/0.9.19a1) (2026-11-27)
 
