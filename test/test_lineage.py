@@ -345,15 +345,15 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 66
+    assert len(data["sources"]) == 73
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
 @pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr", "pt-BR",
+    "pt", "hi", "bn", "mwr", "pt-BR", "nl",
     *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
                                                 reason="issue #270: the parent edge has no source"))
-      for tag in ("es", "fr", "it", "de", "nl", "da", "kab", "es-CO")],
+      for tag in ("es", "fr", "it", "de", "da", "kab", "es-CO")],
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     data = _raw_data("genealogy.json")
