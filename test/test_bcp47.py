@@ -152,9 +152,16 @@ def test_a_region_that_split_takes_the_likely_one_of_the_language(tag, expected)
     ("cmn", "zh-Hans-CN"),
     # A full tag is returned as it is (section 4.3 step 1.4).
     ("sr-Cyrl-ME", "sr-Cyrl-ME"),
+    # CLDR 49 likelySubtags.json: "aa": "aa-Latn-ET".
+    ("aa", "aa-Latn-ET"),
 ])
 def test_maximize_fills_the_likely_subtags(tag, expected):
     assert str(maximize(tag)) == expected
+
+
+def test_an_overlong_language_subtag_takes_its_cldr_replacement():
+    # CLDR 49 aliases.json: "aar": {"_reason": "overlong", "_replacement": "aa"}.
+    assert standardize("aar") == "aa"
 
 
 # UTS #35 section 4.3: "An implementation may choose to exclude language tags
