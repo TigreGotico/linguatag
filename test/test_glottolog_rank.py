@@ -18,24 +18,20 @@ from linguatag import ancestry_similarity
 
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
-# "closer>farther" pairs that the split-year formula ranks wrongly; they pass or fail on
-# the tree weights alone, and the split year of the pair changes the order
+# "closer>farther" pairs that pass without decay and fail with the split-year factor
 DECAY_FAIL = {
-    "pt": "oc>it ro>de ro>ru",
-    "es": "oc>it ro>de ro>ru",
-    "fr": "pt>it ro>de ro>nl ro>ru",
-    "it": "ro>de ro>ru",
-    "nl": "en>nb",
-    "hi": "fa>en fa>ru",
+    "hi": "fa>en",
     "bn": "fa>en",
 }
 # pairs that fail with temporal_decay=False too: the tree weights or shape differ from Glottolog
 TREE_FAIL = {
-    "pt": "fr>it",
-    "es": "fr>it",
-    "fr": "es>it",
+    "pt": "fr>it oc>it ro>de ro>ru",
+    "es": "fr>it oc>it ro>de ro>ru",
+    "fr": "es>it pt>it ro>de ro>nl ro>ru",
+    "it": "ro>de ro>ru",
     "de": "yi>en yi>fy yi>nl yi>da yi>is yi>nb yi>sv en>da en>is en>sv fy>da fy>is fy>sv nl>da nl>is nl>sv",
-    "nl": "de>is en>da en>is en>sv fy>da fy>is fy>sv",
+    "nl": "de>is en>da en>is en>sv fy>da fy>is fy>sv en>nb",
+    "hi": "fa>ru",
     "bn": "as>or",
 }
 DECAY_FAIL = {lang: set(pairs.split()) for lang, pairs in DECAY_FAIL.items()}

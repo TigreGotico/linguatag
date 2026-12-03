@@ -191,17 +191,24 @@ def ancestry_similarity(a: str, b: str, max_depth: int = 10,
                         temporal_decay: bool = True, decay_halflife: float = 2000.0) -> float:
     """How strongly two tags are linked by descent, from 0.0 to 1.0.
 
-    1.0 is the same tag and 0.0 no traceable link. Typical values: 0.35 to 1.0
-    for two dialects of one language, 0.15 to 0.75 for two languages of one
-    branch, and below 0.15 for two branches of one family. The weights are
-    those of the ancestors in ``genealogy.json``. ``max_depth`` counts the levels above each tag that the
-    trace follows. With ``temporal_decay``, the similarity through a shared
+    1.0 is the same tag and 0.0 no traceable link. Often 0.35 to 1.0
+    for two dialects of one language (``ast-x-pasiego`` and ``ast-x-occident``
+    give 0.119), 0.15 to 0.75 for two languages of one branch (``it`` and ``ro``
+    give 0.136), and below 0.15 for two branches of one family (``de`` and
+    ``ru`` give 0.239). The weights are those of the
+    ancestors in ``genealogy.json``. ``max_depth`` counts the levels above each
+    tag that the trace follows. With ``temporal_decay``, the similarity through a shared
     ancestor loses weight with the years since the two lineages split, so
     two lineages that parted long ago count for less than two that parted
     recently. The split year is the earliest start year of the nodes under the
     shared ancestor on the two paths; the factor is 1.0 when none has a period.
+    The paths are the best-weight paths to the ancestor.
     """
-    a, b = _key(a), _key(b)
+    return _similarity(_key(a), _key(b), max_depth, temporal_decay, decay_halflife)
+
+
+@lru_cache(maxsize=4096)
+def _similarity(a: str, b: str, max_depth: int, temporal_decay: bool, decay_halflife: float) -> float:
     if a == b:
         return 1.0
     paths_a = _weights(a, max_depth)
