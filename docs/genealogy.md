@@ -54,7 +54,7 @@ A macrolanguage with a region that has no node of its own reads the individual l
 from linguatag import catalog_ids
 
 print(catalog_ids("ar-EG")["glottolog_code"])  # egyp1253
-print(catalog_ids("zh-HK")["glottolog_code"])  # cant1236
+print(catalog_ids("zh-HK")["glottolog_code"])  # yuec1235
 print(catalog_ids("ar-SA")["glottolog_code"])  # stan1318
 ```
 
