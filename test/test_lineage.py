@@ -190,7 +190,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 191
+    assert len(lects) == 192
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -374,7 +374,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 80
+    assert len(data["sources"]) == 81
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -522,3 +522,14 @@ def test_the_us_emigrant_lects(tag, parent, name, city, ref):
     assert data["lects"][tag]["cities"] == [city]
     assert ref in data["refs"][tag][city]
     assert linguatag.lang_distance("pt-US", "pt-BR") == 4
+
+
+def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
+    data = linguatag._bcp47._raw_data("genealogy.json")
+    lect = linguatag._bcp47._raw_data("lects.json")
+    assert linguatag.parent("pt-US-x-calif") == "pt-PT-x-acores"
+    assert lect["lects"]["pt-US-x-calif"] == {"name": "California Azorean Portuguese", "regions": [],
+                                              "islands": [], "cities": []}
+    assert "PDF p. 129 (printed p. 127): «a maneira especial como as assimila e modifica a grande maioria dos "\
+           "falantes de português, pelo menos na Califórnia»" in data["sources"]["pt-US-x-calif"]
+    assert lect["works"]["Parreira 1971-75"].startswith("Parreira, Miguel Abreu de Castro. 1971-75.")
