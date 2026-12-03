@@ -37,3 +37,11 @@ data from the IANA Language Subtag Registry
 and the IETF Trust dedicate their rights in the protocol registries to the
 public domain under Creative Commons CC0 1.0
 (https://www.iana.org/help/licensing-terms).
+
+The Glottolog codes, families and levels in linguatag/data/genealogy.json,
+linguatag/data/family_levels.json and linguatag/data/default_members.json,
+and the test snapshot test/data/glottolog_iso_codes.json, come from
+Glottolog 5.4: Hammarström, Harald, Robert Forkel, Martin Haspelmath and
+Sebastian Bank. Glottolog 5.4. Leipzig: Max Planck Institute for
+Evolutionary Anthropology. Licensed under Creative Commons Attribution 4.0
+International (https://creativecommons.org/licenses/by/4.0/).
