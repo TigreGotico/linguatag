@@ -374,20 +374,32 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 73
+    assert len(data["sources"]) == 78
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
 @pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr", "pt-BR", "nl",
+    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "es", "fr", "it", "da", "kab",
     *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
                                                 reason="issue #270: the parent edge has no source"))
-      for tag in ("es", "fr", "it", "de", "da", "kab", "es-CO")],
+      for tag in ("de", "es-CO")],
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     data = _raw_data("genealogy.json")
     assert parent(tag) is not None
     assert data["sources"].get(_key(tag))
+
+
+@pytest.mark.parametrize("tag, cited", [
+    ("pt-PT", "Standard European Portuguese [stan1329]"), ("pt-BR", "Brazilian Portuguese [braz1246]"),
+    ("fr", "Global French [glob1239]"), ("it", "Central Italian Romance [cent2427]"),
+    ("da", "South Scandinavian [sout3248]"), ("kab", "Kabyle-Atlas Berber [kaby1244]"),
+    ("hi", "Hindustani [hind1270]"), ("bn", "Gauda-Banga [gaud1238]"),
+    ("es", "Old Spanish [olds1249]"), ("rwr", "Rajasthani [raja1256]"),
+    ("mve", "Rajasthani [raja1256]"), ("dhd", "Rajasthani [raja1256]"),
+])
+def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
+    assert cited in _raw_data("genealogy.json")["sources"][_key(tag)]
 
 
 @pytest.mark.parametrize("tag, start", [("de", 790), ("es", 900), ("fr", 842), ("it", 960), ("nl", 510)])
