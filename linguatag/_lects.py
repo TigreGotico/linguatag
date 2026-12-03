@@ -142,7 +142,7 @@ def lookup_tags(tag: str) -> List[str]:
     tags = [standardize_lang(tag)]
     while "-" in tags[-1] and not tags[-1].lower().startswith("x-"):
         head = tags[-1].rpartition("-")[0].rstrip("-")
-        if len(head.rpartition("-")[2]) == 1:
+        while len(head.rpartition("-")[2]) == 1:
             head = head.rpartition("-")[0].rstrip("-")
         if not head:
             break

@@ -80,7 +80,7 @@ print(sorted(region_members("419"))[:5])  # ['AG', 'AI', 'AR', 'AW', 'BB']
 print(region_members("PT"))          # frozenset()
 ```
 
-`language_scope(tag: str) -> Optional[str]` gives the IANA scope of the primary language subtag: `"language"`, `"macrolanguage"`, `"collection"` (a language family), `"special"` (`mul`, `und`, `zxx`, `mis`) or `"private-use"`. It returns `None` for a subtag that the IANA registry does not hold, such as the retired ISO 639-3 code `mol`. Give the subtag as the registry spells it: `pt`, not `por`.
+`language_scope(tag: str) -> Optional[str]` gives the IANA scope of the primary language subtag: `"language"`, `"macrolanguage"`, `"collection"` (a language family), `"special"` (`mul`, `und`, `zxx`, `mis`) or `"private-use"`. It returns `None` for a subtag that the IANA registry does not hold, such as the retired ISO 639-3 code `mol`. Give the subtag as the registry spells it: `pt`, not `por`. A grandfathered or redundant tag gives the scope of its preferred value: `i-klingon` is `tlh`.
 
 ```python
 from linguatag import language_scope

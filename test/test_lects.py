@@ -178,6 +178,7 @@ def test_an_unknown_subtag_after_a_lect_reads_the_lect(tag, candidates, expected
     ("en-US-u-ca-gregory", ["en-US-u-ca-gregory", "en-US-u-ca", "en-US", "en"]),
     ("x-foo", ["x-foo"]),
     ("pt--BR", ["pt--BR", "pt"]),
+    ("en-a-bbb-x-a-ccc", ["en-a-bbb-x-a-ccc", "en-a-bbb", "en"]),
 ])
 def test_lookup_tags_drops_one_subtag_at_a_time(tag, expected):
     assert lookup_tags(tag) == expected
