@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.23.5a7](https://github.com/TigreGotico/linguatag/tree/0.23.5a7) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a5...0.23.5a7)
+
+**Merged pull requests:**
+
+- fix: the cited start years of de, es, fr, it and nl are the ones the calls read [\#283](https://github.com/TigreGotico/linguatag/pull/283) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: a data mutation script that every test-data change must fail [\#281](https://github.com/TigreGotico/linguatag/pull/281) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.5a5](https://github.com/TigreGotico/linguatag/tree/0.23.5a5) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a4...0.23.5a5)
@@ -368,17 +377,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.1a1...0.10.2a1)
 
-**Merged pull requests:**
-
-- fix: cite the medieval and modern Portuguese lineage edges [\#166](https://github.com/TigreGotico/linguatag/pull/166) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.10.1a1](https://github.com/TigreGotico/linguatag/tree/0.10.1a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.0a1...0.10.1a1)
-
-**Merged pull requests:**
-
-- fix: drop the retired Babalia Creole Arabic node [\#165](https://github.com/TigreGotico/linguatag/pull/165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.0a1](https://github.com/TigreGotico/linguatag/tree/0.10.0a1) (2026-11-27)
 
