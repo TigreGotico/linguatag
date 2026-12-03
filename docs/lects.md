@@ -8,7 +8,7 @@ verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the 225 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
@@ -52,6 +52,17 @@ This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-
 | `ayn-YE-x-highland` | Central Highland Yemeni Arabic | `ayn-YE` | - |
 | `ayn-YE-x-manakha` | Manākhi Arabic | `ayn-YE` | - |
 | `ber-x-kabyle-atlas` | Kabyle-Atlas Berber | `ber` | - |
+| `bn-x-central` | Central or Standard Bengali | `bn-x-occident` | 1 |
+| `bn-x-chakma` | Chākmā (Bengali, Chittagong Hill Tracts) | `bn-x-south-eastern` | - |
+| `bn-x-eastern` | Eastern Bengali (Standard Eastern, Dacca) | `bn-x-oriental` | 1 |
+| `bn-x-eastern-central` | East-Central Bengali | `bn-x-eastern` | 3 |
+| `bn-x-northern` | Northern Bengali | `bn-x-occident` | - |
+| `bn-x-occident` | Western branch of Bengali | `bn` | - |
+| `bn-x-oriental` | Eastern branch of Bengali | `bn` | - |
+| `bn-x-rajbang` | Rājbangśī (Bengali) | `bn-x-oriental` | 1 |
+| `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | - |
+| `bn-x-south-western` | South-Western Bengali | `bn-x-occident` | - |
+| `bn-x-western` | Western Bengali | `bn-x-occident` | - |
 | `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `x-clade-sino1245` | - |
 | `ca-x-alguer` | Alguerese (l'alguerès, Catalan of Alghero, Sardinia) | `ca` | - |
 | `ca-x-balear` | Balearic Catalan | `ca-x-medieval` | - |
@@ -129,6 +140,16 @@ This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-
 | `gl-ES-x-reintegr` | Galician (reintegrationist orthography) | `gl-ES` | - |
 | `gmh-x-wikt` | Middle High German (Wiktionary title-form spelling) | `gmh` | - |
 | `hak-Latn-x-phak-fa-su` | Hakka Chinese — Phák-fa-sṳ | `hak` | - |
+| `hi-x-awadhi` | Awadhī (Eastern Hindi) | `hi-x-oriental` | - |
+| `hi-x-bagheli` | Baghēlī (Riwāī; Eastern Hindi) | `hi-x-oriental` | 1 |
+| `hi-x-bangaru` | Bāṅgarū (Jāṭū, Hariāni; Western Hindi) | `hi-x-occident` | - |
+| `hi-x-braj` | Braj Bhākhā (Western Hindi) | `hi-x-occident` | - |
+| `hi-x-bundeli` | Bundēlī (Western Hindi) | `hi-x-occident` | 1 |
+| `hi-x-chhattis` | Chhattīsgarhī (Eastern Hindi) | `hi-x-oriental` | 2 |
+| `hi-x-hindosta` | Hindōstānī (Western Hindi) | `hi-x-occident` | 1 |
+| `hi-x-kanauji` | Kanaujī (Western Hindi) | `hi-x-occident` | - |
+| `hi-x-occident` | Western Hindi | `hi` | - |
+| `hi-x-oriental` | Eastern Hindi | `hi` | - |
 | `inc-x-magadhi` | - | `sa` | - |
 | `inc-x-magadhi-apabhram` | - | `inc-x-magadhi` | - |
 | `inc-x-owr` | - | `psu-x-apabhram` | - |
@@ -141,6 +162,13 @@ This page lists the 197 lect tags of linguatag: each tag with a private-use `-x-
 | `it-IT-x-roma` | Romanesco | `it-IT` | 1 |
 | `it-IT-x-toscana` | Tuscan | `it-IT` | 5 |
 | `it-IT-x-umbria` | Umbrian dialect | `it-IT` | 2 |
+| `kab-x-ext-occident` | Extreme Western Kabyle (EOC) | `kab` | 3 |
+| `kab-x-ext-oriental` | Extreme Eastern Kabyle (EOR) | `kab` | 2 |
+| `kab-x-occident` | Western Kabyle (OC) | `kab` | - |
+| `kab-x-oriental` | Eastern Kabyle (OR) | `kab` | - |
+| `kab-x-oriental-centre` | Eastern Kabyle, Centre (OR-Centre) | `kab-x-oriental` | - |
+| `kab-x-oriental-est` | Eastern Kabyle, East (OR-Est) | `kab-x-oriental` | - |
+| `kab-x-oriental-ouest` | Eastern Kabyle, West (OR-Ouest) | `kab-x-oriental` | - |
 | `kha-x-proto-mon-khmer` | Proto-Mon-Khmer (reconstructed) | `x-clade-aust1305` | - |
 | `la-x-archaic` | Old Latin | `ine-x-italic` | - |
 | `la-x-balkans` | Balkan Romance Vulgar Latin | `x-clade-roma1334` | - |

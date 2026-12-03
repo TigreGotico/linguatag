@@ -190,7 +190,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 189
+    assert len(lects) == 217
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -206,6 +206,39 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
         assert all(code.startswith(country + "-") for code in entry["regions"]), tag
         checked += 1
     assert checked >= 101
+
+
+@pytest.mark.parametrize("tag, name, parent, cities", [
+    ("kab-x-ext-occident", "Extreme Western Kabyle (EOC)", "kab", ["Tizi-Ghennif", "Boghni", "Draa el Mizan"]),
+    ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
+    ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", []),
+    ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
+    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi-x-occident", ["Ambala"]),
+    ("hi-x-bundeli", "Bundēlī (Western Hindi)", "hi-x-occident", ["Gwalior"]),
+    ("hi-x-bagheli", "Baghēlī (Riwāī; Eastern Hindi)", "hi-x-oriental", ["Rewa"]),
+    ("hi-x-chhattis", "Chhattīsgarhī (Eastern Hindi)", "hi-x-oriental", ["Raipur", "Bilaspur"]),
+    ("hi-x-oriental", "Eastern Hindi", "hi", []),
+    ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
+    ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
+    ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
+    ("bn-x-rajbang", "Rājbangśī (Bengali)", "bn-x-oriental", ["Rangpur"]),
+    ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", []),
+    ("bn-x-chakma", "Chākmā (Bengali, Chittagong Hill Tracts)", "bn-x-south-eastern", []),
+])
+def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
+    entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
+    assert (entry["name"], entry["cities"], entry["regions"], entry["islands"]) == (name, cities, [], [])
+    assert linguatag.parent(tag) == parent
+
+
+def test_kabyle_lect_refs_carry_page_and_quote():
+    refs = linguatag._bcp47._raw_data("lects.json")["refs"]
+    assert refs["kab-x-ext-oriental"]["Aoqas"] == [
+        "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
+    assert refs["hi-x-chhattis"]["Raipur"] == [
+        "Grierson 1904: 24 «head quarters … Raipur and Bilaspur in the Central Provinces»"]
+    assert refs["bn-x-rajbang"]["Rangpur"] == [
+        "Grierson 1903: 18 «spoken in Rangpur and the Districts to the east and north, called Rājbangśī»"]
 
 
 def test_alentejo_lect_name_follows_cintra():
