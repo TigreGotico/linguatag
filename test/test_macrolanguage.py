@@ -96,6 +96,19 @@ def test_a_cited_default_member_names_its_source():
     assert set(data["sources"]) == set(data["members"])
 
 
+def test_the_mwr_default_member_cites_grierson_for_standard_marwari():
+    import json
+    from pathlib import Path
+
+    import linguatag
+    data = json.loads((Path(linguatag.__file__).parent / "data" / "default_members.json").read_text("utf-8"))
+    source = data["sources"]["mwr"]
+    assert "Grierson" in source
+    assert "p.16" in source
+    assert "Standard Marwari is spoken in the centre of the Marwar State" in source
+    assert default_member("mwr") == "rwr"
+
+
 def test_a_script_mismatch_still_costs_against_a_member():
     assert lang_distance("mwr-Latn", "rwr") > lang_distance("mwr", "rwr")
     assert closest_lang("mwr-Latn", ["rwr-Deva", "hi-Latn"]) is None
