@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.24.0a1](https://github.com/TigreGotico/linguatag/tree/0.24.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.7a1...0.24.0a1)
+
+**Merged pull requests:**
+
+- feat: add Kabyle and Bengali dialect lects and one Hindi lect [\#298](https://github.com/TigreGotico/linguatag/pull/298) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.23.7a1](https://github.com/TigreGotico/linguatag/tree/0.23.7a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.6a1...0.23.7a1)
@@ -355,17 +363,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.11.0a1...0.12.0a1)
 
-**Merged pull requests:**
-
-- feat: read POSIX locales; parse\_tag\(strict=False\) keeps the well-formed prefix [\#183](https://github.com/TigreGotico/linguatag/pull/183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.11.0a1](https://github.com/TigreGotico/linguatag/tree/0.11.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.7a1...0.11.0a1)
-
-**Merged pull requests:**
-
-- feat: lookup\_tags, and an unknown subtag after a lect reads the lect [\#182](https://github.com/TigreGotico/linguatag/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.10.7a1](https://github.com/TigreGotico/linguatag/tree/0.10.7a1) (2026-11-27)
 
