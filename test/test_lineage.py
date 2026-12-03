@@ -190,7 +190,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 217
+    assert len(lects) == 208
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -213,11 +213,7 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
     ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", []),
     ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
-    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi-x-occident", ["Ambala"]),
-    ("hi-x-bundeli", "Bundēlī (Western Hindi)", "hi-x-occident", ["Gwalior"]),
-    ("hi-x-bagheli", "Baghēlī (Riwāī; Eastern Hindi)", "hi-x-oriental", ["Rewa"]),
-    ("hi-x-chhattis", "Chhattīsgarhī (Eastern Hindi)", "hi-x-oriental", ["Raipur", "Bilaspur"]),
-    ("hi-x-oriental", "Eastern Hindi", "hi", []),
+    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
     ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
     ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
     ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
@@ -235,8 +231,8 @@ def test_kabyle_lect_refs_carry_page_and_quote():
     refs = linguatag._bcp47._raw_data("lects.json")["refs"]
     assert refs["kab-x-ext-oriental"]["Aoqas"] == [
         "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
-    assert refs["hi-x-chhattis"]["Raipur"] == [
-        "Grierson 1904: 24 «head quarters … Raipur and Bilaspur in the Central Provinces»"]
+    assert refs["hi-x-hindosta"]["Ambala"] == [
+        "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
     assert refs["bn-x-rajbang"]["Rangpur"] == [
         "Grierson 1903: 18 «spoken in Rangpur and the Districts to the east and north, called Rājbangśī»"]
 
