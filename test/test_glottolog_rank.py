@@ -29,7 +29,7 @@ TREE_FAIL = {
     "es": "fr>it oc>it ro>de ro>ru",
     "fr": "es>it pt>it ro>de ro>nl ro>ru",
     "it": "ro>de ro>ru",
-    "de": "yi>nl yi>is en>da en>is en>sv fy>da fy>is fy>sv",
+    "de": "yi>nl en>da en>is en>sv fy>da fy>is fy>sv",
     "nl": "en>da en>is en>sv fy>da fy>is fy>sv",
     "hi": "fa>ru",
     "bn": "as>or",
