@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.3a1](https://github.com/TigreGotico/linguatag/tree/0.25.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.2a1...0.25.3a1)
+
+**Merged pull requests:**
+
+- fix: hang Rajasthani and its members from a Glottolog Rajasthani clade [\#310](https://github.com/TigreGotico/linguatag/pull/310) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.2a1](https://github.com/TigreGotico/linguatag/tree/0.25.2a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.1a1...0.25.2a1)
@@ -362,10 +370,6 @@
 ## [0.13.1a2](https://github.com/TigreGotico/linguatag/tree/0.13.1a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a1...0.13.1a2)
-
-**Merged pull requests:**
-
-- perf: cache tag parses and default regions; index the matching rules [\#191](https://github.com/TigreGotico/linguatag/pull/191) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.1a1](https://github.com/TigreGotico/linguatag/tree/0.13.1a1) (2026-11-27)
 
