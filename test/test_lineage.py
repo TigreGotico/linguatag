@@ -128,6 +128,17 @@ def test_a_lineage_edge_names_its_source(tag, parent, cited):
     assert cited in data["sources"][tag]
 
 
+@pytest.mark.parametrize("tag, chain, cited", [
+    ("de-DE", ["gmh", "goh"], "developing from Old High German and into Early New High German"),
+    ("gmh", ["goh"], "Scherer's scheme"),
+    ("dum", ["odt"], "1100 - 1500 Middle Dutch"),
+    ("nl-NL", ["dum", "odt"], "500 - 1100 Old West Low Franconian"),
+])
+def test_modern_german_and_dutch_descend_through_their_middle_stage(tag, chain, cited):
+    assert ancestors(tag)[:len(chain)] == chain
+    assert cited in _raw_data("genealogy.json")["sources"][tag]
+
+
 def test_every_edge_source_belongs_to_a_node():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
     assert set(data["sources"]) <= set(data["nodes"])
@@ -403,15 +414,15 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 95
+    assert len(data["sources"]) == 98
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
 @pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "es", "fr", "it", "da", "kab",
+    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "de", "es", "fr", "it", "da", "kab",
     *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
                                                 reason="issue #270: the parent edge has no source"))
-      for tag in ("de", "es-CO")],
+      for tag in ("es-CO",)],
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     data = _raw_data("genealogy.json")
