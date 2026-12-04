@@ -573,3 +573,40 @@ def test_rajasthani_sits_with_its_members_not_directly_under_sanskrit():
     assert "inc-x-owr" in ancestors("mwr")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("raj", "hi")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("mwr", "hi")
+
+
+KNOWN_DEFECTS = json.loads((Path(__file__).parent / "data" / "lineage_known_defects.json").read_text())
+
+
+def _genealogy():
+    return json.loads((Path(linguatag.__file__).parent / "data" / "genealogy.json").read_text())["nodes"]
+
+
+def _skip_clades(nodes, tag):
+    """The nearest ancestor of ``tag``, itself included, that is not a clade; the
+    weighted ancestors of ``ancestry_similarity`` skip clades the same way."""
+    seen = set()
+    while tag in nodes and tag not in seen:
+        seen.add(tag)
+        if not nodes[tag].get("clade"):
+            return tag
+        tag = nodes[tag].get("parent")
+    return None
+
+
+def test_parent_is_the_first_weighted_link_except_pinned():
+    nodes = _genealogy()
+    disagree = {tag for tag, node in nodes.items()
+                if node.get("ancestors") and node.get("parent") != node["ancestors"][0][0]
+                and _skip_clades(nodes, node.get("parent")) != node["ancestors"][0][0]}
+    assert sorted(disagree - set(KNOWN_DEFECTS["parent_vs_first_link"])) == []
+    assert sorted(set(KNOWN_DEFECTS["parent_vs_first_link"]) - disagree) == []
+
+
+def test_no_node_starts_before_its_parent_except_pinned():
+    nodes = _genealogy()
+    years = _raw_data("times.json")["years"]
+    early = {tag for tag, node in nodes.items()
+             if tag in years and node.get("parent") in years and years[tag][0] < years[node["parent"]][0]}
+    assert sorted(early - set(KNOWN_DEFECTS["starts_before_parent"])) == []
+    assert sorted(set(KNOWN_DEFECTS["starts_before_parent"]) - early) == []
