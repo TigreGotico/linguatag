@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.4a1...0.25.5a1)
+
+**Merged pull requests:**
+
+- fix: route modern German and Dutch through their middle stages [\#314](https://github.com/TigreGotico/linguatag/pull/314) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.4a1](https://github.com/TigreGotico/linguatag/tree/0.25.4a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.3a1...0.25.4a1)
