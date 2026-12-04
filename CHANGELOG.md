@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.25.4a1](https://github.com/TigreGotico/linguatag/tree/0.25.4a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.3a1...0.25.4a1)
+
+**Merged pull requests:**
+
+- fix: agree parent and first weighted link in lineage data [\#312](https://github.com/TigreGotico/linguatag/pull/312) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.3a1](https://github.com/TigreGotico/linguatag/tree/0.25.3a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.2a1...0.25.3a1)
@@ -355,17 +363,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a3...0.13.1a4)
 
-**Merged pull requests:**
-
-- ci: check the docs standard on each PR [\#194](https://github.com/TigreGotico/linguatag/pull/194) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.13.1a3](https://github.com/TigreGotico/linguatag/tree/0.13.1a3) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a2...0.13.1a3)
-
-**Merged pull requests:**
-
-- perf: read the compiled alias rules from a generated file [\#193](https://github.com/TigreGotico/linguatag/pull/193) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.1a2](https://github.com/TigreGotico/linguatag/tree/0.13.1a2) (2026-11-28)
 
