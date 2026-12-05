@@ -16,7 +16,7 @@ RECORDS = json.loads((ROOT / "linguatag" / "data" / "scripts.json").read_text(en
 NO_TYPOLOGY_RECORD = frozenset({
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
     "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Gujr", "Hans", "Hant", "Hmnp", "Ital",
-    "Java", "Jpan", "Kali", "Kana", "Khmr", "Kore", "Lana", "Laoo", "Latf", "Latg",
+    "Java", "Jpan", "Kali", "Khmr", "Kore", "Lana", "Laoo", "Latf", "Latg",
     "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mlym", "Mong", "Mroo", "Mtei", "Mymr",
     "Nkoo", "Olck", "Orya", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
     "Rohg", "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
@@ -79,7 +79,10 @@ def test_an_unknown_script_names_itself_and_the_record_count():
 def test_coverage_list_matches_the_genealogy_nodes():
     nodes = json.loads((ROOT / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))["nodes"]
     scripts = {likely_script(tag) for tag in nodes} - {None}
-    assert scripts - set(RECORDS) == NO_TYPOLOGY_RECORD
+    # `Kana` (Katakana) has no key of its own: it reads the record of the two
+    # Japanese syllabaries, `Hrkt`, whose name is Kana.
+    assert script_features("Kana") == script_features("Hrkt")
+    assert scripts - set(RECORDS) - {"Kana"} == NO_TYPOLOGY_RECORD
 
 
 def test_every_key_is_the_iana_subtag_of_its_name():

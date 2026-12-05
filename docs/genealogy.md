@@ -128,7 +128,7 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 `script_distance_by_name` compares two of the 21 writing systems of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
-Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. Two different scripts are at least 0.05 apart. This floor is the weight of case. An unknown script raises `KeyError`.
+Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`. Two different scripts are at least 0.05 apart. This floor is the weight of case. An unknown script raises `KeyError`.
 
 Many scripts of `likely_script` have no record, for example `Tfng`, `Gujr` and `Hans`. `test/test_scripts.py` lists them:
 
