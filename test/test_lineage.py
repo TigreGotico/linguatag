@@ -692,3 +692,21 @@ def test_no_node_starts_before_its_parent_except_pinned():
              if tag in years and node.get("parent") in years and years[tag][0] < years[node["parent"]][0]}
     assert sorted(early - set(KNOWN_DEFECTS["starts_before_parent"])) == []
     assert sorted(set(KNOWN_DEFECTS["starts_before_parent"]) - early) == []
+
+
+def test_a_weighted_parent_link_follows_the_parent_field():
+    """The ``parent`` field is the tree. A weighted link of kind ``parent``
+    names the parent itself, or an ancestor above it with clade nodes only
+    between the two."""
+    nodes = _genealogy()
+    wrong = []
+    for tag, node in nodes.items():
+        for code, kind, _ in node.get("ancestors") or []:
+            if kind != "parent":
+                continue
+            step = node.get("parent")
+            while step != code and step in nodes and nodes[step].get("clade"):
+                step = nodes[step].get("parent")
+            if step != code:
+                wrong.append(tag)
+    assert wrong == []
