@@ -12,7 +12,7 @@ This page gives the signature and one example for each name that `from linguatag
 
 ## Normalise a tag
 
-`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises for a `str`. A tag that is not a `str`, such as `None`, raises `TypeError`, and so do `parse_tag`, `standard_tag` and every function that measures or matches tags. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
+`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises for a `str`. A tag that is not a `str`, such as `None`, raises `TypeError`, and so do `parse_tag`, `standard_tag`, `default_member`, `default_region`, `language_scope`, `likely_script`, `macrolanguage_members`, `region_members` and every function that measures or matches tags. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
 
 ```python
 from linguatag import standardize_lang
@@ -22,7 +22,7 @@ print(standardize_lang("iw"))                 # he
 print(standardize_lang("zh-HK-HiuMaanNeural"))  # zh-HK-hiumaanneural
 ```
 
-`standard_tag(tag: str) -> str` gives the plain ISO tag: the canonical language after the macrolanguage fold, with its script and region, and no private-use, variant or extension subtag. `pt-PT-x-porto` gives `pt-PT`. It never raises for a `str`; a tag with no language gives `und`. The rules are in [Parsing](parsing.md).
+`standard_tag(tag: str) -> str` gives the plain ISO tag: the canonical language after the macrolanguage fold, with its script and region, and no private-use, variant or extension subtag. `pt-PT-x-porto` gives `pt-PT`. It never raises for a `str`; a tag with no language, or with an empty subtag such as `pt-PT-`, gives `und`. The rules are in [Parsing](parsing.md).
 
 ```python
 from linguatag import standard_tag

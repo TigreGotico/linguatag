@@ -8,7 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, FrozenSet, Optional, Tuple
 
-from linguatag._bcp47 import LanguageTagError, _raw_data, is_region, is_script, maximize, parse
+from linguatag._bcp47 import LanguageTagError, _raw_data, is_region, is_script, maximize, parse, require_str
 from linguatag._distance import _contents
 from linguatag._standardize import standardize_lang
 
@@ -68,6 +68,7 @@ def default_region(tag: str) -> Optional[str]:
     standardized first. `None` when no region applies: an unknown language,
     `und` or a string that is not a language tag.
     """
+    require_str(tag)
     tag = tag.strip()
     try:
         parse(tag)
@@ -116,6 +117,7 @@ def likely_script(tag: str) -> Optional[str]:
     `Hans`, `pa-PK` is `Arab`). `None` for a string that is not a language tag,
     for `und` and for an unknown language.
     """
+    require_str(tag)
     tag = tag.strip()
     try:
         parse(tag)
@@ -147,6 +149,7 @@ def _with_likely_script(tag: str) -> str:
 def region_members(group: str) -> FrozenSet[str]:
     """The two-letter region codes inside the CLDR territory group, or an empty
     set. CLDR lists a few codes that ISO 3166-1 does not assign, such as ``XK``."""
+    require_str(group)
     group = group.upper()
     if not (group.isascii() and is_region(group)):
         return frozenset()

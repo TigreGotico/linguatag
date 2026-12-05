@@ -13,7 +13,7 @@ from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import LECT_MODES, lect_score, region_free_lect, without_private_use
 from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
 from linguatag._regions import _with_likely_script, likely_script, with_default_region
-from linguatag._standardize import (_preferred_values, _without_deprecated_language,
+from linguatag._standardize import (has_empty_subtag, _preferred_values, _without_deprecated_language,
                                    _without_extlang, standardize_lang)
 
 __all__ = [
@@ -119,10 +119,6 @@ def _as_world_arabic(tag: str) -> str:
     return tag
 
 
-def _has_empty_subtag(tag: str) -> bool:
-    return "" in tag.split("-")
-
-
 def _und_without_location(tag: str) -> str:
     """Bare ``und`` when *tag* adds only a script or region to an undetermined language.
 
@@ -148,7 +144,7 @@ def _language_distance(desired: str, supported: str) -> int:
     a, b = standardize_lang(desired), standardize_lang(supported)
     # BCP 47 subtags are 1 to 8 characters long: a leading, trailing or
     # doubled separator makes a tag that names no language.
-    if _has_empty_subtag(a) or _has_empty_subtag(b):
+    if has_empty_subtag(a) or has_empty_subtag(b):
         return _DIFFERENT_LANGUAGE_DISTANCE
     a = _as_world_arabic(_parseable_prefix(a))
     b = _as_world_arabic(_parseable_prefix(b))
@@ -211,7 +207,7 @@ def is_arabic_variety(tag: str) -> bool:
     Script, region and private-use subtags do not count, and another language
     in Arabic script is ``False``. See ``docs/matching.md``."""
     standard = standardize_lang(tag)
-    if _has_empty_subtag(standard):
+    if has_empty_subtag(standard):
         return False
     return standard.split("-")[0].lower() in _ARABIC_LANGUAGES
 
