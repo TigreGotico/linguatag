@@ -48,6 +48,8 @@ print(repr(family("qqq-x-nothing")))  # ''
 
 Every function standardizes its tags first, so `PT-pt-X-PORTO` and `pt-PT-x-porto` give the same answer.
 
+A variant, an extension or a private-use subtag that names no known lect does not change the answer. So `de-DE-1996`, `pt-BR-u-nu-latn` and `es-CO-x-zzz` read `de-DE`, `pt-BR` and `es-CO`. A known lect, such as `pt-PT-x-porto`, reads its own node.
+
 A macrolanguage with a region that has no node of its own reads the individual language that most of that region speaks, when CLDR 49 `territoryInfo` gives it 50 percent or more. A member with an ISO 639-1 code, such as Indonesian (`id`) or Norwegian Bokmål (`nb`), is a standard language of its own, so it does not take the tag. Otherwise the tag reads the macrolanguage. The rule applies to every function on this page, the distances included:
 
 ```python

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.25.7a2](https://github.com/TigreGotico/linguatag/tree/0.25.7a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.5a1...0.25.7a2)
+
+**Merged pull requests:**
+
+- docs: state the data files that the import and each first call read [\#328](https://github.com/TigreGotico/linguatag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: raise TypeError for a tag that is not a str and for a str candidate list [\#327](https://github.com/TigreGotico/linguatag/pull/327) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop a variant, an extension or an unknown lect before the lineage lookup [\#326](https://github.com/TigreGotico/linguatag/pull/326) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.4a1...0.25.5a1)
@@ -355,17 +365,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.2a1...0.13.3a1)
 
-**Merged pull requests:**
-
-- fix: a macrolanguage with a region reads the lect most of the region speaks [\#199](https://github.com/TigreGotico/linguatag/pull/199) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.13.2a1](https://github.com/TigreGotico/linguatag/tree/0.13.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a4...0.13.2a1)
-
-**Merged pull requests:**
-
-- fix: a named lect outweighs a region the data does not hold for it [\#197](https://github.com/TigreGotico/linguatag/pull/197) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.1a4](https://github.com/TigreGotico/linguatag/tree/0.13.1a4) (2026-11-28)
 

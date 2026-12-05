@@ -408,8 +408,8 @@ def test_an_inner_indo_aryan_language_is_nearer_to_hindi_than_english_is(other):
 
 def test_a_retired_variety_has_no_node():
     # ISO 639-3 retired bbz in 2020, and Glottolog retired baba1273 as non-existent.
-    assert parent("ar-TD-x-babalia") is None
-    assert family("ar-TD-x-babalia") == ""
+    assert "ar-TD-x-babalia" not in _raw_data("genealogy.json")["nodes"]
+    assert family("ar-TD-x-babalia") == family("ar-TD")
 
 
 def test_no_sourced_lineage_edge_is_not_found():

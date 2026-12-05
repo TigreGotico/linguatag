@@ -8,11 +8,11 @@ verify: python scripts/check_doc_page.py docs/reference.md
 see: getting-started.md, matching.md
 -->
 
-This page gives the signature and one example for each of the 27 names that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
+This page gives the signature and one example for each name that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
 
 ## Normalise a tag
 
-`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
+`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises for a `str`. A tag that is not a `str`, such as `None`, raises `TypeError`, and so do `parse_tag`, `standard_tag` and every function that measures or matches tags. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
 
 ```python
 from linguatag import standardize_lang
@@ -22,7 +22,7 @@ print(standardize_lang("iw"))                 # he
 print(standardize_lang("zh-HK-HiuMaanNeural"))  # zh-HK-hiumaanneural
 ```
 
-`standard_tag(tag: str) -> str` gives the plain ISO tag: the canonical language after the macrolanguage fold, with its script and region, and no private-use, variant or extension subtag. `pt-PT-x-porto` gives `pt-PT`. It never raises; a tag with no language gives `und`. The rules are in [Parsing](parsing.md).
+`standard_tag(tag: str) -> str` gives the plain ISO tag: the canonical language after the macrolanguage fold, with its script and region, and no private-use, variant or extension subtag. `pt-PT-x-porto` gives `pt-PT`. It never raises for a `str`; a tag with no language gives `und`. The rules are in [Parsing](parsing.md).
 
 ```python
 from linguatag import standard_tag
@@ -118,7 +118,7 @@ print(maximize("und"))     # None
 
 `lookup_tags(tag: str) -> List[str]` gives the tags that RFC 4647 section 3.4 (Lookup) tries for `tag`, most specific first: one subtag goes at a time from the end, and a singleton goes with the subtag after it. See [Dialects](dialects.md).
 
-`closest_lang(target: str, available: Sequence[str], max_distance: int = 10, lects: Optional[str] = None, *, within_language: bool = False) -> Optional[str]` returns the entry of `available` with the smallest distance, as written in the list. It returns `None` when no entry is within `max_distance`. With `within_language=True`, only the candidates of the requested language compete ([Matching](matching.md)). `available` is read once, so an iterator works.
+`closest_lang(target: str, available: Sequence[str], max_distance: int = 10, lects: Optional[str] = None, *, within_language: bool = False) -> Optional[str]` returns the entry of `available` with the smallest distance, as written in the list. It returns `None` when no entry is within `max_distance`. With `within_language=True`, only the candidates of the requested language compete ([Matching](matching.md)). `available` is read once, so an iterator works. A `str` as `available` raises `TypeError`.
 
 ```python
 from linguatag import DEFAULT_MAX_LANGUAGE_DISTANCE, closest_lang, lang_distance, lang_matches
@@ -195,6 +195,16 @@ print(is_arabic_variety("arz-EG"))   # True
 print(is_arabic_variety("ur"))       # False
 ```
 
+## Renamed tags
+
+`renamed_tags() -> Dict[str, str]` maps each data key that linguatag renamed to its current key. It reads `linguatag/data/renames.tsv` and returns a read-only view.
+
+```python
+from linguatag import renamed_tags
+
+print(renamed_tags()["pmh-x-apabhram"])  # inc-x-magadhi-apabhram
+```
+
 ## Where each name is explained
 
 | Names | Page |
@@ -204,6 +214,7 @@ print(is_arabic_variety("ur"))       # False
 | `lang_distance`, `lang_matches`, `closest_lang`, `DEFAULT_MAX_LANGUAGE_DISTANCE` | [Matching](matching.md) |
 | `is_arabic_variety` | [Getting started](getting-started.md#tell-whether-a-tag-names-arabic) |
 | `LECT_MODES`, `lect_steps` | [Dialects](dialects.md) |
+| `renamed_tags` | [Data and licence](data-and-licence.md#renamed-tags) |
 | `parent`, `ancestors`, `family`, `family_path`, `catalog_ids`, `ancestry_similarity`, `geographic_distance`, `temporal_distance`, `script_features`, `script_distance`, `script_distance_by_name` | [Genealogy, place and time](genealogy.md) |
 
 ---
