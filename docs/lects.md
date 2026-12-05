@@ -58,7 +58,7 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 | `bn-x-northern` | Northern Bengali | `bn-x-occident` | - |
 | `bn-x-occident` | Western branch of Bengali | `bn` | - |
 | `bn-x-oriental` | Eastern branch of Bengali | `bn` | - |
-| `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | - |
+| `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | 1 |
 | `bn-x-south-western` | South-Western Bengali | `bn-x-occident` | - |
 | `bn-x-western` | Western Bengali | `bn-x-occident` | - |
 | `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `x-clade-sino1245` | - |
@@ -157,9 +157,9 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 | `kab-x-ext-oriental` | Extreme Eastern Kabyle (EOR) | `kab` | 2 |
 | `kab-x-occident` | Western Kabyle (OC) | `kab` | - |
 | `kab-x-oriental` | Eastern Kabyle (OR) | `kab` | - |
-| `kab-x-oriental-centre` | Eastern Kabyle, Centre (OR-Centre) | `kab-x-oriental` | - |
+| `kab-x-oriental-centre` | Eastern Kabyle, Centre (OR-Centre) | `kab-x-oriental` | 1 |
 | `kab-x-oriental-est` | Eastern Kabyle, East (OR-Est) | `kab-x-oriental` | - |
-| `kab-x-oriental-ouest` | Eastern Kabyle, West (OR-Ouest) | `kab-x-oriental` | - |
+| `kab-x-oriental-ouest` | Eastern Kabyle, West (OR-Ouest) | `kab-x-oriental` | 1 |
 | `kha-x-proto-mon-khmer` | Proto-Mon-Khmer (reconstructed) | `x-clade-aust1305` | - |
 | `la-x-archaic` | Old Latin | `ine-x-italic` | - |
 | `la-x-balkans` | Balkan Romance Vulgar Latin | `x-clade-roma1334` | - |

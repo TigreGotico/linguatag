@@ -2,7 +2,9 @@
 
 UTS #35 ignores private use, so the steps between two tags in the tree of
 ``data/genealogy.json`` give their nearness. The score adds to the language
-distance only when a caller asks for a mode of ``LECT_MODES`` (``docs/dialects.md``)."""
+distance only when a caller asks for a mode of ``LECT_MODES`` (``docs/dialects.md``).
+In ``"standard"`` mode, the lect that the ``standards`` table of ``data/lects.json``
+lists for a request's language and region also scores 1."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -41,7 +43,7 @@ def without_private_use(tag: str) -> str:
 def _known() -> FrozenSet[str]:
     """Every lect that the data names, lowercase."""
     parents = _parents()
-    return frozenset(tag.lower() for tag in [*parents, *parents.values(), *_raw_data("lects.json")])
+    return frozenset(tag.lower() for tag in [*parents, *parents.values(), *_raw_data("lects.json")["lects"]])
 
 
 def _drop_last_private_use(tag: str) -> str:
@@ -138,18 +140,38 @@ def lect_steps(a: str, b: str) -> Optional[int]:
 
     Two tags of one language that do not meet are tried again with the default
     region of each tag that has no region and no private-use subtag, so that
-    ``pt`` meets ``pt-PT-x-porto`` as ``pt-PT`` does."""
+    ``pt`` meets ``pt-PT-x-porto`` as ``pt-PT`` does. Then they are tried
+    without the region of each tag whose region is the default region of its
+    language, so that ``fa-IR`` meets ``fa-x-tehran`` as ``fa`` does."""
     tag_a, tag_b = standardize_lang(a), standardize_lang(b)
     pairs = [(tag_a, tag_b)]
     if tag_a.split("-")[0].lower() == tag_b.split("-")[0].lower():
         pairs.append(tuple(tag if private_use(tag) else with_default_region(tag)
                            for tag in (tag_a, tag_b)))
+        pairs.append(tuple(_without_default_region(tag) for tag in (tag_a, tag_b)))
     for first, second in pairs:
         up_a, up_b = _ancestors(first), _ancestors(second)
         for steps_a, node in enumerate(up_a):
             if node in up_b:
                 return steps_a + up_b.index(node)
     return None
+
+
+def _without_default_region(tag: str) -> str:
+    """``tag`` without its region when that region is the default region of
+    its language: ``fa-IR`` is ``fa``, ``fa-AF`` stays ``fa-AF``."""
+    if private_use(tag):
+        return tag
+    bare = _without_region(tag)
+    return bare if bare != tag and with_default_region(bare) == tag else tag
+
+
+@lru_cache(maxsize=1)
+def _standards() -> Dict[str, FrozenSet[str]]:
+    """The ``standards`` table of ``data/lects.json``: a language in its region
+    to its standard lects, all lowercase."""
+    return {key.lower(): frozenset(lect.lower() for lect in entry["lects"])
+            for key, entry in _raw_data("lects.json")["standards"].items()}
 
 
 def lect_score(desired: str, supported: str, mode: str) -> int:
@@ -168,6 +190,9 @@ def lect_score(desired: str, supported: str, mode: str) -> int:
     steps = lect_steps(desired, supported)
     near = _FAR if steps is None else min(steps, _FAR)
     if offered and not wanted:
+        if mode == "standard" and standardize_lang(supported).lower() in _standards().get(
+                with_default_region(desired).lower(), ()):
+            return 1
         return 1 + near
     return near if mode == "dialect" else 1 + near
 

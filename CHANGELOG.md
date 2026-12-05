@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.28.2a1](https://github.com/TigreGotico/linguatag/tree/0.28.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.1a1...0.28.2a1)
+
+**Merged pull requests:**
+
+- fix: places for two Kabyle lects and one Bengali lect, from their surveys [\#346](https://github.com/TigreGotico/linguatag/pull/346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.28.1a1](https://github.com/TigreGotico/linguatag/tree/0.28.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.0a1...0.28.1a1)
+
+**Merged pull requests:**
+
+- fix: the Tulu and Albanian parent fields follow their links and sources [\#342](https://github.com/TigreGotico/linguatag/pull/342) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.28.0a1](https://github.com/TigreGotico/linguatag/tree/0.28.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.27.0a1...0.28.0a1)
+
+## [0.27.0a1](https://github.com/TigreGotico/linguatag/tree/0.27.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.27.0a1)
+
+**Merged pull requests:**
+
+- feat: a table of standard lects, read by the standard mode [\#345](https://github.com/TigreGotico/linguatag/pull/345) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: typology records for more scripts, and Hans and Hant read the Han record [\#341](https://github.com/TigreGotico/linguatag/pull/341) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.3a1...0.26.4a1)
+
+**Merged pull requests:**
+
+- fix: weighted parent links follow the tree, and North Germanic follows its sources [\#338](https://github.com/TigreGotico/linguatag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.26.3a1](https://github.com/TigreGotico/linguatag/tree/0.26.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.2a1...0.26.3a1)
+
+**Merged pull requests:**
+
+- fix: the script calls take ISO 15924 codes, and two different scripts are never at distance 0 [\#334](https://github.com/TigreGotico/linguatag/pull/334) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.26.2a1](https://github.com/TigreGotico/linguatag/tree/0.26.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.1a1...0.26.2a1)
@@ -317,49 +362,25 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a1...0.18.0a2)
 
-**Merged pull requests:**
-
-- refactor: the lect tree reads the genealogy; remove lineage.json [\#221](https://github.com/TigreGotico/linguatag/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.18.0a1](https://github.com/TigreGotico/linguatag/tree/0.18.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.17.0a1...0.18.0a1)
-
-**Merged pull requests:**
-
-- feat: coverage lists for six more Spanish lects [\#222](https://github.com/TigreGotico/linguatag/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.17.0a1](https://github.com/TigreGotico/linguatag/tree/0.17.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.16.0a1...0.17.0a1)
 
-**Merged pull requests:**
-
-- feat: coverage lists for 17 more Spanish lects [\#219](https://github.com/TigreGotico/linguatag/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.15.0a1...0.16.0a1)
-
-**Merged pull requests:**
-
-- feat: coverage lists for the Colombian Spanish, Italian, Dutch, Danish and Alemannic lects [\#217](https://github.com/TigreGotico/linguatag/pull/217) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.15.0a1](https://github.com/TigreGotico/linguatag/tree/0.15.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.1a1...0.15.0a1)
 
-**Merged pull requests:**
-
-- feat: coverage lists for the Portuguese lects [\#214](https://github.com/TigreGotico/linguatag/pull/214) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.14.1a1](https://github.com/TigreGotico/linguatag/tree/0.14.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.0a1...0.14.1a1)
-
-**Merged pull requests:**
-
-- fix: a member language with no node reads its CLDR macrolanguage [\#211](https://github.com/TigreGotico/linguatag/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.14.0a1](https://github.com/TigreGotico/linguatag/tree/0.14.0a1) (2026-11-28)
 

@@ -18,22 +18,28 @@ _DIFFERENT_SCRIPT_FLOOR = 0.05
 
 @lru_cache(maxsize=None)
 def _codes() -> Dict[str, str]:
-    """Lowercase code or name -> code. A code wins over an equal name."""
-    scripts = _raw_data("scripts.json")["scripts"]
+    """Lowercase code, alias or name -> code. A code wins over an equal name."""
+    data = _raw_data("scripts.json")
+    scripts = data["scripts"]
     index = {record["name"].lower(): code for code, record in scripts.items()}
+    for alias, code in data["aliases"].items():
+        if code not in scripts:
+            raise ValueError(f"scripts.json: the alias {alias!r} reads {code!r}, which is not a record")
+        index[alias.lower()] = code
     index.update((code.lower(), code) for code in scripts)
     return index
 
 
 def script_features(script: str) -> dict:
     """The typology of a writing system, given by its ISO 15924 code
-    (``"Latn"``) or its English name (``"Latin"``), case-insensitively.
+    (``"Latn"``), an alias code (``"Hans"`` reads ``"Hani"``) or its English
+    name (``"Latin"``), case-insensitively.
     Raises ``KeyError`` for a script that the table does not hold."""
     scripts = _raw_data("scripts.json")["scripts"]
     code = _codes().get(script.lower())
     if code is None:
         raise KeyError(f"{script!r}: not one of the {len(scripts)} scripts of scripts.json")
-    return dict(scripts[code])
+    return {key: value for key, value in scripts[code].items() if key != "source"}
 
 
 @lru_cache(maxsize=None)
