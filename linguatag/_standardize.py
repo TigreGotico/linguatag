@@ -79,6 +79,8 @@ def standardize_lang(tag: str, macro: bool = False) -> str:
     and extlang replaced and each subtag in BCP-47 case. With ``macro``, an
     individual language that CLDR folds into its macrolanguage takes it
     (``cmn`` is ``zh``, ``cmn-x-beijing`` is ``zh``); ``yue`` stays ``yue``."""
+    if not isinstance(tag, str):
+        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
     tag = _posix_to_tag(tag.strip())
     language, sep, rest = tag.replace("_", "-").partition("-")
     try:
