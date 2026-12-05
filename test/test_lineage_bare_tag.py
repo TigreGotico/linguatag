@@ -24,5 +24,5 @@ def test_a_region_with_its_own_node_keeps_it():
     assert L.catalog_ids("pt-BR") == {"glottolog_code": "braz1246", "wikidata_qid": "Q750553"}
 
 
-def test_an_unknown_lect_does_not_read_the_language():
-    assert L.family("pt-PT-x-nothing") == ""
+def test_an_unknown_lect_reads_its_tag_without_the_lect():
+    assert L.family("pt-PT-x-nothing") == L.family("pt-PT") != ""

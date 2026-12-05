@@ -18,6 +18,7 @@ from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 
 from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse as parse_tag
+from linguatag._lects import _as_known_lect, private_use
 from linguatag._regions import with_default_region
 from linguatag._standardize import standardize_lang
 
@@ -43,9 +44,14 @@ def _key(tag: str) -> str:
         parsed = parse_tag(tag)
     except LanguageTagError:
         return tag
+    if parsed.variants or parsed.extensions or parsed.private:
+        lect = standardize_lang(_as_known_lect(tag))
+        if private_use(lect):
+            return tag if lect == tag else _key(lect)
+        return _key("-".join(part for part in (parsed.language, parsed.script, parsed.region) if part))
     if parsed.script:
         return _key(tag.replace(f"-{parsed.script}", "", 1))
-    if parsed.region and not (parsed.variants or parsed.private or parsed.extensions):
+    if parsed.region:
         member = _majority_member(parsed.language, parsed.region)
         if member:
             return _key(f"{member}-{parsed.region}")
