@@ -5,12 +5,6 @@
   "cbk-PH-x-cavite": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
   "cbk-PH-x-ternate": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
   "ext-PT-x-barranco": "no-parent: the node has weighted links and no parent; the first link is pt-PT",
-  "fa-AF": "conflict: parent fa, first weighted link fa-x-early; the owner has not chosen",
-  "fa-x-isfahani": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
-  "fa-x-kermani": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
-  "fa-x-khorasan": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
-  "fa-x-shirazi": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
-  "fa-x-tehran": "conflict: parent fa, first weighted link fa-x-early; the owner has not chosen",
   "gcr": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
   "gpe": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "ht": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
@@ -28,9 +22,7 @@
   "rup": "conflict: parent x-clade-east2714, first weighted link la; the owner has not chosen",
   "srn": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "sxc": "no-parent: the node has weighted links and no parent; the first link is grc",
-  "tcy": "conflict: parent x-clade-drav1251, first weighted link ta-x-proto-dravidia; the owner has not chosen",
   "tet": "conflict: parent x-clade-mala1545, first weighted link id; the owner has not chosen",
-  "tg": "conflict: parent fa, first weighted link fa-x-early; the owner has not chosen",
   "tpi": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "yi": "conflict: parent x-clade-west2793, first weighted link goh; the owner has not chosen"
  },
@@ -70,10 +62,6 @@
   "es-VE-x-llanero": "starts 1600, parent es-VE starts 1700; the owner has not chosen a year",
   "es-VE-x-zulia": "starts 1600, parent es-VE starts 1700; the owner has not chosen a year",
   "fa-x-enp": "starts 900, parent fa starts 1000; the owner has not chosen a year",
-  "fa-x-isfahani": "starts 1200, parent fa-x-tehran starts 1800; the owner has not chosen a year",
-  "fa-x-kermani": "starts 1200, parent fa-x-tehran starts 1800; the owner has not chosen a year",
-  "fa-x-khorasan": "starts 1200, parent fa-x-tehran starts 1800; the owner has not chosen a year",
-  "fa-x-shirazi": "starts 1200, parent fa-x-tehran starts 1800; the owner has not chosen a year",
   "fa-x-yazdi": "starts 1200, parent fa-x-tehran starts 1800; the owner has not chosen a year",
   "gl-ES-x-eonavia": "starts 1200, parent gl-ES starts 1300; the owner has not chosen a year",
   "mwl-x-ifanes": "starts 1600, parent mwl starts 1609; the owner has not chosen a year",
@@ -82,16 +70,5 @@
   "sdn": "starts 1300, parent co starts 1500; the owner has not chosen a year",
   "yej": "starts 900, parent el starts 1500; the owner has not chosen a year"
  },
- "parent_link_off_the_tree": {
-  "aln": "the link names sq, its ISO macrolanguage; the field names the Albanian clade; no source decides",
-  "als": "the link names sq, its ISO macrolanguage; the field names the Albanian clade; no source decides",
-  "fa-AF": "the link names fa-x-early; the field names fa; Glottolog puts dari1249 beside taji1245 under east2745, outside Iranian Persian",
-  "fa-x-isfahani": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
-  "fa-x-kermani": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
-  "fa-x-khorasan": "the link names fa-x-early; the field names fa-x-tehran; Glottolog puts khor1275 under Iranian Persian [west2369]",
-  "fa-x-shirazi": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
-  "fa-x-tehran": "the link names fa-x-early; the field names fa; no source decides",
-  "tcy": "the link names ta-x-proto-dravidia, as for ta, te and kn; the field names the Dravidian clade above it",
-  "tg": "the link names fa-x-early; the field names fa; Glottolog puts taji1245 outside Iranian Persian [west2369]"
- }
+ "parent_link_off_the_tree": {}
 }

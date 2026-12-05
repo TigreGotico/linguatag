@@ -485,7 +485,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 123
+    assert len(data["sources"]) == 134
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
