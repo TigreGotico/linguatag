@@ -1,6 +1,12 @@
 {
 "source": "TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5",
-"standards": {},
+"standards": {
+  "bn-BD": {"lects": ["bn-x-central"], "source": "Thompson 2012: 7 «The so-called Standard Colloquial Bengali (SCB), based on the educated speech of Kolkata, gradually emerged from it.»"},
+  "bn-IN": {"lects": ["bn-x-central"], "source": "Thompson 2012: 7 «The so-called Standard Colloquial Bengali (SCB), based on the educated speech of Kolkata, gradually emerged from it.»"},
+  "da-DK": {"lects": ["da-x-copenhag"], "source": "Grønnum 1998: 99 «the variety of Danish spoken in the greater Copenhagen area serves well as the standard language»"},
+  "it-IT": {"lects": ["it-IT-x-toscana"], "source": "Bertinetto & Loporcaro 2005: 131 «Today’s SI is based on the Tuscan (more precisely Florentine) dialect» (SI: Standard Italian)"},
+  "pt-PT": {"lects": ["pt-PT-x-lisbon", "pt-PT-x-coimbra"], "source": "Direção-Geral da Educação 2011, Norma e variação, slide 14: «A norma europeia: variedade falada pelas camadas cultas dos centros urbanos de Lisboa e Coimbra»"}
+},
 "lects": {
 "afb-SA-x-dawasir": {"name": "Dawāsir Arabic (Dammam, Eastern Province)", "regions": [], "islands": [], "cities": []},
 "afb-SA-x-sharqiya": {"name": "Eastern Saudi (Sharqiyya) Arabic", "regions": [], "islands": [], "cities": []},
