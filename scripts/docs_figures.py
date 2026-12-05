@@ -97,7 +97,7 @@ def data_files_alt() -> str:
     rows = _file_rows()
     kilobytes, name, records = rows[0]
     share = (rows[0][0] + rows[1][0]) / sum(row[0] for row in rows) * 100
-    return (f"Horizontal bars of the size and record count of the {len(rows)} data files. The largest is "
+    return (f"Horizontal bars of the size and record count of the {len(rows)} JSON data files. The largest is "
             f"{name}, {kilobytes:.0f} kB and {records:,} records, and {name} and {rows[1][1]} hold "
             f"{share:.0f} percent of the bytes.")
 
@@ -114,7 +114,7 @@ def data_files() -> str:
         body.append(text(f"{left + kilobytes * unit + 8:.1f}", y + 17, f"{kilobytes:.0f} kB, {records:,} records"))
     summary = ", ".join(f"{name} {kilobytes:.0f} kB and {records:,} records" for kilobytes, name, records in rows)
     return svg(720, height, "The data files of linguatag",
-               f"Size and record count of the {len(rows)} data files: {summary}.", body)
+               f"Size and record count of the {len(rows)} JSON data files: {summary}.", body)
 
 
 def genealogy_families() -> str:
@@ -292,7 +292,7 @@ def leader_languages() -> str:
 LECT_PAGE = """# Lect tags
 
 <!-- agent-hint
-covers: every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
+covers: the standards table of lects.json, and every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
 source: scripts/docs_figures.py:lects, linguatag/data/genealogy.json, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
 generated: yes, by scripts/docs_figures.py
 verify: python scripts/docs_figures.py --check
@@ -303,6 +303,14 @@ This page lists the %d lect tags of linguatag: each tag with a private-use `-x-`
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
+
+## Standard lects
+
+The `standards` table of `linguatag/data/lects.json` names the standard lects of a language in a region ([Dialects](dialects.md), "The standard lect of a language"). It holds %d entries:
+
+%s
+
+## All lect tags
 
 %s
 
@@ -323,7 +331,11 @@ def lects() -> str:
         places = sum(len(info[key]) for key in ("regions", "islands", "cities")) if info else 0
         name = data[tag]["name"] if tag in data else "-"
         lines.append(f"| `{tag}` | {name} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
-    return LECT_PAGE % (len(tags), "\n".join(lines))
+    standards = json.loads((DATA / "lects.json").read_text(encoding="utf-8"))["standards"]
+    rows = ["| Key | Standard lects | Source |", "| --- | --- | --- |"]
+    rows += [f"| `{key}` | {', '.join(f'`{lect}`' for lect in entry['lects'])} | {entry['source']} |"
+             for key, entry in sorted(standards.items())]
+    return LECT_PAGE % (len(tags), len(standards), "\n".join(rows), "\n".join(lines))
 
 
 GENERATED_PAGES = {"leader-languages.md": leader_languages, "lects.md": lects}

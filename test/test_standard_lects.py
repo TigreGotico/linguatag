@@ -79,8 +79,48 @@ def test_a_bad_table_is_invalid(table):
     assert problems(table)
 
 
-def test_the_shipped_table_is_empty():
-    assert _raw_data("lects.json")["standards"] == {}
+def test_the_shipped_entries():
+    assert {key: entry["lects"] for key, entry in _raw_data("lects.json")["standards"].items()} == {
+        "bn-IN": ["bn-x-central"],
+        "da-DK": ["da-x-copenhag"],
+        "it-IT": ["it-IT-x-toscana"],
+        "pt-PT": ["pt-PT-x-lisbon", "pt-PT-x-coimbra"],
+    }
+
+
+def shipped_lects(prefix):
+    return sorted(lect for lect in _raw_data("lects.json")["lects"] if lect.startswith(prefix))
+
+
+# Dialect-mode winners (sorted order, reversed order) from origin/dev before the entries.
+SHIPPED = [
+    ("pt", "pt-PT-x-", {"pt-PT-x-coimbra", "pt-PT-x-lisbon"}, ("pt-PT-x-acores", "pt-PT-x-viana")),
+    ("pt-PT", "pt-PT-x-", {"pt-PT-x-coimbra", "pt-PT-x-lisbon"}, ("pt-PT-x-acores", "pt-PT-x-viana")),
+    ("bn-IN", "bn-x-", {"bn-x-central"}, ("bn-x-central", "bn-x-western")),
+    ("da", "da-x-", {"da-x-copenhag"}, ("da-x-copenhag", "da-x-copenhag")),
+    ("it", "it-IT-x-", {"it-IT-x-toscana"}, ("it-IT-x-marche", "it-IT-x-umbria")),
+    ("it-IT", "it-IT-x-", {"it-IT-x-toscana"}, ("it-IT-x-marche", "it-IT-x-umbria")),
+]
+
+
+@pytest.mark.parametrize("target", ["bn", "bn-BD"])
+def test_bengali_of_bangladesh_has_no_standard_entry(target):
+    """The Kolkata standard is cited for India only; the Dhaka standard has no entry yet."""
+    candidates = shipped_lects("bn-x-")
+    assert winners(target, candidates) == winners(target, candidates, "dialect")
+
+
+@pytest.mark.parametrize("target,prefix,standard,dialect", SHIPPED)
+def test_the_shipped_standard_wins_and_the_dialect_mode_is_unchanged(target, prefix, standard, dialect):
+    candidates = shipped_lects(prefix)
+    assert set(winners(target, candidates)) <= standard
+    assert winners(target, candidates, "dialect") == dialect
+
+
+def test_the_first_of_two_shipped_standards_wins():
+    candidates = shipped_lects("pt-PT-x-")
+    for target in ("pt", "pt-PT"):
+        assert winners(target, candidates) == ("pt-PT-x-coimbra", "pt-PT-x-lisbon")
 
 
 @pytest.mark.parametrize("target", ["fa", "fa-IR"])

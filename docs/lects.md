@@ -1,7 +1,7 @@
 # Lect tags
 
 <!-- agent-hint
-covers: every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
+covers: the standards table of lects.json, and every tag with a private-use -x- subtag in genealogy.json or lects.json, with the name and the number of places from lects.json, where it has an entry, and the parent.
 source: scripts/docs_figures.py:lects, linguatag/data/genealogy.json, linguatag/data/lects.json, linguatag/_lects.py:lect_places, linguatag/_lineage.py:parent
 generated: yes, by scripts/docs_figures.py
 verify: python scripts/docs_figures.py --check
@@ -12,6 +12,19 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
+
+## Standard lects
+
+The `standards` table of `linguatag/data/lects.json` names the standard lects of a language in a region ([Dialects](dialects.md), "The standard lect of a language"). It holds 4 entries:
+
+| Key | Standard lects | Source |
+| --- | --- | --- |
+| `bn-IN` | `bn-x-central` | Thompson 2012: 7 «The so-called Standard Colloquial Bengali (SCB), based on the educated speech of Kolkata, gradually emerged from it.» |
+| `da-DK` | `da-x-copenhag` | Grønnum 1998: 99 «the variety of Danish spoken in the greater Copenhagen area serves well as the standard language» |
+| `it-IT` | `it-IT-x-toscana` | Bertinetto & Loporcaro 2005: 131 «Today’s SI is based on the Tuscan (more precisely Florentine) dialect» (SI: Standard Italian) |
+| `pt-PT` | `pt-PT-x-lisbon`, `pt-PT-x-coimbra` | Direção-Geral da Educação 2011, Norma e variação, slide 14: «A norma europeia: variedade falada pelas camadas cultas dos centros urbanos de Lisboa e Coimbra» |
+
+## All lect tags
 
 | Tag | Name | Parent | Places |
 | --- | --- | --- | --- |

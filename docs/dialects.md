@@ -85,7 +85,7 @@ The `standards` table in `linguatag/data/lects.json` names the standard lects of
 }
 ```
 
-The table is empty until a source names a standard lect. The JSON block above shows the form of an entry; linguatag holds no such entry.
+[Lect tags](lects.md#standard-lects) lists each entry of the table with its lects and its source. The script `scripts/docs_figures.py` writes that list from the data.
 
 With `lects="standard"`, a request with no private-use subtag gives each standard lect of its language in its region the score 1. Every other lect scores 2 or more, and the language tag itself scores 0. So a standard lect wins over the other lects, in every list order and in every shape of the dialect tree. Two standard lects of one key tie, and the first candidate wins ([Matching](matching.md), "Ties"). The request `fa` and the request `fa-IR` read the entry `fa-IR`. The request `fa-AF` reads the entry `fa-AF`. A request for a lect, and the mode `"dialect"`, do not read the table.
 
