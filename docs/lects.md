@@ -86,10 +86,10 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `es-BO-x-camba` | Camba (Lowland) Bolivian Spanish | `es-BO` | 1 |
 | `es-CL-x-andino` | Northern Andean Chilean Spanish | `es-CL` | 2 |
 | `es-CL-x-chilote` | Chilote Spanish | `es-CL` | 1 |
-| `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-ES` | 9 |
+| `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-CO` | 9 |
 | `es-CO-x-llanero` | Llanero (Eastern Plains) Spanish | `es-CO` | 3 |
 | `es-CO-x-pacifico` | Pacific Colombian Spanish | `es-CO` | 3 |
-| `es-CO-x-paisa` | Colombian Spanish (Paisa/Medellín) | `es-ES` | 2 |
+| `es-CO-x-paisa` | Colombian Spanish (Paisa/Medellín) | `es-CO` | 2 |
 | `es-CO-x-santande` | Santandereano Spanish | `es-CO` | 1 |
 | `es-CO-x-valluno` | Valluno (Valle del Cauca) Spanish | `es-CO` | 1 |
 | `es-EC-x-andino` | Andean Ecuadorian Spanish | `es-EC` | 1 |
@@ -101,7 +101,7 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `es-ES-x-extremad` | Extremaduran Spanish (Extremeño) | `es-ES` | 3 |
 | `es-ES-x-medieval` | Castilian | `x-clade-iberrom` | - |
 | `es-ES-x-murcia` | Murcian Spanish (Panocho) | `es-ES` | 1 |
-| `es-MX-x-costa` | Mexican Spanish (Coastal) | `es-ES` | 3 |
+| `es-MX-x-costa` | Mexican Spanish (Coastal) | `es-MX` | 3 |
 | `es-MX-x-norte` | Northern Mexican Spanish | `es-MX` | 8 |
 | `es-MX-x-yucatan` | Yucatec Mexican Spanish | `es-MX` | 1 |
 | `es-PE-x-amazonia` | Amazonic Peruvian Spanish | `es-PE` | 4 |

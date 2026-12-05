@@ -240,6 +240,44 @@ def test_a_lect_region_is_a_subdivision_of_the_lect_country():
     assert checked >= 101
 
 
+# A lect whose region node is not among its ancestors, with the reason.
+REGION_NODE_EXCEPTIONS = {
+    **{tag: "the data has no node for the language in that region" for tag in (
+        "afb-SA-x-dawasir", "afb-SA-x-sharqiya", "apc-TR-x-cukurova", "ar-IQ-x-qeltu", "ar-SA-x-janubi",
+        "ar-SA-x-rijal-alma", "ar-SA-x-tihama-qahtan", "ar-TR-x-kinderib", "ast-ES-x-leon",
+        "ast-PT-x-guadrami", "ast-PT-x-medieval", "ast-PT-x-rionor", "ext-PT-x-barranco")},
+    **{tag: "an emigrant lect: it descends from the lect of the home region of its speakers" for tag in (
+        "pt-US-x-calif", "pt-US-x-micaelen", "pt-US-x-mineiro")},
+    **{tag: "the medieval stage is an ancestor of the modern node, not its descendant" for tag in (
+        "es-ES-x-medieval", "pt-PT-x-medieval")},
+    **{tag: "an Italo-Romance dialect group, not a variety of standard Italian" for tag in (
+        "it-IT-x-abruzzo", "it-IT-x-calabria", "it-IT-x-puglia")},
+    "es-PE-x-lima": "parent es-ES; no source in the data places the edge under es-PE",
+}
+
+
+def test_a_lect_descends_from_the_node_of_its_region():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    missing, checked = set(), 0
+    for tag in lects:
+        match = re.match(r"([a-z]{2,3}(?:-[A-Z][a-z]{3})?-(?:[A-Z]{2}|\d{3}))(?:-|$)", tag)
+        if not match:
+            continue
+        checked += 1
+        if match.group(1) not in ancestors(tag):
+            missing.add(tag)
+    assert sorted(missing - set(REGION_NODE_EXCEPTIONS)) == []
+    assert sorted(set(REGION_NODE_EXCEPTIONS) - missing) == []
+    assert checked == 104
+
+
+@pytest.mark.parametrize("tag, parent", [
+    ("es-CO-x-paisa", "es-CO"), ("es-CO-x-costa", "es-CO"), ("es-MX-x-costa", "es-MX")])
+def test_a_spanish_lect_sits_under_its_country(tag, parent):
+    assert linguatag.parent(tag) == parent
+    assert _raw_data("genealogy.json")["sources"][tag]
+
+
 @pytest.mark.parametrize("tag, name, parent, cities", [
     ("kab-x-ext-occident", "Extreme Western Kabyle (EOC)", "kab", ["Tizi-Ghennif", "Boghni", "Draa el Mizan"]),
     ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
@@ -433,7 +471,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 106
+    assert len(data["sources"]) == 109
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
