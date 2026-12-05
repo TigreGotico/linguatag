@@ -1,12 +1,16 @@
 # Changelog
 
-## [0.29.0a1](https://github.com/TigreGotico/linguatag/tree/0.29.0a1) (2026-12-05)
+## [1.0.0a1](https://github.com/TigreGotico/linguatag/tree/1.0.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.2a1...0.29.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.29.0a1...1.0.0a1)
 
 **Breaking changes:**
 
 - refactor!: remove linguatag.bcp47, shorten docstrings, drop one-caller helpers [\#339](https://github.com/TigreGotico/linguatag/pull/339) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.29.0a1](https://github.com/TigreGotico/linguatag/tree/0.29.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.2a1...0.29.0a1)
 
 **Merged pull requests:**
 
