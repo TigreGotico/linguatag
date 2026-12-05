@@ -1,29 +1,8 @@
-"""The CLDR language matching distance between two language tags.
+"""The CLDR 49 language matching distance of UTS #35 section 4.4.
 
-UTS #35 (revision 79, CLDR 49) section 4.4: maximize each locale with Likely
-Subtags, then for each of language, script and region that differs, add the
-distance of the first ``languageMatch`` rule that matches, in data order. A
-rule may be one-way, and ``*`` matches any field. The rules, the match
-variables and the territory containment are read from ``linguatag/data``
-(written by ``scripts/extract_cldr.py``).
-
-``und`` is not maximized (section 4.3 allows this). A language with no likely
-subtags (``zzz``) keeps the subtags it has. A missing script is ``Zzzz`` and a
-missing region ``ZZ``.
-
-A macroregion in a tag (``419``, ``001``) is in each match-variable cluster
-that holds one of the regions it contains. Its region distance is the largest
-over those clusters, as ICU's ``LocaleDistance`` measures it, so ``ar-001`` is
-5 from ``ar-MA``.
-
-Paradigm locales (``en-GB``, ``es-419``) do not change the distance.
-:func:`is_paradigm` lets :func:`linguatag.closest_lang` prefer one of two
-candidates at the same distance.
-
-Ported from langcodes 3.5.1 (``language_distance.py``), Copyright (C) 2021
-Robyn Speer, MIT License; see NOTICE. The rules for ``sh`` match no tag,
-because canonical ``sh`` is ``sr-Latn``.
-"""
+Ported from langcodes 3.5.1, Copyright (C) 2021 Robyn Speer, MIT License; see
+NOTICE. ``und`` is not maximized; a missing script is ``Zzzz`` and a missing
+region ``ZZ``. A macroregion measures as the farthest of its clusters."""
 from __future__ import annotations
 
 import re

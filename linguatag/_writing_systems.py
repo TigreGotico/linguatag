@@ -1,10 +1,8 @@
 """How far apart two writing systems are, from their typology.
 
-``data/scripts.json`` holds, for each of 21 writing systems keyed by ISO 15924
-code, its English name, its type, the direction it runs in, whether it has
-case, how it marks vowels and the scripts it descends from. The distance of two
-systems is a weighted sum of the differences.
-"""
+``data/scripts.json`` holds, for each writing system by ISO 15924 code, its
+name, type, direction, case, vowel marking and ancestor scripts. The distance
+is a weighted sum of the differences."""
 from __future__ import annotations
 
 from functools import lru_cache

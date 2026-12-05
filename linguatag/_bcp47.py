@@ -1,44 +1,8 @@
-"""Parse, canonicalize and maximize BCP 47 language tags.
+"""Parse, canonicalize and maximize BCP 47 language tags (RFC 5646, UTS #35).
 
-Ported from langcodes 3.5.1 (``tag_parser.py``, ``Language.get``,
-``Language.maximize`` and ``standardize_tag``), Copyright (C) 2021 Robyn
-Speer, MIT License; see NOTICE. The data is the CLDR 49 release and the IANA
-Language Subtag Registry, read from ``linguatag/data`` (written by
-``scripts/extract_cldr.py``), never from an installed package.
-
-Parsing follows the RFC 5646 section 2.1 ABNF::
-
-    langtag = language ["-" script] ["-" region] *("-" variant)
-              *("-" extension) ["-" privateuse]
-    language = 2*3ALPHA ["-" extlang] / 4ALPHA / 5*8ALPHA
-
-Canonicalization follows RFC 5646 section 4.5, "applying each of the
-following steps in order": "1. Extension sequences are ordered into
-case-insensitive ASCII order by singleton subtag. 2. Redundant or
-grandfathered tags are replaced by their 'Preferred-Value', if there is one.
-3. Subtags are replaced by their 'Preferred-Value', if there is one. For
-extlangs, the original primary language subtag is also replaced if there is
-a primary language subtag in the 'Preferred-Value'." The replacements are
-the IANA Preferred-Values and the CLDR alias rules, applied as UTS #35 Annex
-C, "LocaleId Canonicalization", applies them; an IANA value wins over a CLDR
-rule for the same subtag. The CLDR rules add the ISO 639-2 codes (``eng`` is
-``en``), the legacy forms (``sh`` is ``sr-Latn``) and the sign-language tags
-(``sgn-US`` is ``ase``). A tag with an extlang whose IANA ``Prefix`` is
-another language (``en-hak``) is left as written.
-
-UTS #35 Annex C also replaces an encompassed language with its macrolanguage
-(``cmn`` is ``zh``, ``arb`` is ``ar``). :func:`standardize` does not: a tag
-keeps the language it names. :func:`maximize` does, as UTS #35 section 4.3
-requires. CLDR composes two ISO 639-2 aliases with such a replacement
-(``twi`` to ``ak`` through ``tw``, ``bih`` to ``bho`` through ``bh``); without
-the macrolanguage step ``twi`` is ``tw`` and ``bih`` stays.
-
-The script that IANA names in a language's ``Suppress-Script`` field is
-dropped, as RFC 5646 section 3.1.9 says of it: "The subtag for such a script
-therefore adds no distinguishing information to a language tag and thus
-SHOULD NOT be used for most documents in that language." Variants are put in
-alphabetical order, as UTS #35 section 5 "Canonicalizing Syntax" does.
-"""
+Ported from langcodes 3.5.1, Copyright (C) 2021 Robyn Speer, MIT License; see
+NOTICE. The data is CLDR 49 and the IANA registry in ``linguatag/data``. The
+standards and the order of the steps are in ``docs/parsing.md``."""
 from __future__ import annotations
 
 import json
@@ -287,24 +251,14 @@ def _tolerant(tag: str) -> LanguageTag:
 
 @lru_cache(maxsize=4096)
 def parse(tag: str, strict: bool = True) -> LanguageTag:
-    """The subtags of ``tag``, with the BCP 47 case conventions and nothing
-    replaced.
+    """The subtags of ``tag`` in BCP 47 case, nothing replaced. ``_`` is ``-``
+    and ``root`` is ``und`` (UTS #35 section 3.8).
 
-    Underscores count as hyphens and case does not matter. ``root`` is
-    ``und`` (UTS #35 section 3.8, "Unicode Locale Identifier: CLDR to BCP
-    47": "Replace the special language identifier "root" with the BCP 47
-    primary language tag "und"").
-
-    With ``strict=False``, a string that is not well-formed reads as much as
-    it can: a POSIX locale (``ar_SA.UTF-8``) reads as its language, the
-    longest well-formed prefix before ``-x-`` is the tag, and the private-use
-    part stays even with a subtag longer than 8 characters
-    (``an-x-benasques``).
-
-    Raises:
-        LanguageTagError: ``tag`` is not well-formed (RFC 5646 section 2.1),
-            or, with ``strict=False``, no prefix of it names a language.
-    """
+    With ``strict=False`` a POSIX locale reads as its language, the longest
+    well-formed prefix before ``-x-`` is the tag, and the private-use part
+    may hold a subtag longer than 8 characters. Raises ``LanguageTagError``
+    for a tag that is not well-formed or, with ``strict=False``, has no prefix
+    that names a language."""
     if not isinstance(tag, str):
         raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
     if not strict:
@@ -439,16 +393,6 @@ def _build_rules(macrolanguage: bool) -> List[_Rule]:
     return rules
 
 
-def _rule_row(rule: _Rule) -> list:
-    return [rule.language, rule.script, rule.region, sorted(rule.variants), rule.to_language,
-            rule.to_script, list(rule.regions), sorted(rule.to_variants)]
-
-
-@lru_cache(maxsize=1)
-def _compiled() -> dict:
-    return _raw_data("alias_rules.json")
-
-
 @lru_cache(maxsize=2)
 def _rules(macrolanguage: bool) -> Tuple[List[_Rule], Dict[str, List[int]]]:
     """The alias rules in UTS #35 Annex C order, and the positions of the
@@ -457,7 +401,7 @@ def _rules(macrolanguage: bool) -> Tuple[List[_Rule], Dict[str, List[int]]]:
     rules = [_Rule(language, script, region, frozenset(variants), to_language, to_script,
                    tuple(regions), frozenset(to_variants))
              for language, script, region, variants, to_language, to_script, regions, to_variants
-             in _compiled()["macrolanguage" if macrolanguage else "standard"]["rules"]]
+             in _raw_data("alias_rules.json")["macrolanguage" if macrolanguage else "standard"]["rules"]]
     index: Dict[str, List[int]] = {}
     for position, rule in enumerate(rules):
         key = rule.language or rule.script or rule.region or min(rule.variants)
@@ -511,7 +455,7 @@ def _canonical(tag: LanguageTag, macrolanguage: bool) -> LanguageTag:
     if _has_no_alias(tag):
         return replace(tag, variants=tuple(sorted(set(tag.variants))),
                        extensions=tuple(sorted(tag.extensions)))
-    legacy = _compiled()["macrolanguage" if macrolanguage else "standard"]["legacy"]
+    legacy = _raw_data("alias_rules.json")["macrolanguage" if macrolanguage else "standard"]["legacy"]
     whole = str(tag).lower()
     if whole in legacy and (not tag.extlangs or whole in _whole_tags()):
         tag = parse(legacy[whole])
@@ -555,17 +499,10 @@ def _canonical(tag: LanguageTag, macrolanguage: bool) -> LanguageTag:
 
 @lru_cache(maxsize=4096)
 def standardize(tag: str, macrolanguage: bool = False) -> str:
-    """``tag`` in canonical form (RFC 5646 section 4.5), with the CLDR alias
-    rules (the macrolanguage ones only with ``macrolanguage``), and with no
-    script that IANA suppresses for its language.
-
-    ``en_us`` is ``en-US``, ``iw`` is ``he``, ``eng`` is ``en``, ``zh-yue`` is
-    ``yue``, ``sh`` is ``sr-Latn``, ``en-Latn`` is ``en`` and ``cmn`` stays
-    ``cmn``.
-
-    Raises:
-        LanguageTagError: ``tag`` is not well-formed.
-    """
+    """``tag`` in canonical form (RFC 5646 section 4.5) with the CLDR alias
+    rules (the macrolanguage ones only with ``macrolanguage``) and without a
+    script that IANA suppresses for its language. Raises ``LanguageTagError``
+    for a tag that is not well-formed."""
     canonical = _canonical(parse(tag), macrolanguage=macrolanguage)
     if canonical.language and canonical.script:
         record = _raw_registry("language").get(canonical.language, {})
@@ -592,17 +529,10 @@ def _lookup(tag: LanguageTag) -> Optional[LanguageTag]:
 
 @lru_cache(maxsize=4096)
 def maximize(tag: str) -> Optional[LanguageTag]:
-    """UTS #35 section 4.3, "Add Likely Subtags": ``tag`` with its empty
-    script and region filled from CLDR likely subtags.
-
-    ``zh-TW`` is ``zh-Hant-TW``, ``sr-ME`` is ``sr-Latn-ME`` and ``cmn`` is
-    ``zh-Hans-CN``. The language comes out canonical, macrolanguage rules
-    included. A tag with the language ``und`` is excluded, as section 4.3
-    allows ("An implementation may choose to exclude language tags with the
-    language subtag "und" from the following operation"), and gives
-    ``None``; so does a language with no entry ("If there is no match,
-    signal an error and stop") and a tag that is not well-formed.
-    """
+    """UTS #35 section 4.3, "Add Likely Subtags": ``tag``, canonical with the
+    macrolanguage rules, with its empty script and region filled from CLDR
+    likely subtags. ``None`` for ``und``, for a language with no entry and for
+    a tag that is not well-formed."""
     try:
         source = _canonical(parse(tag), macrolanguage=True)
     except LanguageTagError:
