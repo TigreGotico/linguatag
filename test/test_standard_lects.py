@@ -79,7 +79,7 @@ def test_a_bad_table_is_invalid(table):
     assert problems(table)
 
 
-def test_the_standard_table_holds_no_entry_without_a_source():
+def test_the_shipped_table_is_empty():
     assert _raw_data("lects.json")["standards"] == {}
 
 
@@ -130,6 +130,16 @@ def test_the_standard_lect_is_one_nearer_and_never_nearer_than_the_language(stan
     ("pt-PT", "pt-PT-x-porto", 2), ("fa-AF", "fa-x-tehran", 2)])
 def test_a_default_region_meets_the_lects_of_its_language(a, b, steps):
     assert lect_steps(a, b) == steps
+
+
+def test_a_lect_request_does_not_take_the_standard(standards):
+    """Porto is nearer to Minho than to Lisbon in the tree, so the standard must not win for a Porto request."""
+    candidates = [lect for lect in sorted(_raw_data("lects.json")["lects"])
+                  if lect.startswith("pt-PT-x-") and lect != "pt-PT-x-porto"]
+    without = {mode: winners("pt-PT-x-porto", candidates, mode) for mode in ("dialect", "standard")}
+    assert "pt-PT-x-lisbon" not in without["standard"]
+    standards({"pt-PT": {"lects": ["pt-PT-x-lisbon"], "source": "test «x»"}})
+    assert {mode: winners("pt-PT-x-porto", candidates, mode) for mode in ("dialect", "standard")} == without
 
 
 def test_two_standard_lects_beat_the_others_and_tie(standards):
