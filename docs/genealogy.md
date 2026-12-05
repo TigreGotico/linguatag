@@ -104,7 +104,7 @@ from linguatag import ancestry_similarity
 
 print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.5926
 print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.334
-print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.1297
+print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.1168
 print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
 ```
 
