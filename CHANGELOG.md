@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a1](https://github.com/TigreGotico/linguatag/tree/1.0.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.1a1...1.0.2a1)
+
+**Merged pull requests:**
+
+- fix: the es-CL-x-andino refs quote the sentence that names the provinces [\#355](https://github.com/TigreGotico/linguatag/pull/355) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.1a1](https://github.com/TigreGotico/linguatag/tree/1.0.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.0a1...1.0.1a1)
@@ -352,10 +360,6 @@
 ## [0.20.2a1](https://github.com/TigreGotico/linguatag/tree/0.20.2a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.1a1...0.20.2a1)
-
-**Merged pull requests:**
-
-- fix: Castelo Branco belongs to the Beira-Baixa and Alto-Alentejo variety [\#230](https://github.com/TigreGotico/linguatag/pull/230) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.20.1a1](https://github.com/TigreGotico/linguatag/tree/0.20.1a1) (2026-11-29)
 
