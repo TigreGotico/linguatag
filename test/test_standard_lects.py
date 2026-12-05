@@ -141,3 +141,16 @@ def test_two_standard_lects_beat_the_others_and_tie(standards):
                             lects="standard") == "pt-PT-x-lisbon"
         assert closest_lang(target, ["pt-PT-x-porto", "pt-PT-x-coimbra", "pt-PT-x-lisbon"],
                             lects="standard") == "pt-PT-x-coimbra"
+
+
+def test_the_known_lects_are_the_tags_of_the_tree_and_the_lects_map():
+    parents = lects._parents()
+    tags = {tag.lower() for tag in [*parents, *parents.values(), *_raw_data("lects.json")["lects"]]}
+    assert lects._known() == tags
+    assert lects._known().isdisjoint(_raw_data("lects.json"))
+
+
+@pytest.mark.parametrize("mode", ["dialect", "standard"])
+def test_a_lect_of_the_lects_map_only_reads_through_an_unknown_subtag(mode):
+    # ext-PT-x-barranco is in the lects map and not in genealogy.json.
+    assert closest_lang("ext-PT-x-barranco-foo", ["ext-PT", "ext-PT-x-barranco"], lects=mode) == "ext-PT-x-barranco"

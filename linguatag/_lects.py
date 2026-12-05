@@ -61,7 +61,7 @@ def without_private_use(tag: str) -> str:
 def _known() -> FrozenSet[str]:
     """Every lect that the data names, lowercase."""
     parents = _parents()
-    return frozenset(tag.lower() for tag in [*parents, *parents.values(), *_raw_data("lects.json")])
+    return frozenset(tag.lower() for tag in [*parents, *parents.values(), *_raw_data("lects.json")["lects"]])
 
 
 def _drop_last_private_use(tag: str) -> str:
