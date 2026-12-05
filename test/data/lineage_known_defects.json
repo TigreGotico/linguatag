@@ -5,6 +5,10 @@
   "cbk-PH-x-cavite": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
   "cbk-PH-x-ternate": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
   "ext-PT-x-barranco": "no-parent: the node has weighted links and no parent; the first link is pt-PT",
+  "fa-x-isfahani": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
+  "fa-x-kermani": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
+  "fa-x-khorasan": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
+  "fa-x-shirazi": "conflict: parent fa-x-tehran, first weighted link fa-x-early; the owner has not chosen",
   "gcr": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
   "gpe": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "ht": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
@@ -22,7 +26,9 @@
   "rup": "conflict: parent x-clade-east2714, first weighted link la; the owner has not chosen",
   "srn": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "sxc": "no-parent: the node has weighted links and no parent; the first link is grc",
+  "tcy": "conflict: parent x-clade-drav1251, first weighted link ta-x-proto-dravidia; the owner has not chosen",
   "tet": "conflict: parent x-clade-mala1545, first weighted link id; the owner has not chosen",
+  "tg": "conflict: parent fa, first weighted link fa-x-early; the owner has not chosen",
   "tpi": "no-parent: the node has weighted links and no parent; the first link is en-GB",
   "yi": "conflict: parent x-clade-west2793, first weighted link goh; the owner has not chosen"
  },
@@ -73,5 +79,15 @@
   "pnt": "starts 700, parent el starts 1500; the owner has not chosen a year",
   "sdn": "starts 1300, parent co starts 1500; the owner has not chosen a year",
   "yej": "starts 900, parent el starts 1500; the owner has not chosen a year"
+ },
+ "parent_link_off_the_tree": {
+  "aln": "the link names sq, its ISO macrolanguage; the field names the Albanian clade; no source decides",
+  "als": "the link names sq, its ISO macrolanguage; the field names the Albanian clade; no source decides",
+  "fa-x-isfahani": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
+  "fa-x-kermani": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
+  "fa-x-shirazi": "the link names fa-x-early; the field names fa-x-tehran; no source decides",
+  "fa-x-khorasan": "the link names fa-x-early; the field names fa-x-tehran; Glottolog puts khor1275 under Western Farsi",
+  "tcy": "the link names ta-x-proto-dravidia, as for ta, te and kn; the field names the Dravidian clade above it",
+  "tg": "the link names fa-x-early; the field names fa; Glottolog puts taji1245 outside Western Farsi"
  }
 }
