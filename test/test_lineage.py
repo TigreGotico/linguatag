@@ -731,3 +731,8 @@ def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
 
 def test_tulu_keeps_its_dravidian_link():
     assert ancestry_similarity("tcy", "kn") > 0.3
+
+
+@pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
+def test_the_persian_cluster_stays_together(a, b):
+    assert ancestry_similarity(a, b) > 0.4
