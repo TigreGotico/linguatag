@@ -485,7 +485,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 114
+    assert len(data["sources"]) == 123
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -692,3 +692,47 @@ def test_no_node_starts_before_its_parent_except_pinned():
              if tag in years and node.get("parent") in years and years[tag][0] < years[node["parent"]][0]}
     assert sorted(early - set(KNOWN_DEFECTS["starts_before_parent"])) == []
     assert sorted(set(KNOWN_DEFECTS["starts_before_parent"]) - early) == []
+
+
+def test_a_weighted_parent_link_follows_the_parent_field():
+    """The ``parent`` field is the tree. A weighted link of kind ``parent``
+    names the parent itself, or an ancestor above it with clade nodes only
+    between the two."""
+    nodes = _genealogy()
+    wrong = []
+    for tag, node in nodes.items():
+        for code, kind, _ in node.get("ancestors") or []:
+            if kind != "parent":
+                continue
+            step = node.get("parent")
+            while step != code and step in nodes and nodes[step].get("clade"):
+                step = nodes[step].get("parent")
+            if step != code:
+                wrong.append(tag)
+    assert sorted(wrong) == sorted(KNOWN_DEFECTS["parent_link_off_the_tree"])
+
+
+@pytest.mark.parametrize("tag, chain", [
+    # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
+    # icel1247, faro1244, oldn1244 and swed1254.
+    ("da", ["x-clade-sout3248", "gem-x-north", "x-clade-nort3160"]),
+    ("no", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
+    ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
+    ("is", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("fo", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("non", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("sv", ["x-clade-nort3266", "gem-x-north", "x-clade-nort3160"]),
+])
+def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
+    assert ancestors(tag)[:3] == chain
+    assert family(tag) == "Indo-European > Germanic > Northwest Germanic > North Germanic"
+
+
+def test_tulu_keeps_its_dravidian_link():
+    assert ancestry_similarity("tcy", "kn") > 0.3
+
+
+@pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
+def test_the_persian_cluster_stays_together(a, b):
+    assert ancestry_similarity(a, b) > 0.4

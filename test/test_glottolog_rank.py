@@ -19,19 +19,14 @@ from linguatag import ancestry_similarity
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
 # "closer>farther" pairs that pass without decay and fail with the split-year factor
-DECAY_FAIL = {
-    "hi": "fa>en",
-    "bn": "fa>en",
-}
+DECAY_FAIL = {}
 # pairs that fail with temporal_decay=False too: the tree weights or shape differ from Glottolog
 TREE_FAIL = {
-    "pt": "fr>it oc>it ro>de ro>ru",
-    "es": "fr>it oc>it ro>de ro>ru",
-    "fr": "es>it pt>it ro>de ro>nl ro>ru",
-    "it": "ro>de ro>ru",
+    "pt": "fr>it oc>it",
+    "es": "fr>it oc>it",
+    "fr": "es>it pt>it",
     "de": "yi>nl en>da en>is en>sv fy>da fy>is fy>sv",
     "nl": "en>da en>is en>sv fy>da fy>is fy>sv",
-    "hi": "fa>ru",
     "bn": "as>or",
 }
 DECAY_FAIL = {lang: set(pairs.split()) for lang, pairs in DECAY_FAIL.items()}

@@ -58,8 +58,9 @@ def test_a_regional_lect_is_closest_to_its_parent_language(regional, language, s
     # no period, so only pt-BR-x-rj counts: split 1700, factor exp(-325/2000) = 0.85002.
     ("pt-BR-x-cuiaba", "pt-BR-x-rj", 0.8500161),
     # Shared ancestor ine. pt-PT reaches it through ine-x-italic (-1000), gem is -500; the
-    # smaller start -1000 gives factor exp(-3025/2000) = 0.22033. Weights 0.64 * 0.92.
-    ("pt", "de", 0.1297470),
+    # smaller start -1000 gives factor exp(-3025/2000) = 0.22033. Weights 0.576 * 0.92:
+    # la-x-hispania -> x-clade-roma1334 0.8, which reads la-x-late, -> la 0.9.
+    ("pt", "de", 0.1167723),
 ])
 def test_the_factor_follows_the_split_year(a, b, expected):
     assert ancestry_similarity(a, b) == pytest.approx(expected, abs=1e-6)
