@@ -235,7 +235,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 209
+    assert len(lects) == 210
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -281,7 +281,7 @@ def test_a_lect_descends_from_the_node_of_its_region():
             missing.add(tag)
     assert sorted(missing - set(REGION_NODE_EXCEPTIONS)) == []
     assert sorted(set(REGION_NODE_EXCEPTIONS) - missing) == []
-    assert checked == 104
+    assert checked == 105
 
 
 @pytest.mark.parametrize("tag, parent", [
@@ -381,6 +381,7 @@ def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
     ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
     ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
     ("pt-PT-x-algarve", ["PT-08"], [], []),
+    ("fr-FR-x-midi", ["FR-11"], [], ["Douzens", "Marseille"]),
 ])
 def test_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
@@ -484,7 +485,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 113
+    assert len(data["sources"]) == 114
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
