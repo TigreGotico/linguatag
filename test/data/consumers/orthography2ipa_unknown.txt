@@ -1,0 +1,5 @@
+ett-Latn
+fr-FR-x-midi
+ks-Arab
+nrm
+xbr

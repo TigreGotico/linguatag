@@ -1,0 +1,722 @@
+# Changelog
+
+## [0.26.1a1](https://github.com/TigreGotico/linguatag/tree/0.26.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.0a1...0.26.1a1)
+
+**Merged pull requests:**
+
+- fix: the Guaranitic lect of north-eastern Argentina is es-AR-x-nordeste [\#316](https://github.com/TigreGotico/linguatag/pull/316) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.26.0a1](https://github.com/TigreGotico/linguatag/tree/0.26.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a2...0.26.0a1)
+
+**Merged pull requests:**
+
+- feat: a shipped list of renamed tags and a check against the tags that orthography2ipa uses [\#329](https://github.com/TigreGotico/linguatag/pull/329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.7a2](https://github.com/TigreGotico/linguatag/tree/0.25.7a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a1...0.25.7a2)
+
+## [0.25.7a1](https://github.com/TigreGotico/linguatag/tree/0.25.7a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.6a1...0.25.7a1)
+
+## [0.25.6a1](https://github.com/TigreGotico/linguatag/tree/0.25.6a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.5a1...0.25.6a1)
+
+**Merged pull requests:**
+
+- docs: state the data files that the import and each first call read [\#328](https://github.com/TigreGotico/linguatag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: raise TypeError for a tag that is not a str and for a str candidate list [\#327](https://github.com/TigreGotico/linguatag/pull/327) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop a variant, an extension or an unknown lect before the lineage lookup [\#326](https://github.com/TigreGotico/linguatag/pull/326) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.4a1...0.25.5a1)
+
+**Merged pull requests:**
+
+- fix: route modern German and Dutch through their middle stages [\#314](https://github.com/TigreGotico/linguatag/pull/314) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.4a1](https://github.com/TigreGotico/linguatag/tree/0.25.4a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.3a1...0.25.4a1)
+
+**Merged pull requests:**
+
+- fix: agree parent and first weighted link in lineage data [\#312](https://github.com/TigreGotico/linguatag/pull/312) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.3a1](https://github.com/TigreGotico/linguatag/tree/0.25.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.2a1...0.25.3a1)
+
+**Merged pull requests:**
+
+- fix: hang Rajasthani and its members from a Glottolog Rajasthani clade [\#310](https://github.com/TigreGotico/linguatag/pull/310) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.2a1](https://github.com/TigreGotico/linguatag/tree/0.25.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.1a1...0.25.2a1)
+
+**Merged pull requests:**
+
+- fix: stop pko, xbr and nrm from naming other languages [\#307](https://github.com/TigreGotico/linguatag/pull/307) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.1a1](https://github.com/TigreGotico/linguatag/tree/0.25.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.0a1...0.25.1a1)
+
+**Merged pull requests:**
+
+- fix: point yue, gmy, vro and xal at the language-level Glottolog code [\#306](https://github.com/TigreGotico/linguatag/pull/306) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.25.0a1](https://github.com/TigreGotico/linguatag/tree/0.25.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.24.0a1...0.25.0a1)
+
+**Merged pull requests:**
+
+- feat: add the Massachusetts and California emigrant lects pt-US-x-micaelen, pt-US-x-mineiro, pt-US-x-calif [\#300](https://github.com/TigreGotico/linguatag/pull/300) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.24.0a1](https://github.com/TigreGotico/linguatag/tree/0.24.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.7a1...0.24.0a1)
+
+**Merged pull requests:**
+
+- feat: add Kabyle and Bengali dialect lects and one Hindi lect [\#298](https://github.com/TigreGotico/linguatag/pull/298) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.7a1](https://github.com/TigreGotico/linguatag/tree/0.23.7a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.6a1...0.23.7a1)
+
+**Merged pull requests:**
+
+- fix: cite Grierson for the mwr default member [\#293](https://github.com/TigreGotico/linguatag/pull/293) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.6a1](https://github.com/TigreGotico/linguatag/tree/0.23.6a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a10...0.23.6a1)
+
+## [0.23.5a10](https://github.com/TigreGotico/linguatag/tree/0.23.5a10) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a9...0.23.5a10)
+
+**Merged pull requests:**
+
+- refactor: trim docstrings and one-caller helpers in linguatag [\#296](https://github.com/TigreGotico/linguatag/pull/296) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: cite the Glottolog parent of each leader-language edge [\#295](https://github.com/TigreGotico/linguatag/pull/295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: cite the lect region records and add regions for the andino and litoral Spanish lects [\#294](https://github.com/TigreGotico/linguatag/pull/294) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: tag parser edge cases \(repeated variant, lookup singleton, whole-tag scope\) [\#292](https://github.com/TigreGotico/linguatag/pull/292) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a8...0.23.5a9)
+
+**Merged pull requests:**
+
+- fix: Dutch and the other West Germanic languages share the West Germanic node with German [\#286](https://github.com/TigreGotico/linguatag/pull/286) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a8](https://github.com/TigreGotico/linguatag/tree/0.23.5a8) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a7...0.23.5a8)
+
+**Merged pull requests:**
+
+- fix: temporal decay counts the years since two lineages split [\#285](https://github.com/TigreGotico/linguatag/pull/285) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a7](https://github.com/TigreGotico/linguatag/tree/0.23.5a7) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a6...0.23.5a7)
+
+## [0.23.5a6](https://github.com/TigreGotico/linguatag/tree/0.23.5a6) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a5...0.23.5a6)
+
+**Merged pull requests:**
+
+- fix: the cited start years of de, es, fr, it and nl are the ones the calls read [\#283](https://github.com/TigreGotico/linguatag/pull/283) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: a data mutation script that every test-data change must fail [\#281](https://github.com/TigreGotico/linguatag/pull/281) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a5](https://github.com/TigreGotico/linguatag/tree/0.23.5a5) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a4...0.23.5a5)
+
+**Merged pull requests:**
+
+- test: value tests from CLDR 49 and the cited lect sources [\#280](https://github.com/TigreGotico/linguatag/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a4](https://github.com/TigreGotico/linguatag/tree/0.23.5a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a3...0.23.5a4)
+
+**Merged pull requests:**
+
+- test: repair tests that pass on any data [\#274](https://github.com/TigreGotico/linguatag/pull/274) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a3](https://github.com/TigreGotico/linguatag/tree/0.23.5a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a2...0.23.5a3)
+
+## [0.23.5a2](https://github.com/TigreGotico/linguatag/tree/0.23.5a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a1...0.23.5a2)
+
+**Merged pull requests:**
+
+- docs: the README states that most genealogy links have no source record [\#272](https://github.com/TigreGotico/linguatag/pull/272) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: period and lineage-source tests read the public API and can fail [\#271](https://github.com/TigreGotico/linguatag/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.5a1](https://github.com/TigreGotico/linguatag/tree/0.23.5a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.4a1...0.23.5a1)
+
+## [0.23.4a1](https://github.com/TigreGotico/linguatag/tree/0.23.4a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a2...0.23.4a1)
+
+**Merged pull requests:**
+
+- fix: within\_language keeps the region for the nearest match and honours a stated script [\#268](https://github.com/TigreGotico/linguatag/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a bare language tag uses its default region in lect calls [\#265](https://github.com/TigreGotico/linguatag/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.3a2](https://github.com/TigreGotico/linguatag/tree/0.23.3a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a1...0.23.3a2)
+
+## [0.23.3a1](https://github.com/TigreGotico/linguatag/tree/0.23.3a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.2a1...0.23.3a1)
+
+**Merged pull requests:**
+
+- feat: closest\_lang can stay within the requested language [\#258](https://github.com/TigreGotico/linguatag/pull/258) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: family\_path top levels come from a fixed list [\#257](https://github.com/TigreGotico/linguatag/pull/257) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.1a1...0.23.2a1)
+
+**Merged pull requests:**
+
+- fix: a first match reads no registry of languages after the macrolanguage rule [\#260](https://github.com/TigreGotico/linguatag/pull/260) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.1a1](https://github.com/TigreGotico/linguatag/tree/0.23.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.0a1...0.23.1a1)
+
+**Merged pull requests:**
+
+- fix: a macrolanguage and its members match, and a tie goes to the default member [\#253](https://github.com/TigreGotico/linguatag/pull/253) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.23.0a1](https://github.com/TigreGotico/linguatag/tree/0.23.0a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a4...0.23.0a1)
+
+## [0.22.1a4](https://github.com/TigreGotico/linguatag/tree/0.22.1a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a3...0.22.1a4)
+
+## [0.22.1a3](https://github.com/TigreGotico/linguatag/tree/0.22.1a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a2...0.22.1a3)
+
+**Merged pull requests:**
+
+- feat: region\_contains and region\_members over the CLDR containment data [\#252](https://github.com/TigreGotico/linguatag/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- perf: load matching data on first use [\#251](https://github.com/TigreGotico/linguatag/pull/251) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- refactor: remove redirect helpers, defensive layers and narration [\#250](https://github.com/TigreGotico/linguatag/pull/250) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.22.1a2](https://github.com/TigreGotico/linguatag/tree/0.22.1a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a1...0.22.1a2)
+
+**Merged pull requests:**
+
+- docs: complete pages, index, navigation and agent hints [\#249](https://github.com/TigreGotico/linguatag/pull/249) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.22.1a1](https://github.com/TigreGotico/linguatag/tree/0.22.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.0a1...0.22.1a1)
+
+**Merged pull requests:**
+
+- fix: name the Alentejo lect after Cintra and parse the lect region subtag [\#242](https://github.com/TigreGotico/linguatag/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.22.0a1](https://github.com/TigreGotico/linguatag/tree/0.22.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.1a1...0.22.0a1)
+
+## [0.21.1a1](https://github.com/TigreGotico/linguatag/tree/0.21.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.0a1...0.21.1a1)
+
+**Merged pull requests:**
+
+- feat: Neuquén and Río Negro for the Patagonian Spanish lect [\#239](https://github.com/TigreGotico/linguatag/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: region rule for a lect with no region subtag; Glottolog name Kanuri-Kanembu [\#237](https://github.com/TigreGotico/linguatag/pull/237) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.21.0a1](https://github.com/TigreGotico/linguatag/tree/0.21.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.3a1...0.21.0a1)
+
+**Merged pull requests:**
+
+- feat: places for the Córdoba, Patagonian and coastal Ecuadorian Spanish lects [\#236](https://github.com/TigreGotico/linguatag/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.3a1](https://github.com/TigreGotico/linguatag/tree/0.20.3a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.2a1...0.20.3a1)
+
+**Merged pull requests:**
+
+- fix: classify Kanuri under Saharan [\#228](https://github.com/TigreGotico/linguatag/pull/228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.2a1](https://github.com/TigreGotico/linguatag/tree/0.20.2a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.1a1...0.20.2a1)
+
+**Merged pull requests:**
+
+- fix: Castelo Branco belongs to the Beira-Baixa and Alto-Alentejo variety [\#230](https://github.com/TigreGotico/linguatag/pull/230) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.1a1](https://github.com/TigreGotico/linguatag/tree/0.20.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.0a1...0.20.1a1)
+
+## [0.20.0a1](https://github.com/TigreGotico/linguatag/tree/0.20.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.19.0a1...0.20.0a1)
+
+**Merged pull requests:**
+
+- fix: resolve doc check page path against the repo root [\#229](https://github.com/TigreGotico/linguatag/pull/229) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: the 26 CoLingPB survey points for pt-BR-x-paraiba [\#226](https://github.com/TigreGotico/linguatag/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.0a1](https://github.com/TigreGotico/linguatag/tree/0.19.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a2...0.19.0a1)
+
+**Merged pull requests:**
+
+- feat: lect\_places gives the cited places of a lect [\#225](https://github.com/TigreGotico/linguatag/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.18.0a2](https://github.com/TigreGotico/linguatag/tree/0.18.0a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a1...0.18.0a2)
+
+**Merged pull requests:**
+
+- refactor: the lect tree reads the genealogy; remove lineage.json [\#221](https://github.com/TigreGotico/linguatag/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.18.0a1](https://github.com/TigreGotico/linguatag/tree/0.18.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.17.0a1...0.18.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for six more Spanish lects [\#222](https://github.com/TigreGotico/linguatag/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.17.0a1](https://github.com/TigreGotico/linguatag/tree/0.17.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.16.0a1...0.17.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for 17 more Spanish lects [\#219](https://github.com/TigreGotico/linguatag/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.15.0a1...0.16.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for the Colombian Spanish, Italian, Dutch, Danish and Alemannic lects [\#217](https://github.com/TigreGotico/linguatag/pull/217) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.15.0a1](https://github.com/TigreGotico/linguatag/tree/0.15.0a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.1a1...0.15.0a1)
+
+**Merged pull requests:**
+
+- feat: coverage lists for the Portuguese lects [\#214](https://github.com/TigreGotico/linguatag/pull/214) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.14.1a1](https://github.com/TigreGotico/linguatag/tree/0.14.1a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.14.0a1...0.14.1a1)
+
+**Merged pull requests:**
+
+- fix: a member language with no node reads its CLDR macrolanguage [\#211](https://github.com/TigreGotico/linguatag/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.14.0a1](https://github.com/TigreGotico/linguatag/tree/0.14.0a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.5a1...0.14.0a1)
+
+**Merged pull requests:**
+
+- feat: standard\_tag gives the plain ISO tag [\#209](https://github.com/TigreGotico/linguatag/pull/209) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.13.5a1](https://github.com/TigreGotico/linguatag/tree/0.13.5a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.4a2...0.13.5a1)
+
+## [0.13.4a2](https://github.com/TigreGotico/linguatag/tree/0.13.4a2) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.4a1...0.13.4a2)
+
+## [0.13.4a1](https://github.com/TigreGotico/linguatag/tree/0.13.4a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.3a1...0.13.4a1)
+
+## [0.13.3a1](https://github.com/TigreGotico/linguatag/tree/0.13.3a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.2a1...0.13.3a1)
+
+## [0.13.2a1](https://github.com/TigreGotico/linguatag/tree/0.13.2a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a4...0.13.2a1)
+
+## [0.13.1a4](https://github.com/TigreGotico/linguatag/tree/0.13.1a4) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a3...0.13.1a4)
+
+## [0.13.1a3](https://github.com/TigreGotico/linguatag/tree/0.13.1a3) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a2...0.13.1a3)
+
+## [0.13.1a2](https://github.com/TigreGotico/linguatag/tree/0.13.1a2) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.1a1...0.13.1a2)
+
+## [0.13.1a1](https://github.com/TigreGotico/linguatag/tree/0.13.1a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.0a1...0.13.1a1)
+
+## [0.13.0a1](https://github.com/TigreGotico/linguatag/tree/0.13.0a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.12.0a1...0.13.0a1)
+
+## [0.12.0a1](https://github.com/TigreGotico/linguatag/tree/0.12.0a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.11.0a1...0.12.0a1)
+
+## [0.11.0a1](https://github.com/TigreGotico/linguatag/tree/0.11.0a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.7a1...0.11.0a1)
+
+## [0.10.7a1](https://github.com/TigreGotico/linguatag/tree/0.10.7a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.6a1...0.10.7a1)
+
+## [0.10.6a1](https://github.com/TigreGotico/linguatag/tree/0.10.6a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a3...0.10.6a1)
+
+## [0.10.5a3](https://github.com/TigreGotico/linguatag/tree/0.10.5a3) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a2...0.10.5a3)
+
+## [0.10.5a2](https://github.com/TigreGotico/linguatag/tree/0.10.5a2) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.5a1...0.10.5a2)
+
+## [0.10.5a1](https://github.com/TigreGotico/linguatag/tree/0.10.5a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.4a1...0.10.5a1)
+
+## [0.10.4a1](https://github.com/TigreGotico/linguatag/tree/0.10.4a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.3a1...0.10.4a1)
+
+## [0.10.3a1](https://github.com/TigreGotico/linguatag/tree/0.10.3a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.2a1...0.10.3a1)
+
+## [0.10.2a1](https://github.com/TigreGotico/linguatag/tree/0.10.2a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.1a1...0.10.2a1)
+
+## [0.10.1a1](https://github.com/TigreGotico/linguatag/tree/0.10.1a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.10.0a1...0.10.1a1)
+
+## [0.10.0a1](https://github.com/TigreGotico/linguatag/tree/0.10.0a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.19a1...0.10.0a1)
+
+## [0.9.19a1](https://github.com/TigreGotico/linguatag/tree/0.9.19a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.18a1...0.9.19a1)
+
+## [0.9.18a1](https://github.com/TigreGotico/linguatag/tree/0.9.18a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.17a1...0.9.18a1)
+
+## [0.9.17a1](https://github.com/TigreGotico/linguatag/tree/0.9.17a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.16a1...0.9.17a1)
+
+## [0.9.16a1](https://github.com/TigreGotico/linguatag/tree/0.9.16a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.15a1...0.9.16a1)
+
+## [0.9.15a1](https://github.com/TigreGotico/linguatag/tree/0.9.15a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.14a1...0.9.15a1)
+
+## [0.9.14a1](https://github.com/TigreGotico/linguatag/tree/0.9.14a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.13a1...0.9.14a1)
+
+## [0.9.13a1](https://github.com/TigreGotico/linguatag/tree/0.9.13a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.12a1...0.9.13a1)
+
+## [0.9.12a1](https://github.com/TigreGotico/linguatag/tree/0.9.12a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.11a1...0.9.12a1)
+
+## [0.9.11a1](https://github.com/TigreGotico/linguatag/tree/0.9.11a1) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.10a2...0.9.11a1)
+
+## [0.9.10a2](https://github.com/TigreGotico/linguatag/tree/0.9.10a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.10a1...0.9.10a2)
+
+## [0.9.10a1](https://github.com/TigreGotico/linguatag/tree/0.9.10a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.9a1...0.9.10a1)
+
+## [0.9.9a1](https://github.com/TigreGotico/linguatag/tree/0.9.9a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.8a1...0.9.9a1)
+
+## [0.9.8a1](https://github.com/TigreGotico/linguatag/tree/0.9.8a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.7a1...0.9.8a1)
+
+## [0.9.7a1](https://github.com/TigreGotico/linguatag/tree/0.9.7a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.6a2...0.9.7a1)
+
+## [0.9.6a2](https://github.com/TigreGotico/linguatag/tree/0.9.6a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.6a1...0.9.6a2)
+
+## [0.9.6a1](https://github.com/TigreGotico/linguatag/tree/0.9.6a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.5a1...0.9.6a1)
+
+## [0.9.5a1](https://github.com/TigreGotico/linguatag/tree/0.9.5a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.4a1...0.9.5a1)
+
+## [0.9.4a1](https://github.com/TigreGotico/linguatag/tree/0.9.4a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.3a1...0.9.4a1)
+
+## [0.9.3a1](https://github.com/TigreGotico/linguatag/tree/0.9.3a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.2a1...0.9.3a1)
+
+## [0.9.2a1](https://github.com/TigreGotico/linguatag/tree/0.9.2a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.1a3...0.9.2a1)
+
+## [0.9.1a3](https://github.com/TigreGotico/linguatag/tree/0.9.1a3) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.1a2...0.9.1a3)
+
+## [0.9.1a2](https://github.com/TigreGotico/linguatag/tree/0.9.1a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.1a1...0.9.1a2)
+
+## [0.9.1a1](https://github.com/TigreGotico/linguatag/tree/0.9.1a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.9.0a1...0.9.1a1)
+
+## [0.9.0a1](https://github.com/TigreGotico/linguatag/tree/0.9.0a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.8.0a1...0.9.0a1)
+
+## [0.8.0a1](https://github.com/TigreGotico/linguatag/tree/0.8.0a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.2a1...0.8.0a1)
+
+## [0.7.2a1](https://github.com/TigreGotico/linguatag/tree/0.7.2a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.1a1...0.7.2a1)
+
+## [0.7.1a1](https://github.com/TigreGotico/linguatag/tree/0.7.1a1) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.0a2...0.7.1a1)
+
+## [0.7.0a2](https://github.com/TigreGotico/linguatag/tree/0.7.0a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.7.0a1...0.7.0a2)
+
+## [0.7.0a1](https://github.com/TigreGotico/linguatag/tree/0.7.0a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.6.0a1...0.7.0a1)
+
+## [0.6.0a1](https://github.com/TigreGotico/linguatag/tree/0.6.0a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.5.1a1...0.6.0a1)
+
+## [0.5.1a1](https://github.com/TigreGotico/linguatag/tree/0.5.1a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.5.0a1...0.5.1a1)
+
+## [0.5.0a1](https://github.com/TigreGotico/linguatag/tree/0.5.0a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.5a1...0.5.0a1)
+
+## [0.4.5a1](https://github.com/TigreGotico/linguatag/tree/0.4.5a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.4a4...0.4.5a1)
+
+## [0.4.4a4](https://github.com/TigreGotico/linguatag/tree/0.4.4a4) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.4a3...0.4.4a4)
+
+## [0.4.4a3](https://github.com/TigreGotico/linguatag/tree/0.4.4a3) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.4a2...0.4.4a3)
+
+## [0.4.4a2](https://github.com/TigreGotico/linguatag/tree/0.4.4a2) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.4a1...0.4.4a2)
+
+## [0.4.4a1](https://github.com/TigreGotico/linguatag/tree/0.4.4a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.3a1...0.4.4a1)
+
+## [0.4.3a1](https://github.com/TigreGotico/linguatag/tree/0.4.3a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.2a4...0.4.3a1)
+
+## [0.4.2a4](https://github.com/TigreGotico/linguatag/tree/0.4.2a4) (2026-11-24)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.2a3...0.4.2a4)
+
+## [0.4.2a3](https://github.com/TigreGotico/linguatag/tree/0.4.2a3) (2026-11-24)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.2a2...0.4.2a3)
+
+## [0.4.2a2](https://github.com/TigreGotico/linguatag/tree/0.4.2a2) (2026-11-23)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.2a1...0.4.2a2)
+
+## [0.4.2a1](https://github.com/TigreGotico/linguatag/tree/0.4.2a1) (2026-11-23)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.1a2...0.4.2a1)
+
+## [0.4.1a2](https://github.com/TigreGotico/linguatag/tree/0.4.1a2) (2026-11-21)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.1a1...0.4.1a2)
+
+## [0.4.1a1](https://github.com/TigreGotico/linguatag/tree/0.4.1a1) (2026-11-21)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.4.0a1...0.4.1a1)
+
+## [0.4.0a1](https://github.com/TigreGotico/linguatag/tree/0.4.0a1) (2026-11-19)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.3.1a1...0.4.0a1)
+
+## [0.3.1a1](https://github.com/TigreGotico/linguatag/tree/0.3.1a1) (2026-11-19)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.3.0a1...0.3.1a1)
+
+## [0.3.0a1](https://github.com/TigreGotico/linguatag/tree/0.3.0a1) (2026-11-18)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.7a1...0.3.0a1)
+
+## [0.2.7a1](https://github.com/TigreGotico/linguatag/tree/0.2.7a1) (2026-11-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.6a1...0.2.7a1)
+
+## [0.2.6a1](https://github.com/TigreGotico/linguatag/tree/0.2.6a1) (2026-11-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.5a1...0.2.6a1)
+
+## [0.2.5a1](https://github.com/TigreGotico/linguatag/tree/0.2.5a1) (2026-11-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.4a1...0.2.5a1)
+
+## [0.2.4a1](https://github.com/TigreGotico/linguatag/tree/0.2.4a1) (2026-11-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.3a1...0.2.4a1)
+
+## [0.2.3a1](https://github.com/TigreGotico/linguatag/tree/0.2.3a1) (2026-11-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.2a1...0.2.3a1)
+
+## [0.2.2a1](https://github.com/TigreGotico/linguatag/tree/0.2.2a1) (2026-11-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.1a1...0.2.2a1)
+
+## [0.2.1a1](https://github.com/TigreGotico/linguatag/tree/0.2.1a1) (2026-11-11)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.2.0a1...0.2.1a1)
+
+## [0.2.0a1](https://github.com/TigreGotico/linguatag/tree/0.2.0a1) (2026-11-10)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.7a1...0.2.0a1)
+
+## [0.1.7a1](https://github.com/TigreGotico/linguatag/tree/0.1.7a1) (2026-11-10)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.6a1...0.1.7a1)
+
+## [0.1.6a1](https://github.com/TigreGotico/linguatag/tree/0.1.6a1) (2026-11-10)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.5a1...0.1.6a1)
+
+## [0.1.5a1](https://github.com/TigreGotico/linguatag/tree/0.1.5a1) (2026-11-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.4a1...0.1.5a1)
+
+## [0.1.4a1](https://github.com/TigreGotico/linguatag/tree/0.1.4a1) (2026-11-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.3a1...0.1.4a1)
+
+## [0.1.3a1](https://github.com/TigreGotico/linguatag/tree/0.1.3a1) (2026-11-04)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.2a1...0.1.3a1)
+
+## [0.1.2a1](https://github.com/TigreGotico/linguatag/tree/0.1.2a1) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.1a2...0.1.2a1)
+
+## [0.1.1a2](https://github.com/TigreGotico/linguatag/tree/0.1.1a2) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.1a1...0.1.1a2)
+
+## [0.1.1a1](https://github.com/TigreGotico/linguatag/tree/0.1.1a1) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.1.0a1...0.1.1a1)
+
+## [0.1.0a1](https://github.com/TigreGotico/linguatag/tree/0.1.0a1) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.0.2a2...0.1.0a1)
+
+## [0.0.2a2](https://github.com/TigreGotico/linguatag/tree/0.0.2a2) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.0.2a1...0.0.2a2)
+
+## [0.0.2a1](https://github.com/TigreGotico/linguatag/tree/0.0.2a1) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.0.1a1...0.0.2a1)
+
+## [0.0.1a1](https://github.com/TigreGotico/linguatag/tree/0.0.1a1) (2026-11-03)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/c5c0502433c84c040f7ac5d6ebb3b5207f463b34...0.0.1a1)
+
+
+
+\* *This Changelog was automatically generated by [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator)*

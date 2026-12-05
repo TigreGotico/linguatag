@@ -1,0 +1,623 @@
+"""Genealogy, place and period functions.
+
+Each expected value comes from the cited data and the formula in the docstring
+of the function, worked out by hand.
+"""
+import json
+import math
+import re
+from pathlib import Path
+
+import pytest
+
+import linguatag
+from linguatag._bcp47 import _raw_data
+from linguatag._lineage import _key
+from linguatag import (ancestors, ancestry_similarity, catalog_ids, family, family_path,
+                       geographic_distance, parent, script_distance_by_name,
+                       temporal_distance)
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    # pt-PT and pt-BR share pt-PT-x-medieval: weights 1.0 and 0.85.
+    ("pt-PT", "pt-BR", 0.85),
+    # gl-ES hangs from roa-x-galaico-pt with 0.75; pt-PT reaches it through
+    # pt-PT-x-medieval with 1.0 * 1.0.
+    ("pt-PT", "gl", 0.75),
+    ("pt-BR", "gl", 0.85 * 0.75),
+    ("pt-PT", "pt-PT", 1.0),
+])
+def test_ancestry_similarity_multiplies_the_cited_weights(a, b, expected):
+    assert ancestry_similarity(a, b, temporal_decay=False) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("near, far", [
+    # Catalan and Spanish share Latin; Catalan and English share only Proto-Indo-European.
+    (("ca", "es"), ("ca", "en")),
+    (("pt", "es"), ("pt", "de")),
+    (("en", "de"), ("en", "hi")),
+])
+def test_a_shared_branch_is_nearer_than_a_shared_family(near, far):
+    assert ancestry_similarity(*near) > ancestry_similarity(*far)
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    # Start years (times.json sources): mwl 1609, aae 1450, ca-x-valencia 1343,
+    # all still spoken, so each period ends at the reference year 2025.
+    ("mwl", "aae", 1 - (2025 - 1609) / (2025 - 1450)),
+    ("mwl", "ca-x-valencia", 1 - (2025 - 1609) / (2025 - 1343)),
+    ("aae", "ca-x-valencia", 1 - (2025 - 1450) / (2025 - 1343)),
+    # Etruscan -700 to 100 and Latin -100 to 600 share 200 of 1300 years.
+    ("ett", "la", 1 - 200 / 1300),
+])
+def test_temporal_distance_is_one_minus_the_shared_share(a, b, expected):
+    assert temporal_distance(a, b) == pytest.approx(expected)
+
+
+def test_temporal_distance_before_a_start_year_is_one():
+    # With reference year 1500, mwl (1609) has not started: no shared years.
+    assert temporal_distance("mwl", "aae", reference_year=1500) == 1.0
+
+
+def test_geographic_distance_by_the_spherical_law_of_cosines():
+    # A second formula for the great circle, on the points of places.json.
+    places = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "places.json")
+                        .read_text(encoding="utf-8"))["places"]
+    (lat1, lon1), (lat2, lon2) = (map(math.radians, places[t]) for t in ("pt-PT", "es-ES"))
+    angle = math.acos(math.sin(lat1) * math.sin(lat2)
+                      + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1))
+    assert geographic_distance("pt-PT", "es-ES", normalize=False) == pytest.approx(6371.0088 * angle)
+    assert geographic_distance("pt-PT", "es-ES") == pytest.approx(angle / math.pi)
+    assert geographic_distance("pt-PT", "pt-PT") == 0.0
+
+
+def test_script_distance_of_latin_and_cyrillic():
+    # The two differ only in their ancestor scripts: they share Greek and
+    # Phoenician of Etruscan, Greek and Phoenician, so 0.25 * (1 - 2/3).
+    assert script_distance_by_name("Latin", "Cyrillic") == pytest.approx(0.25 / 3)
+    assert script_distance_by_name("Latin", "Latin") == 0.0
+
+
+@pytest.mark.parametrize("tag, period", [
+    ("mwl", [1609, None]), ("ca-x-valencia", [1343, None]), ("aat", [1350, None]),
+    ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", None),
+    ("pt-PT", [1214, None]), ("es", [900, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [790, None]),
+    ("nl", [510, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
+    ("kab", [1857, None]), ("es-CO", [1867, None]),
+])
+def test_a_cited_period(tag, period):
+    # Both periods are open-ended, so the distance to a probe follows from the
+    # two start years alone: 1 - (reference - later start) / (reference - earlier start).
+    probe, probe_start = ("hi", 1191) if tag == "kab" else ("kab", 1857)
+    if period is None:
+        assert temporal_distance(tag, probe) is None
+        return
+    reference = 2025
+    expected = 1 - (reference - max(period[0], probe_start)) / (reference - min(period[0], probe_start))
+    assert temporal_distance(tag, probe) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("tag", ["aae", "aat", "acm-IQ", "an-x-cheso", "bn", "ca-x-valencia", "da", "de", "es", "es-CO",
+                                 "fr", "hi", "it", "kab", "mwl", "mwr", "nl", "pt-BR", "pt-PT"])
+def test_a_period_record_has_a_source(tag):
+    sources = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]
+    assert sources[_key(tag)]
+
+
+@pytest.mark.parametrize("tag, parent, cited", [
+    ("pt-PT-x-braga", "pt-PT-x-minho", "minhoto central"), ("ca-x-balear", "ca-x-medieval", "Recasens"),
+    ("pt-UY", "pt-BR", "sul-rio-grandense"), ("ar-IQ-x-qeltu", "ayp", "Euphrat Qeltu [euph1239]"), ("ayp", "ar-x-mashriqi", "east2729"),
+    ("pt-AO", "pt-PT", "norma padrão europeia"), ("pt-MZ", "pt-PT", "a norma de referência em Moçambique"),
+    ("pt-PT-x-alfena", "pt-PT", "Douro Litoral"), ("pt-PT-x-viana", "pt-PT", "Baixo-Minho"),
+    ("pt-PT-x-coimbra", "pt-PT", "a montante de Coimbra"), ("pt-PT-x-terceira", "pt-PT", "Terceira Island"),
+    ("pt-BR-x-mg", "pt-BR", "sub-falar mineiro"), ("pt-BR-x-ce", "pt-BR", "Ceará (Fortaleza)"),
+    ("pt-BR-x-paraiba", "pt-BR", "Paraíba (João Pessoa)"), ("pt-BR-x-recife", "pt-BR", "dialeto recifense"),
+    ("mwr", "x-clade-raja1256", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
+    ("ca-x-nord", "ca-x-medieval", "només tenia dos dialectes"), ("ca-x-occident", "ca-x-medieval", "només tenia dos dialectes"),
+    ("ar-TR-x-kinderib", "ayp", "Untergruppe der Mardin-Dialekte"), ("pt-BR", "pt-PT-x-medieval", "aportou ao Brasil"),
+    ("pt-PT-x-medieval", "roa-x-galaico-pt", "virada do século 14 para o século 15"),
+    ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
+    ("kr", "x-clade-saha1256", "kanu1279"),
+    ("raj", "x-clade-raja1256", "guja1255"), ("x-clade-raja1256", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
+    ("bgq", "x-clade-raja1256", "bagr1243"), ("gju", "x-clade-raja1256", "guja1253"),
+    ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr", "Shekhawati"), ("wry", "mwr", "Merwari"),
+])
+def test_a_lineage_edge_names_its_source(tag, parent, cited):
+    data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    assert data["nodes"][tag]["parent"] == parent
+    assert cited in data["sources"][tag]
+
+
+@pytest.mark.parametrize("tag, chain, cited", [
+    ("de-DE", ["gmh", "goh"], "developing from Old High German and into Early New High German"),
+    ("gmh", ["goh"], "Scherer's scheme"),
+    ("dum", ["odt"], "1100 - 1500 Middle Dutch"),
+    ("nl-NL", ["dum", "odt"], "500 - 1100 Old West Low Franconian"),
+])
+def test_modern_german_and_dutch_descend_through_their_middle_stage(tag, chain, cited):
+    assert ancestors(tag)[:len(chain)] == chain
+    assert cited in _raw_data("genealogy.json")["sources"][tag]
+
+
+def test_every_edge_source_belongs_to_a_node():
+    data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    assert set(data["sources"]) <= set(data["nodes"])
+    assert all(data["sources"].values())
+
+
+# The chains below are the `inherits` values of the orthography2ipa spec files,
+# read by hand: pt-PT-x-porto to pt-PT-x-minho to pt-PT to pt-PT-x-medieval, and ars-SA-x-qassim
+# to ars-SA to ar-x-peninsul to arb to xpa. `ar` is a sibling of `arb` under xpa.
+def test_a_portuguese_lect_runs_up_to_portuguese():
+    assert parent("pt-PT-x-porto") == "pt-PT-x-minho"
+    assert parent("pt-PT") == "pt-PT-x-medieval"
+    assert ancestors("pt-PT-x-porto")[:3] == ["pt-PT-x-minho", "pt-PT", "pt-PT-x-medieval"]
+    assert family("pt-PT-x-porto").startswith("Indo-European > Italic > Romance")
+
+
+def test_an_arabic_lect_runs_up_to_arabic():
+    assert ancestors("ars-SA-x-qassim")[:4] == ["ars-SA", "ar-x-peninsul", "arb", "xpa"]
+    assert parent("ar") == "xpa"
+    assert family("ars-SA-x-qassim").startswith("Afro-Asiatic")
+
+
+def test_a_chain_ends_at_a_tag_with_no_parent_and_a_tag_is_standardized():
+    top = ancestors("pt-PT-x-porto")[-1]
+    assert parent(top) is None
+    assert parent("PT-pt-X-PORTO") == "pt-PT-x-minho"
+
+
+def test_an_unknown_tag_has_no_genealogy():
+    assert parent("qqq-x-nothing") is None
+    assert ancestors("qqq-x-nothing") == []
+    assert family("qqq-x-nothing") == ""
+    assert family_path("qqq-x-nothing") == ()
+    assert ancestry_similarity("qqq-x-nothing", "pt-PT") == 0.0
+    assert geographic_distance("qqq-x-nothing", "pt-PT") is None
+    assert temporal_distance("qqq-x-nothing", "pt-PT") is None
+
+
+def test_an_isolate_has_the_isolate_category():
+    assert family("sux") == "Isolate" and family_path("sux") == ()
+
+
+def test_the_family_path_joins_to_the_family():
+    path = family_path("pt-PT-x-porto")
+    assert path[:3] == ("Indo-European", "Italic", "Romance")
+    assert family("pt-PT-x-porto") == " > ".join(path)
+
+
+def test_every_data_file_names_its_source_commit():
+    data = Path(linguatag.__file__).parent / "data"
+    for name in ("genealogy", "places", "times", "lects", "scripts"):
+        source = json.loads((data / f"{name}.json").read_text(encoding="utf-8"))["source"]
+        assert source.startswith("TigreGotico/orthography2ipa@") and len(source) == 28 + 40
+
+
+def test_a_chain_terminates_on_a_cycle(monkeypatch):
+    import linguatag._lineage as lineage
+    monkeypatch.setattr(lineage, "_nodes", lambda: {"aa": {"parent": "bb"}, "bb": {"parent": "aa"}})
+    assert ancestors("aa") == ["bb", "aa"]
+
+
+def test_lects_hold_the_private_use_tags_of_the_genealogy():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
+    assert len(lects) == 209
+    assert all(tag in nodes and "-x-" in tag for tag in lects)
+    assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
+
+
+def test_a_lect_region_is_a_subdivision_of_the_lect_country():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    checked = 0
+    for tag, entry in lects.items():
+        match = re.match(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?-([A-Z]{2}|\d{3})(?:-|$)", tag)
+        if not match:  # no region subtag: any country
+            continue
+        country = match.group(1)
+        assert all(code.startswith(country + "-") for code in entry["regions"]), tag
+        checked += 1
+    assert checked >= 101
+
+
+@pytest.mark.parametrize("tag, name, parent, cities", [
+    ("kab-x-ext-occident", "Extreme Western Kabyle (EOC)", "kab", ["Tizi-Ghennif", "Boghni", "Draa el Mizan"]),
+    ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
+    ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", []),
+    ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
+    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
+    ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
+    ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
+    ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
+    ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", []),
+])
+def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
+    entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
+    assert (entry["name"], entry["cities"], entry["regions"], entry["islands"]) == (name, cities, [], [])
+    assert linguatag.parent(tag) == parent
+
+
+def test_kabyle_lect_refs_carry_page_and_quote():
+    refs = linguatag._bcp47._raw_data("lects.json")["refs"]
+    assert refs["kab-x-ext-oriental"]["Aoqas"] == [
+        "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
+    assert refs["hi-x-hindosta"]["Ambala"] == [
+        "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
+    assert refs["bn-x-central"]["Hooghly"] == [
+        "Grierson 1903: 18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"]
+
+
+def test_alentejo_lect_name_follows_cintra():
+    lects = linguatag._bcp47._raw_data("lects.json")["lects"]
+    assert lects["pt-PT-x-alentejo"]["name"] == "Beira Baixa and Alto Alentejo Portuguese"
+
+
+def test_every_lect_place_cites_a_listed_work():
+    data = linguatag._bcp47._raw_data("lects.json")
+    cited = 0
+    for tag, entry in data["lects"].items():
+        places = entry["regions"] + entry["islands"] + entry["cities"]
+        assert sorted(data["refs"].get(tag, {})) == sorted(places), tag
+        for refs in data["refs"].get(tag, {}).values():
+            assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
+            cited += 1
+    assert cited >= 194
+
+
+@pytest.mark.parametrize("tag, place, ref", [
+    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF pp. 14–15 «a região do Barlavento algarvio» … "
+                                 "«não ultrapassa Monchique ao Norte, nem Alvor a ocidente»"),
+    ("pt-PT-x-algarve", "PT-08", "Cintra 1971: PDF p. 3 «c) o subdialecto do Algarve»"),
+    ("pt-BR-x-floripa", "BR-SC", "Seara & Sosa 2017: 51 «Esse falar é característico, principalmente, de "
+                                 "regiões não urbanas de Florianópolis, a capital de Santa Catarina»"),
+    ("pt-BR-x-pr", "BR-PR", "Nascentes 1955: 218 «o sulista, compreendendo São Paulo, Paraná, Santa Catarina…» "
+                            "(Paraná is part of the sulista subfalar)"),
+    ("de-x-alemanni", "DE-BW", "Klausmann 2020: 391 «Oberrhein-Alemannischen, das zwischen Rastatt und "
+                               "Freiburg gesprochen wird»"),
+    ("es-CL-x-andino", "CL-AP", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
+                                "características…»"),
+    ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
+                                "características…»"),
+    ("es-AR-x-nordeste", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+                                "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
+    ("es-AR-x-nordeste", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+                                "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
+])
+def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert ref in data["refs"][tag][place]
+
+
+@pytest.mark.parametrize("tag, regions, islands, cities", [
+    ("pt-BR-x-sul", ["BR-RS"], [], ["Porto Alegre"]),
+    ("pt-BR-x-floripa", ["BR-SC"], [], ["Florianópolis"]),
+    ("pt-BR-x-norte", ["BR-PA", "BR-AC", "BR-AM"], [], ["Belém"]),
+    ("pt-PT-x-terceira", ["PT-20"], ["Terceira"], []),
+    ("pt-PT-x-porto", [], [], ["Porto"]),
+    ("pt-PT-x-medieval", [], [], []),
+    ("es-CO-x-paisa", ["CO-ANT", "CO-CAL"], [], []),
+    ("it-IT-x-roma", [], [], ["Roma"]),
+    ("nl-BE-x-antwerp", ["BE-VAN"], [], ["Antwerp"]),
+    ("da-x-copenhag", [], [], ["Copenhagen"]),
+    ("nl-NL-x-polder", [], [], []),
+    ("es-VE-x-zulia", ["VE-V"], [], ["Maracaibo"]),
+    ("es-AR-x-cuyo", ["AR-J", "AR-M", "AR-D"], [], []),
+    ("es-AR-x-cordoba", ["AR-X"], [], ["Córdoba"]),
+    ("es-AR-x-patagoni", ["AR-U", "AR-Q", "AR-R"], [], []),
+    ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
+    ("es-CL-x-andino", ["CL-AP", "CL-TA"], [], []),
+    ("es-AR-x-nordeste", ["AR-W", "AR-N"], [], []),
+    ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
+    ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
+    ("pt-PT-x-algarve", ["PT-08"], [], []),
+])
+def test_lect_coverage(tag, regions, islands, cities):
+    entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
+    assert (entry["regions"], entry["islands"], entry["cities"]) == (regions, islands, cities)
+
+
+@pytest.mark.parametrize("tag, ids", [
+    # Glottolog 5.4 Indo-European tree: Brazilian Portuguese [braz1246], Valencià [vale1252].
+    ("pt-BR", {"glottolog_code": "braz1246", "wikidata_qid": "Q750553"}),
+    ("ca-x-valencia", {"glottolog_code": "vale1252", "wikidata_qid": "Q32641"}),
+    # Glottolog has no node for Cheso (Aragonese has only four dialect children).
+    ("an-x-cheso", {"glottolog_code": None, "wikidata_qid": "Q3573993"}),
+    ("gl", {"glottolog_code": "gali1258", "wikidata_qid": "Q9307"}),
+    # Glottolog 5.4: Etruscan [etru1241], Sumerian [sume1241]; Wikidata Q35726 is Etruscan, Q36790 Sumerian.
+    ("ett", {"glottolog_code": "etru1241", "wikidata_qid": "Q35726"}),
+    ("sux", {"glottolog_code": "sume1241", "wikidata_qid": "Q36790"}),
+    # ISO 639-3 etr is Edolo, a language of Papua New Guinea, so it has no Etruscan node.
+    ("etr", {}),
+    # Wikidata Q56312 is the Marwari macrolanguage (P220 mwr); Glottolog has no node for it.
+    ("mwr", {"glottolog_code": None, "wikidata_qid": "Q56312"}),
+    ("qqq-x-nothing", {}),
+])
+def test_catalog_ids(tag, ids):
+    assert catalog_ids(tag) == ids
+
+
+@pytest.mark.parametrize("tag, base", [
+    ("ks-Arab", "ks"), ("sr-Latn-RS", "sr-RS"), ("sr-Cyrl", "sr"), ("pa-Arab", "pa"),
+])
+def test_a_script_subtag_reads_the_node_of_its_language(tag, base):
+    assert catalog_ids(tag) == catalog_ids(base) != {}
+    assert parent(tag) == parent(base)
+
+
+@pytest.mark.parametrize("tag, ids", [
+    ("ajt", {"glottolog_code": "tuni1259", "wikidata_qid": "Q56240"}),
+    ("aeb-x-judeo", {"glottolog_code": "jude1263", "wikidata_qid": "Q56597"}),
+    ("cnr", {"glottolog_code": "mont1282", "wikidata_qid": "Q8821"}),
+    ("oji", {"glottolog_code": "ojib1241", "wikidata_qid": "Q33875"}),
+    ("swc", {"glottolog_code": "cong1236"}),
+    ("yol", {"glottolog_code": "midd1317", "wikidata_qid": "Q36395"}),
+    ("enm-x-yola", {"glottolog_code": "yola1237", "wikidata_qid": "Q56395"}),
+])
+def test_a_deprecated_code_reads_the_ids_of_its_preferred_tag(tag, ids):
+    assert catalog_ids(tag) == ids
+
+
+def test_tunisian_arabic_is_not_the_judeo_tunisian_node():
+    assert parent("aeb") == "ar-x-maghrebi"
+    assert parent("aeb-x-judeo") == "aeb-TN"
+
+
+@pytest.mark.parametrize("tag", ["pt-PT-x-braga", "pt-PT-x-porto"])
+def test_braga_and_porto_are_minhoto_varieties(tag):
+    # Paiva Boléo & Santos Silva 1959, via Cintra 1971: Braga is inside minhoto
+    # central and Porto inside baixo-minhoto, both inside the Minhoto dialect.
+    assert parent(tag) == "pt-PT-x-minho"
+
+
+@pytest.mark.parametrize("tag, stage", [
+    ("hi", "psu-x-apabhram"), ("bn", "inc-x-magadhi-apabhram"), ("gu", "inc-x-owr"),
+    ("as", "inc-x-magadhi-apabhram"), ("or", "inc-x-magadhi-apabhram"),
+    ("mr", "pmh"), ("pa", "inc-x-takka"),
+])
+def test_an_indo_aryan_language_descends_through_a_middle_stage(tag, stage):
+    assert parent(tag) == stage
+    assert "sa" in ancestors(tag)
+
+
+def test_two_indo_aryan_languages_are_nearer_than_two_branches():
+    assert ancestry_similarity("hi", "bn") > ancestry_similarity("hi", "en")
+
+
+@pytest.mark.parametrize("tag", ["dhd", "mtr", "swv", "wry"])
+def test_a_marwari_member_is_indo_aryan(tag):
+    assert parent(tag) == "mwr"
+    assert family_path(tag) == ("Indo-European", "Indo-Iranian", "Indo-Aryan")
+
+
+@pytest.mark.parametrize("other", ["as", "or"])
+def test_a_magadhi_language_is_nearer_to_bengali_than_hindi_is(other):
+    assert ancestry_similarity("bn", other) > ancestry_similarity("bn", "hi")
+
+
+def test_pmh_is_maharastri_prakrit():
+    data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    assert "Māhārāṣṭri Prākrit" in data["sources"]["pmh"]
+    assert parent("bn") == "inc-x-magadhi-apabhram"
+
+
+@pytest.mark.parametrize("other", ["pa", "mr"])
+def test_an_inner_indo_aryan_language_is_nearer_to_hindi_than_english_is(other):
+    assert ancestry_similarity("hi", other) > ancestry_similarity("hi", "en")
+
+
+def test_a_retired_variety_has_no_node():
+    # ISO 639-3 retired bbz in 2020, and Glottolog retired baba1273 as non-existent.
+    assert "ar-TD-x-babalia" not in _raw_data("genealogy.json")["nodes"]
+    assert family("ar-TD-x-babalia") == family("ar-TD")
+
+
+def test_no_sourced_lineage_edge_is_not_found():
+    data = _raw_data("genealogy.json")
+    assert len(data["sources"]) == 98
+    assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
+
+
+@pytest.mark.parametrize("tag", [
+    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "de", "es", "fr", "it", "da", "kab",
+    *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
+                                                reason="issue #270: the parent edge has no source"))
+      for tag in ("es-CO",)],
+])
+def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
+    data = _raw_data("genealogy.json")
+    assert parent(tag) is not None
+    assert data["sources"].get(_key(tag))
+
+
+@pytest.mark.parametrize("tag, cited", [
+    ("pt-PT", "Standard European Portuguese [stan1329]"), ("pt-BR", "Brazilian Portuguese [braz1246]"),
+    ("fr", "Global French [glob1239]"), ("it", "Central Italian Romance [cent2427]"),
+    ("da", "South Scandinavian [sout3248]"), ("kab", "Kabyle-Atlas Berber [kaby1244]"),
+    ("hi", "Hindustani [hind1270]"), ("bn", "Gauda-Banga [gaud1238]"),
+    ("es", "Old Spanish [olds1249]"), ("rwr", "Rajasthani [raja1256]"),
+    ("mve", "Rajasthani [raja1256]"), ("dhd", "Rajasthani [raja1256]"),
+])
+def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
+    assert cited in _raw_data("genealogy.json")["sources"][_key(tag)]
+
+
+@pytest.mark.parametrize("tag, start", [("de", 790), ("es", 900), ("fr", 842), ("it", 960), ("nl", 510)])
+def test_the_cited_start_year_is_in_the_times_data(tag, start):
+    years = _raw_data("times.json")["years"]
+    assert years[_key(tag)][0] == start
+    assert tag not in years
+
+
+def test_one_node_holds_north_mesopotamian_arabic():
+    nodes = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))["nodes"]
+    assert [tag for tag, node in nodes.items() if node.get("glottolog_code") == "nort3142"] == ["ayp"]
+
+
+@pytest.mark.parametrize("tag", ["kab", "es-CO", "da"])
+def test_a_first_description_is_marked_as_a_latest_bound(tag):
+    sources = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]
+    assert "latest bound" in sources[tag]
+
+
+@pytest.mark.parametrize("tag, glottolog", [
+    ("ar-EG", "egyp1253"), ("ar-MA", "moro1292"), ("zh-HK", "yuec1235"),
+    ("ar-SA", "stan1318"), ("zh-TW", "mand1415"), ("ar", "stan1318"),
+    ("ms-ID", "stan1306"), ("no-NO", "norw1258"), ("zh-Hant-HK", "yuec1235"),
+])
+def test_a_region_reads_the_member_lect_that_most_of_it_speaks(tag, glottolog):
+    assert catalog_ids(tag)["glottolog_code"] == glottolog
+
+
+@pytest.mark.parametrize("tag", ["bs-Cyrl-BA-Latn", "pt-BR-", "en--US"])
+def test_a_malformed_tag_has_no_lineage(tag):
+    assert parent(tag) is None
+    assert ancestors(tag) == []
+    assert family(tag) == ""
+    assert catalog_ids(tag) == {}
+
+
+# Glottolog 5.4: Yue Chinese is in Sino-Tibetan > Sinitic.
+@pytest.mark.parametrize("tag", ["yue", "zh-HK", "yue-Latn-jyutping"])
+def test_cantonese_is_sinitic(tag):
+    assert family(tag) == "Sino-Tibetan > Sinitic"
+
+
+# CLDR folds these members into their macrolanguage, and the data has no node of their own.
+@pytest.mark.parametrize("member, macro", [("cmn", "zh"), ("pes", "fa"), ("zsm", "ms"), ("ekk", "et"), ("npi", "ne")])
+def test_a_member_with_no_node_reads_its_macrolanguage(member, macro):
+    assert family(member) == family(macro) != ""
+    assert ancestry_similarity(member, macro) == 1.0
+
+
+# Glottolog 5.4: Kanuri-Kanembu [kanu1279] is in Saharan [saha1256].
+@pytest.mark.parametrize("tag", ["kr", "knc", "kau"])
+def test_kanuri_is_saharan(tag):
+    assert family(tag) == "Saharan"
+
+
+def test_the_kanuri_edge_source_uses_the_glottolog_name():
+    sources = linguatag._bcp47._raw_data("genealogy.json")["sources"]
+    assert "Kanuri-Kanembu [kanu1279]" in sources["kr"]
+
+
+def test_paraiba_cities_cite_the_colingpb_survey_points():
+    data = linguatag._bcp47._raw_data("lects.json")
+    entry = data["lects"]["pt-BR-x-paraiba"]
+    assert len(entry["cities"]) == 26
+    assert data["refs"]["pt-BR-x-paraiba"]["Cuité"] == ["CoLingPB n.d.: 4, 16"]
+
+
+def test_castelo_branco_is_in_the_beira_baixa_alto_alentejo_variety():
+    # Cintra 1971, PDF p. 14: Castelo-Branco and Portalegre are the main towns of one variety.
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert "Castelo Branco" in data["lects"]["pt-PT-x-alentejo"]["cities"]
+    assert "Castelo Branco" not in data["lects"]["pt-PT-x-beira"]["cities"]
+
+
+_NODES = json.loads((Path(linguatag.__file__).parent / "data" / "genealogy.json").read_text("utf-8"))["nodes"]
+_LEVELS = set(json.loads((Path(linguatag.__file__).parent / "data" / "family_levels.json").read_text("utf-8"))["levels"])
+# A creole class as `family` over the path of the lexifier language (docs/genealogy.md).
+_CREOLE_CLASS_NODES = {"cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"}
+
+
+def test_every_top_level_name_is_in_the_family_level_list():
+    outside = {code: family_path(code)[0] for code in _NODES
+               if family_path(code) and family_path(code)[0] not in _LEVELS}
+    assert outside == {}
+
+
+def test_every_listed_top_level_name_is_used():
+    used = {family_path(code)[0] for code in _NODES if family_path(code)}
+    assert sorted(_LEVELS - used) == []
+
+
+def test_family_is_the_joined_path_for_every_node_with_a_path():
+    differ = {code: (family(code), family_path(code)) for code in _NODES
+              if family_path(code) and family(code) != " > ".join(family_path(code))}
+    assert set(differ) == _CREOLE_CLASS_NODES
+    assert {family(code) for code in differ} == {"Spanish Creole"}
+
+
+def test_a_node_with_no_path_names_no_family():
+    named = {code: family(code) for code in _NODES
+             if not family_path(code) and family(code) in _LEVELS}
+    assert named == {}
+
+
+@pytest.mark.parametrize("tag, parent, name, city, ref", [
+    ("pt-US-x-micaelen", "pt-PT-x-sao-miguel", "New England Azorean Portuguese (Micaelense)", "Cambridge",
+     "Silva 2008: PDF p. 4 (journal p. 6) «preserve a majority of the dialect’s acoustic characteristics», "
+     "said of the minority of speakers whose social network stays in the Micaelense sub-community in the "
+     "United States"),
+    ("pt-US-x-mineiro", "pt-BR-x-mg", "Brazilian Portuguese of Massachusetts", "Framingham",
+     "Espíndola 2014: PDF p. 19 «A maioria dos brasileiros que vivem em Framingham são mineiros e, desses, 40% "
+     "são de Governador Valadares». Neither source describes the phonology of these speakers, so the parent "
+     "rests on the stated origin of the emigrants"),
+])
+def test_the_us_emigrant_lects(tag, parent, name, city, ref):
+    data = linguatag._bcp47._raw_data("lects.json")
+    assert linguatag.parent(tag) == parent
+    assert data["lects"][tag]["name"] == name
+    assert data["lects"][tag]["cities"] == [city]
+    assert ref in data["refs"][tag][city]
+    assert linguatag.lang_distance("pt-US", "pt-BR") == 4
+
+
+def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
+    data = linguatag._bcp47._raw_data("genealogy.json")
+    lect = linguatag._bcp47._raw_data("lects.json")
+    assert linguatag.parent("pt-US-x-calif") == "pt-PT-x-acores"
+    assert lect["lects"]["pt-US-x-calif"] == {"name": "California Azorean Portuguese", "regions": [],
+                                              "islands": [], "cities": []}
+    assert "PDF p. 129 (printed p. 127): «a maneira especial como as assimila e modifica a grande maioria dos "\
+           "falantes de português, pelo menos na Califórnia»" in data["sources"]["pt-US-x-calif"]
+    assert lect["works"]["Parreira 1971-75"].startswith("Parreira, Miguel Abreu de Castro. 1971-75.")
+
+
+def test_rajasthani_sits_with_its_members_not_directly_under_sanskrit():
+    # Glottolog 5.4 raja1256-classification puts Rajasthani under Gujarati-Rajasthani [guja1255],
+    # and Marwari (marw1260), Dhundari (dhun1238) and Merwari (merw1238) inside it.
+    assert "x-clade-raja1256" in ancestors("raj")
+    assert "x-clade-raja1256" in ancestors("mwr")
+    assert "x-clade-raja1256" in ancestors("bgq")
+    assert "inc-x-owr" in ancestors("mwr")
+    assert ancestry_similarity("raj", "mwr") > ancestry_similarity("raj", "hi")
+    assert ancestry_similarity("raj", "mwr") > ancestry_similarity("mwr", "hi")
+
+
+KNOWN_DEFECTS = json.loads((Path(__file__).parent / "data" / "lineage_known_defects.json").read_text())
+
+
+def _genealogy():
+    return json.loads((Path(linguatag.__file__).parent / "data" / "genealogy.json").read_text())["nodes"]
+
+
+def _skip_clades(nodes, tag):
+    """The nearest ancestor of ``tag``, itself included, that is not a clade; the
+    weighted ancestors of ``ancestry_similarity`` skip clades the same way."""
+    seen = set()
+    while tag in nodes and tag not in seen:
+        seen.add(tag)
+        if not nodes[tag].get("clade"):
+            return tag
+        tag = nodes[tag].get("parent")
+    return None
+
+
+def test_parent_is_the_first_weighted_link_except_pinned():
+    nodes = _genealogy()
+    disagree = {tag for tag, node in nodes.items()
+                if node.get("ancestors") and node.get("parent") != node["ancestors"][0][0]
+                and _skip_clades(nodes, node.get("parent")) != node["ancestors"][0][0]}
+    assert sorted(disagree - set(KNOWN_DEFECTS["parent_vs_first_link"])) == []
+    assert sorted(set(KNOWN_DEFECTS["parent_vs_first_link"]) - disagree) == []
+
+
+def test_no_node_starts_before_its_parent_except_pinned():
+    nodes = _genealogy()
+    years = _raw_data("times.json")["years"]
+    early = {tag for tag, node in nodes.items()
+             if tag in years and node.get("parent") in years and years[tag][0] < years[node["parent"]][0]}
+    assert sorted(early - set(KNOWN_DEFECTS["starts_before_parent"])) == []
+    assert sorted(set(KNOWN_DEFECTS["starts_before_parent"]) - early) == []
