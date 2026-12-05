@@ -1,8 +1,24 @@
 # Changelog
 
+## [0.26.0a1](https://github.com/TigreGotico/linguatag/tree/0.26.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a2...0.26.0a1)
+
+**Merged pull requests:**
+
+- feat: a shipped list of renamed tags and a check against the tags that orthography2ipa uses [\#329](https://github.com/TigreGotico/linguatag/pull/329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.25.7a2](https://github.com/TigreGotico/linguatag/tree/0.25.7a2) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.5a1...0.25.7a2)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a1...0.25.7a2)
+
+## [0.25.7a1](https://github.com/TigreGotico/linguatag/tree/0.25.7a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.6a1...0.25.7a1)
+
+## [0.25.6a1](https://github.com/TigreGotico/linguatag/tree/0.25.6a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.5a1...0.25.6a1)
 
 **Merged pull requests:**
 
@@ -349,17 +365,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.4a1...0.13.4a2)
 
-**Merged pull requests:**
-
-- docs: link the Hugging Face Space [\#203](https://github.com/TigreGotico/linguatag/pull/203) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.13.4a1](https://github.com/TigreGotico/linguatag/tree/0.13.4a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.3a1...0.13.4a1)
-
-**Merged pull requests:**
-
-- fix: a malformed tag has no lineage instead of raising [\#201](https://github.com/TigreGotico/linguatag/pull/201) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.3a1](https://github.com/TigreGotico/linguatag/tree/0.13.3a1) (2026-11-28)
 
