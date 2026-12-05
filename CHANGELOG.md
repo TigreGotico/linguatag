@@ -1,12 +1,19 @@
 # Changelog
 
+## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.3a1...0.26.4a1)
+
+**Merged pull requests:**
+
+- fix: weighted parent links follow the tree, and North Germanic follows its sources [\#338](https://github.com/TigreGotico/linguatag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.26.3a1](https://github.com/TigreGotico/linguatag/tree/0.26.3a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.2a1...0.26.3a1)
 
 **Merged pull requests:**
 
-- fix: weighted parent links follow the tree, and North Germanic follows its sources [\#338](https://github.com/TigreGotico/linguatag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: the script calls take ISO 15924 codes, and two different scripts are never at distance 0 [\#334](https://github.com/TigreGotico/linguatag/pull/334) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.2a1](https://github.com/TigreGotico/linguatag/tree/0.26.2a1) (2026-12-05)
