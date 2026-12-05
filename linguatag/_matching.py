@@ -331,8 +331,8 @@ def _closest_within_language(target: str, available: Sequence[str],
     if lects is not None and lects not in LECT_MODES:
         raise ValueError(f"lects must be one of {LECT_MODES} or None, not {lects!r}")
     candidates = list(available)
-    target = target.strip()
     standard = standardize_lang(target)
+    target = target.strip()
     language = _own_language(target)
     same = [c for c in candidates if _own_language(c.strip()) == language]
     if not same:
@@ -387,10 +387,12 @@ def closest_lang(target: str, available: Sequence[str],
     of the language of ``target`` compete, and a script or region that none of
     them names is dropped from ``target``. Examples are in
     ``docs/matching.md``."""
+    if isinstance(available, str):
+        raise TypeError(f"available must be a sequence of tags, not the str {available!r}")
     if within_language:
         return _closest_within_language(target, available, max_distance, lects)
-    target = target.strip()
     wanted = standardize_lang(target).casefold()
+    target = target.strip()
     target_language = _language_subtag(target)
     # Only a macrolanguage of default_members.json has a default member and an
     # alias member (see docs/matching.md).
@@ -399,6 +401,7 @@ def closest_lang(target: str, available: Sequence[str],
     best: Optional[str] = None
     best_rank: Optional[tuple] = None
     for candidate in available:
+        standard = standardize_lang(candidate)
         tag = candidate.strip()
         distance = lang_distance(target, tag)
         language = _language_subtag(tag) if default else None
@@ -412,7 +415,6 @@ def closest_lang(target: str, available: Sequence[str],
         by_lects = distance if lects is None else lang_distance(target, tag, lects)
         if stands_apart:
             by_lects = max(by_lects, MACRO_MEMBER)
-        standard = standardize_lang(tag)
         rank = (by_lects,
                 bool(default) and language != target_language,
                 bool(default) and language != default,

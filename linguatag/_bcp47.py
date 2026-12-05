@@ -297,6 +297,8 @@ def parse(tag: str, strict: bool = True) -> LanguageTag:
         LanguageTagError: ``tag`` is not well-formed (RFC 5646 section 2.1),
             or, with ``strict=False``, no prefix of it names a language.
     """
+    if not isinstance(tag, str):
+        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
     if not strict:
         return _tolerant(tag)
     if not tag.isascii():
