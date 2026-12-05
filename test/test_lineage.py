@@ -235,7 +235,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 210
+    assert len(lects) == 213
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
 
@@ -294,13 +294,17 @@ def test_a_spanish_lect_sits_under_its_country(tag, parent):
 @pytest.mark.parametrize("tag, name, parent, cities", [
     ("kab-x-ext-occident", "Extreme Western Kabyle (EOC)", "kab", ["Tizi-Ghennif", "Boghni", "Draa el Mizan"]),
     ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
-    ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", []),
+    ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", ["Tiwal"]),
+    ("kab-x-oriental-ouest", "Eastern Kabyle, West (OR-Ouest)", "kab-x-oriental", ["Ighi-Ali"]),
+    ("mwr-x-southern", "Southern Mārwāṛī", "mwr", ["Sirohi"]),
+    ("mwr-x-western", "Western Mārwāṛī", "mwr", ["Jaisalmer", "Thar and Parker"]),
+    ("mwr-x-northern", "Northern Mārwāṛī", "mwr", ["Bikaner"]),
     ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
     ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
     ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
     ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
     ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
-    ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", []),
+    ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", ["Akyab"]),
 ])
 def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
@@ -316,6 +320,24 @@ def test_kabyle_lect_refs_carry_page_and_quote():
         "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
     assert refs["bn-x-central"]["Hooghly"] == [
         "Grierson 1903: 18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"]
+
+
+def test_leader_lect_places_cite_the_dialect_surveys():
+    from linguatag._lects import lect_places
+    assert lect_places("mwr-x-northern")["refs"] == {"Bikaner": [
+        "Grierson 1908: 16 «Finally there are a Northern Mārwāṛī in Bikaner, the neighbouring parts of Bahawalpur, and Shekhawati of Jaipur»"]}
+    assert lect_places("kab-x-oriental-ouest")["refs"] == {"Ighi-Ali": [
+        "Naït-Zerrad 2004: PDF p. 2 «OR-Ouest : Ighi-Ali (notes personnelles)»"]}
+    assert lect_places("bn-x-south-eastern")["refs"] == {"Akyab": [
+        "Grierson 1903: 19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"]}
+    assert lect_places("kab-x-oriental-centre")["refs"] == {"Tiwal": [
+        "Naït-Zerrad 2004: PDF p. 2 «OR-Centre : Tiwal (notes personnelles)»"]}
+    assert lect_places("mwr-x-southern")["refs"]["Sirohi"][0].startswith("Grierson 1908: 16 «In South Marwar, in the State of Sirōhī")
+    assert sorted(lect_places("mwr-x-western")["refs"]) == ["Jaisalmer", "Thar and Parker"]
+    assert lect_places("mwr-x-western")["works"] == {"Grierson 1908": (
+        "Grierson, George A. 1908. Linguistic Survey of India, vol. IX, part II: Rājasthānī and Gujarātī. "
+        "Calcutta: Superintendent of Government Printing, India")}
+    assert geographic_distance("hi", "mwr") is None  # no saved source gives mwr a point
 
 
 def test_alentejo_lect_name_follows_cintra():
@@ -485,7 +507,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 123
+    assert len(data["sources"]) == 126
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
