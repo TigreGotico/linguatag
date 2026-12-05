@@ -1,0 +1,30 @@
+{
+ "source": "Unicode Character Database 16.0.0: unicode16_Scripts.txt, unicode16_DerivedCoreProperties.txt (derived property Cased), unicode16_UnicodeData.txt; written by scripts/check_script_case.py --write",
+ "cased_counts": {
+  "Arab": 0,
+  "Armn": 84,
+  "Beng": 0,
+  "Cher": 172,
+  "Cyrl": 447,
+  "Deva": 0,
+  "Ethi": 0,
+  "Geor": 173,
+  "Grek": 350,
+  "Gujr": 0,
+  "Guru": 0,
+  "Hang": 0,
+  "Hani": 0,
+  "Hebr": 0,
+  "Hrkt": 0,
+  "Knda": 0,
+  "Latn": 1464,
+  "Mlym": 0,
+  "Mymr": 0,
+  "Orya": 0,
+  "Taml": 0,
+  "Telu": 0,
+  "Thaa": 0,
+  "Thai": 0,
+  "Tibt": 0
+ }
+}
