@@ -121,6 +121,14 @@ def _raw_registry(kind: str) -> Dict[str, dict]:
     return _raw_data("language_subtags.json" if kind == "language" else "subtags.json").get(kind, {})
 
 
+@lru_cache(maxsize=1)
+def renamed_tags() -> Dict[str, str]:
+    """The data keys that linguatag renamed, old to new, as
+    ``data/renames.tsv`` lists them. A read-only view."""
+    rows = (_DATA / "renames.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    return _freeze({old: new for old, new, _version in (row.split("\t") for row in rows if row)})
+
+
 @lru_cache(maxsize=None)
 def load_data(name: str) -> dict:
     """A read-only view of the JSON file ``name`` of ``linguatag/data``,

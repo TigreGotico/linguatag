@@ -59,6 +59,18 @@ times.json | TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e
 
 Nobody edits these files by hand. `scripts/extract_cldr.py` regenerates the CLDR and IANA files, and then `scripts/build_alias_rules.py` regenerates `alias_rules.json`. The genealogy, place, time and lect files are the source of truth: they were seeded once from the orthography2ipa commit that their `source` field names, and linguatag reads no orthography2ipa file. Change them with `scripts/add_nodes.py`.
 
+## Renamed tags
+
+`linguatag/data/renames.tsv` lists each data key that linguatag renamed. It is a tab-separated file with the header `old`, `new`, `version`. `version` is the first linguatag version that holds the `new` key. A program in any language can read the file. A consumer can apply each rename with a script. Each `new` is a key of the current data: when a key is renamed a second time, each row that points to it takes the newest key. `renamed_tags()` gives the same rows as a map from `old` to `new`:
+
+```python
+from linguatag import renamed_tags
+
+print(renamed_tags()["pmh-x-apabhram"])  # inc-x-magadhi-apabhram
+```
+
+CI checks the data against the tags that consumers use. `test/data/consumers/orthography2ipa_codes.txt` holds the spec codes of orthography2ipa, and `scripts/consumer_codes.py` writes it from an orthography2ipa checkout. The test fails when a data change removes a node of `genealogy.json` that the list names. To fix it, add a row to `renames.tsv` for a renamed tag, or tell the orthography2ipa owner before the merge. `test/data/consumers/orthography2ipa_unknown.txt` lists the codes that linguatag does not hold. The test also fails when the data holds one of them, so remove that line.
+
 ## The loader is read-only
 
 The package reads its data files with the internal call `linguatag._bcp47.load_data`, which is not part of the public API. It returns a read-only view of the parsed JSON. Dictionaries are frozen dicts and JSON arrays are tuples, so a caller cannot change package data for every other caller. The view is made once when the file is read and shared, so a repeated call costs no copy. `registry` returns a read-only view of the records of one kind, made the same way. The language records are in `language_subtags.json`, so `load_data("subtags.json")` holds no `language` key; read them with `registry("language")` or `load_data("language_subtags.json")`.
