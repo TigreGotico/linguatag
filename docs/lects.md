@@ -15,11 +15,10 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 
 ## Standard lects
 
-The `standards` table of `linguatag/data/lects.json` names the standard lects of a language in a region ([Dialects](dialects.md), "The standard lect of a language"). It holds 5 entries:
+The `standards` table of `linguatag/data/lects.json` names the standard lects of a language in a region ([Dialects](dialects.md), "The standard lect of a language"). It holds 4 entries:
 
 | Key | Standard lects | Source |
 | --- | --- | --- |
-| `bn-BD` | `bn-x-central` | Thompson 2012: 7 «The so-called Standard Colloquial Bengali (SCB), based on the educated speech of Kolkata, gradually emerged from it.» |
 | `bn-IN` | `bn-x-central` | Thompson 2012: 7 «The so-called Standard Colloquial Bengali (SCB), based on the educated speech of Kolkata, gradually emerged from it.» |
 | `da-DK` | `da-x-copenhag` | Grønnum 1998: 99 «the variety of Danish spoken in the greater Copenhagen area serves well as the standard language» |
 | `it-IT` | `it-IT-x-toscana` | Bertinetto & Loporcaro 2005: 131 «Today’s SI is based on the Tuscan (more precisely Florentine) dialect» (SI: Standard Italian) |

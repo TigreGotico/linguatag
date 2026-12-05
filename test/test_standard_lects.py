@@ -81,7 +81,6 @@ def test_a_bad_table_is_invalid(table):
 
 def test_the_shipped_entries():
     assert {key: entry["lects"] for key, entry in _raw_data("lects.json")["standards"].items()} == {
-        "bn-BD": ["bn-x-central"],
         "bn-IN": ["bn-x-central"],
         "da-DK": ["da-x-copenhag"],
         "it-IT": ["it-IT-x-toscana"],
@@ -97,13 +96,18 @@ def shipped_lects(prefix):
 SHIPPED = [
     ("pt", "pt-PT-x-", {"pt-PT-x-coimbra", "pt-PT-x-lisbon"}, ("pt-PT-x-acores", "pt-PT-x-viana")),
     ("pt-PT", "pt-PT-x-", {"pt-PT-x-coimbra", "pt-PT-x-lisbon"}, ("pt-PT-x-acores", "pt-PT-x-viana")),
-    ("bn", "bn-x-", {"bn-x-central"}, ("bn-x-occident", "bn-x-oriental")),
-    ("bn-BD", "bn-x-", {"bn-x-central"}, ("bn-x-occident", "bn-x-oriental")),
     ("bn-IN", "bn-x-", {"bn-x-central"}, ("bn-x-central", "bn-x-western")),
     ("da", "da-x-", {"da-x-copenhag"}, ("da-x-copenhag", "da-x-copenhag")),
     ("it", "it-IT-x-", {"it-IT-x-toscana"}, ("it-IT-x-marche", "it-IT-x-umbria")),
     ("it-IT", "it-IT-x-", {"it-IT-x-toscana"}, ("it-IT-x-marche", "it-IT-x-umbria")),
 ]
+
+
+@pytest.mark.parametrize("target", ["bn", "bn-BD"])
+def test_bengali_of_bangladesh_has_no_standard_entry(target):
+    """The Kolkata standard is cited for India only; the Dhaka standard has no entry yet."""
+    candidates = shipped_lects("bn-x-")
+    assert winners(target, candidates) == winners(target, candidates, "dialect")
 
 
 @pytest.mark.parametrize("target,prefix,standard,dialect", SHIPPED)
