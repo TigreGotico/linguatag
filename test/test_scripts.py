@@ -15,7 +15,7 @@ RECORDS = json.loads((ROOT / "linguatag" / "data" / "scripts.json").read_text(en
 # This set can only shrink.
 NO_TYPOLOGY_RECORD = frozenset({
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
-    "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Gujr", "Hans", "Hant", "Hmnp", "Ital",
+    "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Gujr", "Hmnp", "Ital",
     "Java", "Jpan", "Kali", "Khmr", "Kore", "Lana", "Laoo", "Latf", "Latg",
     "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mlym", "Mong", "Mroo", "Mtei", "Mymr",
     "Nkoo", "Olck", "Orya", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
@@ -82,7 +82,9 @@ def test_coverage_list_matches_the_genealogy_nodes():
     # `Kana` (Katakana) has no key of its own: it reads the record of the two
     # Japanese syllabaries, `Hrkt`, whose name is Kana.
     assert script_features("Kana") == script_features("Hrkt")
-    assert scripts - set(RECORDS) - {"Kana"} == NO_TYPOLOGY_RECORD
+    # `Hans` and `Hant` are aliases of the Han record, `Hani`.
+    assert script_features("Hans") == script_features("Hant") == script_features("Hani")
+    assert scripts - set(RECORDS) - {"Kana", "Hans", "Hant"} == NO_TYPOLOGY_RECORD
 
 
 def test_every_key_is_the_iana_subtag_of_its_name():
@@ -90,3 +92,19 @@ def test_every_key_is_the_iana_subtag_of_its_name():
     from check_scripts import SNAPSHOT, failures
     registry = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     assert failures(RECORDS, registry) == []
+
+
+# Unicode Standard 16.0, core specification, section 18.1: "The Han
+# ideographic characters make up a coherent script"; section 18.1.3:
+# simplified and traditional Chinese are "two main varieties of written Chinese".
+@pytest.mark.parametrize("tag, code", [("zh", "Hans"), ("zh-TW", "Hant")])
+def test_simplified_and_traditional_han_read_the_han_record(tag, code):
+    assert likely_script(tag) == code
+    assert script_features(code) == script_features("Hani") == script_features(code.lower())
+    assert script_features(code)["name"] == "Hanzi"
+
+
+def test_simplified_and_traditional_han_are_one_script():
+    assert script_distance_by_name("Hans", "Hant") == 0.0
+    assert script_distance_by_name("Hans", "Hans") == 0.0
+    assert script_distance_by_name("Hant", "Latn") == script_distance_by_name("Hani", "Latn")

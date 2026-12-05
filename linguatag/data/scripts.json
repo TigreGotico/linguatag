@@ -1,5 +1,7 @@
 {
 "source": "TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5",
+"aliases": {"Hans": "Hani", "Hant": "Hani"},
+"aliases_source": "Unicode Standard 16.0, core specification, section 18.1: \u00abThe Han ideographic characters make up a coherent script\u00bb; section 18.1.3: \u00abThere are currently two main varieties of written Chinese: \u201csimplified Chinese\u201d (ji\u01cent\u01d0z\u00ec) [...] and \u201ctraditional Chinese\u201d (f\u00e1nt\u01d0z\u00ec)\u00bb",
 "scripts": {
 "Latn": {"name": "Latin", "type": "alphabet", "directionality": "LTR", "has_case": true, "vowel_marking": "full", "unicode_block": "Basic Latin", "ancestor_scripts": ["Etruscan", "Greek", "Phoenician"]},
 "Cyrl": {"name": "Cyrillic", "type": "alphabet", "directionality": "LTR", "has_case": true, "vowel_marking": "full", "unicode_block": "Cyrillic", "ancestor_scripts": ["Greek", "Phoenician"]},
