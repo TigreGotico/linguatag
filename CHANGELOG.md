@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.26.2a1](https://github.com/TigreGotico/linguatag/tree/0.26.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.1a1...0.26.2a1)
+
+**Merged pull requests:**
+
+- fix: an Oïl node, sourced parent edges, es lects under their country, the Glottolog code of Spanish [\#330](https://github.com/TigreGotico/linguatag/pull/330) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.26.1a1](https://github.com/TigreGotico/linguatag/tree/0.26.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.0a1...0.26.1a1)
@@ -356,10 +364,6 @@
 ## [0.14.0a1](https://github.com/TigreGotico/linguatag/tree/0.14.0a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.5a1...0.14.0a1)
-
-**Merged pull requests:**
-
-- feat: standard\_tag gives the plain ISO tag [\#209](https://github.com/TigreGotico/linguatag/pull/209) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.5a1](https://github.com/TigreGotico/linguatag/tree/0.13.5a1) (2026-11-28)
 
