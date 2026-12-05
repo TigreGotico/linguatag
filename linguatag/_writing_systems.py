@@ -1,9 +1,9 @@
 """How far apart two writing systems are, from their typology.
 
-``data/scripts.json`` holds, for each of 21 writing systems, its type, the
-direction it runs in, whether it has case, how it marks vowels and the scripts
-it descends from. The distance of two systems is a weighted sum of the
-differences.
+``data/scripts.json`` holds, for each of 21 writing systems keyed by ISO 15924
+code, its English name, its type, the direction it runs in, whether it has
+case, how it marks vowels and the scripts it descends from. The distance of two
+systems is a weighted sum of the differences.
 """
 from __future__ import annotations
 
@@ -13,12 +13,29 @@ from typing import Dict, Tuple
 from linguatag._bcp47 import _raw_data
 
 _VOWEL_ORDER = {"full": 0, "partial": 1, "inherent": 2, "none": 3}
+# The case weight, the smallest feature weight: two different scripts are
+# never closer than a difference in case alone.
+_DIFFERENT_SCRIPT_FLOOR = 0.05
 
 
-def script_features(name: str) -> dict:
-    """The typology of the writing system ``name``, such as ``"Latin"``.
-    Raises ``KeyError`` for a name that the table does not hold."""
-    return {"name": name, **_raw_data("scripts.json")["scripts"][name]}
+@lru_cache(maxsize=None)
+def _codes() -> Dict[str, str]:
+    """Lowercase code or name -> code. A code wins over an equal name."""
+    scripts = _raw_data("scripts.json")["scripts"]
+    index = {record["name"].lower(): code for code, record in scripts.items()}
+    index.update((code.lower(), code) for code in scripts)
+    return index
+
+
+def script_features(script: str) -> dict:
+    """The typology of a writing system, given by its ISO 15924 code
+    (``"Latn"``) or its English name (``"Latin"``), case-insensitively.
+    Raises ``KeyError`` for a script that the table does not hold."""
+    scripts = _raw_data("scripts.json")["scripts"]
+    code = _codes().get(script.lower())
+    if code is None:
+        raise KeyError(f"{script!r}: not one of the {len(scripts)} scripts of scripts.json")
+    return dict(scripts[code])
 
 
 @lru_cache(maxsize=None)
@@ -35,7 +52,8 @@ def script_distance(a: dict, b: dict) -> float:
 
     The weights are 0.40 for the type, 0.15 for the direction, 0.15 for the
     vowel marking, 0.05 for case and 0.25 for the scripts that the two do not
-    share as ancestors.
+    share as ancestors. Two systems with different names are at least 0.05
+    apart.
     """
     if a["name"] == b["name"]:
         return 0.0
@@ -46,10 +64,11 @@ def script_distance(a: dict, b: dict) -> float:
     roots_a, roots_b = set(a["ancestor_scripts"]), set(b["ancestor_scripts"])
     shared = len(roots_a & roots_b) / len(roots_a | roots_b) if roots_a and roots_b else 0.0
     combined = 0.40 * type_d + 0.15 * direction_d + 0.15 * vowel_d + 0.05 * case_d + 0.25 * (1.0 - shared)
-    return min(max(combined, 0.0), 1.0)
+    return min(max(combined, _DIFFERENT_SCRIPT_FLOOR), 1.0)
 
 
 def script_distance_by_name(a: str, b: str) -> float:
-    """:func:`script_distance` for two writing systems given by name. Raises
-    ``KeyError`` for a name that the table does not hold."""
+    """:func:`script_distance` for two writing systems, each given by its
+    ISO 15924 code or its English name. Raises ``KeyError`` for a script that
+    the table does not hold."""
     return script_distance(script_features(a), script_features(b))

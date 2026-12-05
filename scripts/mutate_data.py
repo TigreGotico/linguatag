@@ -88,10 +88,10 @@ def mut_script_weight(d):
 
 
 def mut_script_ancestor(d):
-    anc = d["scripts"]["Cyrillic"]["ancestor_scripts"]
+    anc = d["scripts"]["Cyrl"]["ancestor_scripts"]
     old = list(anc)
     anc[0] = "Armenian"
-    return "scripts.Cyrillic.ancestor_scripts", old, list(anc)
+    return "scripts.Cyrl.ancestor_scripts", old, list(anc)
 
 
 def mut_likely(d):

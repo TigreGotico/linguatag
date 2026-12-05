@@ -70,8 +70,9 @@ SCRIPT_PAIRS = [
     # featural/syllabary 0.5 -> 0.20; direction 0; vowel full/full 0; case 0;
     # both have no ancestors: 0.25; sum 0.45
     ("Hangul", "Kana", 0.45),
-    # same features, same ancestors: 0
-    ("Devanagari", "Bengali", 0.0),
+    # same features, same ancestors: 0, raised to the floor 0.05 of two
+    # different scripts
+    ("Devanagari", "Bengali", 0.05),
 ]
 
 
