@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a1](https://github.com/TigreGotico/linguatag/tree/1.0.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.0a1...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: raise TypeError for None in lookups, standard\_tag gives und for an empty subtag [\#353](https://github.com/TigreGotico/linguatag/pull/353) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a1](https://github.com/TigreGotico/linguatag/tree/1.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.29.0a1...1.0.0a1)
@@ -341,10 +349,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.2a1...0.20.3a1)
 
-**Merged pull requests:**
-
-- fix: classify Kanuri under Saharan [\#228](https://github.com/TigreGotico/linguatag/pull/228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.20.2a1](https://github.com/TigreGotico/linguatag/tree/0.20.2a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.1a1...0.20.2a1)
@@ -360,10 +364,6 @@
 ## [0.20.0a1](https://github.com/TigreGotico/linguatag/tree/0.20.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.19.0a1...0.20.0a1)
-
-**Merged pull requests:**
-
-- fix: resolve doc check page path against the repo root [\#229](https://github.com/TigreGotico/linguatag/pull/229) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.0a1](https://github.com/TigreGotico/linguatag/tree/0.19.0a1) (2026-11-29)
 
