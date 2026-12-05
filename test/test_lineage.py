@@ -375,10 +375,12 @@ def test_every_lect_place_cites_a_listed_work():
                             "(Paraná is part of the sulista subfalar)"),
     ("de-x-alemanni", "DE-BW", "Klausmann 2020: 391 «Oberrhein-Alemannischen, das zwischen Rastatt und "
                                "Freiburg gesprochen wird»"),
-    ("es-CL-x-andino", "CL-AP", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
-                                "características…»"),
-    ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
-                                "características…»"),
+    ("es-CL-x-andino", "CL-AP", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
+                                "compone de tres provincias: Parinacota, Arica e Iquique», "
+                                "PDF p. 6 «El español andino de Chile…»"),
+    ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
+                                "compone de tres provincias: Parinacota, Arica e Iquique», "
+                                "PDF p. 6 «El español andino de Chile…»"),
     ("es-AR-x-nordeste", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
                                 "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
     ("es-AR-x-nordeste", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
