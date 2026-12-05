@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how the lects argument orders tags that name a dialect with a private-use subtag.
-source: linguatag/_lects.py:lect_places, linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json
+source: linguatag/_lects.py:lect_places, linguatag/_lects.py:lect_score, linguatag/_lects.py:lect_steps, linguatag/_lects.py:lookup_tags, linguatag/data/genealogy.json, linguatag/data/lects.json
 generated: no
 verify: python scripts/check_doc_page.py docs/dialects.md
 see: matching.md, lects.md, data-and-licence.md
@@ -55,6 +55,16 @@ print(lang_distance("pt", "pt-PT-x-porto", lects="dialect"))       # 3
 print(lang_distance("pt-PT", "pt-PT-x-porto", lects="dialect"))    # 3
 ```
 
+A tag whose region is the default region of its language meets the lects of the bare language in the same way. `fa-IR` meets `fa-x-tehran` as `fa` does. A tag with another region, such as `fa-AF`, does not change:
+
+```python
+from linguatag import lect_steps
+
+print(lect_steps("fa", "fa-x-tehran"))     # 1
+print(lect_steps("fa-IR", "fa-x-tehran"))  # 1
+print(lect_steps("fa-AF", "fa-x-tehran"))  # 2
+```
+
 A request for the standard language scores a dialect of it by its steps plus 1, in both modes. `lang_distance` raises `ValueError` for a `lects` value other than `None`, `"dialect"` or `"standard"`. `closest_lang` computes the lect score only for a candidate within `max_distance`, so with no such candidate it returns `None` and does not raise:
 
 ```python
@@ -64,6 +74,20 @@ print(closest_lang("en", ["fr"], lects="bogus"))  # None
 ```
 
 The lect score never raises a distance that is 10 or less to a value above 10. So `closest_lang` uses it only to order the candidates that already match.
+
+## The standard lect of a language
+
+The `standards` table in `linguatag/data/lects.json` names the standard lects of a language in a region. Each key is a language tag with its default region, in the form that `with_default_region` gives, such as `fa-IR` or `pt-PT`. Each value holds a list of one or more lects and the source that calls them the standard or the norm, with a quote in «»:
+
+```json
+"standards": {
+  "fa-IR": {"lects": ["fa-x-tehran"], "source": "Author Year: page «quote»"}
+}
+```
+
+The table is empty until a source names a standard lect. The JSON block above shows the form of an entry; linguatag holds no such entry.
+
+With `lects="standard"`, a request with no private-use subtag gives each standard lect of its language in its region the score 1. Every other lect scores 2 or more, and the language tag itself scores 0. So a standard lect wins over the other lects, in every list order and in every shape of the dialect tree. Two standard lects of one key tie, and the first candidate wins ([Matching](matching.md), "Ties"). The request `fa` and the request `fa-IR` read the entry `fa-IR`. The request `fa-AF` reads the entry `fa-AF`. A request for a lect, and the mode `"dialect"`, do not read the table.
 
 ## An unknown subtag after a lect
 
