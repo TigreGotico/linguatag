@@ -46,6 +46,16 @@ print(ancestors("qqq-x-nothing"))  # []
 print(repr(family("qqq-x-nothing")))  # ''
 ```
 
+Clades with a Glottolog code take the key `x-clade-<glottocode>`. Under the Gallo-Romance clade `x-clade-gallorom`, the Oïl clade `x-clade-oila1234` holds Walloon and Norman, and its Central Oïl clade `x-clade-cent2283` holds French and Picard. Francoprovençal and Occitan stay directly under `x-clade-gallorom`. The Oïl clades add no name to `family_path`. Welsh, Breton and Cornish descend from Common Brittonic, `cel-x-brittoni`, a language node under the Brythonic clade `x-clade-bryt1239`:
+
+```python
+from linguatag import ancestors, family_path
+
+print(ancestors("wa")[:2])     # ['x-clade-oila1234', 'x-clade-gallorom']
+print(family_path("wa")[-1])   # Gallo-Romance
+print(ancestors("cy")[:2])     # ['cel-x-brittoni', 'x-clade-bryt1239']
+```
+
 Every function standardizes its tags first, so `PT-pt-X-PORTO` and `pt-PT-x-porto` give the same answer.
 
 A variant, an extension or a private-use subtag that names no known lect does not change the answer. So `de-DE-1996`, `pt-BR-u-nu-latn` and `es-CO-x-zzz` read `de-DE`, `pt-BR` and `es-CO`. A known lect, such as `pt-PT-x-porto`, reads its own node.
@@ -155,7 +165,7 @@ Each file names the orthography2ipa commit that it comes from in its `source` fi
 - A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
 - The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
 
-The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The Colombian Spanish, Italian, Dutch, Danish and Alemannic lects take their places from dialect classifications and studies of speakers: Montes Giraldo (1982) for Colombia, the *Enciclopedia dell'Italiano* for Italy, Lameli (2008, after Wiesinger 1983) for Alemannic. The other Spanish lects take their places from Lipski (2011, 2018), Aleza-Izquierdo (2024), Díaz Alayón (1990) for the Canary Islands, González Salgado (2003) for Extremadura, Coello Vila (2024) for Bolivia, and the zone lists that Lope Blanch (1970), Pato (2023), Wallace (1979), Toranzos (2021) and Lang-Rigal (2015) report for Mexico, Venezuela, Peru and Argentina. Colantoni (2023) gives Córdoba, Virkel (2005) and Sinner (2016) give Chubut, Neuquén and Río Negro for Patagonia, and Miketta López (2021, after Lipski 1994) gives the coastal provinces of Ecuador. A lect with no primary work for a place, and every other lect, has empty lists.
+The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The Colombian Spanish, Italian, Dutch, Danish and Alemannic lects take their places from dialect classifications and studies of speakers: Montes Giraldo (1982) for Colombia, the *Enciclopedia dell'Italiano* for Italy, Lameli (2008, after Wiesinger 1983) for Alemannic. The Southern French lect takes its places from Eychenne (2006: 179) and the PFC page on the geographic variation of e caduc. The other Spanish lects take their places from Lipski (2011, 2018), Aleza-Izquierdo (2024), Díaz Alayón (1990) for the Canary Islands, González Salgado (2003) for Extremadura, Coello Vila (2024) for Bolivia, and the zone lists that Lope Blanch (1970), Pato (2023), Wallace (1979), Toranzos (2021) and Lang-Rigal (2015) report for Mexico, Venezuela, Peru and Argentina. Colantoni (2023) gives Córdoba, Virkel (2005) and Sinner (2016) give Chubut, Neuquén and Río Negro for Patagonia, and Miketta López (2021, after Lipski 1994) gives the coastal provinces of Ecuador. A lect with no primary work for a place, and every other lect, has empty lists.
 
 [Data and licence](data-and-licence.md) shows how to rebuild the files.
 
