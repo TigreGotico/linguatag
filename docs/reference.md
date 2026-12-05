@@ -8,7 +8,7 @@ verify: python scripts/check_doc_page.py docs/reference.md
 see: getting-started.md, matching.md
 -->
 
-This page gives the signature and one example for each of the 27 names that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
+This page gives the signature and one example for each name that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
 
 ## Normalise a tag
 

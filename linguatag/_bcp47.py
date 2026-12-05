@@ -126,7 +126,7 @@ def renamed_tags() -> Dict[str, str]:
     """The data keys that linguatag renamed, old to new, as
     ``data/renames.tsv`` lists them. A read-only view."""
     rows = (_DATA / "renames.tsv").read_text(encoding="utf-8").splitlines()[1:]
-    return _freeze({old: new for old, new, _version in (row.split("\t") for row in rows)})
+    return _freeze({old: new for old, new, _version in (row.split("\t") for row in rows if row)})
 
 
 @lru_cache(maxsize=None)

@@ -61,7 +61,7 @@ Nobody edits these files by hand. `scripts/extract_cldr.py` regenerates the CLDR
 
 ## Renamed tags
 
-`linguatag/data/renames.tsv` lists each data key that linguatag renamed. It is a tab-separated file with the header `old`, `new`, `version`. `version` is the first linguatag version that holds the `new` key. A program in any language can read the file. A consumer can apply each rename with a script. `renamed_tags()` gives the same rows as a map from `old` to `new`:
+`linguatag/data/renames.tsv` lists each data key that linguatag renamed. It is a tab-separated file with the header `old`, `new`, `version`. `version` is the first linguatag version that holds the `new` key. A program in any language can read the file. A consumer can apply each rename with a script. Each `new` is a key of the current data: when a key is renamed a second time, each row that points to it takes the newest key. `renamed_tags()` gives the same rows as a map from `old` to `new`:
 
 ```python
 from linguatag import renamed_tags

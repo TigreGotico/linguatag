@@ -34,6 +34,8 @@ def test_the_renames_file_has_its_header_and_three_columns():
     rows = files("linguatag").joinpath("data/renames.tsv").read_text(encoding="utf-8").splitlines()
     assert rows[0] == "old\tnew\tversion"
     assert all(len(row.split("\t")) == 3 for row in rows[1:])
+    olds = [row.split("\t")[0] for row in rows[1:]]
+    assert len(olds) == len(set(olds)) == len(renamed_tags())
 
 
 def test_renamed_tags_maps_old_to_new():
@@ -50,7 +52,9 @@ def test_each_rename_points_from_a_removed_key_to_a_known_one():
 
 def test_the_data_knows_every_tag_that_orthography2ipa_uses():
     renames, exceptions = renamed_tags(), set(_lines("orthography2ipa_unknown.txt"))
-    lost = [code for code in _lines("orthography2ipa_codes.txt")
+    codes = _lines("orthography2ipa_codes.txt")
+    assert len(codes) == 1108, "scripts/consumer_codes.py wrote another number of codes: update this count"
+    lost = [code for code in codes
             if not _known(code) and not (code in renames and _known(renames[code]))
             and code not in exceptions]
     assert not lost, f"orthography2ipa uses these tags, and the data no longer holds them: {lost}. {ACTION}"
