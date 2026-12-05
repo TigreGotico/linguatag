@@ -139,6 +139,25 @@ def test_modern_german_and_dutch_descend_through_their_middle_stage(tag, chain, 
     assert cited in _raw_data("genealogy.json")["sources"][tag]
 
 
+@pytest.mark.parametrize("tag, chain", [
+    ("fr-FR", ["x-clade-cent2283", "x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
+    ("pcd", ["x-clade-cent2283", "x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
+    ("wa", ["x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
+    ("nrf", ["x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
+    ("frp", ["x-clade-gallorom", "la-x-gallia"]),
+    ("oc", ["x-clade-gallorom", "la-x-gallia"]),
+])
+def test_the_oil_languages_sit_under_the_oil_clade(tag, chain):
+    assert ancestors(tag)[:len(chain)] == chain
+    assert family_path(tag) == ("Indo-European", "Italic", "Romance", "Gallo-Romance")
+    assert _raw_data("genealogy.json")["sources"][tag]
+
+
+def test_the_oil_clades_carry_their_glottocodes():
+    assert catalog_ids("x-clade-oila1234") == {"glottolog_code": "oila1234"}
+    assert catalog_ids("x-clade-cent2283") == {"glottolog_code": "cent2283"}
+
+
 def test_every_edge_source_belongs_to_a_node():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
     assert set(data["sources"]) <= set(data["nodes"])
@@ -414,7 +433,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 98
+    assert len(data["sources"]) == 105
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
