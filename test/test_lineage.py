@@ -485,7 +485,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 114
+    assert len(data["sources"]) == 122
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -710,3 +710,20 @@ def test_a_weighted_parent_link_follows_the_parent_field():
             if step != code:
                 wrong.append(tag)
     assert wrong == []
+
+
+@pytest.mark.parametrize("tag, chain", [
+    # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
+    # icel1247, faro1244, oldn1244 and swed1254.
+    ("da", ["x-clade-sout3248", "gem-x-north", "x-clade-nort3160"]),
+    ("no", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
+    ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
+    ("is", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("fo", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("non", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("sv", ["x-clade-nort3266", "gem-x-north", "x-clade-nort3160"]),
+])
+def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
+    assert ancestors(tag)[:3] == chain
+    assert family(tag) == "Indo-European > Germanic > Northwest Germanic > North Germanic"
