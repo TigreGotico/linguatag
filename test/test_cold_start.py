@@ -106,3 +106,38 @@ def test_the_compiled_alias_rules_are_fresh():
     build = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(build)
     assert json.loads((DATA / "alias_rules.json").read_text()) == build.compiled()
+
+
+def _files_read(call: str) -> set:
+    """The data files that a fresh interpreter opens for the import and ``call``."""
+    tree = str(DATA.parent.parent)
+    code = (
+        "import json, sys\n"
+        "read = set()\n"
+        f"data = {str(DATA)!r} + '/'\n"
+        "sys.addaudithook(lambda event, args: event == 'open' and isinstance(args[0], str)"
+        " and args[0].startswith(data) and read.add(args[0][len(data):]))\n"
+        "import linguatag\n"
+        f"assert linguatag.__file__.startswith({tree!r}), linguatag.__file__\n"
+        f"{call}\n"
+        "print(json.dumps(sorted(read)))"
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                         check=True, cwd="/", env={"PYTHONPATH": tree})
+    return set(json.loads(out.stdout))
+
+
+MATCHING_FILES = {"subtags.json", "aliases.json", "default_members.json", "likely_subtags.json",
+                  "territory_containment.json", "language_matching.json"}
+
+
+@pytest.mark.parametrize("call, files", [
+    ("pass", set()),
+    ("linguatag.standardize_lang('en')", {"subtags.json", "aliases.json"}),
+    ("linguatag.lang_distance('pt', 'es')", MATCHING_FILES),
+    ("linguatag.closest_lang('pt', ['pt-BR', 'es'])", MATCHING_FILES),
+    ("linguatag.ancestry_similarity('pt', 'es')",
+     {"subtags.json", "aliases.json", "likely_subtags.json", "genealogy.json", "times.json"}),
+])
+def test_first_call_reads_the_files_that_performance_md_names(call, files):
+    assert _files_read(call) == files
