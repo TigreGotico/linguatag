@@ -433,15 +433,12 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 105
+    assert len(data["sources"]) == 106
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
 @pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "de", "es", "fr", "it", "da", "kab",
-    *[pytest.param(tag, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
-                                                reason="issue #270: the parent edge has no source"))
-      for tag in ("es-CO",)],
+    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "de", "es", "fr", "it", "da", "kab", "es-CO",
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     data = _raw_data("genealogy.json")
@@ -456,6 +453,9 @@ def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     ("hi", "Hindustani [hind1270]"), ("bn", "Gauda-Banga [gaud1238]"),
     ("es", "Old Spanish [olds1249]"), ("rwr", "Rajasthani [raja1256]"),
     ("mve", "Rajasthani [raja1256]"), ("dhd", "Rajasthani [raja1256]"),
+    ("es-CO", "tal bipartición en Colombia"), ("kab", "Group 3. Kabyle"),
+    ("it", "no scholarly source found"), ("da", "no scholarly source found"),
+    ("es", "\"name\": \"Castilic\", \"id\": \"cast1243\""),
 ])
 def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
     assert cited in _raw_data("genealogy.json")["sources"][_key(tag)]
