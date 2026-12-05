@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.28.1a1](https://github.com/TigreGotico/linguatag/tree/0.28.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.0a1...0.28.1a1)
+
+**Merged pull requests:**
+
+- fix: the Tulu and Albanian parent fields follow their links and sources [\#342](https://github.com/TigreGotico/linguatag/pull/342) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.28.0a1](https://github.com/TigreGotico/linguatag/tree/0.28.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.28.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.27.0a1...0.28.0a1)
+
+## [0.27.0a1](https://github.com/TigreGotico/linguatag/tree/0.27.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.27.0a1)
 
 **Merged pull requests:**
 
@@ -342,10 +354,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a1...0.18.0a2)
 
-**Merged pull requests:**
-
-- refactor: the lect tree reads the genealogy; remove lineage.json [\#221](https://github.com/TigreGotico/linguatag/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.18.0a1](https://github.com/TigreGotico/linguatag/tree/0.18.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.17.0a1...0.18.0a1)
@@ -357,10 +365,6 @@
 ## [0.17.0a1](https://github.com/TigreGotico/linguatag/tree/0.17.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.16.0a1...0.17.0a1)
-
-**Merged pull requests:**
-
-- feat: coverage lists for 17 more Spanish lects [\#219](https://github.com/TigreGotico/linguatag/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
 
