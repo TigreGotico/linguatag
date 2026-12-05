@@ -295,7 +295,7 @@ def test_a_spanish_lect_sits_under_its_country(tag, parent):
     ("kab-x-ext-occident", "Extreme Western Kabyle (EOC)", "kab", ["Tizi-Ghennif", "Boghni", "Draa el Mizan"]),
     ("kab-x-occident", "Western Kabyle (OC)", "kab", []),
     ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", ["Tiwal"]),
-    ("kab-x-oriental-ouest", "Eastern Kabyle, West (OR-Ouest)", "kab-x-oriental", ["Ighi-Ali"]),
+    ("kab-x-oriental-ouest", "Eastern Kabyle, West (OR-Ouest)", "kab-x-oriental", ["Ighil-Ali"]),
     ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
     ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
     ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
@@ -321,12 +321,12 @@ def test_kabyle_lect_refs_carry_page_and_quote():
 
 def test_leader_lect_places_cite_the_dialect_surveys():
     from linguatag._lects import lect_places
-    assert lect_places("kab-x-oriental-ouest")["refs"] == {"Ighi-Ali": [
-        "Naït-Zerrad 2004: PDF p. 2 «OR-Ouest : Ighi-Ali (notes personnelles)»"]}
+    assert lect_places("kab-x-oriental-ouest")["refs"] == {"Ighil-Ali": [
+        "Naït-Zerrad 2004: PDF p. 4 «OR-Ouest : Ighil-Ali (notes personnelles)»"]}
     assert lect_places("bn-x-south-eastern")["refs"] == {"Akyab": [
         "Grierson 1903: 19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"]}
     assert lect_places("kab-x-oriental-centre")["refs"] == {"Tiwal": [
-        "Naït-Zerrad 2004: PDF p. 2 «OR-Centre : Tiwal (notes personnelles)»"]}
+        "Naït-Zerrad 2004: PDF p. 4 «OR-Centre : Tiwal (notes personnelles)»"]}
     assert geographic_distance("hi", "mwr") is None  # no saved source gives mwr a point
 
 
