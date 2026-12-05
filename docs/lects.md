@@ -80,7 +80,7 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 | `enm-x-yola` | - | `enm` | - |
 | `es-AR-x-cordoba` | Cordobés Spanish | `es-AR` | 2 |
 | `es-AR-x-cuyo` | Cuyano Spanish | `es-AR` | 3 |
-| `es-AR-x-litoral` | Litoraleño (Guaranític) Spanish | `es-AR` | 2 |
+| `es-AR-x-nordeste` | Northeastern (Guaranitic) Argentine Spanish | `es-AR` | 2 |
 | `es-AR-x-norte` | Northwest Argentine Spanish | `es-AR` | 2 |
 | `es-AR-x-patagoni` | Patagonian Spanish | `es-AR` | 3 |
 | `es-BO-x-andino` | Andean Bolivian Spanish | `es-BO` | 3 |

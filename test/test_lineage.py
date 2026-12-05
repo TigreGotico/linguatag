@@ -349,9 +349,9 @@ def test_every_lect_place_cites_a_listed_work():
                                 "características…»"),
     ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 6 «El español andino de Chile presenta casi las mismas "
                                 "características…»"),
-    ("es-AR-x-litoral", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+    ("es-AR-x-nordeste", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
                                 "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
-    ("es-AR-x-litoral", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
+    ("es-AR-x-nordeste", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
                                 "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
 ])
 def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
@@ -377,7 +377,7 @@ def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
     ("es-AR-x-patagoni", ["AR-U", "AR-Q", "AR-R"], [], []),
     ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
     ("es-CL-x-andino", ["CL-AP", "CL-TA"], [], []),
-    ("es-AR-x-litoral", ["AR-W", "AR-N"], [], []),
+    ("es-AR-x-nordeste", ["AR-W", "AR-N"], [], []),
     ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
     ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
     ("pt-PT-x-algarve", ["PT-08"], [], []),
