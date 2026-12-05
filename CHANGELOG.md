@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.29.0a1](https://github.com/TigreGotico/linguatag/tree/0.29.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.2a1...0.29.0a1)
+
+**Breaking changes:**
+
+- refactor!: remove linguatag.bcp47, shorten docstrings, drop one-caller helpers [\#339](https://github.com/TigreGotico/linguatag/pull/339) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- feat: the standard lects of European Portuguese, Bengali, Danish and Italian [\#351](https://github.com/TigreGotico/linguatag/pull/351) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.28.2a1](https://github.com/TigreGotico/linguatag/tree/0.28.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.1a1...0.28.2a1)
@@ -348,15 +360,10 @@
 **Merged pull requests:**
 
 - fix: resolve doc check page path against the repo root [\#229](https://github.com/TigreGotico/linguatag/pull/229) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: the 26 CoLingPB survey points for pt-BR-x-paraiba [\#226](https://github.com/TigreGotico/linguatag/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.0a1](https://github.com/TigreGotico/linguatag/tree/0.19.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.18.0a2...0.19.0a1)
-
-**Merged pull requests:**
-
-- feat: lect\_places gives the cited places of a lect [\#225](https://github.com/TigreGotico/linguatag/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.18.0a2](https://github.com/TigreGotico/linguatag/tree/0.18.0a2) (2026-11-29)
 
