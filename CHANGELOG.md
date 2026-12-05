@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.27.0a1](https://github.com/TigreGotico/linguatag/tree/0.27.0a1) (2026-12-05)
+## [0.28.0a1](https://github.com/TigreGotico/linguatag/tree/0.28.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.27.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.28.0a1)
 
 **Merged pull requests:**
 
