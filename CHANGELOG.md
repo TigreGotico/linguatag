@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.28.2a1](https://github.com/TigreGotico/linguatag/tree/0.28.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.1a1...0.28.2a1)
+
+**Merged pull requests:**
+
+- fix: places for two Kabyle lects and one Bengali lect, from their surveys [\#346](https://github.com/TigreGotico/linguatag/pull/346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.28.1a1](https://github.com/TigreGotico/linguatag/tree/0.28.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.0a1...0.28.1a1)
@@ -357,10 +365,6 @@
 ## [0.18.0a1](https://github.com/TigreGotico/linguatag/tree/0.18.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.17.0a1...0.18.0a1)
-
-**Merged pull requests:**
-
-- feat: coverage lists for six more Spanish lects [\#222](https://github.com/TigreGotico/linguatag/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.17.0a1](https://github.com/TigreGotico/linguatag/tree/0.17.0a1) (2026-11-29)
 
