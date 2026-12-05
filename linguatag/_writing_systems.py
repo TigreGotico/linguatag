@@ -1,9 +1,10 @@
 """How far apart two writing systems are, from their typology.
 
-``data/scripts.json`` holds, for each of 21 writing systems keyed by ISO 15924
+``data/scripts.json`` holds, for each of 26 writing systems keyed by ISO 15924
 code, its English name, its type, the direction it runs in, whether it has
-case, how it marks vowels and the scripts it descends from. The distance of two
-systems is a weighted sum of the differences.
+case, how it marks vowels and the scripts it descends from. A record can
+also hold a ``source`` field, which :func:`script_features` does not return.
+The distance of two systems is a weighted sum of the differences.
 """
 from __future__ import annotations
 
@@ -24,7 +25,10 @@ def _codes() -> Dict[str, str]:
     data = _raw_data("scripts.json")
     scripts = data["scripts"]
     index = {record["name"].lower(): code for code, record in scripts.items()}
-    index.update((alias.lower(), code) for alias, code in data["aliases"].items())
+    for alias, code in data["aliases"].items():
+        if code not in scripts:
+            raise ValueError(f"scripts.json: the alias {alias!r} reads {code!r}, which is not a record")
+        index[alias.lower()] = code
     index.update((code.lower(), code) for code in scripts)
     return index
 
@@ -38,7 +42,7 @@ def script_features(script: str) -> dict:
     code = _codes().get(script.lower())
     if code is None:
         raise KeyError(f"{script!r}: not one of the {len(scripts)} scripts of scripts.json")
-    return dict(scripts[code])
+    return {key: value for key, value in scripts[code].items() if key != "source"}
 
 
 @lru_cache(maxsize=None)

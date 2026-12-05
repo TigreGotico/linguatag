@@ -136,21 +136,28 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 ## Compare writing systems
 
-`script_distance_by_name` compares two of the 21 writing systems of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+`script_distance_by_name` compares two of the 26 writing systems of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
 Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
 
 The codes `Hans` (simplified Chinese) and `Hant` (traditional Chinese) read the Han record, `Hani`. The Unicode Standard 16.0 core specification calls Han one script (section 18.1) with two main varieties of written Chinese (section 18.1.3). Thus `Hans` and `Hant` are at distance 0.0.
 
+The name `Odia` reads the Oriya record, `Orya` (section 12.5.1).
+
+The Gujarati, Oriya, Malayalam, Myanmar and Thaana records cite the Unicode Standard 16.0 core specification for four features. Their case feature comes from the Unicode Character Database 16.0.0.
+
+A script has case when one of its code points has the derived property `Cased`. `scripts/check_script_case.py` counts these code points for each record. The Georgian and Cherokee records say no case, but the database gives 173 and 172 such code points. The test suite pins these two records as known exceptions.
+
 Two different scripts are at least 0.05 apart. This floor is the weight of case. An unknown script raises `KeyError`.
 
-Many scripts of `likely_script` have no record, for example `Tfng` and `Gujr`. `test/test_scripts.py` lists them:
+Many scripts of `likely_script` have no record, for example `Tfng` and `Khmr`. `test/test_scripts.py` lists them:
 
 ```python
 from linguatag import likely_script, script_distance, script_distance_by_name, script_features
 print(script_distance_by_name("Deva", "Beng"))               # 0.05
 print(script_features(likely_script("hi"))["name"])          # Devanagari
 print(script_distance_by_name("Hans", "Hant"))               # 0.0
+print(script_distance_by_name("Odia", "Orya"))               # 0.0
 
 print(round(script_distance_by_name("Latin", "Greek"), 4))   # 0.1667
 print(round(script_distance_by_name("Latin", "Arabic"), 2))  # 0.57
@@ -167,7 +174,7 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 | `places.json` | The latitude and longitude of each tag that has a point |
 | `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a tag whose period was removed because no source supports it, and `WIKIPEDIA-ONLY` marks a year with no primary source |
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands` and `cities` that it covers |
-| `scripts.json` | The 21 writing systems by ISO 15924 code, with their English names, and the aliases `Hans` and `Hant` of `Hani`. The distance of each pair of script types |
+| `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types |
 
 Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 

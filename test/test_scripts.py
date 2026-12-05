@@ -8,19 +8,22 @@ import pytest
 from linguatag import likely_script, script_distance, script_distance_by_name, script_features
 
 ROOT = Path(__file__).parents[1]
-RECORDS = json.loads((ROOT / "linguatag" / "data" / "scripts.json").read_text(encoding="utf-8"))["scripts"]
+DATA = json.loads((ROOT / "linguatag" / "data" / "scripts.json").read_text(encoding="utf-8"))
+RECORDS = DATA["scripts"]
+CASED = json.loads((ROOT / "test" / "data" / "unicode16_cased_counts.json").read_text(encoding="utf-8"))["cased_counts"]
+FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "unicode_block", "ancestor_scripts"}
 
 # Scripts that likely_script gives for a genealogy node and that scripts.json
 # has no typology record for. A record needs a saved source for each feature.
 # This set can only shrink.
 NO_TYPOLOGY_RECORD = frozenset({
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
-    "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Gujr", "Hmnp", "Ital",
+    "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Hmnp", "Ital",
     "Java", "Jpan", "Kali", "Khmr", "Kore", "Lana", "Laoo", "Latf", "Latg",
-    "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mlym", "Mong", "Mroo", "Mtei", "Mymr",
-    "Nkoo", "Olck", "Orya", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
+    "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mong", "Mroo", "Mtei",
+    "Nkoo", "Olck", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
     "Rohg", "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
-    "Takr", "Tale", "Talu", "Tavt", "Tfng", "Thaa", "Tnsa", "Toto", "Ugar", "Vaii",
+    "Takr", "Tale", "Talu", "Tavt", "Tfng", "Tnsa", "Toto", "Ugar", "Vaii",
     "Wcho", "Xpeo", "Xsux", "Yiii",
 })
 
@@ -108,3 +111,82 @@ def test_simplified_and_traditional_han_are_one_script():
     assert script_distance_by_name("Hans", "Hant") == 0.0
     assert script_distance_by_name("Hans", "Hans") == 0.0
     assert script_distance_by_name("Hant", "Latn") == script_distance_by_name("Hani", "Latn")
+
+
+def test_every_alias_reads_a_record_and_hides_none():
+    names = {record["name"].lower() for record in RECORDS.values()}
+    codes = {code.lower() for code in RECORDS}
+    for alias, code in DATA["aliases"].items():
+        assert code in RECORDS, (alias, code)
+        assert alias.lower() not in codes | names, alias
+
+
+# Unicode Character Database 16.0.0: a script has case when one of its code
+# points has the derived property Cased. Georgian (Mtavruli) and Cherokee
+# (lowercase letters) have Cased code points; their records say no case.
+CASE_DISAGREES_WITH_UCD = {"Geor": 173, "Cher": 172}
+
+
+@pytest.mark.parametrize("code", sorted(set(RECORDS) - {"Qaaa"}))
+def test_has_case_agrees_with_the_unicode_cased_count(code):
+    if code in CASE_DISAGREES_WITH_UCD:
+        assert CASED[code] == CASE_DISAGREES_WITH_UCD[code]
+        assert RECORDS[code]["has_case"] is False
+    else:
+        assert RECORDS[code]["has_case"] == (CASED[code] > 0)
+
+
+def test_the_cased_counts_cover_every_record_but_the_reconstruction():
+    assert set(CASED) == set(RECORDS) - {"Qaaa"}
+
+
+@pytest.mark.parametrize("code", sorted(RECORDS))
+def test_the_feature_dict_holds_no_source(code):
+    assert set(script_features(code)) == FEATURE_KEYS
+
+
+BRAHMIC = {"type": "abugida", "directionality": "LTR", "has_case": False,
+           "vowel_marking": "inherent", "ancestor_scripts": ["Brahmi"]}
+
+
+@pytest.mark.parametrize("code, name, features", [
+    ("Gujr", "Gujarati", BRAHMIC),
+    ("Orya", "Oriya", BRAHMIC),
+    ("Mlym", "Malayalam", BRAHMIC),
+    ("Mymr", "Myanmar", BRAHMIC),
+    ("Thaa", "Thaana", {"type": "alphabet", "directionality": "RTL", "has_case": False,
+                        "vowel_marking": "full", "ancestor_scripts": []}),
+])
+def test_a_record_from_the_unicode_standard(code, name, features):
+    assert script_features(code) == {"name": name, "unicode_block": name, **features}
+    assert script_features(name) == script_features(code)
+
+
+def test_odia_reads_the_oriya_record():
+    assert script_features("Odia") == script_features("odia") == script_features("Orya")
+
+
+@pytest.mark.parametrize("code", ["Gujr", "Orya", "Mlym", "Mymr"])
+def test_a_brahmic_abugida_is_at_the_floor_from_devanagari(code):
+    assert script_distance_by_name(code, "Deva") == pytest.approx(0.05)
+    assert script_distance_by_name(code, "Latn") == pytest.approx(0.56)
+    assert script_distance_by_name(code, "Arab") == pytest.approx(0.61)
+
+
+def test_gujarati_is_nearer_to_devanagari_than_to_latin_and_arabic():
+    assert script_distance_by_name("Gujarati", "Devanagari") < script_distance_by_name("Gujarati", "Latin")
+    assert script_distance_by_name("Gujarati", "Devanagari") < script_distance_by_name("Gujarati", "Arabic")
+
+
+def test_thaana_is_nearer_to_arabic_than_to_latin_and_devanagari():
+    assert script_distance_by_name("Thaa", "Deva") == pytest.approx(0.66)
+    assert script_distance_by_name("Thaa", "Latn") == pytest.approx(0.45)
+    assert script_distance_by_name("Thaa", "Arab") == pytest.approx(0.42)
+    assert script_distance_by_name("Thaana", "Arabic") < script_distance_by_name("Thaana", "Latin")
+    assert script_distance_by_name("Thaana", "Arabic") < script_distance_by_name("Thaana", "Devanagari")
+
+
+@pytest.mark.parametrize("name", ["Tifinagh", "Berber", "Khmer", "Lao", "Sinhala", "Syriac", "Mongolian"])
+def test_a_script_without_a_record_raises(name):
+    with pytest.raises(KeyError):
+        script_distance_by_name(name, "Latin")
