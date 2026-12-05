@@ -4,7 +4,14 @@
 languoid (Glottolog 5.4, ``scripts/check_glottocodes.py --write``).
 """
 import json
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
+
+from linguatag import catalog_ids
+from linguatag._bcp47 import _raw_data
 
 DATA = Path(__file__).parent / "data" / "glottolog_iso_codes.json"
 GENEALOGY = Path(__file__).parents[1] / "linguatag" / "data" / "genealogy.json"
@@ -53,3 +60,33 @@ def test_clade_ancestors():
 def test_ikt_is_the_language_level_inuktitut_node():
     nodes = json.loads(GENEALOGY.read_text())["nodes"]
     assert nodes["ikt"]["glottolog_code"] == "west2618"
+
+
+@pytest.mark.parametrize("tag, code", [
+    ("pt-PT", "port1283"),
+    ("pt-BR", "braz1246"),
+    ("es-CO", None),
+    ("fr-FR", "stan1290"),  # Glottolog: French
+    ("it-IT", "ital1282"),  # Glottolog: Italian
+    ("de-DE", "stan1295"),
+    ("nl-NL", "dutc1256"),
+    ("da", "dani1285"),  # Glottolog: Danish
+    ("kab", "kaby1243"),  # Glottolog: Kabyle
+    ("hi", "hind1269"),
+    ("bn", "beng1280"),
+    ("mwr", None),
+    ("es-ES", "stan1288"),  # Glottolog: Spanish, a language; cast1244 is its dialect Castilian
+])
+def test_the_glottocode_of_a_leader_language_is_pinned(tag, code):
+    assert catalog_ids(tag)["glottolog_code"] == code
+
+
+def test_the_level_check_flags_a_dialect_code_on_a_language_node(tmp_path):
+    for code, level in (("stan1288", "language"), ("norm1245", "dialect")):
+        (tmp_path / f"glottolog_{code}.json").write_text(json.dumps({"level": level, "name": code}))
+    script = Path(__file__).resolve().parents[1] / "scripts" / "check_glottolog_levels.py"
+    out = subprocess.run([sys.executable, str(script), str(tmp_path)], capture_output=True, text=True, check=True).stdout
+    assert "ok   es-ES\tstan1288\tlanguage" in out
+    assert "FLAG nrf\tnorm1245\tdialect" in out
+    assert out.splitlines()[-1].endswith(": 2 checked, %d records missing, 1 flagged" % (
+        sum(1 for node in _raw_data("genealogy.json")["nodes"].values() if node.get("glottolog_code")) - 2))
