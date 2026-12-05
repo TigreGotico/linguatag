@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.26.1a1](https://github.com/TigreGotico/linguatag/tree/0.26.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.0a1...0.26.1a1)
+
+**Merged pull requests:**
+
+- fix: the Guaranitic lect of north-eastern Argentina is es-AR-x-nordeste [\#316](https://github.com/TigreGotico/linguatag/pull/316) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.26.0a1](https://github.com/TigreGotico/linguatag/tree/0.26.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a2...0.26.0a1)
@@ -356,10 +364,6 @@
 ## [0.13.5a1](https://github.com/TigreGotico/linguatag/tree/0.13.5a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.13.4a2...0.13.5a1)
-
-**Merged pull requests:**
-
-- fix: Cantonese descends from the Sinitic clade [\#206](https://github.com/TigreGotico/linguatag/pull/206) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.13.4a2](https://github.com/TigreGotico/linguatag/tree/0.13.4a2) (2026-11-28)
 
