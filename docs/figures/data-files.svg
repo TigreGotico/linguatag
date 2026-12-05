@@ -35,8 +35,8 @@
 <rect x="210" y="320" width="9.9" height="22" fill="#4C8DD6"/>
 <text x="227.9" y="337" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">5 kB, 35 records</text>
 <text x="200" y="367" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">scripts.json</text>
-<rect x="210" y="350" width="8.2" height="22" fill="#4C8DD6"/>
-<text x="226.2" y="367" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">5 kB, 49 records</text>
+<rect x="210" y="350" width="8.8" height="22" fill="#4C8DD6"/>
+<text x="226.8" y="367" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">5 kB, 49 records</text>
 <text x="200" y="397" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">family_levels.json</text>
 <rect x="210" y="380" width="5.9" height="22" fill="#4C8DD6"/>
 <text x="223.9" y="397" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">3 kB, 232 records</text>
