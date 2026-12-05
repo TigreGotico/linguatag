@@ -54,7 +54,7 @@ def test_clade_ancestors():
     from linguatag import ancestors
     assert ancestors("ko") == ["x-clade-kore1284"]
     for tag in ("br", "cy", "kw"):
-        assert ancestors(tag)[:2] == ["x-clade-bryt1239", "cel"]
+        assert ancestors(tag)[:3] == ["cel-x-brittoni", "x-clade-bryt1239", "cel"]
 
 
 def test_ikt_is_the_language_level_inuktitut_node():

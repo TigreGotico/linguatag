@@ -158,6 +158,19 @@ def test_the_oil_clades_carry_their_glottocodes():
     assert catalog_ids("x-clade-cent2283") == {"glottolog_code": "cent2283"}
 
 
+@pytest.mark.parametrize("tag", ["cy", "br", "kw"])
+def test_a_brittonic_language_descends_from_common_brittonic(tag):
+    assert ancestors(tag)[:2] == ["cel-x-brittoni", "x-clade-bryt1239"]
+    assert "Common Brittonic is ancestral to Western and Southwestern Brittonic" in _raw_data("genealogy.json")["sources"][tag]
+
+
+def test_common_brittonic_is_a_language_node_with_no_start_year():
+    node = _raw_data("genealogy.json")["nodes"]["cel-x-brittoni"]
+    assert not node.get("clade") and node["parent"] == "x-clade-bryt1239"
+    assert "cel-x-brittoni" not in _raw_data("times.json")["years"]
+    assert "Jackson 1953 was not read" in _raw_data("genealogy.json")["sources"]["cel-x-brittoni"]
+
+
 def test_every_edge_source_belongs_to_a_node():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
     assert set(data["sources"]) <= set(data["nodes"])
@@ -471,7 +484,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 109
+    assert len(data["sources"]) == 113
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
