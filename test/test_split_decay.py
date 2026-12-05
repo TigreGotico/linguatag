@@ -39,8 +39,8 @@ def test_a_regional_lect_is_closest_to_its_parent_language(regional, language, s
     # Entries goh (750) and gem-x-north (200): split 200, factor exp(-1825/2000) = 0.40148.
     # 0.92 * 0.95 * 0.40148 = 0.35093.
     ("de", "is", 0.3509278),
-    # Shared ancestor pt-PT-x-medieval. pt-PT 1.0 and pt-BR 0.85. pt-BR has no period, so
-    # the split is the start of pt-PT, 1214: factor exp(-811/2000) = 0.66664. 0.85 * 0.66664 = 0.56665.
+    # Shared ancestor pt-PT-x-medieval. pt-PT 1.0 and pt-BR 0.85. pt-BR starts 1601 and
+    # pt-PT 1214, so the split is the earlier start, 1214: factor exp(-811/2000) = 0.66664. 0.85 * 0.66664 = 0.56665.
     ("pt-PT", "pt-BR", 0.5666469),
     # Shared ancestor la-x-hispania. es-ES -> es-ES-x-medieval 0.85 -> la-x-hispania 0.78 = 0.663;
     # pt-PT -> pt-PT-x-medieval 1.0 -> roa-x-galaico-pt 1.0 -> la-x-hispania 0.8.
@@ -67,7 +67,7 @@ def test_the_factor_follows_the_split_year(a, b, expected):
 
 
 def test_an_entry_without_a_period_takes_the_first_period_further_down():
-    assert _split_year(("pt-BR", "pt-BR-x-rj"), ("pt-BR-x-cuiaba",)) == 1700
+    assert _split_year(("pt-BR-x-cuiaba", "pt-BR-x-rj"), ("pt-BR-x-cuiaba",)) == 1700
 
 
 def test_no_period_on_either_path_gives_no_split_year():
