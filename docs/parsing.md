@@ -124,8 +124,6 @@ except LanguageTagError as error:
 
 `standardize_lang` replaces deprecated and extlang subtags, so `standardize_lang("sgn-US")` is `ase`. A tag with an extlang whose IANA `Prefix` is a different language stays as written: `standardize_lang("en-hak")` is `en-hak`. White space around a tag is no part of it (RFC 5646 section 2.1), so `standardize_lang(" pt-br ")` is `pt-BR`. A space inside a tag, as in `pt- BR`, leaves the tag malformed. Only the names in `linguatag.__all__` are the public API. The modules inside the package, such as `linguatag._bcp47`, are internal.
 
-
-
 `parse_tag(tag, strict=False)` reads a string that is not well-formed as far as it can. The longest well-formed prefix before `-x-` is the tag, and the private-use part stays, also with a subtag longer than 8 characters. It raises `LanguageTagError` only when no prefix names a language:
 
 ```python
@@ -134,6 +132,27 @@ from linguatag import parse_tag
 print(parse_tag("bs-Cyrl-BA-Latn", strict=False))        # bs-Cyrl-BA
 print(parse_tag("an-x-benasques", strict=False).private)  # x-benasques
 ```
+
+## The standards behind the steps
+
+`parse_tag` follows the RFC 5646 section 2.1 grammar:
+
+```text
+langtag  = language ["-" script] ["-" region] *("-" variant) *("-" extension) ["-" privateuse]
+language = 2*3ALPHA ["-" extlang] / 4ALPHA / 5*8ALPHA
+```
+
+A grandfathered tag has no subtag structure, so `parse_tag` reads it whole.
+
+`standardize_lang` applies the steps of RFC 5646 section 4.5 in this order:
+
+1. It sorts the extensions by their singleton.
+2. It replaces a grandfathered or redundant tag with its IANA Preferred-Value.
+3. It replaces each subtag with its Preferred-Value. For an extlang, the Preferred-Value replaces the language subtag too.
+
+The replacements are the IANA Preferred-Values and the CLDR 49 alias rules, which apply as UTS #35 Annex C applies them. When the two give different values for one subtag, the IANA value wins. Then the script that the IANA `Suppress-Script` field names for the language goes (RFC 5646 section 3.1.9), and the variants go into alphabetical order (UTS #35 section 5).
+
+UTS #35 Annex C also replaces an individual language with its macrolanguage. `standardize_lang` does this only with `macro=True`. `maximize` always does it, because UTS #35 section 4.3 tells it to. CLDR makes `twi` into `ak` through `tw`, and `bih` into `bho` through `bh`. Without the macrolanguage step, `twi` becomes `tw` and `bih` stays `bih`.
 
 ---
 [← Getting started](getting-started.md) · [Home](index.md) · [Likely subtags and default regions →](likely-subtags.md)

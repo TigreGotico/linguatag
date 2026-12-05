@@ -1,15 +1,8 @@
 """Where a language comes from, where it is spoken and when.
 
-``data/genealogy.json`` holds a parent, weighted ancestors, a family and a
-clade flag for each language and lect.
-``data/places.json`` and ``data/times.json`` hold a point and a period for
-most of them. ``parent``, ``ancestors``, ``family`` and ``family_path`` read
-the genealogy. ``ancestry_similarity``, ``geographic_distance`` and
-``temporal_distance`` measure two tags against it.
-
-A tag that the data does not hold has no parent, no family, no ancestors and
-no place or period, so the metrics answer ``0.0`` or ``None`` for it.
-"""
+``data/genealogy.json``, ``places.json`` and ``times.json`` hold a parent,
+weighted ancestors, a family, a point and a period for most tags. A tag that
+the data does not hold has none of them, so the metrics give ``0.0`` or ``None``."""
 from __future__ import annotations
 
 import math

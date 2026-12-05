@@ -1,16 +1,8 @@
-"""The default region of a language tag that names none.
+"""The default region of a language tag that names none: its motherland.
 
-A bare tag defaults to its motherland: the region where the language first
-appeared and is still spoken. `en` is `en-GB` and `pt` is `pt-PT`.
-
-CLDR 49 likely-subtags is the base (UTS #35 section 4.3, in
-:mod:`linguatag._bcp47`). It picks the most-populous region, which is the
-motherland for most languages. `OVERRIDES` replaces it where the two
-differ, and every override cites its source. When several countries share
-the area where a language first appeared, the CLDR pick is one of them and
-stays. A language that names a standard of no country defaults to the world
-region, `001`, as CLDR spells it.
-"""
+CLDR 49 likely subtags give the most-populous region; ``OVERRIDES`` replaces
+it where the two differ, each with its source. A language that is the standard
+of no country defaults to the world region, ``001`` (``docs/likely-subtags.md``)."""
 from __future__ import annotations
 
 from functools import lru_cache

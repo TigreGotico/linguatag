@@ -1,28 +1,10 @@
 """How near two lects are: tags that name a dialect with a private-use subtag.
 
-BCP-47 gives a private-use subtag no meaning, so the UTS #35 matching
-distance ignores it:
-``an-x-cheso``, ``an-x-ansotano`` and ``an`` are all at distance 0. The
-genealogy in ``data/genealogy.json`` places each lect in a tree, a dialect
-under its language and a sub-dialect under its dialect, and the number of
-steps between two tags in it is their nearness.
-
-A lect score is added to the language distance only when a caller asks for one,
-with one of two orders:
-
-``"dialect"``
-    The nearest other dialect first, the standard language after it. A parent
-    dialect is 1 step away, a sibling 2, anything further or unknown 3, and
-    the standard language 4.
-``"standard"``
-    The standard language first (1), the dialects after it by the same steps
-    (2 to 4). For a request with no private-use subtag, the lect that the
-    ``standards`` table of ``data/lects.json`` lists for the language in its
-    region also scores 1.
-    Two standard lects of one region tie.
-
-A request for the standard language scores a dialect of it by its steps plus 1.
-"""
+UTS #35 ignores private use, so the steps between two tags in the tree of
+``data/genealogy.json`` give their nearness. The score adds to the language
+distance only when a caller asks for a mode of ``LECT_MODES`` (``docs/dialects.md``).
+In ``"standard"`` mode, the lect that the ``standards`` table of ``data/lects.json``
+lists for a request's language and region also scores 1."""
 from __future__ import annotations
 
 from functools import lru_cache

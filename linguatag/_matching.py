@@ -1,32 +1,8 @@
 """Language-tag distance and closest match.
 
-:func:`lang_distance` holds all the policy: tag standardization, the default
-region of a bare tag, the Modern Standard Arabic fallback and the members of
-``zh`` that are not Mandarin. :func:`closest_lang` returns the candidate with
-the smallest distance.
-
-The distance is the CLDR 49 language matching distance of UTS #35 section 4.4
-(:mod:`linguatag._distance`). The ladder, from nearest to farthest: identical
-tags (``0``), a bare tag against its default region (``0``), two regions of one
-language (4 or 5), a member language against its macrolanguage (``10``, the
-threshold itself), and a different language (80 or more, never a usable match).
-
-Add Likely Subtags replaces an encompassed language with its macrolanguage
-(CLDR ``languageAlias`` entries with ``reason="macrolanguage"``), so ``tw``
-against ``ak`` and ``cmn`` against ``zh`` are ``0``. CLDR 49 has no such entry
-for ``fat`` or ``mnk``, so they are a different language from every other.
-
-CLDR gives each of the 18 non-Mandarin members of ``zh`` distance 10 to ``zh``,
-mechanically from macrolanguage membership. They are spoken languages that are
-not mutually intelligible with Mandarin, so ``_NOT_MANDARIN`` raises that
-distance to 100. Literary Chinese (``lzh``) has no speakers and keeps the CLDR
-distance; its likely subtags are ``lzh_Hant_CN``.
-
-Tags are compared in canonical form (RFC 5646 section 4.5), so ``ar-apc`` and
-``apc`` are one tag. A tag whose language is ``und`` and that adds only a script
-or a region matches a bare ``und``. A private-use tag (``x-foo``) names no
-language, and ``und-x-foo`` is not ``und``. See ``docs/matching.md``.
-"""
+:func:`lang_distance` holds the policy: standardization, the default region of
+a bare tag, the Modern Standard Arabic fallback and the members of ``zh`` that
+are not Mandarin (``docs/matching.md``). :func:`closest_lang` ranks by it."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -119,12 +95,10 @@ def _sinitic_against_mandarin(a: str, b: str) -> bool:
 def lang_distance(desired: str, supported: str, lects: Optional[str] = None) -> int:
     """The CLDR 49 matching distance (UTS #35 section 4.4) between two tags.
 
-    ``0`` is identical, and a value above 10 is no usable match. Both tags are
-    standardized, and a tag with no region is measured from its default
-    region. White space around a tag is ignored. ``lects`` (``"dialect"`` or
-    ``"standard"``) adds a score for private-use lect subtags that reorders
-    candidates and never raises a distance. The Arabic, Chinese and
-    malformed-tag rules are in ``docs/matching.md``."""
+    ``0`` is identical, and a value above 10 is no usable match. ``lects``
+    (``"dialect"`` or ``"standard"``) adds a lect score that reorders
+    candidates and never raises a distance above 10. The rules are in
+    ``docs/matching.md``."""
     if lects is not None:
         # A named lect outweighs a region that the data does not hold for it.
         desired = region_free_lect(desired) or desired
@@ -206,8 +180,7 @@ def _language_distance(desired: str, supported: str) -> int:
         distance = max(distance, _DIFFERENT_LANGUAGE_DISTANCE)
     language = a.split("-")[0].lower()
     if to_msa and language in _ARABIC_VARIETIES:
-        scripts = [t.lower() for t in without_private_use(a).split("-")[1:]
-                   if len(t) == 4 and t.isalpha()]
+        scripts = [t.lower() for t in without_private_use(a).split("-")[1:] if is_script(t)]
         if not scripts:
             scripts = ["latn"] if language in _LATIN_SCRIPT_ARABIC else ["arab"]
         if scripts == ["arab"]:
@@ -270,17 +243,9 @@ def _has_noncanonical_subtag(tag: str) -> bool:
 
 def _is_other_code_of_language(target: str, candidate: str) -> bool:
     """Whether ``candidate`` writes the language of ``target`` with another
-    code: one of the two has an IANA Preferred-Value that gives the other.
-
-    RFC 5646 section 4.5, step 3: "Subtags are replaced by their
-    'Preferred-Value', if there is one. For extlangs, the original primary
-    language subtag is also replaced if there is a primary language subtag in
-    the 'Preferred-Value'." So a deprecated language subtag and its
-    Preferred-Value (``ajp`` and ``apc``) are two codes of one language, and
-    so are a language-extlang pair and its Preferred-Value (``zh-hak`` and
-    ``hak``). An ISO 639-2 or 639-3 code that standardization reads as a shorter
-    subtag (``fra`` as ``fr``) has no Preferred-Value, so it is not another
-    code."""
+    code: one of the two has an IANA Preferred-Value that gives the other
+    (RFC 5646 section 4.5), as ``ajp`` and ``apc`` or ``zh-hak`` and ``hak``.
+    ``fra`` against ``fr`` is not: ``fra`` has no Preferred-Value."""
     return (_language_subtag(candidate) != _language_subtag(target)
             and (_has_preferred_value(target) or _has_preferred_value(candidate))
             and _language_subtag(standardize_lang(candidate))
@@ -292,10 +257,8 @@ def _script_and_region(standard: str) -> Tuple[Optional[str], Optional[str]]:
     raising: subtags after a singleton are ignored."""
     parts = standard.split("-")
     end = next((i for i, part in enumerate(parts) if len(part) == 1), len(parts))
-    script = parts[1] if 1 < end and len(parts[1]) == 4 and parts[1].isalpha() else None
-    region = next((part for part in parts[1:min(end, 3)]
-                   if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit())),
-                  None)
+    script = parts[1] if 1 < end and is_script(parts[1]) else None
+    region = next((part for part in parts[1:min(end, 3)] if is_region(part)), None)
     return script, region
 
 
@@ -378,15 +341,9 @@ def closest_lang(target: str, available: Sequence[str],
                  within_language: bool = False) -> Optional[str]:
     """The entry of ``available`` closest to ``target``, verbatim, or ``None``.
 
-    The smallest :func:`lang_distance` at or below ``max_distance`` wins.
-    A tie goes, in order, to the candidate that spells ``target``, then to one
-    that does not use another code of the same language, then to one with no
-    deprecated subtag, then to a CLDR paradigm locale, then to the first
-    candidate. ``available`` is iterated once. ``lects`` is as for
-    :func:`lang_distance`. With ``within_language=True`` only the candidates
-    of the language of ``target`` compete, and a script or region that none of
-    them names is dropped from ``target``. Examples are in
-    ``docs/matching.md``."""
+    The smallest :func:`lang_distance` at or below ``max_distance`` wins; the
+    tie-breaks and ``within_language`` are in ``docs/matching.md``.
+    ``available`` is iterated once."""
     if isinstance(available, str):
         raise TypeError(f"available must be a sequence of tags, not the str {available!r}")
     if within_language:
@@ -415,6 +372,8 @@ def closest_lang(target: str, available: Sequence[str],
         by_lects = distance if lects is None else lang_distance(target, tag, lects)
         if stands_apart:
             by_lects = max(by_lects, MACRO_MEMBER)
+        if best_rank is not None and by_lects > best_rank[0]:
+            continue
         rank = (by_lects,
                 bool(default) and language != target_language,
                 bool(default) and language != default,
