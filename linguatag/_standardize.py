@@ -5,7 +5,7 @@ from dataclasses import replace
 from functools import lru_cache
 from typing import Dict
 
-from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, standardize
+from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, require_str, standardize
 
 __all__ = ["standardize_lang"]
 
@@ -79,8 +79,7 @@ def standardize_lang(tag: str, macro: bool = False) -> str:
     and extlang replaced and each subtag in BCP-47 case. With ``macro``, an
     individual language that CLDR folds into its macrolanguage takes it
     (``cmn`` is ``zh``, ``cmn-x-beijing`` is ``zh``); ``yue`` stays ``yue``."""
-    if not isinstance(tag, str):
-        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
+    require_str(tag)
     tag = _posix_to_tag(tag.strip())
     language, sep, rest = tag.replace("_", "-").partition("-")
     try:
@@ -100,6 +99,10 @@ def standardize_lang(tag: str, macro: bool = False) -> str:
         return _fold(_without_deprecated_language(_without_extlang(tag)))
 
 
+def has_empty_subtag(tag: str) -> bool:
+    return "" in tag.split("-")
+
+
 @lru_cache(maxsize=4096)
 def standard_tag(tag: str) -> str:
     """The plain ISO tag to choose a resource for ``tag``: the canonical
@@ -108,10 +111,14 @@ def standard_tag(tag: str) -> str:
     Private-use, variant and extension subtags go, so ``pt-PT-x-porto`` is
     ``pt-PT``, ``en-GB-oed`` is ``en-GB`` and ``cmn-x-beijing`` is ``zh``. A
     tag that names no language, such as ``x-foo`` or a malformed string, is
-    ``und``. A voice name such as ``zh-HK-HiuMaanNeural`` keeps its
-    well-formed prefix, ``zh-HK``."""
+    ``und``, and so is a tag with an empty subtag, such as ``pt-PT-``. A voice
+    name such as ``zh-HK-HiuMaanNeural`` keeps its well-formed prefix, ``zh-HK``."""
+    standard = standardize_lang(tag, macro=True)
+    # RFC 5646 section 2.1: an empty subtag makes a tag that names no language.
+    if has_empty_subtag(standard):
+        return "und"
     try:
-        parsed = parse(standardize_lang(tag, macro=True), strict=False)
+        parsed = parse(standard, strict=False)
     except LanguageTagError:
         return "und"
     if not parsed.language:

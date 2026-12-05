@@ -116,6 +116,7 @@ def language_scope(tag: str) -> Optional[str]:
     ``"private-use"``. ``None`` when the registry has no such subtag, as for
     the retired ISO 639-3 code ``mol``. A grandfathered or redundant tag gives
     the scope of its preferred value: ``i-klingon`` is ``tlh``, ``language``."""
+    require_str(tag)
     text = tag.strip().replace("_", "-").lower()
     base = (_whole_tags().get(text) or text).split("-")[0]
     record = _raw_registry("language").get(base)
@@ -249,6 +250,11 @@ def _tolerant(tag: str) -> LanguageTag:
     raise LanguageTagError(f"{tag!r} has no prefix that names a language")
 
 
+def require_str(tag) -> None:
+    if not isinstance(tag, str):
+        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
+
+
 @lru_cache(maxsize=4096)
 def parse(tag: str, strict: bool = True) -> LanguageTag:
     """The subtags of ``tag`` in BCP 47 case, nothing replaced. ``_`` is ``-``
@@ -259,8 +265,7 @@ def parse(tag: str, strict: bool = True) -> LanguageTag:
     may hold a subtag longer than 8 characters. Raises ``LanguageTagError``
     for a tag that is not well-formed or, with ``strict=False``, has no prefix
     that names a language."""
-    if not isinstance(tag, str):
-        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
+    require_str(tag)
     if not strict:
         return _tolerant(tag)
     if not tag.isascii():

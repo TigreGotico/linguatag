@@ -4,7 +4,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, FrozenSet, Optional
 
-from linguatag._bcp47 import _raw_data, _raw_registry
+from linguatag._bcp47 import _raw_data, _raw_registry, require_str
 
 __all__ = ["default_member", "macrolanguage_members"]
 
@@ -38,6 +38,7 @@ def macrolanguage_members(tag: str) -> FrozenSet[str]:
 
     ``macrolanguage_members("mwr")`` holds ``dhd``, ``mtr``, ``mve``, ``rwr``,
     ``swv`` and ``wry``."""
+    require_str(tag)
     return _members().get(tag.strip().casefold(), frozenset())
 
 
@@ -46,6 +47,7 @@ def default_member(tag: str) -> Optional[str]:
 
     A cited choice in ``data/default_members.json`` comes first, then the
     member that CLDR folds into the macrolanguage."""
+    require_str(tag)
     code = tag.strip().casefold()
     return cited_default(code) or _cldr_defaults().get(code)
 
