@@ -8,7 +8,7 @@ verify: python scripts/docs_figures.py --check
 see: dialects.md, genealogy.md
 -->
 
-This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
+This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
 - **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
@@ -71,6 +71,7 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `cbk-PH-x-cavite` | Chavacano (Caviteño / Chabacano de Cavite) | `cbk-PH` | - |
 | `cbk-PH-x-ternate` | Chavacano (Ternateño / Bahra) | `cbk-PH` | - |
 | `cdo-Latn-x-buc` | Eastern Min (Fuzhou) — Bàng-uâ-cê | `cdo` | - |
+| `cel-x-brittoni` | - | `x-clade-bryt1239` | - |
 | `cel-x-gallaeci` | Gallaecian Celtic | `cel` | - |
 | `cel-x-goidelic` | Proto-Goidelic (reconstructed) | `x-clade-goid1240` | - |
 | `da-x-copenhag` | Danish (Copenhagen / Rigsdansk) | `da` | 1 |
@@ -86,10 +87,10 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `es-BO-x-camba` | Camba (Lowland) Bolivian Spanish | `es-BO` | 1 |
 | `es-CL-x-andino` | Northern Andean Chilean Spanish | `es-CL` | 2 |
 | `es-CL-x-chilote` | Chilote Spanish | `es-CL` | 1 |
-| `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-ES` | 9 |
+| `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-CO` | 9 |
 | `es-CO-x-llanero` | Llanero (Eastern Plains) Spanish | `es-CO` | 3 |
 | `es-CO-x-pacifico` | Pacific Colombian Spanish | `es-CO` | 3 |
-| `es-CO-x-paisa` | Colombian Spanish (Paisa/Medellín) | `es-ES` | 2 |
+| `es-CO-x-paisa` | Colombian Spanish (Paisa/Medellín) | `es-CO` | 2 |
 | `es-CO-x-santande` | Santandereano Spanish | `es-CO` | 1 |
 | `es-CO-x-valluno` | Valluno (Valle del Cauca) Spanish | `es-CO` | 1 |
 | `es-EC-x-andino` | Andean Ecuadorian Spanish | `es-EC` | 1 |
@@ -101,7 +102,7 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `es-ES-x-extremad` | Extremaduran Spanish (Extremeño) | `es-ES` | 3 |
 | `es-ES-x-medieval` | Castilian | `x-clade-iberrom` | - |
 | `es-ES-x-murcia` | Murcian Spanish (Panocho) | `es-ES` | 1 |
-| `es-MX-x-costa` | Mexican Spanish (Coastal) | `es-ES` | 3 |
+| `es-MX-x-costa` | Mexican Spanish (Coastal) | `es-MX` | 3 |
 | `es-MX-x-norte` | Northern Mexican Spanish | `es-MX` | 8 |
 | `es-MX-x-yucatan` | Yucatec Mexican Spanish | `es-MX` | 1 |
 | `es-PE-x-amazonia` | Amazonic Peruvian Spanish | `es-PE` | 4 |
@@ -126,6 +127,7 @@ This page lists the 217 lect tags of linguatag: each tag with a private-use `-x-
 | `fa-x-shirazi` | Shirazi Persian | `fa-x-tehran` | - |
 | `fa-x-tehran` | Tehran Persian (Standard Iranian) | `fa` | - |
 | `fa-x-yazdi` | Yazdi Persian | `fa-x-tehran` | - |
+| `fr-FR-x-midi` | Southern French (Midi) | `fr-FR` | 1 |
 | `gem-x-ingvaeon` | Proto-Ingvaeonic (North Sea Germanic) | `x-clade-west2793` | - |
 | `gem-x-north` | Proto-North Germanic (Proto-Norse) | `x-clade-nort3160` | - |
 | `gem-x-north-west` | Proto-Northwest Germanic | `x-clade-nort3152` | - |
