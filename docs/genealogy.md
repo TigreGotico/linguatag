@@ -46,7 +46,7 @@ print(ancestors("qqq-x-nothing"))  # []
 print(repr(family("qqq-x-nothing")))  # ''
 ```
 
-Clades with a Glottolog code take the key `x-clade-<glottocode>`. Under the Gallo-Romance clade `x-clade-gallorom`, the Oïl clade `x-clade-oila1234` holds Walloon and Norman, and its Central Oïl clade `x-clade-cent2283` holds French and Picard. Francoprovençal and Occitan stay directly under `x-clade-gallorom`. The Oïl clades add no name to `family_path`. Welsh, Breton and Cornish descend from Common Brittonic, `cel-x-brittoni`, a language node under the Brythonic clade `x-clade-bryt1239`:
+Under the Gallo-Romance clade `x-clade-gallorom`, the Oïl clade `x-clade-oila1234` holds Walloon and Norman, and its Central Oïl clade `x-clade-cent2283` holds French and Picard. Francoprovençal and Occitan stay directly under `x-clade-gallorom`. The Oïl clades add no name to `family_path`. Welsh, Breton and Cornish descend from Common Brittonic, `cel-x-brittoni`, a language node under the Brythonic clade `x-clade-bryt1239`:
 
 ```python
 from linguatag import ancestors, family_path

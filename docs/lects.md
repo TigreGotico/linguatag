@@ -127,7 +127,7 @@ This page lists the 219 lect tags of linguatag: each tag with a private-use `-x-
 | `fa-x-shirazi` | Shirazi Persian | `fa-x-tehran` | - |
 | `fa-x-tehran` | Tehran Persian (Standard Iranian) | `fa` | - |
 | `fa-x-yazdi` | Yazdi Persian | `fa-x-tehran` | - |
-| `fr-FR-x-midi` | Southern French (Midi) | `fr-FR` | 3 |
+| `fr-FR-x-midi` | Southern French (Midi) | `fr-FR` | 1 |
 | `gem-x-ingvaeon` | Proto-Ingvaeonic (North Sea Germanic) | `x-clade-west2793` | - |
 | `gem-x-north` | Proto-North Germanic (Proto-Norse) | `x-clade-nort3160` | - |
 | `gem-x-north-west` | Proto-Northwest Germanic | `x-clade-nort3152` | - |

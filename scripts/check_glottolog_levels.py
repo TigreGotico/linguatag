@@ -35,6 +35,8 @@ def main() -> None:
         flagged += flag
         print(f"{'FLAG' if flag else 'ok  '} {tag}\t{code}\t{level}\t{languoid['name']}")
     print(f"{len(coded)} nodes with a glottolog_code: {checked} checked, {missing} records missing, {flagged} flagged")
+    if not checked:
+        sys.exit("no Glottolog record found: nothing was checked")
 
 
 if __name__ == "__main__":

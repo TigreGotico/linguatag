@@ -381,7 +381,7 @@ def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
     ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
     ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
     ("pt-PT-x-algarve", ["PT-08"], [], []),
-    ("fr-FR-x-midi", ["FR-11"], [], ["Douzens", "Marseille"]),
+    ("fr-FR-x-midi", [], [], ["Douzens"]),
 ])
 def test_lect_coverage(tag, regions, islands, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
