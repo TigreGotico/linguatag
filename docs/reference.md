@@ -8,7 +8,7 @@ verify: python scripts/check_doc_page.py docs/reference.md
 see: getting-started.md, matching.md
 -->
 
-This page gives the signature and one example for each of the 27 names that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
+This page gives the signature and one example for each name that `from linguatag import ...` offers. Each name has a page that explains its rules, and the table at the end links it.
 
 ## Normalise a tag
 
@@ -195,6 +195,16 @@ print(is_arabic_variety("arz-EG"))   # True
 print(is_arabic_variety("ur"))       # False
 ```
 
+## Renamed tags
+
+`renamed_tags() -> Dict[str, str]` maps each data key that linguatag renamed to its current key. It reads `linguatag/data/renames.tsv` and returns a read-only view.
+
+```python
+from linguatag import renamed_tags
+
+print(renamed_tags()["pmh-x-apabhram"])  # inc-x-magadhi-apabhram
+```
+
 ## Where each name is explained
 
 | Names | Page |
@@ -204,6 +214,7 @@ print(is_arabic_variety("ur"))       # False
 | `lang_distance`, `lang_matches`, `closest_lang`, `DEFAULT_MAX_LANGUAGE_DISTANCE` | [Matching](matching.md) |
 | `is_arabic_variety` | [Getting started](getting-started.md#tell-whether-a-tag-names-arabic) |
 | `LECT_MODES`, `lect_steps` | [Dialects](dialects.md) |
+| `renamed_tags` | [Data and licence](data-and-licence.md#renamed-tags) |
 | `parent`, `ancestors`, `family`, `family_path`, `catalog_ids`, `ancestry_similarity`, `geographic_distance`, `temporal_distance`, `script_features`, `script_distance`, `script_distance_by_name` | [Genealogy, place and time](genealogy.md) |
 
 ---

@@ -37,7 +37,7 @@ where = ["."]
 include = ["linguatag*"]
 
 [tool.setuptools.package-data]
-linguatag = ["data/*.json"]
+linguatag = ["data/*.json", "data/*.tsv"]
 
 [tool.setuptools.dynamic]
 version = { attr = "linguatag.version.VERSION_STR" }

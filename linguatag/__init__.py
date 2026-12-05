@@ -1,7 +1,8 @@
 """BCP-47 language tags: standardization, distance, closest match, the default
 region of a tag that names none, the nearness of dialects named with a
 private-use subtag, and the genealogy, place and period of a language."""
-from linguatag._bcp47 import LanguageTag, LanguageTagError, language_scope, maximize
+from linguatag._bcp47 import (LanguageTag, LanguageTagError, language_scope, maximize,
+                              renamed_tags)
 from linguatag._bcp47 import parse as parse_tag
 from linguatag._lects import LECT_MODES, lect_places, lect_steps, lookup_tags
 from linguatag._lineage import (ancestors, ancestry_similarity, catalog_ids, family, family_path,
@@ -43,6 +44,7 @@ __all__ = [
     "parse_tag",
     "region_contains",
     "region_members",
+    "renamed_tags",
     "script_distance",
     "script_distance_by_name",
     "script_features",
