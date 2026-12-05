@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.28.0a1](https://github.com/TigreGotico/linguatag/tree/0.28.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.28.0a1)
+
+**Merged pull requests:**
+
+- feat: a table of standard lects, read by the standard mode [\#345](https://github.com/TigreGotico/linguatag/pull/345) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: typology records for more scripts, and Hans and Hant read the Han record [\#341](https://github.com/TigreGotico/linguatag/pull/341) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.3a1...0.26.4a1)
@@ -356,10 +365,6 @@
 ## [0.16.0a1](https://github.com/TigreGotico/linguatag/tree/0.16.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.15.0a1...0.16.0a1)
-
-**Merged pull requests:**
-
-- feat: coverage lists for the Colombian Spanish, Italian, Dutch, Danish and Alemannic lects [\#217](https://github.com/TigreGotico/linguatag/pull/217) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.15.0a1](https://github.com/TigreGotico/linguatag/tree/0.15.0a1) (2026-11-28)
 

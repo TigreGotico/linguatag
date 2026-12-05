@@ -1,5 +1,6 @@
 {
 "source": "TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5",
+"standards": {},
 "lects": {
 "afb-SA-x-dawasir": {"name": "Dawāsir Arabic (Dammam, Eastern Province)", "regions": [], "islands": [], "cities": []},
 "afb-SA-x-sharqiya": {"name": "Eastern Saudi (Sharqiyya) Arabic", "regions": [], "islands": [], "cities": []},

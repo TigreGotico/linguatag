@@ -27,12 +27,12 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 | `genealogy.json` | the same spec files at one commit: the parent, weighted ancestors, family and clade flag of each tag | `parent`, `ancestors`, `family` and `ancestry_similarity` |
 | `places.json` | the same spec files: the latitude and longitude of each tag | `geographic_distance` |
 | `times.json` | the same spec files: the start and end year of each tag | `temporal_distance` and the temporal decay of `ancestry_similarity` |
-| `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | nothing yet; it holds the regions, islands and cities of each lect |
+| `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | `lect_places`, which gives the regions, islands and cities of each lect; the `standards` table, which `lang_distance` and `closest_lang` read with `lects="standard"` ([Dialects](dialects.md)) |
 | `scripts.json` | the orthography2ipa script typology at the same commit | `script_distance` and `script_distance_by_name` |
 
 The figure shows the size of each file and how many records it holds.
 
-![Horizontal bars of the size and record count of the 15 data files. The largest is genealogy.json, 1114 kB and 7,835 records, and genealogy.json and places.json hold 69 percent of the bytes.](figures/data-files.svg)
+![Horizontal bars of the size and record count of the 15 data files. The largest is genealogy.json, 1115 kB and 7,838 records, and genealogy.json and places.json hold 69 percent of the bytes.](figures/data-files.svg)
 
 *Figure: the data files by size. `scripts/docs_figures.py` draws it from the files in `linguatag/data`. `genealogy.json` and `places.json` are the two largest.*
 
