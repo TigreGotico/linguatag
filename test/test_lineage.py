@@ -133,7 +133,7 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("mwr", "x-clade-raja1256", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
     ("ca-x-nord", "ca-x-medieval", "només tenia dos dialectes"), ("ca-x-occident", "ca-x-medieval", "només tenia dos dialectes"),
     ("ar-TR-x-kinderib", "ayp", "Untergruppe der Mardin-Dialekte"), ("pt-BR", "pt-PT-x-medieval", "aportou ao Brasil"),
-    ("pt-PT-x-medieval", "roa-x-galaico-pt", "virada do século 14 para o século 15"),
+    ("pt-PT-x-medieval", "roa-x-galaico-pt", "se originaram depois as duas línguas faladas em toda a faixa ocidental da península — o galego e o português"),
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
     ("kr", "x-clade-saha1256", "kanu1279"),
     ("raj", "x-clade-raja1256", "guja1255"), ("x-clade-raja1256", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
@@ -515,10 +515,10 @@ def test_a_retired_variety_has_no_node():
     assert family("ar-TD-x-babalia") == family("ar-TD")
 
 
-def test_one_lineage_edge_is_not_found():
+def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
     assert len(data["sources"]) == 126
-    assert [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")] == ["pt-PT-x-medieval"]
+    assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
 @pytest.mark.parametrize("tag", [
