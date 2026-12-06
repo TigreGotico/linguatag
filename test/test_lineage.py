@@ -523,7 +523,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 126
+    assert len(data["sources"]) == 127
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -801,3 +801,20 @@ def test_the_chilean_north_name_and_zone_works_are_listed():
     assert "Estudios Filológicos 60" in works["Wagner 2017"]
     assert "región norte" in works["Wagner 2017"] and "p. 215" in works["Wagner 2017"]
     assert "review" in works["Oroz 1966"] and "Atenea 417" in works["Oroz 1966"]
+
+
+def test_the_es_ar_italian_weight_is_an_editorial_value_next_to_a_cited_contact():
+    source = _raw_data("genealogy.json")["sources"]["es-AR"]
+    assert "Thesaurus 20" in source and "printed p. 68" in source
+    assert "la rioplatense es la comunidad hispano-americana más rica en italianismos" in source
+    assert "editorial values" in source
+    assert not source.startswith("NOT FOUND")
+
+
+def test_the_pt_br_x_sp_start_year_is_not_found_and_an_editorial_estimate():
+    source = _raw_data("times.json")["sources"]["pt-BR-x-sp"]
+    assert source.startswith("NOT FOUND:")
+    assert "editorial estimate" in source
+    assert "Amaral 1920" in source and "printed p. 39 §15" in source
+    assert "a gente do campo falava a língua geral até fins do seculo XVIII" in source
+    assert _raw_data("times.json")["years"]["pt-BR-x-sp"][0] == 1800

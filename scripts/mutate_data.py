@@ -31,9 +31,7 @@ SNAPSHOT_TESTS = (
 
 # mutation label -> reason no behavioural test fails
 KNOWN_GAPS = {
-    "1": "the es-AR ancestor weights cite no source, so a test has no value independent of the file",
-    "2a": "the pt-BR-x-sp start year cites no source (no row in times.json sources)",
-    "6": "the type distances in scripts.json cite no source",
+    "1": "the es-AR ancestor weights are editorial values: Meo-Zilio 1965 cites the Italian contact, not a number",
     "9": "aliases.json reaches standardize only through the compiled alias_rules.json, which only the freshness test checks",
 }
 

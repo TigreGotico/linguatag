@@ -170,11 +170,11 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 
 | File | Holds |
 | --- | --- |
-| `genealogy.json` | For each tag: its `parent`, its weighted `ancestors` when the spec lists them, its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
+| `genealogy.json` | For each tag: its `parent`, its weighted `ancestors` when the spec lists them, its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent, and it can say that a weight is an editorial value; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
 | `places.json` | The latitude and longitude of each tag that has a point |
-| `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a tag whose period was removed because no source supports it, and `WIKIPEDIA-ONLY` marks a year with no primary source |
+| `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands` and `cities` that it covers |
-| `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types |
+| `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
 
 Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 
