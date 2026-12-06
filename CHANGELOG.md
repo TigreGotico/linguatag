@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.4a1](https://github.com/TigreGotico/linguatag/tree/1.0.4a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.3a1...1.0.4a1)
+
+**Breaking changes:**
+
+- fix!: rename the lect es-CL-x-andino to es-CL-x-norte [\#364](https://github.com/TigreGotico/linguatag/pull/364) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- fix: within\_language prefers the candidate without a deprecated subtag [\#362](https://github.com/TigreGotico/linguatag/pull/362) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.3a1](https://github.com/TigreGotico/linguatag/tree/1.0.3a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.2a1...1.0.3a1)
@@ -351,15 +363,10 @@
 **Merged pull requests:**
 
 - feat: Neuquén and Río Negro for the Patagonian Spanish lect [\#239](https://github.com/TigreGotico/linguatag/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: region rule for a lect with no region subtag; Glottolog name Kanuri-Kanembu [\#237](https://github.com/TigreGotico/linguatag/pull/237) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.21.0a1](https://github.com/TigreGotico/linguatag/tree/0.21.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.20.3a1...0.21.0a1)
-
-**Merged pull requests:**
-
-- feat: places for the Córdoba, Patagonian and coastal Ecuadorian Spanish lects [\#236](https://github.com/TigreGotico/linguatag/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.20.3a1](https://github.com/TigreGotico/linguatag/tree/0.20.3a1) (2026-11-29)
 
