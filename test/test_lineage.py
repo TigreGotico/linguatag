@@ -375,12 +375,18 @@ def test_every_lect_place_cites_a_listed_work():
                             "(Paraná is part of the sulista subfalar)"),
     ("de-x-alemanni", "DE-BW", "Klausmann 2020: 391 «Oberrhein-Alemannischen, das zwischen Rastatt und "
                                "Freiburg gesprochen wird»"),
-    ("es-CL-x-andino", "CL-AP", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
+    ("es-CL-x-norte", "CL-AP", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
                                 "compone de tres provincias: Parinacota, Arica e Iquique», "
                                 "PDF p. 6 «El español andino de Chile…»"),
-    ("es-CL-x-andino", "CL-TA", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
+    ("es-CL-x-norte", "CL-TA", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
                                 "compone de tres provincias: Parinacota, Arica e Iquique», "
                                 "PDF p. 6 «El español andino de Chile…»"),
+    ("es-CL-x-norte", "CL-AN", "Oroz 1966: as quoted in the review in Atenea 417 (1967), p. 242, «Zona Nortina: provincias de Tarapacá, "
+                                "Antofagasta, Atacama y Coquimbo.»"),
+    ("es-CL-x-norte", "CL-AT", "Oroz 1966: as quoted in the review in Atenea 417 (1967), p. 242, «Zona Nortina: provincias de Tarapacá, "
+                                "Antofagasta, Atacama y Coquimbo.»"),
+    ("es-CL-x-norte", "CL-CO", "Oroz 1966: as quoted in the review in Atenea 417 (1967), p. 242, «Zona Nortina: provincias de Tarapacá, "
+                                "Antofagasta, Atacama y Coquimbo.»"),
     ("es-AR-x-nordeste", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
                                 "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
     ("es-AR-x-nordeste", "AR-N", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
@@ -408,7 +414,7 @@ def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
     ("es-AR-x-cordoba", ["AR-X"], [], ["Córdoba"]),
     ("es-AR-x-patagoni", ["AR-U", "AR-Q", "AR-R"], [], []),
     ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
-    ("es-CL-x-andino", ["CL-AP", "CL-TA"], [], []),
+    ("es-CL-x-norte", ["CL-AP", "CL-TA", "CL-AN", "CL-AT", "CL-CO"], [], []),
     ("es-AR-x-nordeste", ["AR-W", "AR-N"], [], []),
     ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
     ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
@@ -768,3 +774,30 @@ def test_tulu_keeps_its_dravidian_link():
 @pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
 def test_the_persian_cluster_stays_together(a, b):
     assert ancestry_similarity(a, b) > 0.4
+
+
+def test_the_north_chilean_lect_is_es_cl_x_norte():
+    assert linguatag.parent("es-CL-x-norte") == "es-CL"
+    places = linguatag.lect_places("es-CL-x-norte")
+    assert places["regions"] == ["CL-AP", "CL-TA", "CL-AN", "CL-AT", "CL-CO"]
+    assert sorted(places["refs"]) == ["CL-AN", "CL-AP", "CL-AT", "CL-CO", "CL-TA"]
+    assert all(places["refs"].values())
+    assert sorted(places["works"]) == ["Espinosa 2003", "Oroz 1966"]
+
+
+def test_the_old_north_chilean_tag_is_unknown():
+    old = "es-CL-x-andino"
+    assert linguatag.renamed_tags()[old] == "es-CL-x-norte"
+    assert old not in linguatag._bcp47._raw_data("lects.json")["lects"]
+    assert linguatag.lect_places(old) is None
+    assert linguatag.standard_tag(old) == "es-CL"
+    assert linguatag.parent(old) == "es-ES"
+    assert linguatag.lookup_tags(old) == [old, "es-CL", "es"]
+    assert linguatag.closest_lang(old, ["es-ES", "es-CL"]) == "es-CL"
+
+
+def test_the_chilean_north_name_and_zone_works_are_listed():
+    works = linguatag._bcp47._raw_data("lects.json")["works"]
+    assert "Estudios Filológicos 60" in works["Wagner 2017"]
+    assert "región norte" in works["Wagner 2017"] and "p. 215" in works["Wagner 2017"]
+    assert "review" in works["Oroz 1966"] and "Atenea 417" in works["Oroz 1966"]
