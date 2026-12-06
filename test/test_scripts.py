@@ -190,3 +190,22 @@ def test_thaana_is_nearer_to_arabic_than_to_latin_and_devanagari():
 def test_a_script_without_a_record_raises(name):
     with pytest.raises(KeyError):
         script_distance_by_name(name, "Latin")
+
+
+def test_the_abugida_lies_between_the_alphabet_and_the_syllabary():
+    # Unicode 16.0 core spec 6.1: "Abugidas represent a kind of blend of
+    # syllabic and alphabetic characteristics in a writing system."
+    # Only the type differs in the compared pairs: LTR, case-less, same
+    # vowel marking, and no shared ancestor script on either side.
+    def pair(a, b):
+        features = {"directionality": "LTR", "has_case": False, "vowel_marking": "full", "ancestor_scripts": []}
+        return script_distance({"name": a, "type": a, **features}, {"name": b, "type": b, **features})
+
+    assert pair("alphabet", "abugida") < pair("alphabet", "syllabary")
+    assert pair("syllabary", "abugida") < pair("syllabary", "alphabet")
+    assert pair("alphabet", "abugida") == pytest.approx(pair("abugida", "alphabet"))
+
+
+def test_the_type_distances_cite_the_unicode_ordering():
+    assert "section 6.1" in DATA["type_distances_source"]
+    assert "Abugidas represent a kind of blend of syllabic and alphabetic characteristics" in DATA["type_distances_source"]
