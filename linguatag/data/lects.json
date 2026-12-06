@@ -74,7 +74,7 @@
 "es-AR-x-patagoni": {"name": "Patagonian Spanish", "regions": ["AR-U", "AR-Q", "AR-R"], "islands": [], "cities": []},
 "es-BO-x-andino": {"name": "Andean Bolivian Spanish", "regions": ["BO-L", "BO-O", "BO-P"], "islands": [], "cities": []},
 "es-BO-x-camba": {"name": "Camba (Lowland) Bolivian Spanish", "regions": [], "islands": [], "cities": ["Santa Cruz"]},
-"es-CL-x-andino": {"name": "Northern Andean Chilean Spanish", "regions": ["CL-AP", "CL-TA"], "islands": [], "cities": []},
+"es-CL-x-norte": {"name": "Northern Chilean Spanish", "regions": ["CL-AP", "CL-TA", "CL-AN", "CL-AT", "CL-CO"], "islands": [], "cities": []},
 "es-CL-x-chilote": {"name": "Chilote Spanish", "regions": [], "islands": ["Chiloé"], "cities": []},
 "es-CO-x-costa": {"name": "Colombian Spanish (Coastal)", "regions": ["CO-ATL", "CO-BOL", "CO-CES", "CO-COR", "CO-LAG", "CO-MAG", "CO-SUC"], "islands": [], "cities": ["Cartagena", "Santa Marta"]},
 "es-CO-x-llanero": {"name": "Llanero (Eastern Plains) Spanish", "regions": ["CO-ARA", "CO-CAS"], "islands": [], "cities": ["Arauca"]},
@@ -232,7 +232,7 @@
 "es-AR-x-patagoni": {"AR-Q": ["Sinner 2016: 131"], "AR-R": ["Sinner 2016: 131"], "AR-U": ["Virkel 2005: 263"]},
 "es-BO-x-andino": {"BO-L": ["Coello Vila 2024: 111"], "BO-O": ["Coello Vila 2024: 111"], "BO-P": ["Coello Vila 2024: 111"]},
 "es-BO-x-camba": {"Santa Cruz": ["Aleza-Izquierdo 2024: PDF p. 16"]},
-"es-CL-x-andino": {"CL-AP": ["Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se compone de tres provincias: Parinacota, Arica e Iquique», PDF p. 6 «El español andino de Chile…»"], "CL-TA": ["Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se compone de tres provincias: Parinacota, Arica e Iquique», PDF p. 6 «El español andino de Chile…»"]},
+"es-CL-x-norte": {"CL-AP": ["Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se compone de tres provincias: Parinacota, Arica e Iquique», PDF p. 6 «El español andino de Chile…»"], "CL-TA": ["Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se compone de tres provincias: Parinacota, Arica e Iquique», PDF p. 6 «El español andino de Chile…»"], "CL-AN": ["Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, Antofagasta, Atacama y Coquimbo.»"], "CL-AT": ["Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, Antofagasta, Atacama y Coquimbo.»"], "CL-CO": ["Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, Antofagasta, Atacama y Coquimbo.»"]},
 "es-CL-x-chilote": {"Chiloé": ["Aleza-Izquierdo 2024: PDF p. 106"]},
 "es-CO-x-costa": {"CO-ATL": ["Montes Giraldo 1982: 44"], "CO-BOL": ["Montes Giraldo 1982: 44"], "CO-CES": ["Montes Giraldo 1982: 44"], "CO-COR": ["Montes Giraldo 1982: 44"], "CO-LAG": ["Montes Giraldo 1982: 44, 46"], "CO-MAG": ["Montes Giraldo 1982: 44"], "CO-SUC": ["Montes Giraldo 1982: 44"], "Cartagena": ["Montes Giraldo 1982: 46"], "Santa Marta": ["Montes Giraldo 1982: 46"]},
 "es-CO-x-llanero": {"CO-ARA": ["Montes Giraldo 1982: 44, 46"], "CO-CAS": ["Montes Giraldo 1982: 44, 46"], "Arauca": ["Montes Giraldo 1982: 46"]},
@@ -340,6 +340,7 @@
 "Mikołajczak 2014": "Mikołajczak, Sylwia. 2014. Caraterísticas fonéticas do Português da Ilha Terceira. Studia Iberystyczne 13. DOI 10.12797/SI.13.2014.13.32",
 "Montes Giraldo 1982": "Montes Giraldo, José Joaquín. 1982. El español de Colombia. Propuesta de clasificación dialectal. Thesaurus (Boletín del Instituto Caro y Cuervo) 37(1): 23-93. https://cvc.cervantes.es/lengua/thesaurus/pdf/37/TH_37_001_023_0.pdf",
 "Nascentes 1955": "Nascentes, Antenor. 1955. Divisão dialectológica do território brasileiro. Revista Brasileira de Geografia 17(2): 213-219",
+"Oroz 1966": "Oroz, Rodolfo. 1966. La lengua castellana en Chile. Santiago: Instituto de Filología, Editorial Universitaria. 541 pp. Read only as a secondary quote in the review by Guillermo Araya in Atenea 417 (1967): 242, which lists the four zones; the review gives p. 46 for the sentence after the list; 1966 provinces are not current regions",
 "Naït-Zerrad 2004": "Naït-Zerrad, Kamal. 2004. Kabylie : Dialectologie. Encyclopédie berbère 26. https://journals.openedition.org/encyclopedieberbere/1433 (Papers/Languages/Berber/Kabyle/naitzerrad2004_kabylie_dialectologie_encyclopedie_berbere.pdf; PDF pages, PDF p. 3 is printed article page 2)",
 "PFC": "PFC (Phonologie du Français Contemporain). Le e caduc : variation géographique, section «Français méridional». https://www.projet-pfc.net/le-projet-pfc-ef/le-francais-explique/le-e-muet-2/variation-geographique-2/",
 "Parreira 1971-75": "Parreira, Miguel Abreu de Castro. 1971-75. Imigração portuguesa na América do Norte: considerações histórico-sociais e linguísticas. Boletim do Instituto Histórico da Ilha Terceira XXIX-XXXIII (thesis of 1969; PDF page = printed page + 2)",
@@ -351,6 +352,7 @@
 "Sinner 2016": "Sinner, Carsten. 2016. La periferia olvidada: el español de Ushuaia. Estudios de Lingüística del Español 37: 127-147. Of the Patagonian varieties, the provincias de Chubut, Neuquén y Río Negro are the best described, p. 131",
 "Toranzos 2021": "Toranzos, Romina Leonor. 2021. Review of Quiroga Salcedo, González de Ortiz & Merlo 2018, Atlas Lingüístico y Etnográfico del Nuevo Cuyo. Lexis 45(2): 948-954",
 "Virkel 2005": "Virkel, Ana. 2005. La conversación en comunidades mapuche-tehuelches. Contacto dialectal e interculturalidad. Anclajes 9: 263-280. The variedad no estándar patagónica, with a corpus from the provincia de Chubut, p. 263",
+"Wagner 2017": "Wagner, Claudio. 2017. Patrones de isoglosas en el español de Chile. Estudios Filológicos 60. The four macroregions of Chilean Spanish; the región norte starts at parallel 17 and ends at the Cordón de Chacabuco, parallel 32 (footnote 2, p. 215)",
 "Wallace 1979": "Wallace, James. 1979. Review of Escobar, Alberto. 1978. Variaciones sociolingüísticas del castellano en el Perú. Debates en Sociología 4: 131-133",
 "Wingeyer & Trevisán 2013": "Wingeyer, Hugo Roberto & Trevisán, Olga Natalia. 2013. Procesos de cambio en el área palatal de hablantes nativos de la ciudad de Corrientes, Argentina. Contextos 30: 93-100"
 }

@@ -98,8 +98,8 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `es-AR-x-patagoni` | Patagonian Spanish | `es-AR` | 3 |
 | `es-BO-x-andino` | Andean Bolivian Spanish | `es-BO` | 3 |
 | `es-BO-x-camba` | Camba (Lowland) Bolivian Spanish | `es-BO` | 1 |
-| `es-CL-x-andino` | Northern Andean Chilean Spanish | `es-CL` | 2 |
 | `es-CL-x-chilote` | Chilote Spanish | `es-CL` | 1 |
+| `es-CL-x-norte` | Northern Chilean Spanish | `es-CL` | 5 |
 | `es-CO-x-costa` | Colombian Spanish (Coastal) | `es-CO` | 9 |
 | `es-CO-x-llanero` | Llanero (Eastern Plains) Spanish | `es-CO` | 3 |
 | `es-CO-x-pacifico` | Pacific Colombian Spanish | `es-CO` | 3 |
