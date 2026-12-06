@@ -381,11 +381,11 @@ def test_every_lect_place_cites_a_listed_work():
     ("es-CL-x-norte", "CL-TA", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
                                 "compone de tres provincias: Parinacota, Arica e Iquique», "
                                 "PDF p. 6 «El español andino de Chile…»"),
-    ("es-CL-x-norte", "CL-AN", "Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
+    ("es-CL-x-norte", "CL-AN", "Oroz 1966, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
                                 "Antofagasta, Atacama y Coquimbo.»"),
-    ("es-CL-x-norte", "CL-AT", "Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
+    ("es-CL-x-norte", "CL-AT", "Oroz 1966, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
                                 "Antofagasta, Atacama y Coquimbo.»"),
-    ("es-CL-x-norte", "CL-CO", "Oroz 1966: 46, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
+    ("es-CL-x-norte", "CL-CO", "Oroz 1966, quoted in the review in Atenea 417 (1967): 242 «Zona Nortina: provincias de Tarapacá, "
                                 "Antofagasta, Atacama y Coquimbo.»"),
     ("es-AR-x-nordeste", "AR-W", "Wingeyer & Trevisán 2013: 95 «2. Nordeste (provincias de Misiones, Corrientes, "
                                 "este de las de Formosa y Chaco, nordeste de la de Santa Fe y norte de Entre Ríos)»"),
