@@ -1,8 +1,20 @@
 # Changelog
 
+## [2.0.1a1](https://github.com/TigreGotico/linguatag/tree/2.0.1a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.0a1...2.0.1a1)
+
+**Merged pull requests:**
+
+- fix: source the pt-PT-x-medieval edge to Nunes 1945 [\#363](https://github.com/TigreGotico/linguatag/pull/363) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.0.0a1](https://github.com/TigreGotico/linguatag/tree/2.0.0a1) (2026-12-06)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.3a1...2.0.0a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.4a1...2.0.0a1)
+
+## [1.0.4a1](https://github.com/TigreGotico/linguatag/tree/1.0.4a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.3a1...1.0.4a1)
 
 **Breaking changes:**
 
@@ -359,10 +371,6 @@
 ## [0.21.1a1](https://github.com/TigreGotico/linguatag/tree/0.21.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.21.0a1...0.21.1a1)
-
-**Merged pull requests:**
-
-- feat: Neuquén and Río Negro for the Patagonian Spanish lect [\#239](https://github.com/TigreGotico/linguatag/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.21.0a1](https://github.com/TigreGotico/linguatag/tree/0.21.0a1) (2026-11-29)
 
