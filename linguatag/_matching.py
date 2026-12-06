@@ -321,10 +321,11 @@ def _closest_within_language(target: str, available: Sequence[str],
 
     reduced = without(drop)
     for spelled in (without(set()), reduced):
-        for candidate in same:
-            if (standardize_lang(candidate.strip()).casefold() == spelled.casefold()
-                    and lang_distance(reduced, candidate.strip()) <= max_distance):
-                return candidate
+        spelling = [c for c in same
+                    if standardize_lang(c.strip()).casefold() == spelled.casefold()
+                    and lang_distance(reduced, c.strip()) <= max_distance]
+        if spelling:
+            return min(spelling, key=lambda c: _has_noncanonical_subtag(c.strip()))
     best = closest_lang(target, same, max_distance, lects)
     if best is not None and lang_distance(reduced, best.strip()) <= max_distance:
         return best

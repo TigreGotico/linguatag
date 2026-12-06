@@ -145,3 +145,25 @@ def test_stated_script_that_a_candidate_has_wins(target, available, expected):
 ])
 def test_a_stated_script_is_read_from_any_spelling(target, available, expected):
     assert closest_lang(target, available, within_language=True) == expected
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("id-ID", ["in", "id"], "id"),
+    ("id-ID", ["id", "in"], "id"),
+    ("id", ["in", "id"], "id"),
+    ("he-IL", ["iw", "he"], "he"),
+    ("he-IL", ["he", "iw"], "he"),
+    ("id-ID", ["in-ID", "id-ID"], "id-ID"),
+    ("id-ID", ["id-ID", "in-ID"], "id-ID"),
+])
+def test_within_language_prefers_current_code(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected
+
+
+@pytest.mark.parametrize("target, available, expected", [
+    ("id-ID", ["in"], "in"),
+    ("iw-IL", ["iw"], "iw"),
+    ("id-ID", ["in-ID"], "in-ID"),
+])
+def test_within_language_deprecated_only_is_returned(target, available, expected):
+    assert closest_lang(target, available, within_language=True) == expected
