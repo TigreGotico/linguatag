@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3a1](https://github.com/TigreGotico/linguatag/tree/1.0.3a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.2a1...1.0.3a1)
+
+**Merged pull requests:**
+
+- fix: give pt-BR a sourced start year of 1601 [\#357](https://github.com/TigreGotico/linguatag/pull/357) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a1](https://github.com/TigreGotico/linguatag/tree/1.0.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.1a1...1.0.2a1)
