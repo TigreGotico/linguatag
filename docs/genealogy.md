@@ -1,0 +1,191 @@
+# Genealogy, place and time
+
+<!-- agent-hint
+covers: the parent, ancestors, family, place and period of a language tag, the three metrics built on them, and the writing-system distance.
+source: linguatag/_lineage.py, linguatag/_writing_systems.py, linguatag/data/genealogy.json, linguatag/data/places.json, linguatag/data/times.json, linguatag/data/lects.json, linguatag/data/scripts.json, scripts/add_nodes.py
+generated: no for the page. The data files are the source of truth. scripts/add_nodes.py edits genealogy.json, places.json and times.json.
+verify: python scripts/check_doc_page.py docs/genealogy.md
+see: dialects.md, data-and-licence.md
+-->
+
+This page shows how to ask where a language comes from, where it is spoken and when. It also shows how to measure how far apart two languages or two writing systems are. The data comes from the orthography2ipa spec files at one commit. linguatag never imports orthography2ipa.
+
+## Walk up the tree
+
+Each language and lect has one genealogical parent. `parent` gives it, and `ancestors` follows the parents to the top, nearest first:
+
+```python
+from linguatag import ancestors, family, family_path, parent
+
+print(parent("pt-PT-x-porto"))            # pt-PT-x-minho
+print(ancestors("pt-PT-x-porto")[:3])     # ['pt-PT-x-minho', 'pt-PT', 'pt-PT-x-medieval']
+print(ancestors("ars-SA-x-qassim")[:4])   # ['ars-SA', 'ar-x-peninsul', 'arb', 'xpa']
+print(family("pt-PT-x-porto"))            # Indo-European > Italic > Romance > Ibero-Romance
+print(family_path("pt-PT-x-porto"))       # ('Indo-European', 'Italic', 'Romance', 'Ibero-Romance')
+```
+
+`family_path` lists the clade names above the tag, broadest first. Its first name is the broadest group in the data. That group is a language family, or a Glottolog group that is not a family, such as `Sign Language`, `Bookkeeping` or `Pidgin`. Each later name is a narrower group inside the one before. A tag with a one-name path has no narrower group in the data. `family` is the same names joined with ` > ` for most tags. Two cases differ. A tag with a `family` such as `Isolate`, `Constructed` or `Creole` has an empty path. A few creoles give a creole class as `family` and keep the path of their lexifier language:
+
+```python
+from linguatag import family, family_path
+
+print(family_path("pt-PT")[0])       # Indo-European
+print(family_path("pt-PT")[1])       # Italic
+print(len(family_path("pt-PT")))     # 4
+print(family("cbk-PH"))              # Spanish Creole
+print(family_path("cbk-PH")[-1])     # Ibero-Romance
+```
+
+A clade is a node of the classification, such as `x-clade-iberrom`. It is a step in the chain, and it is a language of no phonology. A tag that the data does not hold has no parent, no ancestors and no family:
+
+```python
+from linguatag import ancestors, family, parent
+
+print(parent("qqq-x-nothing"))     # None
+print(ancestors("qqq-x-nothing"))  # []
+print(repr(family("qqq-x-nothing")))  # ''
+```
+
+Under the Gallo-Romance clade `x-clade-gallorom`, the Oïl clade `x-clade-oila1234` holds Walloon and Norman, and its Central Oïl clade `x-clade-cent2283` holds French and Picard. Francoprovençal and Occitan stay directly under `x-clade-gallorom`. The Oïl clades add no name to `family_path`. Welsh, Breton and Cornish descend from Common Brittonic, `cel-x-brittoni`, a language node under the Brythonic clade `x-clade-bryt1239`:
+
+```python
+from linguatag import ancestors, family_path
+
+print(ancestors("wa")[:2])     # ['x-clade-oila1234', 'x-clade-gallorom']
+print(family_path("wa")[-1])   # Gallo-Romance
+print(ancestors("cy")[:2])     # ['cel-x-brittoni', 'x-clade-bryt1239']
+```
+
+Every function standardizes its tags first, so `PT-pt-X-PORTO` and `pt-PT-x-porto` give the same answer.
+
+A variant, an extension or a private-use subtag that names no known lect does not change the answer. So `de-DE-1996`, `pt-BR-u-nu-latn` and `es-CO-x-zzz` read `de-DE`, `pt-BR` and `es-CO`. A known lect, such as `pt-PT-x-porto`, reads its own node.
+
+A macrolanguage with a region that has no node of its own reads the individual language that most of that region speaks, when CLDR 49 `territoryInfo` gives it 50 percent or more. A member with an ISO 639-1 code, such as Indonesian (`id`) or Norwegian Bokmål (`nb`), is a standard language of its own, so it does not take the tag. Otherwise the tag reads the macrolanguage. The rule applies to every function on this page, the distances included:
+
+```python
+from linguatag import catalog_ids
+
+print(catalog_ids("ar-EG")["glottolog_code"])  # egyp1253
+print(catalog_ids("zh-HK")["glottolog_code"])  # yuec1235
+print(catalog_ids("ar-SA")["glottolog_code"])  # stan1318
+```
+
+CLDR gives Egyptian Arabic 64 percent of Egypt and Cantonese 90 percent of Hong Kong. It gives Najdi Arabic 3 percent of Saudi Arabia, so `ar-SA` stays Arabic. `zh-HK` has the start year of `yue`, and the data holds none, so `temporal_distance` gives `None` for it.
+
+The other way round, an individual language with no node of its own reads the macrolanguage that CLDR folds it into, as `standardize_lang(tag, macro=True)` does. So Mandarin (`cmn`) reads Chinese, and Iranian Persian (`pes`) reads Persian:
+
+```python
+from linguatag import ancestry_similarity, family
+
+print(family("cmn"))                     # Sino-Tibetan > Sinitic
+print(ancestry_similarity("pes", "fa"))  # 1.0
+```
+
+## Find a tag in other catalogs
+
+The tree models regional descent in more depth than Glottolog, so its shape can differ from the Glottolog tree. `catalog_ids` links each node to the other catalogs:
+
+```python
+from linguatag import catalog_ids
+
+print(catalog_ids("pt-BR"))          # {'glottolog_code': 'braz1246', 'wikidata_qid': 'Q750553'}
+print(catalog_ids("an-x-cheso"))     # {'glottolog_code': None, 'wikidata_qid': 'Q3573993'}
+print(catalog_ids("qqq-x-nothing"))  # {}
+```
+
+A key with the value `None` means that the catalog has no entry for the variety. A key that is absent means that no one checked.
+
+## Measure two tags
+
+`ancestry_similarity` is 1.0 for the same tag and 0.0 for two tags with no common ancestor. The ancestors of a tag carry weights, and a weight can be below 1.0 for a substrate or a neighbour that left traces. The similarity of two tags is the product of the weights along their best connecting paths. A clade adds nothing, so the trace skips it.
+
+```python
+from linguatag import ancestry_similarity
+
+print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.5926
+print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.334
+print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.1168
+print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
+```
+
+The similarity through a shared ancestor also loses weight with the years since the two lineages split. The split year is the earlier start year of the two nodes directly under the shared ancestor. A node with no start year hands the choice to the next node down its path. The factor is `exp(-(2025 - split) / 2000)`, so the half-life is 2,000 years (`decay_halflife`) and the reference year is 2025. The factor is 1.0 when no node has a start year. So Portuguese and German, which split in Proto-Indo-European, count for less than Portuguese and Spanish, which split in Hispanic Latin. A living standard does not penalise its own lects: `de-AT` and `de` split in 1800, and their factor is 0.89. `temporal_decay=False` turns the factor off. The paths are the best-weight paths to the shared ancestor. The argument `max_depth` limits the levels that the trace follows above each tag.
+
+The values often fall between 0.35 and 1.0 for two dialects of one language, between 0.15 and 0.75 for two languages of one branch, and below 0.15 for two branches of one family. Exceptions exist: `ast-x-pasiego` and `ast-x-occident` give 0.119, `it` and `ro` give 0.136, and `de` and `ru` give 0.239.
+
+`geographic_distance` gives the great-circle distance of the points of two tags. A point stands for an area, so trust the number for dialects of one language and not for a language spoken on several continents. It returns `None` when a tag has no point:
+
+```python
+from linguatag import geographic_distance
+
+print(round(geographic_distance("pt-PT", "es-ES", normalize=False)))  # 378
+print(round(geographic_distance("pt-PT", "es-ES"), 4))                # 0.0189
+print(geographic_distance("pt-PT", "qqq-x-nothing"))                  # None
+```
+
+Without `normalize=False`, the distance is a share of half the circumference of the Earth. With it, the distance is in kilometres.
+
+`temporal_distance` is one minus the share of time in which two tags are both spoken. A tag with no end year is spoken until `reference_year`, which is 2025 by default. It returns `None` when a tag has no period:
+
+```python
+from linguatag import temporal_distance
+
+print(temporal_distance("la", "pt-PT"))                    # 1.0
+print(round(temporal_distance("pt-PT", "es-ES"), 4))       # 0.2791
+print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
+```
+
+## Compare writing systems
+
+`script_distance_by_name` compares two of the 26 writing systems of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+
+Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
+
+The codes `Hans` (simplified Chinese) and `Hant` (traditional Chinese) read the Han record, `Hani`. The Unicode Standard 16.0 core specification calls Han one script (section 18.1) with two main varieties of written Chinese (section 18.1.3). Thus `Hans` and `Hant` are at distance 0.0.
+
+The name `Odia` reads the Oriya record, `Orya` (section 12.5.1).
+
+The Gujarati, Oriya, Malayalam, Myanmar and Thaana records cite the Unicode Standard 16.0 core specification for four features. Their case feature comes from the Unicode Character Database 16.0.0.
+
+A script has case when one of its code points has the derived property `Cased`. `scripts/check_script_case.py` counts these code points for each record. The Georgian and Cherokee records say no case, but the database gives 173 and 172 such code points. The test suite pins these two records as known exceptions.
+
+Two different scripts are at least 0.05 apart. This floor is the weight of case. An unknown script raises `KeyError`.
+
+Many scripts of `likely_script` have no record, for example `Tfng` and `Khmr`. `test/test_scripts.py` lists them:
+
+```python
+from linguatag import likely_script, script_distance, script_distance_by_name, script_features
+print(script_distance_by_name("Deva", "Beng"))               # 0.05
+print(script_features(likely_script("hi"))["name"])          # Devanagari
+print(script_distance_by_name("Hans", "Hant"))               # 0.0
+print(script_distance_by_name("Odia", "Orya"))               # 0.0
+
+print(round(script_distance_by_name("Latin", "Greek"), 4))   # 0.1667
+print(round(script_distance_by_name("Latin", "Arabic"), 2))  # 0.57
+print(round(script_distance_by_name("Latin", "Hanzi"), 2))   # 0.81
+print(script_features("Arabic")["type"])                     # abjad
+print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.0
+```
+
+## The data files
+
+| File | Holds |
+| --- | --- |
+| `genealogy.json` | For each tag: its `parent`, its weighted `ancestors` when the spec lists them, its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent, and it can say that a weight is an editorial value; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
+| `places.json` | The latitude and longitude of each tag that has a point |
+| `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
+| `lects.json` | Each private-use lect with its name and the lists `regions`, `islands` and `cities` that it covers |
+| `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
+
+Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
+
+- `regions` holds ISO 3166-2 subdivision codes, for example `BR-RS` or `PT-20`. When the lect tag has a region subtag, each code is a subdivision of that country. A tag with no region subtag, such as `de-x-alemanni`, takes the codes of each country where the source places the lect.
+- `islands` and `cities` hold place names in the language of the source, in the current official spelling of that language. For example, a 1971 Portuguese source writes "Castelo-Branco", and the list holds "Castelo Branco". An English source keeps its English name, such as "Copenhagen".
+- A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
+- The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
+
+The Portuguese lects take their places from the primary works that the `notes` of the orthography2ipa specs cite at commit `35fdb66`, and from Nascentes (1955: 218) for the Brazilian dialect zones. A place that a note names but no primary work supports is not in the lists. The Colombian Spanish, Italian, Dutch, Danish and Alemannic lects take their places from dialect classifications and studies of speakers: Montes Giraldo (1982) for Colombia, the *Enciclopedia dell'Italiano* for Italy, Lameli (2008, after Wiesinger 1983) for Alemannic. The Southern French lect takes its places from Eychenne (2006: 179) and the PFC page on the geographic variation of e caduc. The other Spanish lects take their places from Lipski (2011, 2018), Aleza-Izquierdo (2024), Díaz Alayón (1990) for the Canary Islands, González Salgado (2003) for Extremadura, Coello Vila (2024) for Bolivia, and the zone lists that Lope Blanch (1970), Pato (2023), Wallace (1979), Toranzos (2021) and Lang-Rigal (2015) report for Mexico, Venezuela, Peru and Argentina. Colantoni (2023) gives Córdoba, Virkel (2005) and Sinner (2016) give Chubut, Neuquén and Río Negro for Patagonia, and Miketta López (2021, after Lipski 1994) gives the coastal provinces of Ecuador. A lect with no primary work for a place, and every other lect, has empty lists.
+
+[Data and licence](data-and-licence.md) shows how to rebuild the files.
+
+---
+[← Lect tags](lects.md) · [Home](index.md) · [Data and licence →](data-and-licence.md)

@@ -1,0 +1,55 @@
+"""Relatives of each leader language rank in the order of the Glottolog tree.
+
+``test/data/glottolog_rank.json`` holds, per language, tiers of relatives from the
+closest to the farthest shared ancestor (``scripts/glottolog_rank.py``). A relative
+in a closer tier must score above one in a farther tier.
+
+The test tracks a roadmap target: for leader languages, ``ancestry_similarity``
+follows the Glottolog branch order. ``docs/genealogy.md`` does not promise this
+(it says the shape can differ).
+Pairs in ``DECAY_FAIL`` and ``TREE_FAIL`` fail today and are strict xfail.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+from linguatag import ancestry_similarity
+
+TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
+
+# "closer>farther" pairs that pass without decay and fail with the split-year factor
+DECAY_FAIL = {}
+# pairs that fail with temporal_decay=False too: the tree weights or shape differ from Glottolog
+TREE_FAIL = {
+    "pt": "fr>it oc>it",
+    "es": "fr>it oc>it",
+    "fr": "es>it pt>it",
+    "de": "yi>nl en>da en>is en>sv fy>da fy>is fy>sv",
+    "nl": "en>da en>is en>sv fy>da fy>is fy>sv",
+    "bn": "as>or",
+}
+DECAY_FAIL = {lang: set(pairs.split()) for lang, pairs in DECAY_FAIL.items()}
+TREE_FAIL = {lang: set(pairs.split()) for lang, pairs in TREE_FAIL.items()}
+DECAY_REASON = "the split year of the pair puts it in the wrong order"
+TREE_REASON = "tree weights or shape differ from Glottolog 5.4, roadmap 3.4"
+
+
+def _rows():
+    for lang, entry in TIERS.items():
+        tiers = entry["tiers"]
+        for i, closer in enumerate(tiers):
+            for farther in tiers[i + 1:]:
+                for a in closer:
+                    for b in farther:
+                        pair, marks = f"{a}>{b}", []
+                        if pair in DECAY_FAIL.get(lang, ()):
+                            marks.append(pytest.mark.xfail(strict=True, reason=DECAY_REASON))
+                        elif pair in TREE_FAIL.get(lang, ()):
+                            marks.append(pytest.mark.xfail(strict=True, reason=TREE_REASON))
+                        yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
+
+
+@pytest.mark.parametrize("lang,closer,farther", list(_rows()))
+def test_closer_relative_scores_higher(lang, closer, farther):
+    assert ancestry_similarity(lang, closer) > ancestry_similarity(lang, farther)

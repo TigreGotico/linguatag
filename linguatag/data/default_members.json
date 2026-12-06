@@ -1,0 +1,12 @@
+{
+  "source": "Glottolog 5.4 and SIL ISO 639-3 macrolanguage table; CLDR 49 aliases.json is the fallback for default_member",
+  "members": {
+    "mwr": "rwr"
+  },
+  "member_codes": {
+    "mwr": ["dhd", "mtr", "mve", "rwr", "swv", "wry"]
+  },
+  "sources": {
+    "mwr": "SIL ISO 639-3 macrolanguage mwr has members dhd, mtr, mve, rwr, swv, wry; Grierson, Linguistic Survey of India Vol IX part 2 (1908), p.16: «Standard Marwari is spoken in the centre of the Marwar State» (the same page places Marwar in the Rajputana State of Marwar-Mallani, so Marwari (India), rwr)"
+  }
+}
