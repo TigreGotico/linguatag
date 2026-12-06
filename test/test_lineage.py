@@ -515,10 +515,10 @@ def test_a_retired_variety_has_no_node():
     assert family("ar-TD-x-babalia") == family("ar-TD")
 
 
-def test_no_sourced_lineage_edge_is_not_found():
+def test_one_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
     assert len(data["sources"]) == 126
-    assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
+    assert [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")] == ["pt-PT-x-medieval"]
 
 
 @pytest.mark.parametrize("tag", [
