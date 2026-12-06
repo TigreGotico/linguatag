@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.2a1](https://github.com/TigreGotico/linguatag/tree/2.0.2a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.1a1...2.0.2a1)
+
+**Merged pull requests:**
+
+- fix: cite sources for three unsourced data values, test the abugida order [\#367](https://github.com/TigreGotico/linguatag/pull/367) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.0.1a1](https://github.com/TigreGotico/linguatag/tree/2.0.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.0a1...2.0.1a1)
@@ -359,10 +367,6 @@
 ## [0.22.1a1](https://github.com/TigreGotico/linguatag/tree/0.22.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.0a1...0.22.1a1)
-
-**Merged pull requests:**
-
-- fix: name the Alentejo lect after Cintra and parse the lect region subtag [\#242](https://github.com/TigreGotico/linguatag/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.22.0a1](https://github.com/TigreGotico/linguatag/tree/0.22.0a1) (2026-11-29)
 
