@@ -80,7 +80,7 @@ def test_script_distance_of_latin_and_cyrillic():
 
 @pytest.mark.parametrize("tag, period", [
     ("mwl", [1609, None]), ("ca-x-valencia", [1343, None]), ("aat", [1350, None]),
-    ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", None),
+    ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", [1601, None]),
     ("pt-PT", [1214, None]), ("es", [900, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [790, None]),
     ("nl", [510, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
     ("kab", [1857, None]), ("es-CO", [1867, None]),
@@ -102,6 +102,24 @@ def test_a_cited_period(tag, period):
 def test_a_period_record_has_a_source(tag):
     sources = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]
     assert sources[_key(tag)]
+
+
+@pytest.mark.parametrize("other", ["pt-PT", "pt"])
+def test_pt_br_is_one_minus_the_shared_span_over_the_whole_span_to_pt_pt(other):
+    # pt reads the pt-PT period. Both are open-ended to 2025: the shared span
+    # is 2025 - 1601 = 424 years and the whole span is 2025 - 1214 = 811 years.
+    assert temporal_distance(other, "pt-BR") == pytest.approx(1 - 424 / 811)
+    assert temporal_distance("pt-BR", other) == pytest.approx(387 / 811)
+
+
+def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
+    source = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]["pt-BR"]
+    assert "p. 6757" in source
+    assert "Os dados analisados apontam para um processo de diferenciação que começa já no século XVII" in source
+    assert "gives a century, not a year" in source
+    assert "lower bound" in source
+    assert "one study" in source
+    assert not source.startswith("NOT FOUND")
 
 
 @pytest.mark.parametrize("tag, parent, cited", [
