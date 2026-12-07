@@ -1,7 +1,8 @@
 """A tag that is not a str, or a candidate list that is a str, raises TypeError (#323)."""
 import pytest
 
-from linguatag import (LanguageTagError, closest_lang, default_member, default_region, lang_distance, language_scope,
+from linguatag import (LanguageTagError, closest_lang, region_contains, script_distance, script_distance_by_name,
+                       script_features, default_member, default_region, lang_distance, language_scope,
                        likely_script, macrolanguage_members, parse_tag, region_members,
                        standard_tag, standardize_lang)
 
@@ -50,3 +51,21 @@ def test_non_strict_parse_keeps_the_well_formed_prefix():
 
 def test_other_ill_formed_tags_keep_the_voice_name_prefix():
     assert standard_tag("zh-HK-HiuMaanNeural") == "zh-HK"
+
+
+@pytest.mark.parametrize("call, kind", [
+    (lambda: script_features(None), "script code or name"),
+    (lambda: script_distance_by_name(None, "Latn"), "script code or name"),
+    (lambda: script_distance_by_name("Latn", None), "script code or name"),
+    (lambda: region_contains("419", None), "region"),
+])
+def test_none_as_script_or_region_raises(call, kind):
+    with pytest.raises(TypeError, match=rf"^a {kind} must be a str, not NoneType$"):
+        call()
+
+
+@pytest.mark.parametrize("args", [(None, "Latn"), ("Latn", None)])
+def test_none_as_script_features_raises(args):
+    features = [script_features(a) if a else None for a in args]
+    with pytest.raises(TypeError, match=r"^script features must be a dict, not NoneType$"):
+        script_distance(*features)

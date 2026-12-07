@@ -8,7 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, Tuple
 
-from linguatag._bcp47 import _raw_data
+from linguatag._bcp47 import _raw_data, require_str
 
 _VOWEL_ORDER = {"full": 0, "partial": 1, "inherent": 2, "none": 3}
 # The case weight, the smallest feature weight: two different scripts are
@@ -35,6 +35,7 @@ def script_features(script: str) -> dict:
     (``"Latn"``), an alias code (``"Hans"`` reads ``"Hani"``) or its English
     name (``"Latin"``), case-insensitively.
     Raises ``KeyError`` for a script that the table does not hold."""
+    require_str(script, "script code or name")
     scripts = _raw_data("scripts.json")["scripts"]
     code = _codes().get(script.lower())
     if code is None:
@@ -59,6 +60,9 @@ def script_distance(a: dict, b: dict) -> float:
     share as ancestors. Two systems with different names are at least 0.05
     apart.
     """
+    for features in (a, b):
+        if not isinstance(features, dict):
+            raise TypeError(f"script features must be a dict, not {type(features).__name__}")
     if a["name"] == b["name"]:
         return 0.0
     type_d = 0.0 if a["type"] == b["type"] else _type_distances().get((a["type"], b["type"]), 0.5)
