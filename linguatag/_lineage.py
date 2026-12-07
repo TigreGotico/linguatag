@@ -6,7 +6,7 @@ the data does not hold has none of them, so the metrics give ``0.0`` or ``None``
 from __future__ import annotations
 
 import math
-from collections import deque
+import warnings
 from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 
@@ -107,28 +107,6 @@ def catalog_ids(tag: str) -> Dict[str, Optional[str]]:
     return {k: node[k] for k in ("glottolog_code", "wikidata_qid") if k in node}
 
 
-def _data_ancestors(tag: str) -> List[Tuple[str, float]]:
-    """The weighted ancestors of ``tag``, each clade replaced by the nearest
-    non-clade ancestor above it."""
-    nodes = _nodes()
-    node = nodes[tag]
-    links = node.get("ancestors") or ([[node["parent"], "parent", 1.0]] if "parent" in node else [])
-    resolved = []
-    for code, _, weight in links:
-        target, seen = code, set()
-        while target and target not in seen:
-            seen.add(target)
-            if target not in nodes:
-                target = None
-                break
-            if not nodes[target].get("clade"):
-                break
-            target = nodes[target].get("parent")
-        if target:
-            resolved.append((target, weight))
-    return resolved
-
-
 _REFERENCE_YEAR = 2025
 
 
@@ -136,80 +114,84 @@ def _period(tag: str) -> Optional[List[Optional[int]]]:
     return _raw_data("times.json")["years"].get(tag)
 
 
-def _split_year(down_a: Tuple[str, ...], down_b: Tuple[str, ...]) -> Optional[int]:
-    """The year two lineages part: the earliest start year of the first node
-    with a period on each path, read from the shared ancestor down. Each path
-    lists its nodes from the one under the ancestor down to the tag."""
-    years = []
-    for down in (down_a, down_b):
-        for node in down:
-            period = _period(node)
-            if period is not None:
-                years.append(period[0])
-                break
-    return min(years) if years else None
+_ANCESTOR_STEP = 0.9
+_BRANCH_STEP = 0.6
+_CONTACT_KINDS = frozenset({"adstrate", "superstrate", "substrate", "lexifier"})
 
 
-@lru_cache(maxsize=256)
-def _weights(tag: str, max_depth: int) -> Dict[str, Tuple[float, Tuple[str, ...]]]:
-    """For each ancestor of ``tag``, the best path weight (the product of the
-    link weights, the largest over all paths) and the nodes of that path from
-    the ancestor's child down to ``tag``."""
-    nodes, result = _nodes(), {}
-    queue = deque([(tag, 1.0, 0, (tag,))])
-    while queue:
-        current, weight, depth, below = queue.popleft()
-        if depth > max_depth or current not in nodes:
-            continue
-        for code, link_weight in _data_ancestors(current):
-            path = weight * link_weight
-            if code not in result or path > result[code][0]:
-                result[code] = (path, below)
-                queue.append((code, path, depth + 1, (code,) + below))
-    return result
+@lru_cache(maxsize=None)
+def _children() -> Dict[str, int]:
+    """The number of children of each node."""
+    count: Dict[str, int] = {}
+    for node in _nodes().values():
+        if node.get("parent"):
+            count[node["parent"]] = count.get(node["parent"], 0) + 1
+    return count
 
 
-def ancestry_similarity(a: str, b: str, max_depth: int = 10,
-                        temporal_decay: bool = True, decay_halflife: float = 2000.0) -> float:
-    """How strongly two tags are linked by descent, from 0.0 to 1.0.
+@lru_cache(maxsize=None)
+def _chain(tag: str) -> Tuple[str, ...]:
+    """``tag`` and its parents up to the root, nearest first."""
+    nodes, chain = _nodes(), []
+    while tag in nodes and tag not in chain:
+        chain.append(tag)
+        tag = nodes[tag].get("parent")
+    return tuple(chain)
 
-    1.0 is the same tag and 0.0 no traceable link. The weights are those of the
-    ancestors in ``genealogy.json``, along the best-weight paths;
-    ``max_depth`` counts the levels above each tag that the trace follows. With
-    ``temporal_decay``, a shared ancestor loses weight with the years since
-    the two lineages split (the earliest start year of the nodes under that
-    ancestor), with half-life ``decay_halflife``; the factor is 1.0 when no
-    node has a period. ``it`` and ``ro`` give 0.136, ``de`` and ``ru`` 0.239.
-    """
-    return _similarity(_key(a), _key(b), max_depth, temporal_decay, decay_halflife)
+
+def _branch_points(nodes: Tuple[str, ...]) -> int:
+    count = _children()
+    return sum(1 for node in nodes if count.get(node, 0) > 1)
+
+
+def _contact_weight(a: str, b: str) -> float:
+    nodes = _nodes()
+    return max((weight for one, other in ((a, b), (b, a))
+                for code, kind, weight in nodes.get(one, {}).get("ancestors", ())
+                if code == other and kind in _CONTACT_KINDS), default=0.0)
 
 
 @lru_cache(maxsize=4096)
-def _similarity(a: str, b: str, max_depth: int, temporal_decay: bool, decay_halflife: float) -> float:
+def _similarity(a: str, b: str) -> float:
     if a == b:
         return 1.0
-    paths_a = _weights(a, max_depth)
-    paths_b = _weights(b, max_depth)
+    chain_a, chain_b = _chain(a), _chain(b)
+    if not chain_a or not chain_b:
+        return 0.0
+    if a in chain_b:
+        descent = _ANCESTOR_STEP ** chain_b.index(a)
+    elif b in chain_a:
+        descent = _ANCESTOR_STEP ** chain_a.index(b)
+    else:
+        shared = next((node for node in chain_a if node in chain_b), None)
+        if shared is None:
+            descent = 0.0
+        else:
+            level = max(_branch_points(chain_a[1:]), _branch_points(chain_b[1:])) + 1
+            depth = _branch_points(_chain(shared))
+            descent = _BRANCH_STEP ** (level - depth)
+    return 1 - (1 - descent) * (1 - _contact_weight(a, b))
 
-    def factor(down_a, down_b):
-        if not temporal_decay:
-            return 1.0
-        split = _split_year(down_a, down_b)
-        if split is None or split >= _REFERENCE_YEAR:
-            return 1.0
-        return math.exp(-(_REFERENCE_YEAR - split) / decay_halflife)
 
-    best = 0.0
-    for c in paths_a.keys() & paths_b.keys():
-        (weight_a, down_a), (weight_b, down_b) = paths_a[c], paths_b[c]
-        best = max(best, weight_a * weight_b * factor(down_a, down_b))
-    if a in paths_b:
-        weight, down = paths_b[a]
-        best = max(best, weight * factor((), down))
-    if b in paths_a:
-        weight, down = paths_a[b]
-        best = max(best, weight * factor(down, ()))
-    return min(best, 1.0)
+def ancestry_similarity(a: str, b: str, max_depth: Optional[int] = None,
+                        temporal_decay: Optional[bool] = None,
+                        decay_halflife: Optional[float] = None) -> float:
+    """How strongly two tags are linked by descent, from 0.0 to 1.0.
+
+    1.0 is the same tag and 0.0 no shared ancestor. A tag and its ancestor,
+    ``n`` parent steps apart, give ``0.9 ** n``. Two other tags give ``0.6 **
+    (level - depth)``: ``depth`` counts the branching nodes (two or more
+    children) from the root to their nearest shared ancestor, and ``level``
+    the branching nodes above the deeper tag, plus one. A direct contact link
+    (adstrate, superstrate, substrate or lexifier) of weight ``w`` raises a
+    value ``v`` to ``1 - (1 - v)(1 - w)``.
+
+    ``max_depth``, ``temporal_decay`` and ``decay_halflife`` have no effect.
+    """
+    if max_depth is not None or temporal_decay is not None or decay_halflife is not None:
+        warnings.warn("max_depth, temporal_decay and decay_halflife of ancestry_similarity have no "
+                      "effect and will be removed", DeprecationWarning, stacklevel=2)
+    return _similarity(_key(a), _key(b))
 
 
 def geographic_distance(a: str, b: str, normalize: bool = True) -> Optional[float]:

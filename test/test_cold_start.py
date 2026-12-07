@@ -137,7 +137,7 @@ MATCHING_FILES = {"subtags.json", "aliases.json", "default_members.json", "likel
     ("linguatag.lang_distance('pt', 'es')", MATCHING_FILES),
     ("linguatag.closest_lang('pt', ['pt-BR', 'es'])", MATCHING_FILES),
     ("linguatag.ancestry_similarity('pt', 'es')",
-     {"subtags.json", "aliases.json", "likely_subtags.json", "genealogy.json", "times.json"}),
+     {"subtags.json", "aliases.json", "likely_subtags.json", "genealogy.json"}),
 ])
 def test_first_call_reads_the_files_that_performance_md_names(call, files):
     assert _files_read(call) == files

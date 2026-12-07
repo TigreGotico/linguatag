@@ -7,7 +7,7 @@ in a closer tier must score above one in a farther tier.
 The test tracks a roadmap target: for leader languages, ``ancestry_similarity``
 follows the Glottolog branch order. ``docs/genealogy.md`` does not promise this
 (it says the shape can differ).
-Pairs in ``DECAY_FAIL`` and ``TREE_FAIL`` fail today and are strict xfail.
+Pairs in ``TREE_FAIL`` fail today and are strict xfail.
 """
 import json
 from pathlib import Path
@@ -18,21 +18,20 @@ from linguatag import ancestry_similarity
 
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
-# "closer>farther" pairs that pass without decay and fail with the split-year factor
-DECAY_FAIL = {}
-# pairs that fail with temporal_decay=False too: the tree weights or shape differ from Glottolog
+# pairs that tie or invert under the descent rule: two relatives at the same branch depth score alike
 TREE_FAIL = {
-    "pt": "fr>it oc>it",
-    "es": "fr>it oc>it",
-    "fr": "es>it pt>it",
-    "de": "yi>nl en>da en>is en>sv fy>da fy>is fy>sv",
-    "nl": "en>da en>is en>sv fy>da fy>is fy>sv",
-    "bn": "as>or",
+    "pt": "ca>fr oc>fr ca>it ca>ro it>ro",
+    "es": "ca>fr ca>it ca>ro fr>it fr>ro it>ro",
+    "fr": "ca>it ca>ro ca>nl it>ro it>nl ro>nl",
+    "it": "ca>ro fr>ro oc>ro pt>ro es>ro fr>ru pt>ru es>ru",
+    "de": "lb>fy lb>nl yi>fy yi>nl en>da en>is en>nb en>sv",
+    "nl": "en>da en>is en>nb en>sv",
+    "hi": "gu>bn gu>mr gu>pa ne>bn ne>mr ne>pa",
+    "mwr": "ne>bn ne>mr ne>pa ne>sd",
+    "kab": "shi>rif zgh>rif",
 }
-DECAY_FAIL = {lang: set(pairs.split()) for lang, pairs in DECAY_FAIL.items()}
 TREE_FAIL = {lang: set(pairs.split()) for lang, pairs in TREE_FAIL.items()}
-DECAY_REASON = "the split year of the pair puts it in the wrong order"
-TREE_REASON = "tree weights or shape differ from Glottolog 5.4, roadmap 3.4"
+TREE_REASON = "the descent rule scores relatives of one branch depth alike; Glottolog 5.4 orders them, roadmap 3.4"
 
 
 def _rows():
@@ -43,9 +42,7 @@ def _rows():
                 for a in closer:
                     for b in farther:
                         pair, marks = f"{a}>{b}", []
-                        if pair in DECAY_FAIL.get(lang, ()):
-                            marks.append(pytest.mark.xfail(strict=True, reason=DECAY_REASON))
-                        elif pair in TREE_FAIL.get(lang, ()):
+                        if pair in TREE_FAIL.get(lang, ()):
                             marks.append(pytest.mark.xfail(strict=True, reason=TREE_REASON))
                         yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
 

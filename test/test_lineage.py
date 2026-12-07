@@ -19,16 +19,16 @@ from linguatag import (ancestors, ancestry_similarity, catalog_ids, family, fami
 
 
 @pytest.mark.parametrize("a, b, expected", [
-    # pt-PT and pt-BR share pt-PT-x-medieval: weights 1.0 and 0.85.
-    ("pt-PT", "pt-BR", 0.85),
-    # gl-ES hangs from roa-x-galaico-pt with 0.75; pt-PT reaches it through
-    # pt-PT-x-medieval with 1.0 * 1.0.
-    ("pt-PT", "gl", 0.75),
-    ("pt-BR", "gl", 0.85 * 0.75),
+    # pt-PT and pt-BR share pt-PT-x-medieval (9 branch points from the root); their level is 10.
+    # 0.6 ** (10 - 9) = 0.6.
+    ("pt-PT", "pt-BR", 0.6),
+    # gl-ES and pt-PT share roa-x-galaico-pt (depth 8); the level of pt-PT is 10: 0.6 ** 2 = 0.36.
+    ("pt-PT", "gl", 0.36),
+    ("pt-BR", "gl", 0.36),
     ("pt-PT", "pt-PT", 1.0),
 ])
-def test_ancestry_similarity_multiplies_the_cited_weights(a, b, expected):
-    assert ancestry_similarity(a, b, temporal_decay=False) == pytest.approx(expected)
+def test_ancestry_similarity_follows_the_branch_points(a, b, expected):
+    assert ancestry_similarity(a, b) == pytest.approx(expected)
 
 
 @pytest.mark.parametrize("near, far", [
@@ -1149,13 +1149,14 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
     # the descent stays a weighted link and is not a parent.
     assert "peo" not in ancestors("pal")
-    assert ancestry_similarity("fa", "peo", temporal_decay=False) == pytest.approx(0.697)
+    # Shared ancestor ira (6 branch points from the root); the level of fa is 9: 0.6 ** 3.
+    assert ancestry_similarity("fa", "peo") == pytest.approx(0.216)
 
 
 def test_persian_and_luri_part_at_the_start_of_middle_persian():
-    # The two lines part under the Middle-Modern Persian clade, so the split
-    # year is the start of pal (300), not of peo: 0.697 * exp(-(2025 - 300) / 2000).
-    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.697 * math.exp(-1725 / 2000), abs=1e-6)
+    # The two lines part under the Middle-Modern Persian clade (7 branch points);
+    # both levels are 9: 0.6 ** 2.
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.36)
 
 
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])

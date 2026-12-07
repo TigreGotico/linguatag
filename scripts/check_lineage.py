@@ -6,7 +6,7 @@
     with a class:
 
     - ``clade``: the parent is a clade node whose nearest non-clade ancestor is
-      the first link. ``ancestry_similarity`` skips clades, so the two agree.
+      the first link.
     - ``reorder``: the link of kind ``parent`` is in the list but not first.
     - ``conflict``: the data names two different parents.
     - ``no-parent``: the node has weighted links and no ``parent``.

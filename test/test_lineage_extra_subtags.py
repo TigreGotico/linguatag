@@ -25,11 +25,11 @@ def test_variant_tag_reads_region_tag():
 
 
 def test_known_lects_keep_their_node():
-    assert ancestry_similarity("pt-PT-x-porto", "pt-PT") == pytest.approx(0.5926086594467799)
-    assert ancestry_similarity("es-CO-x-paisa", "es-CO") == pytest.approx(0.9240399244450868)
+    assert ancestry_similarity("pt-PT-x-porto", "pt-PT") == pytest.approx(0.81)
+    assert ancestry_similarity("es-CO-x-paisa", "es-CO") == pytest.approx(0.9)
     assert ancestors("pt-PT-x-porto")[:3] == ["pt-PT-x-minho", "pt-PT", "pt-PT-x-medieval"]
     assert ancestors("es-CO-x-paisa")[:2] == ["es-CO", "es-ES"]
 
 
 def test_extension_before_known_lect_keeps_the_lect():
-    assert ancestry_similarity("pt-PT-u-ca-gregory-x-porto", "pt-PT") == pytest.approx(0.5926086594467799)
+    assert ancestry_similarity("pt-PT-u-ca-gregory-x-porto", "pt-PT") == pytest.approx(0.81)
