@@ -1,4 +1,4 @@
-# TigreGotico/orthography2ipa orthography2ipa/registry_index.json key quality, tier not stub, at c55d4bc7c6be8f8399ed7e708c87276e4d464572
+# TigreGotico/orthography2ipa orthography2ipa/registry_index.json key quality, tier not stub, at fdb106c0071939892cbc2a8c07bfac52d1995601
 aa
 aae
 ab
