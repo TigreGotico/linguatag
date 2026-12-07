@@ -603,8 +603,7 @@ def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
     ("hi", "Hindustani [hind1270]"), ("bn", "Gauda-Banga [gaud1238]"),
     ("es", "Old Spanish [olds1249]"), ("rwr", "Rajasthani [raja1256]"),
     ("mve", "Rajasthani [raja1256]"), ("dhd", "Rajasthani [raja1256]"),
-    ("es-CO", "tal bipartición en Colombia"), ("kab", "Group 3. Kabyle"),
-    ("it", "no scholarly source found"), ("da", "no scholarly source found"),
+    ("kab", "Group 3. Kabyle"),
     ("es", "\"name\": \"Castilic\", \"id\": \"cast1243\""),
 ])
 def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
@@ -952,3 +951,22 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
     assert "siglo XVIII" in source
     assert not source.startswith("NOT FOUND")
     assert temporal_distance("es-ES", "kab") == pytest.approx(1 - (2025 - 1857) / (2025 - 1500))
+
+
+@pytest.mark.parametrize("tag, parent_tag, work, page, phrase", [
+    ("it-IT", "x-clade-italorom", "Hajek & Stevens 2008", "printed p. 519",
+     "The normative variety of standard Italian is historically a variety of Central Italo-Romance"),
+    ("es-ES", "es-ES-x-medieval", "Melis, Flores & Bogard 2003", "printed p. 1",
+     "establecen dos grandes etapas en su evolución: el español medieval y el español moderno"),
+    ("da", "x-clade-sout3248", "Gooskens 2020", "printed p. 761",
+     "subdivided genetically into East Germanic (Danish and Swedish)"),
+    ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
+     "el andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
+])
+def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phrase):
+    assert parent(tag) == parent_tag
+    source = _raw_data("genealogy.json")["sources"][tag]
+    assert work in source
+    assert page in source
+    assert phrase in source
+    assert "Catalog only" not in source
