@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0a6](https://github.com/TigreGotico/linguatag/tree/7.1.0a6) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a5...7.1.0a6)
+
+**Merged pull requests:**
+
+- test: pin the orthography2ipa codes at fdb106c [\#413](https://github.com/TigreGotico/linguatag/pull/413) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a5](https://github.com/TigreGotico/linguatag/tree/7.1.0a5) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a4...7.1.0a5)
@@ -376,10 +384,6 @@
 ## [0.24.0a1](https://github.com/TigreGotico/linguatag/tree/0.24.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.7a1...0.24.0a1)
-
-**Merged pull requests:**
-
-- feat: add Kabyle and Bengali dialect lects and one Hindi lect [\#298](https://github.com/TigreGotico/linguatag/pull/298) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.7a1](https://github.com/TigreGotico/linguatag/tree/0.23.7a1) (2026-12-03)
 
