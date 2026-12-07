@@ -32,7 +32,7 @@ print(standard_tag("pt-PT-x-porto"))  # pt-PT
 
 `canonical_tag(tag: str) -> tuple` gives the canonical tag and the rule that made it. The rule is one of `renamed`, `deprecated`, `iso639-3`, `macrolanguage` and `lect-fallback`, in this order of precedence. The rule is `None` when the result is the input tag. `renamed` reads `data/renames.tsv`. `deprecated` and `iso639-3` read the CLDR language aliases: a whole grandfathered tag such as `i-klingon`, or an extlang pair such as `zh-cmn`, goes before its first subtag. `lect-fallback` gives the longest RFC 4647 Lookup prefix that is a data key, for a tag with a region, a variant or a private-use subtag that is not a data key.
 
-The result never gets a region that the input does not have: `swc` gives `sw`, not `sw-CD`. The result keeps the script of the input and the script of a CLDR replacement: `sh` gives `sr-Latn`, and `en-Latn` stays `en-Latn`. Only `lect-fallback` removes subtags. `tl` stays `tl`, as in `standardize_lang`.
+The result never gets a region that the input does not have: `swc` gives `sw`, not `sw-CD`. The result keeps the script of the input and the script of a CLDR replacement: `sh` gives `sr-Latn`, and `en-Latn` stays `en-Latn`. Only the lect fallback removes subtags, and the reason names the rule with the highest precedence: `iw-IL` gives `he` with `deprecated`. `tl` stays `tl`, as in `standardize_lang`.
 
 ```python
 from linguatag import canonical_tag

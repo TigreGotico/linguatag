@@ -191,7 +191,7 @@ def canonical_tag(tag: str) -> Tuple[str, Optional[str]]:
     before, after = _parts(raw), _parts(out)
     if before is not None and after is not None:
         region = after.region if before.region else None
-        script = after.script or before.script
+        script = before.script or after.script
         after = replace(after, script=script, region=region)
         out = str(after)
     if after is not None and (after.region or after.variants or after.private) and not _is_key(out):

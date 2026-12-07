@@ -38,6 +38,7 @@ REVIEW_ROWS = [
     ("drw", "fa", "deprecated"),        # drw -> fa-AF, deprecated
     ("zh-cmn-Hans", "zh-Hans", "deprecated"),  # zh-cmn -> zh, deprecated
     ("sh", "sr-Latn", "deprecated"),    # sh -> sr-Latn, legacy
+    ("sh-Cyrl", "sr-Cyrl", "deprecated"),  # UTS #35: a script in the source tag wins over the replacement
     ("i-klingon", "tlh", "deprecated"),
     ("art-lojban", "jbo", "deprecated"),
     ("zh-min-nan", "nan", "deprecated"),
