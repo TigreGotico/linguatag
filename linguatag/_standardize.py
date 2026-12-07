@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from dataclasses import replace
 from functools import lru_cache
-from typing import Dict
+from typing import Dict, Optional, Tuple
 
-from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, require_str, standardize
+from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, renamed_tags, require_str, standardize
 
 __all__ = ["standardize_lang"]
 
@@ -124,3 +124,80 @@ def standard_tag(tag: str) -> str:
     if not parsed.language:
         return "und"
     return "-".join(part for part in (parsed.language, parsed.script, parsed.region) if part)
+
+
+
+_ALIAS_REASONS = {"overlong": "iso639-3", "bibliographic": "iso639-3",
+                  "deprecated": "deprecated", "legacy": "deprecated",
+                  "macrolanguage": "macrolanguage"}
+
+
+def _is_key(tag: str) -> bool:
+    return tag in _raw_data("genealogy.json")["nodes"] or tag in _raw_data("lects.json")["lects"]
+
+
+def _parts(tag: str):
+    try:
+        return parse(tag, strict=False)
+    except LanguageTagError:
+        return None
+
+
+def _language_alias(subtags: list) -> Tuple[list, Optional[str]]:
+    """The subtags with the longest CLDR language alias prefix replaced, and
+    the reason of that alias. A whole grandfathered tag such as
+    ``i-klingon``, or an extlang pair such as ``zh-cmn``, wins over the
+    first subtag."""
+    aliases = _raw_data("aliases.json")["language"]
+    for end in range(len(subtags), 0, -1):
+        alias = aliases.get("-".join(subtags[:end]).lower())
+        if alias is None:
+            continue
+        replacement, why = alias
+        if replacement == "fil":
+            # linguatag keeps tl for Filipino; see standardize_lang.
+            return ["tl", *subtags[end:]], None if subtags[0].lower() == "tl" else _ALIAS_REASONS[why]
+        return [replacement, *subtags[end:]], _ALIAS_REASONS[why]
+    return subtags, None
+
+
+@lru_cache(maxsize=4096)
+def canonical_tag(tag: str) -> Tuple[str, Optional[str]]:
+    """The canonical tag for ``tag`` and the rule that made it, or ``None``
+    when the result is ``tag``. The rules, in order of precedence:
+
+    ``renamed`` (a row of ``data/renames.tsv``), ``deprecated`` (a CLDR
+    deprecated or legacy alias, grandfathered tags included), ``iso639-3``
+    (a three-letter code with a two-letter code), ``macrolanguage`` (the
+    CLDR fold) and ``lect-fallback`` (the longest RFC 4647 Lookup prefix that
+    is a data key, for a tag with a region, variant or private-use subtag
+    that is not a data key). The result never gets a region that ``tag``
+    does not have. It keeps the script of ``tag`` and the script of a CLDR
+    replacement; only ``lect-fallback`` drops subtags."""
+    require_str(tag)
+    from linguatag._lects import lookup_tags  # _lects imports this module
+    renamed = renamed_tags().get(tag)
+    if renamed is not None:
+        return renamed, "renamed"
+    raw = _posix_to_tag(tag.strip()).replace("_", "-")
+    subtags, reason = _language_alias(raw.split("-"))
+    aliased = "-".join(subtags)
+    out = standardize_lang(aliased, macro=True)
+    if reason is None and out.partition("-")[0] != standardize_lang(aliased).partition("-")[0]:
+        reason = "macrolanguage"
+    if reason is None and out.partition("-")[0] != subtags[0].lower():
+        # An IANA grandfathered tag with a Preferred-Value: sgn-BE-FR is sfb.
+        reason = "deprecated"
+    before, after = _parts(raw), _parts(out)
+    if before is not None and after is not None:
+        region = after.region if before.region else None
+        script = before.script or after.script
+        after = replace(after, script=script, region=region)
+        out = str(after)
+    if after is not None and (after.region or after.variants or after.private) and not _is_key(out):
+        known = next((t for t in lookup_tags(out)[1:] if _is_key(t)), None)
+        if known is not None:
+            return known, reason or "lect-fallback"
+    if out.lower() == raw.lower():
+        return out, None
+    return out, reason
