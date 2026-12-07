@@ -159,11 +159,6 @@
   "ancestor": "es-VE",
   "ancestor_start": 1700
  },
- "ext": {
-  "start": 1300,
-  "ancestor": "es-ES",
-  "ancestor_start": 1500
- },
  "fa-x-enp": {
   "start": 900,
   "ancestor": "fa",

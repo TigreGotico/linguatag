@@ -1021,6 +1021,19 @@ def test_colombian_spanish_keeps_its_parent_and_its_lects():
     assert _raw_data("times.json")["years"]["es-ES"][0] == 1500
 
 
+def test_extremaduran_start_year_cites_its_earliest_dated_text():
+    assert _raw_data("times.json")["years"]["ext"] == [1579, None]
+    source = _raw_data("times.json")["sources"]["ext"]
+    for phrase in ("González Salgado 2009", "pp. 364-365", "Frago 1999", "1579", "Juan de Villalobos",
+                   "perfectos de tipo leonés", "Inference:", "1574", "December 1882"):
+        assert phrase in source
+
+
+def test_barranquenho_starts_after_its_extremaduran_adstrate():
+    years = _raw_data("times.json")["years"]
+    assert years["ext"][0] <= years["ext-PT-x-barranco"][0]
+
+
 def test_cantonese_start_year_cites_its_earliest_work():
     assert _raw_data("times.json")["years"]["yue"] == [1828, None]
     source = _raw_data("times.json")["sources"]["yue"]
