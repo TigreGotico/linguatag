@@ -16,7 +16,7 @@ This page shows what the first call of each function costs, what a later call co
 
 - `standardize_lang("en")` reads `subtags.json` and `aliases.json`.
 - `lang_distance("pt", "es")` and `closest_lang("pt", ["pt-BR", "es"])` read these two files, and also `default_members.json`, `likely_subtags.json`, `territory_containment.json` and `language_matching.json`.
-- `ancestry_similarity("pt", "es")` reads `subtags.json`, `aliases.json`, `likely_subtags.json`, `genealogy.json` and `times.json`.
+- `ancestry_similarity("pt", "es")` reads `subtags.json`, `aliases.json`, `likely_subtags.json` and `genealogy.json`.
 
 No call of this list reads `language_subtags.json`, because a tag with no alias needs none of its records.
 

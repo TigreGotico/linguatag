@@ -97,20 +97,28 @@ A key with the value `None` means that the catalog has no entry for the variety.
 
 ## Measure two tags
 
-`ancestry_similarity` is 1.0 for the same tag and 0.0 for two tags with no common ancestor. The ancestors of a tag carry weights, and a weight can be below 1.0 for a substrate or a neighbour that left traces. The similarity of two tags is the product of the weights along their best connecting paths. A clade adds nothing, so the trace skips it.
+`ancestry_similarity` is 1.0 for the same tag and 0.0 for two tags with no common ancestor. It reads the `parent` field, and the clades count as nodes. A branch point is a node with two or more children.
+
+- A tag and one of its ancestors, `n` parent steps apart, give `0.9 ** n`. A lect has the same value against its language at every depth of the tree.
+- Two other tags give `0.75 ** max(1, height - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The height is the largest number of branch points from the root down to any tag of that family, the tag included (12 for Indo-European). The value depends on how deep in the family the two lines part, so a well-resolved subtree on one side does not lower it. A chain of nodes with one child, such as a series of historical stages, does not change the value.
+- A direct contact link of weight `w` between two such tags (adstrate, superstrate, substrate or lexifier) lifts the value `v` to `v * (1 + w * (1 / 0.75 - 1))`. The result stays at or below `v / 0.75`, the value of the next descent level, so a contact link never lifts a pair past it. An ancestor pair gets no contact step, so no value exceeds 1.0.
+- Two tags with no shared ancestor give the weight of their contact link, or 0.0. So `ht` and `fr-FR` give 0.65, the weight of the lexifier link.
+
+When a deeper level is added to a family, the height grows and every value of that family changes by the same factor, so the order stays.
 
 ```python
 from linguatag import ancestry_similarity
 
-print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.5926
-print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.334
-print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.1168
+print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.81
+print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.2373
+print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.0563
+print(round(ancestry_similarity("ht", "fr-FR"), 4))              # 0.65
 print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
 ```
 
-The similarity through a shared ancestor also loses weight with the years since the two lineages split. The split year is the earlier start year of the two nodes directly under the shared ancestor. A node with no start year hands the choice to the next node down its path. The factor is `exp(-(2025 - split) / 2000)`, so the half-life is 2,000 years (`decay_halflife`) and the reference year is 2025. The factor is 1.0 when no node has a start year. So Portuguese and German, which split in Proto-Indo-European, count for less than Portuguese and Spanish, which split in Hispanic Latin. A living standard does not penalise its own lects: `de-AT` and `de` split in 1800, and their factor is 0.89. `temporal_decay=False` turns the factor off. The paths are the best-weight paths to the shared ancestor. The argument `max_depth` limits the levels that the trace follows above each tag.
+The rule uses no year. The arguments `max_depth`, `temporal_decay` and `decay_halflife` have no effect and give a `DeprecationWarning`.
 
-The values often fall between 0.35 and 1.0 for two dialects of one language, between 0.15 and 0.75 for two languages of one branch, and below 0.15 for two branches of one family. Exceptions exist: `ast-x-pasiego` and `ast-x-occident` give 0.119, `it` and `ro` give 0.136, and `de` and `ru` give 0.239.
+The values are coarse. Two relatives that part at the same depth give the same value, so the number does not order them as Glottolog does. A weak contact link, such as the one of `nb` to `da`, can leave a pair below a pair of sister languages.
 
 `geographic_distance` gives the great-circle distance of the points of two tags. A point stands for an area, so trust the number for dialects of one language and not for a language spoken on several continents. It returns `None` when a tag has no point:
 

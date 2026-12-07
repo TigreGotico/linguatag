@@ -19,16 +19,16 @@ from linguatag import (ancestors, ancestry_similarity, catalog_ids, family, fami
 
 
 @pytest.mark.parametrize("a, b, expected", [
-    # pt-PT and pt-BR share pt-PT-x-medieval: weights 1.0 and 0.85.
-    ("pt-PT", "pt-BR", 0.85),
-    # gl-ES hangs from roa-x-galaico-pt with 0.75; pt-PT reaches it through
-    # pt-PT-x-medieval with 1.0 * 1.0.
-    ("pt-PT", "gl", 0.75),
-    ("pt-BR", "gl", 0.85 * 0.75),
+    # pt-PT and pt-BR share pt-PT-x-medieval (9 branch points from the root); Indo-European has
+    # height 12: 0.75 ** (12 - 9) = 0.421875.
+    ("pt-PT", "pt-BR", 0.421875),
+    # gl-ES and pt-PT share roa-x-galaico-pt (depth 8): 0.75 ** 4 = 0.31640625.
+    ("pt-PT", "gl", 0.31640625),
+    ("pt-BR", "gl", 0.31640625),
     ("pt-PT", "pt-PT", 1.0),
 ])
-def test_ancestry_similarity_multiplies_the_cited_weights(a, b, expected):
-    assert ancestry_similarity(a, b, temporal_decay=False) == pytest.approx(expected)
+def test_ancestry_similarity_follows_the_branch_points(a, b, expected):
+    assert ancestry_similarity(a, b) == pytest.approx(expected)
 
 
 @pytest.mark.parametrize("near, far", [
@@ -852,7 +852,8 @@ def test_the_persian_branches_hang_where_their_sources_put_them(tag, parent_tag)
 
 @pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
 def test_the_persian_cluster_stays_together(a, b):
-    assert ancestry_similarity(a, b) > 0.4
+    # Both pairs part under the Middle-Modern Persian clade or below it; Pashto parts higher, under x-clade-iran1269.
+    assert ancestry_similarity(a, b) > ancestry_similarity(a, "ps")
 
 
 def test_the_north_chilean_lect_is_es_cl_x_norte():
@@ -1120,7 +1121,8 @@ def test_the_hindi_clades_name_their_level(tag, last):
                                         ("awa", EASTERN), ("bfy", EASTERN), ("hne", EASTERN)])
 def test_a_hindi_dialect_reaches_hindi_through_apabhramsa(tag, clade):
     assert ancestors(tag)[:2] == [clade, "psu-x-apabhram"]
-    assert ancestry_similarity("hi", tag) > 0.3
+    # The dialect parts from hi below the Indo-Aryan level, where bn parts from it.
+    assert ancestry_similarity("hi", tag) > ancestry_similarity("hi", "bn")
 
 
 @pytest.mark.parametrize("tag, quote", [
@@ -1162,13 +1164,13 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
     # the descent stays a weighted link and is not a parent.
     assert "peo" not in ancestors("pal")
-    assert ancestry_similarity("fa", "peo", temporal_decay=False) == pytest.approx(0.697)
+    # Shared ancestor ira (6 branch points from the root); Indo-European has height 12: 0.75 ** 6.
+    assert ancestry_similarity("fa", "peo") == pytest.approx(0.177978515625)
 
 
 def test_persian_and_luri_part_at_the_start_of_middle_persian():
-    # The two lines part under the Middle-Modern Persian clade, so the split
-    # year is the start of pal (300), not of peo: 0.697 * exp(-(2025 - 300) / 2000).
-    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.697 * math.exp(-1725 / 2000), abs=1e-6)
+    # The two lines part under the Middle-Modern Persian clade (7 branch points): 0.75 ** (12 - 7).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.2373046875)
 
 
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])
