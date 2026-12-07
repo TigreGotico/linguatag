@@ -1,41 +1,33 @@
-"""The family() strings of the leader languages are a consumer contract.
+"""The first two family() levels of the leader languages are a consumer contract.
 
-The benchmarks session groups results by these strings and by their level-1
-name, so a rename changes every board that it groups.
+The o2i calibration scripts of the benchmarks session (tools/bench/o2i_calibrate.py,
+tools/bench/o2i_threshold.py in the agent workspace) split family() on ">" and
+group thresholds by the first one or two levels.
 """
 import pytest
 
 from linguatag import family, family_path
 
-IE, ROMANCE, GERMANIC = "Indo-European", ("Indo-European", "Italic", "Romance"), (
-    "Indo-European", "Germanic", "Northwest Germanic")
-INDO_ARYAN = ("Indo-European", "Indo-Iranian", "Indo-Aryan")
-
-LEADER_FAMILIES = {
-    "pt-PT": ROMANCE + ("Ibero-Romance",),
-    "pt-BR": ROMANCE + ("Ibero-Romance",),
-    "es-CO": ROMANCE + ("Ibero-Romance",),
-    "fr-FR": ROMANCE + ("Gallo-Romance",),
-    "it-IT": ROMANCE + ("Italo-Romance",),
-    "de-DE": GERMANIC + ("West Germanic",),
-    "nl-NL": GERMANIC + ("West Germanic",),
-    "da-DK": GERMANIC + ("North Germanic",),
+LEADER_TOP_LEVELS = {
+    "pt-PT": ("Indo-European", "Italic"),
+    "pt-BR": ("Indo-European", "Italic"),
+    "es-CO": ("Indo-European", "Italic"),
+    "fr-FR": ("Indo-European", "Italic"),
+    "it-IT": ("Indo-European", "Italic"),
+    "de-DE": ("Indo-European", "Germanic"),
+    "nl-NL": ("Indo-European", "Germanic"),
+    "da-DK": ("Indo-European", "Germanic"),
     "kab": ("Afro-Asiatic", "Berber"),
-    "hi-IN": INDO_ARYAN,
-    "bn-IN": INDO_ARYAN,
-    "mwr": INDO_ARYAN,
+    "hi-IN": ("Indo-European", "Indo-Iranian"),
+    "bn-IN": ("Indo-European", "Indo-Iranian"),
+    "mwr": ("Indo-European", "Indo-Iranian"),
 }
 
-CONSUMER = ("benchmarks groups results by these strings; "
-            "tell the benchmarks session before changing them")
+CONSUMER = ("the o2i calibration of tools/bench groups by the first two levels; "
+            "tell the benchmarks session if they change for a leader language")
 
 
-@pytest.mark.parametrize("tag,path", LEADER_FAMILIES.items())
-def test_the_family_string_of_a_leader_language_is_stable(tag, path):
-    assert family(tag) == " > ".join(path), f"{tag}: {CONSUMER}"
-    assert family_path(tag) == path, f"{tag}: {CONSUMER}"
-
-
-@pytest.mark.parametrize("tag,path", LEADER_FAMILIES.items())
-def test_the_level_one_name_of_a_leader_language_is_stable(tag, path):
-    assert family_path(tag)[0] == path[0], f"{tag}: level-1 name changed. {CONSUMER}"
+@pytest.mark.parametrize("tag,top", LEADER_TOP_LEVELS.items())
+def test_the_first_two_family_levels_of_a_leader_language_are_stable(tag, top):
+    assert family_path(tag)[:2] == top, f"{tag}: {CONSUMER}"
+    assert family(tag).split(" > ")[:2] == list(top), f"{tag}: {CONSUMER}"
