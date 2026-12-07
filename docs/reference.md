@@ -30,6 +30,21 @@ from linguatag import standard_tag
 print(standard_tag("pt-PT-x-porto"))  # pt-PT
 ```
 
+`canonical_tag(tag: str) -> tuple` gives the canonical tag and the rule that made it. The rule is one of `renamed`, `deprecated`, `iso639-3`, `macrolanguage` and `lect-fallback`, in this order of precedence. The rule is `None` when the result is the input tag. `renamed` reads `data/renames.tsv`. `deprecated` and `iso639-3` read the CLDR language aliases: a whole grandfathered tag such as `i-klingon`, or an extlang pair such as `zh-cmn`, goes before its first subtag. `lect-fallback` gives the longest RFC 4647 Lookup prefix that is a data key, for a tag with a region, a variant or a private-use subtag that is not a data key.
+
+The result never gets a region that the input does not have: `swc` gives `sw`, not `sw-CD`. The result keeps the script of the input and the script of a CLDR replacement: `sh` gives `sr-Latn`, and `en-Latn` stays `en-Latn`. Only the lect fallback removes subtags, and the reason names the rule with the highest precedence: `iw-IL` gives `he` with `deprecated`. `tl` stays `tl`, as in `standardize_lang`.
+
+```python
+from linguatag import canonical_tag
+
+print(canonical_tag("por"))             # ('pt', 'iso639-3')
+print(canonical_tag("cmn"))             # ('zh', 'macrolanguage')
+print(canonical_tag("es-CL-x-andino"))  # ('es-CL-x-norte', 'renamed')
+print(canonical_tag("zh-Hant-TW"))      # ('zh', 'lect-fallback')
+print(canonical_tag("swc"))             # ('sw', 'iso639-3')
+print(canonical_tag("i-klingon"))       # ('tlh', 'deprecated')
+```
+
 ## Read the subtags of a tag
 
 `parse_tag(tag: str, strict: bool = True) -> LanguageTag` gives the subtags of a tag and replaces nothing. It reads underscores as hyphens and ignores case. `LanguageTag` has the fields `language`, `extlangs`, `script`, `region`, `variants`, `extensions`, `private` and `whole`. `whole` holds a private-use tag or a grandfathered tag that has no replacement. For a string that is not a well-formed tag, `parse_tag` raises `LanguageTagError`, a `ValueError`. With `strict=False`, it keeps the longest well-formed prefix and an over-long private-use part, and reads a POSIX locale.

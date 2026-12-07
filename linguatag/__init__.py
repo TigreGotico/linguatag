@@ -12,7 +12,7 @@ from linguatag._matching import (DEFAULT_MAX_LANGUAGE_DISTANCE, closest_lang,
                                 is_arabic_variety, lang_distance, lang_matches)
 from linguatag._regions import (OVERRIDES, default_region, likely_script, region_contains,
                                region_members, with_default_region)
-from linguatag._standardize import standard_tag, standardize_lang
+from linguatag._standardize import canonical_tag, standard_tag, standardize_lang
 from linguatag._writing_systems import script_distance, script_distance_by_name, script_features
 
 __all__ = [
@@ -22,6 +22,7 @@ __all__ = [
     "LanguageTagError",
     "OVERRIDES",
     "ancestors",
+    "canonical_tag",
     "catalog_ids",
     "ancestry_similarity",
     "closest_lang",
