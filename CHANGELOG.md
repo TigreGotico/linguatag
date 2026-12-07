@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.0.0a1](https://github.com/TigreGotico/linguatag/tree/7.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/6.0.0a1...7.0.0a1)
+
+**Breaking changes:**
+
+- feat!: put oc, Italian and ne under their Glottolog 5.4 levels \(B6c\) [\#402](https://github.com/TigreGotico/linguatag/pull/402) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [6.0.0a1](https://github.com/TigreGotico/linguatag/tree/6.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/5.0.0a1...6.0.0a1)
@@ -366,10 +374,6 @@
 ## [0.23.5a8](https://github.com/TigreGotico/linguatag/tree/0.23.5a8) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a7...0.23.5a8)
-
-**Merged pull requests:**
-
-- fix: temporal decay counts the years since two lineages split [\#285](https://github.com/TigreGotico/linguatag/pull/285) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a7](https://github.com/TigreGotico/linguatag/tree/0.23.5a7) (2026-12-03)
 
