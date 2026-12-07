@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.2a1](https://github.com/TigreGotico/linguatag/tree/7.2.2a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.1a1...7.2.2a1)
+
+**Merged pull requests:**
+
+- fix: give the Lex Salica year to Old Dutch and date the Dutch stages [\#423](https://github.com/TigreGotico/linguatag/pull/423) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.1a1](https://github.com/TigreGotico/linguatag/tree/7.2.1a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.0a1...7.2.1a1)
@@ -384,10 +392,6 @@
 ## [0.25.2a1](https://github.com/TigreGotico/linguatag/tree/0.25.2a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.1a1...0.25.2a1)
-
-**Merged pull requests:**
-
-- fix: stop pko, xbr and nrm from naming other languages [\#307](https://github.com/TigreGotico/linguatag/pull/307) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.1a1](https://github.com/TigreGotico/linguatag/tree/0.25.1a1) (2026-12-03)
 
