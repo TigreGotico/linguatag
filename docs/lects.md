@@ -179,7 +179,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `la-x-gallia` | Gallo-Romance Vulgar Latin | `x-clade-west2813` | - |
 | `la-x-gallo-italic` | Gallo-Italic Vulgar Latin | `x-clade-italorom` | - |
 | `la-x-hispania` | Hispanic Vulgar Latin | `x-clade-west2813` | - |
-| `la-x-italia` | Italo-Romance Vulgar Latin | `x-clade-roma1334` | - |
+| `la-x-italia` | Italo-Romance Vulgar Latin | `x-clade-ital1285` | - |
 | `la-x-late` | Late Latin | `la` | - |
 | `li-x-rheindok` | Limburgish (Rheinische Dokumenta notation) | `li` | - |
 | `lmo-x-milanese` | Lombard (classical Milanese orthography) | `lmo` | - |

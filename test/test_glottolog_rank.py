@@ -20,21 +20,19 @@ TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read
 
 # Pairs that tie: the two relatives part at the same depth, so the rule gives them one value.
 TIE_FAIL = {
-    "pt": "oc>fr it>ro",
-    "es": "oc>fr it>ro",
-    "fr": "it>ro",
-    "it": "ca>ro fr>ro oc>ro pt>ro es>ro",
+    "pt": "oc>fr",
+    "es": "oc>fr",
     "hi": "ne>pa",
     "mwr": "ne>bn ne>mr ne>pa ne>sd",
 }
-# Pairs that invert: the adstrate link of bn and mr to hi lifts them past ne (roadmap row B6b).
+# Pairs that invert: a contact link lifts the farther relative past the closer one.
 INVERSION_FAIL = {
     "hi": "ne>bn ne>mr",
 }
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
 INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
-TIE_REASON = "the two relatives part at the same depth of the tree: one value, roadmap B6b"
-INVERSION_REASON = "a gap of the tree or a contact link inverts the pair, roadmap B6b"
+OC_REASON = "sources differ: Glottolog and the Occitano-Romance tradition group oc with Catalan"
+NE_REASON = "no source places ne below sa"
 
 
 def _rows():
@@ -45,10 +43,9 @@ def _rows():
                 for a in closer:
                     for b in farther:
                         pair, marks = f"{a}>{b}", []
-                        if pair in TIE_FAIL.get(lang, ()):
-                            marks.append(pytest.mark.xfail(strict=True, reason=TIE_REASON))
-                        elif pair in INVERSION_FAIL.get(lang, ()):
-                            marks.append(pytest.mark.xfail(strict=True, reason=INVERSION_REASON))
+                        if pair in TIE_FAIL.get(lang, ()) or pair in INVERSION_FAIL.get(lang, ()):
+                            reason = NE_REASON if a == "ne" else OC_REASON
+                            marks.append(pytest.mark.xfail(strict=True, reason=reason))
                         yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
 
 
