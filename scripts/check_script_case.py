@@ -33,6 +33,7 @@ UCD_SCRIPTS = {
     "Hang": ["Hangul"], "Hani": ["Han"], "Hrkt": ["Hiragana", "Katakana"],
     "Cher": ["Cherokee"], "Gujr": ["Gujarati"], "Orya": ["Oriya"], "Mlym": ["Malayalam"],
     "Tfng": ["Tifinagh"], "Mymr": ["Myanmar"], "Thaa": ["Thaana"],
+    "Khmr": ["Khmer"],
 }
 
 

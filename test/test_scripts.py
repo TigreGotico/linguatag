@@ -19,7 +19,7 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 NO_TYPOLOGY_RECORD = frozenset({
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
     "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Hmnp", "Ital",
-    "Java", "Jpan", "Kali", "Khmr", "Kore", "Lana", "Laoo", "Latf", "Latg",
+    "Java", "Jpan", "Kali", "Kore", "Lana", "Laoo", "Latf", "Latg",
     "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mong", "Mroo", "Mtei",
     "Nkoo", "Olck", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
     "Rohg", "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
@@ -168,6 +168,7 @@ BRAHMIC = {"type": "abugida", "directionality": "LTR", "has_case": False,
     ("Orya", "Oriya", BRAHMIC),
     ("Mlym", "Malayalam", BRAHMIC),
     ("Mymr", "Myanmar", BRAHMIC),
+    ("Khmr", "Khmer", BRAHMIC),
     ("Thaa", "Thaana", {"type": "alphabet", "directionality": "RTL", "has_case": False,
                         "vowel_marking": "full", "ancestor_scripts": []}),
 ])
@@ -180,7 +181,7 @@ def test_odia_reads_the_oriya_record():
     assert script_features("Odia") == script_features("odia") == script_features("Orya")
 
 
-@pytest.mark.parametrize("code", ["Gujr", "Orya", "Mlym", "Mymr"])
+@pytest.mark.parametrize("code", ["Gujr", "Orya", "Mlym", "Mymr", "Khmr"])
 def test_a_brahmic_abugida_is_at_the_floor_from_devanagari(code):
     assert script_distance_by_name(code, "Deva") == pytest.approx(0.05)
     assert script_distance_by_name(code, "Latn") == pytest.approx(0.56)
@@ -200,7 +201,7 @@ def test_thaana_is_nearer_to_arabic_than_to_latin_and_devanagari():
     assert script_distance_by_name("Thaana", "Arabic") < script_distance_by_name("Thaana", "Devanagari")
 
 
-@pytest.mark.parametrize("name", ["Berber", "Khmer", "Lao", "Sinhala", "Syriac", "Mongolian"])
+@pytest.mark.parametrize("name", ["Berber", "Lao", "Sinhala", "Syriac", "Mongolian"])
 def test_a_script_without_a_record_raises(name):
     with pytest.raises(KeyError):
         script_distance_by_name(name, "Latin")
