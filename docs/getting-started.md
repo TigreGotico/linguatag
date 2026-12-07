@@ -19,7 +19,7 @@ uv venv
 uv pip install --prerelease=allow linguatag
 ```
 
-linguatag needs Python 3.11 or later. It has no dependencies.
+linguatag needs Python 3.10 or later. It has no dependencies.
 
 ## Give a tag one spelling
 
