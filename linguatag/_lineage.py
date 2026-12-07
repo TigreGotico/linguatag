@@ -115,7 +115,7 @@ def _period(tag: str) -> Optional[List[Optional[int]]]:
 
 
 _ANCESTOR_STEP = 0.9
-_BRANCH_STEP = 0.6
+_BRANCH_STEP = 0.75
 _CONTACT_KINDS = frozenset({"adstrate", "superstrate", "substrate", "lexifier"})
 
 
@@ -172,17 +172,14 @@ def _similarity(a: str, b: str) -> float:
     chain_a, chain_b = _chain(a), _chain(b)
     shared = next((node for node in chain_a if node in chain_b), None)
     if a in chain_b:
-        descent = _ANCESTOR_STEP ** chain_b.index(a)
-    elif b in chain_a:
-        descent = _ANCESTOR_STEP ** chain_a.index(b)
-    elif shared is None:
-        descent = 0.0
-    else:
-        descent = _BRANCH_STEP ** (_heights()[chain_a[-1]] - _branch_points(_chain(shared)))
+        return _ANCESTOR_STEP ** chain_b.index(a)
+    if b in chain_a:
+        return _ANCESTOR_STEP ** chain_a.index(b)
     contact = _contact_weight(a, b)
-    if descent == 0.0:
+    if shared is None:
         return contact
-    return descent * (1 + contact * (1 / _BRANCH_STEP - 1))
+    descent = _BRANCH_STEP ** max(1, _heights()[chain_a[-1]] - _branch_points(_chain(shared)))
+    return min(descent / _BRANCH_STEP, descent * (1 + contact * (1 / _BRANCH_STEP - 1)))
 
 
 def ancestry_similarity(a: str, b: str, max_depth: Optional[int] = None,
@@ -192,12 +189,12 @@ def ancestry_similarity(a: str, b: str, max_depth: Optional[int] = None,
 
     1.0 is the same tag and 0.0 no shared ancestor. A tag and its ancestor,
     ``n`` parent steps apart, give ``0.9 ** n``. Two other tags give
-    ``0.6 ** (height - depth)``: ``depth`` counts the branching nodes (two or
-    more children) from the root to their nearest shared ancestor, and
-    ``height`` is the largest number of branching nodes above and including any
-    tag of that family. A direct contact link (adstrate, superstrate,
-    substrate or lexifier) of weight ``w`` lifts a value ``v`` to
-    ``v * (1 + w * (1 / 0.6 - 1))``, or gives ``w`` when ``v`` is 0.
+    ``0.75 ** max(1, height - depth)``: ``depth`` counts the branching nodes
+    (two or more children) from the root to their nearest shared ancestor, and
+    ``height`` is the largest such count over any tag of that family. A direct
+    contact link of weight ``w`` between two such tags lifts the value ``v`` to
+    ``v * (1 + w * (1 / 0.75 - 1))``, at most ``v / 0.75``. Two tags with no
+    shared ancestor give the weight of their contact link, or 0.0.
 
     ``max_depth``, ``temporal_decay`` and ``decay_halflife`` have no effect.
     """
