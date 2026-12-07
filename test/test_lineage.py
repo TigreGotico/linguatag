@@ -582,7 +582,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 171
+    assert len(data["sources"]) == 172
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1268,3 +1268,19 @@ def test_no_source_record_runs_a_citation_into_the_next_sentence():
     run_together = re.compile(r"[a-z0-9\]\)] (?:Glottolog 5\.4|Inference:)")
     sources = _raw_data("genealogy.json")["sources"]
     assert [tag for tag in ("ca-x-medieval", "goh", "lb") if run_together.search(sources[tag])] == []
+
+
+def test_nepali_hangs_from_the_northern_zone_clade_with_no_middle_indo_aryan_parent():
+    data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    nodes, sources = data["nodes"], data["sources"]
+    assert nodes["ne"]["parent"] == "x-clade-indo1310"
+    assert nodes["x-clade-indo1310"]["parent"] == "sa"
+    assert nodes["x-clade-indo1310"]["glottolog_code"] == "indo1310"
+    assert nodes["x-clade-indo1310"]["clade"] is True
+    record = sources["x-clade-indo1310"]
+    assert "Gujarati, Sindhi, Lahnda, Panjabi, and Hindi" in record and "p. xiii" in record
+    assert "distinctly allied to Rājasthānī" in record and "p. 15" in record
+    assert "Avantya Apabhraṁśa" in record and "p. 127" in record
+    assert "midl1245/indo1310/east1436" in record
+    assert "sources differ" in record and "Masica 1991" in record
+    assert "x-clade-indo1310" in sources["ne"]
