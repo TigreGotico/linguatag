@@ -1152,6 +1152,12 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     assert ancestry_similarity("fa", "peo", temporal_decay=False) == pytest.approx(0.697)
 
 
+def test_persian_and_luri_part_at_the_start_of_middle_persian():
+    # The two lines part under the Middle-Modern Persian clade, so the split
+    # year is the start of pal (300), not of peo: 0.697 * exp(-(2025 - 300) / 2000).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.697 * math.exp(-1725 / 2000), abs=1e-6)
+
+
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])
 def test_western_romance_nodes_hang_from_the_western_romance_clade(tag):
     # Glottolog 5.4 values.csv: roma1334/ital1285/west2813 holds port1283,
