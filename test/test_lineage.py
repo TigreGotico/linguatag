@@ -1280,7 +1280,7 @@ def test_nepali_hangs_from_the_northern_zone_clade_with_no_middle_indo_aryan_par
     record = sources["x-clade-indo1310"]
     assert "Gujarati, Sindhi, Lahnda, Panjabi, and Hindi" in record and "p. xiii" in record
     assert "distinctly allied to Rājasthānī" in record and "p. 15" in record
-    assert "Avantya Apabhraṁśa" in record and "p. 127" in record
+    assert "Āvantya Apabhraṁśa" in record and "p. 127" in record
     assert "midl1245/indo1310/east1436" in record
     assert "sources differ" in record and "Masica 1991" in record
     assert "x-clade-indo1310" in sources["ne"]
