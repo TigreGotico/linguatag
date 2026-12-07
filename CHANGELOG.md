@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0a5](https://github.com/TigreGotico/linguatag/tree/7.1.0a5) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a4...7.1.0a5)
+
+**Merged pull requests:**
+
+- docs: render the docs figures as white PNG files [\#414](https://github.com/TigreGotico/linguatag/pull/414) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a4](https://github.com/TigreGotico/linguatag/tree/7.1.0a4) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a3...7.1.0a4)
@@ -384,11 +392,6 @@
 ## [0.23.5a10](https://github.com/TigreGotico/linguatag/tree/0.23.5a10) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a9...0.23.5a10)
-
-**Merged pull requests:**
-
-- refactor: trim docstrings and one-caller helpers in linguatag [\#296](https://github.com/TigreGotico/linguatag/pull/296) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: cite the Glottolog parent of each leader-language edge [\#295](https://github.com/TigreGotico/linguatag/pull/295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
 
