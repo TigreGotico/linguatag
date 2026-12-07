@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.3a3](https://github.com/TigreGotico/linguatag/tree/7.2.3a3) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a2...7.2.3a3)
+
+**Merged pull requests:**
+
+- docs: explain why default\_region and maximize differ for pt [\#429](https://github.com/TigreGotico/linguatag/pull/429) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.3a2](https://github.com/TigreGotico/linguatag/tree/7.2.3a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a1...7.2.3a2)
@@ -384,10 +392,6 @@
 ## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.4a1...0.25.5a1)
-
-**Merged pull requests:**
-
-- fix: route modern German and Dutch through their middle stages [\#314](https://github.com/TigreGotico/linguatag/pull/314) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.4a1](https://github.com/TigreGotico/linguatag/tree/0.25.4a1) (2026-12-04)
 
