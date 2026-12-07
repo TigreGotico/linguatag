@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.3a1](https://github.com/TigreGotico/linguatag/tree/7.2.3a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.2a1...7.2.3a1)
+
+**Merged pull requests:**
+
+- fix: the first parent link of each node names its parent field [\#425](https://github.com/TigreGotico/linguatag/pull/425) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.2a1](https://github.com/TigreGotico/linguatag/tree/7.2.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.1a1...7.2.2a1)
@@ -384,10 +392,6 @@
 ## [0.25.3a1](https://github.com/TigreGotico/linguatag/tree/0.25.3a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.2a1...0.25.3a1)
-
-**Merged pull requests:**
-
-- fix: hang Rajasthani and its members from a Glottolog Rajasthani clade [\#310](https://github.com/TigreGotico/linguatag/pull/310) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.2a1](https://github.com/TigreGotico/linguatag/tree/0.25.2a1) (2026-12-03)
 
