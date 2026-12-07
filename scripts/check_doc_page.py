@@ -24,7 +24,6 @@ import json
 import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,9 +86,9 @@ for file in [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").glo
     checked += check_links(file)
 
 if page.resolve() == ROOT / "README.md":
-    extras = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["optional-dependencies"]
-    if extras.get("langcodes", None) != []:
-        fail(f"{page}: the langcodes extra of pyproject.toml is {extras.get('langcodes')!r}, the page says it is empty")
+    found = re.search(r"^langcodes = (.*)$", (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+    if not found or found.group(1).strip() != "[]":
+        fail(f"{page}: the langcodes extra of pyproject.toml is {found and found.group(1)!r}, the page says it is empty")
     checked += 1
 
 if is_index:

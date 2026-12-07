@@ -9,10 +9,15 @@ description = "BCP-47 language tags: standardization, distance, closest match, a
 readme = "README.md"
 license = "Apache-2.0"
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 keywords = ["bcp47", "language-tag", "locale", "cldr", "nlp"]
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Internationalization",
     "Topic :: Software Development :: Libraries :: Python Modules",

@@ -28,7 +28,7 @@ uv pip install --prerelease=allow -e '.[test]'
 .venv/bin/python -m pytest -q test
 ```
 
-CI runs the same suite on Python 3.11, 3.12, 3.13 and 3.14 ([build-tests.yml](.github/workflows/build-tests.yml)).
+CI runs the same suite on Python 3.10, 3.11, 3.12, 3.13 and 3.14 ([build-tests.yml](.github/workflows/build-tests.yml)).
 
 ## Hard rules
 

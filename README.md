@@ -38,7 +38,7 @@ Through scriptconv: `uv pip install --prerelease=allow "scriptconv[phonemizers]"
 uv pip install --prerelease=allow linguatag
 ```
 
-linguatag needs Python 3.11 or later and has no dependencies. The `langcodes` extra is empty. It installs nothing, and it exists so that a pin on `linguatag[langcodes]` resolves.
+linguatag needs Python 3.10 or later and has no dependencies. The `langcodes` extra is empty. It installs nothing, and it exists so that a pin on `linguatag[langcodes]` resolves.
 
 ## Documentation
 
