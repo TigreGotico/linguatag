@@ -176,9 +176,9 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `kha-x-proto-mon-khmer` | Proto-Mon-Khmer (reconstructed) | `x-clade-aust1305` | - |
 | `la-x-archaic` | Old Latin | `ine-x-italic` | - |
 | `la-x-balkans` | Balkan Romance Vulgar Latin | `x-clade-roma1334` | - |
-| `la-x-gallia` | Gallo-Romance Vulgar Latin | `x-clade-roma1334` | - |
+| `la-x-gallia` | Gallo-Romance Vulgar Latin | `x-clade-west2813` | - |
 | `la-x-gallo-italic` | Gallo-Italic Vulgar Latin | `x-clade-italorom` | - |
-| `la-x-hispania` | Hispanic Vulgar Latin | `x-clade-roma1334` | - |
+| `la-x-hispania` | Hispanic Vulgar Latin | `x-clade-west2813` | - |
 | `la-x-italia` | Italo-Romance Vulgar Latin | `x-clade-roma1334` | - |
 | `la-x-late` | Late Latin | `la` | - |
 | `li-x-rheindok` | Limburgish (Rheinische Dokumenta notation) | `li` | - |

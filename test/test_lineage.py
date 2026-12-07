@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 152
+    assert len(data["sources"]) == 158
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1133,3 +1133,42 @@ def test_a_hindi_or_marwari_edge_cites_grierson_with_its_page(tag, quote):
 def test_the_weighted_parent_link_follows_the_clade(tag):
     node = _raw_data("genealogy.json")["nodes"][tag]
     assert node["ancestors"][0][:2] == [node["parent"], "parent"]
+
+
+def test_persian_and_luri_meet_under_middle_modern_persian():
+    # Glottolog 5.4 values.csv: pahl1241 (Pahlavi) is directly under midd1352,
+    # as are mode1259 and so west2369 (Persian) and luri1252 (Luri).
+    assert parent("pal") == "x-clade-midd1352"
+    shared = set(ancestors("fa")) & set(ancestors("lrc"))
+    assert "x-clade-midd1352" in shared
+    assert ancestors("fa").index("x-clade-midd1352") < ancestors("fa").index("ira")
+    assert "x-clade-midd1352" not in ancestors("mzn")
+
+
+def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
+    # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
+    # the descent stays a weighted link and is not a parent.
+    assert "peo" not in ancestors("pal")
+    assert ancestry_similarity("fa", "peo", temporal_decay=False) == pytest.approx(0.697)
+
+
+def test_persian_and_luri_part_at_the_start_of_middle_persian():
+    # The two lines part under the Middle-Modern Persian clade, so the split
+    # year is the start of pal (300), not of peo: 0.697 * exp(-(2025 - 300) / 2000).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.697 * math.exp(-1725 / 2000), abs=1e-6)
+
+
+@pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])
+def test_western_romance_nodes_hang_from_the_western_romance_clade(tag):
+    # Glottolog 5.4 values.csv: roma1334/ital1285/west2813 holds port1283,
+    # stan1290, emil1243 and moza1249, but not east2714.
+    assert parent(tag) == "x-clade-west2813"
+
+
+def test_portuguese_and_french_share_a_node_that_romanian_does_not():
+    western = "x-clade-west2813"
+    assert western in ancestors("pt-PT") and western in ancestors("fr-FR")
+    assert western not in ancestors("ro-RO")
+    assert ancestors("pt-PT").index(western) < ancestors("pt-PT").index("x-clade-roma1334")
+    assert parent(western) == "x-clade-roma1334"
+    assert family_path(western) == ("Indo-European", "Italic", "Romance")
