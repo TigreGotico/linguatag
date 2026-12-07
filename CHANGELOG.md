@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.3a1](https://github.com/TigreGotico/linguatag/tree/2.4.3a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.2a1...2.4.3a1)
+
+**Merged pull requests:**
+
+- fix: rewrite the source records of it-IT, es-ES, da and es-CO [\#385](https://github.com/TigreGotico/linguatag/pull/385) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.4.2a1](https://github.com/TigreGotico/linguatag/tree/2.4.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.1a1...2.4.2a1)
