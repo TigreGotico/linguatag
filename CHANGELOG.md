@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.0a1](https://github.com/TigreGotico/linguatag/tree/4.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/3.0.0a1...4.0.0a1)
+
+**Breaking changes:**
+
+- feat!: add the Western Romance level and put Pahlavi under Middle-Modern Persian [\#391](https://github.com/TigreGotico/linguatag/pull/391) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a1](https://github.com/TigreGotico/linguatag/tree/3.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a2...3.0.0a1)
@@ -359,10 +367,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a3...0.23.5a4)
 
-**Merged pull requests:**
-
-- test: repair tests that pass on any data [\#274](https://github.com/TigreGotico/linguatag/pull/274) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.23.5a3](https://github.com/TigreGotico/linguatag/tree/0.23.5a3) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a2...0.23.5a3)
@@ -370,10 +374,6 @@
 ## [0.23.5a2](https://github.com/TigreGotico/linguatag/tree/0.23.5a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a1...0.23.5a2)
-
-**Merged pull requests:**
-
-- docs: the README states that most genealogy links have no source record [\#272](https://github.com/TigreGotico/linguatag/pull/272) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a1](https://github.com/TigreGotico/linguatag/tree/0.23.5a1) (2026-12-02)
 
