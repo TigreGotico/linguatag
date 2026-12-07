@@ -167,12 +167,12 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `it-IT-x-toscana` | Tuscan | `it-IT` | 5 |
 | `it-IT-x-umbria` | Umbrian dialect | `it-IT` | 2 |
 | `kab-x-ext-occident` | Extreme Western Kabyle (EOC) | `kab` | 3 |
-| `kab-x-ext-oriental` | Extreme Eastern Kabyle (EOR) | `kab` | 2 |
-| `kab-x-occident` | Western Kabyle (OC) | `kab` | - |
+| `kab-x-ext-oriental` | Extreme Eastern Kabyle (EOR) | `kab` | 3 |
+| `kab-x-occident` | Western Kabyle (OC) | `kab` | 4 |
 | `kab-x-oriental` | Eastern Kabyle (OR) | `kab` | - |
-| `kab-x-oriental-centre` | Eastern Kabyle, Centre (OR-Centre) | `kab-x-oriental` | 1 |
-| `kab-x-oriental-est` | Eastern Kabyle, East (OR-Est) | `kab-x-oriental` | - |
-| `kab-x-oriental-ouest` | Eastern Kabyle, West (OR-Ouest) | `kab-x-oriental` | 1 |
+| `kab-x-oriental-centre` | Eastern Kabyle, Centre (OR-Centre) | `kab-x-oriental` | 3 |
+| `kab-x-oriental-est` | Eastern Kabyle, East (OR-Est) | `kab-x-oriental` | 1 |
+| `kab-x-oriental-ouest` | Eastern Kabyle, West (OR-Ouest) | `kab-x-oriental` | 3 |
 | `kha-x-proto-mon-khmer` | Proto-Mon-Khmer (reconstructed) | `x-clade-aust1305` | - |
 | `la-x-archaic` | Old Latin | `ine-x-italic` | - |
 | `la-x-balkans` | Balkan Romance Vulgar Latin | `x-clade-roma1334` | - |
