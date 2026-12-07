@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.0a1](https://github.com/TigreGotico/linguatag/tree/6.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/5.0.0a1...6.0.0a1)
+
+**Breaking changes:**
+
+- feat!: put ca, lb, yi and the Berber languages under their Glottolog 5.4 levels \(B6b\) [\#400](https://github.com/TigreGotico/linguatag/pull/400) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a1](https://github.com/TigreGotico/linguatag/tree/5.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.2a1...5.0.0a1)
@@ -370,11 +378,6 @@
 ## [0.23.5a6](https://github.com/TigreGotico/linguatag/tree/0.23.5a6) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a5...0.23.5a6)
-
-**Merged pull requests:**
-
-- fix: the cited start years of de, es, fr, it and nl are the ones the calls read [\#283](https://github.com/TigreGotico/linguatag/pull/283) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: a data mutation script that every test-data change must fail [\#281](https://github.com/TigreGotico/linguatag/pull/281) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a5](https://github.com/TigreGotico/linguatag/tree/0.23.5a5) (2026-12-03)
 
