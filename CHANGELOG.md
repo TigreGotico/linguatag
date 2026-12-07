@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.1a1](https://github.com/TigreGotico/linguatag/tree/7.2.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.0a1...7.2.1a1)
+
+**Merged pull requests:**
+
+- fix: source Norwegian edges and add the Icelandic-Faroese clade [\#422](https://github.com/TigreGotico/linguatag/pull/422) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.0a1](https://github.com/TigreGotico/linguatag/tree/7.2.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.1a1...7.2.0a1)
@@ -384,10 +392,6 @@
 ## [0.25.1a1](https://github.com/TigreGotico/linguatag/tree/0.25.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.0a1...0.25.1a1)
-
-**Merged pull requests:**
-
-- fix: point yue, gmy, vro and xal at the language-level Glottolog code [\#306](https://github.com/TigreGotico/linguatag/pull/306) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.0a1](https://github.com/TigreGotico/linguatag/tree/0.25.0a1) (2026-12-03)
 
