@@ -1,0 +1,76 @@
+{
+ "nodes": 7730,
+ "families": 232,
+ "rows": [
+  [
+   "Atlantic-Congo",
+   1365,
+   "family"
+  ],
+  [
+   "Austronesian",
+   1241,
+   "family"
+  ],
+  [
+   "Indo-European",
+   822,
+   "family"
+  ],
+  [
+   "Sino-Tibetan",
+   446,
+   "family"
+  ],
+  [
+   "Afro-Asiatic",
+   409,
+   "family"
+  ],
+  [
+   "Nuclear Trans New Guinea",
+   311,
+   "family"
+  ],
+  [
+   "Otomanguean",
+   177,
+   "family"
+  ],
+  [
+   "Austroasiatic",
+   157,
+   "family"
+  ],
+  [
+   "Sign Language",
+   156,
+   "family"
+  ],
+  [
+   "Pama-Nyungan",
+   108,
+   "family"
+  ],
+  [
+   "Tai-Kadai",
+   89,
+   "family"
+  ],
+  [
+   "Bookkeeping",
+   88,
+   "family"
+  ],
+  [
+   "220 other families",
+   1994,
+   "other"
+  ],
+  [
+   "no family",
+   367,
+   "none"
+  ]
+ ]
+}

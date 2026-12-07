@@ -3,7 +3,7 @@
 <!-- agent-hint
 covers: the data files that linguatag reads, how to regenerate them, and their licences.
 source: linguatag/data/*.json, scripts/extract_cldr.py, scripts/add_nodes.py, NOTICE, LICENSE-CLDR
-generated: no for the page. scripts/extract_cldr.py writes the CLDR and IANA files, and scripts/add_nodes.py edits genealogy.json, places.json and times.json, so never edit the JSON by hand. scripts/docs_figures.py writes docs/figures/data-files.svg.
+generated: no for the page. scripts/extract_cldr.py writes the CLDR and IANA files, and scripts/add_nodes.py edits genealogy.json, places.json and times.json, so never edit the JSON by hand. scripts/docs_figures.py writes docs/figures/data-files.png.
 verify: python scripts/docs_figures.py --check && python scripts/check_doc_page.py docs/data-and-licence.md
 see: ../NOTICE, ../LICENSE-CLDR
 -->
@@ -32,7 +32,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 
 The figure shows the size of each file and how many records it holds.
 
-![Horizontal bars of the size and record count of the 15 JSON data files. The largest is genealogy.json, 1149 kB and 7,902 records, and genealogy.json and places.json hold 69 percent of the bytes.](figures/data-files.svg)
+![Horizontal bars of the size and record count of the 15 JSON data files. The largest is genealogy.json, 1149 kB and 7,902 records, and genealogy.json and places.json hold 69 percent of the bytes.](figures/data-files.png)
 
 *Figure: the data files by size. `scripts/docs_figures.py` draws it from the files in `linguatag/data`. `genealogy.json` and `places.json` are the two largest.*
 
