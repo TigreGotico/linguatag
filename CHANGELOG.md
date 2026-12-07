@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0a1](https://github.com/TigreGotico/linguatag/tree/2.1.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.2a1...2.1.0a1)
+
+**Merged pull requests:**
+
+- feat: lect\_places gives named areas; Hindostani areas from Grierson 1916 [\#371](https://github.com/TigreGotico/linguatag/pull/371) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.0.2a1](https://github.com/TigreGotico/linguatag/tree/2.0.2a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.1a1...2.0.2a1)
@@ -359,10 +367,6 @@
 ## [0.22.1a2](https://github.com/TigreGotico/linguatag/tree/0.22.1a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a1...0.22.1a2)
-
-**Merged pull requests:**
-
-- docs: complete pages, index, navigation and agent hints [\#249](https://github.com/TigreGotico/linguatag/pull/249) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.22.1a1](https://github.com/TigreGotico/linguatag/tree/0.22.1a1) (2026-11-29)
 
