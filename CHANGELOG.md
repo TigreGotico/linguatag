@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.3a4](https://github.com/TigreGotico/linguatag/tree/7.2.3a4) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a3...7.2.3a4)
+
+**Merged pull requests:**
+
+- test: aim the genealogy-weight tripwire at a contact link [\#432](https://github.com/TigreGotico/linguatag/pull/432) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.3a3](https://github.com/TigreGotico/linguatag/tree/7.2.3a3) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a2...7.2.3a3)
@@ -358,10 +366,6 @@
 ## [0.26.1a1](https://github.com/TigreGotico/linguatag/tree/0.26.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.0a1...0.26.1a1)
-
-**Merged pull requests:**
-
-- fix: the Guaranitic lect of north-eastern Argentina is es-AR-x-nordeste [\#316](https://github.com/TigreGotico/linguatag/pull/316) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.0a1](https://github.com/TigreGotico/linguatag/tree/0.26.0a1) (2026-12-05)
 
