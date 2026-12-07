@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0a3](https://github.com/TigreGotico/linguatag/tree/7.1.0a3) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a2...7.1.0a3)
+
+**Merged pull requests:**
+
+- feat: canonical\_tag gives the canonical tag and the rule that made it [\#409](https://github.com/TigreGotico/linguatag/pull/409) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a2](https://github.com/TigreGotico/linguatag/tree/7.1.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a1...7.1.0a2)
@@ -378,7 +386,6 @@
 - refactor: trim docstrings and one-caller helpers in linguatag [\#296](https://github.com/TigreGotico/linguatag/pull/296) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: cite the Glottolog parent of each leader-language edge [\#295](https://github.com/TigreGotico/linguatag/pull/295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: cite the lect region records and add regions for the andino and litoral Spanish lects [\#294](https://github.com/TigreGotico/linguatag/pull/294) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: tag parser edge cases \(repeated variant, lookup singleton, whole-tag scope\) [\#292](https://github.com/TigreGotico/linguatag/pull/292) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
 
