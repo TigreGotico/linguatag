@@ -140,6 +140,27 @@ def test_the_cased_counts_cover_every_record_but_the_reconstruction():
     assert set(CASED) == set(RECORDS) - {"Qaaa"}
 
 
+LEADER_TAG_SCRIPTS = {
+    "pt-PT": "Latn", "pt-BR": "Latn", "es-CO": "Latn", "fr-FR": "Latn", "it-IT": "Latn",
+    "de-DE": "Latn", "nl-NL": "Latn", "da-DK": "Latn", "kab": "Latn",
+    "hi-IN": "Deva", "bn-IN": "Beng", "mwr": "Deva",
+}
+
+
+@pytest.mark.parametrize("tag,code", sorted(LEADER_TAG_SCRIPTS.items()))
+def test_each_leader_tag_has_script_features(tag, code):
+    assert likely_script(tag) == code
+    assert script_features(likely_script(tag)) == script_features(RECORDS[code]["name"])
+
+
+@pytest.mark.xfail(strict=True, raises=KeyError, reason=(
+    "Tfng has no typology record: Unicode 16.0 section 19.3.1 gives the type and the "
+    "direction, but no sentence states how Neo-Tifinagh writes vowels (vowel_marking)"))
+def test_kabyle_in_tifinagh_has_script_features():
+    assert likely_script("kab-Tfng") == "Tfng"
+    script_features(likely_script("kab-Tfng"))
+
+
 @pytest.mark.parametrize("code", sorted(RECORDS))
 def test_the_feature_dict_holds_no_source(code):
     assert set(script_features(code)) == FEATURE_KEYS
