@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.3a2](https://github.com/TigreGotico/linguatag/tree/2.4.3a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a1...2.4.3a2)
+
+**Merged pull requests:**
+
+- test: pin the family\(\) strings of the leader languages [\#386](https://github.com/TigreGotico/linguatag/pull/386) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.4.3a1](https://github.com/TigreGotico/linguatag/tree/2.4.3a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.2a1...2.4.3a1)
@@ -371,7 +379,6 @@
 **Merged pull requests:**
 
 - fix: within\_language keeps the region for the nearest match and honours a stated script [\#268](https://github.com/TigreGotico/linguatag/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: a bare language tag uses its default region in lect calls [\#265](https://github.com/TigreGotico/linguatag/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.3a2](https://github.com/TigreGotico/linguatag/tree/0.23.3a2) (2026-12-02)
 
