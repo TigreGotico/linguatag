@@ -582,7 +582,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 173
+    assert len(data["sources"]) == 176
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -810,19 +810,40 @@ def test_a_weighted_parent_link_follows_the_parent_field():
 
 @pytest.mark.parametrize("tag, chain", [
     # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
-    # icel1247, faro1244, oldn1244 and swed1254.
+    # icel1247, faro1244, oldn1244 and swed1254. icel1246 is Icelandic-Faroese.
     ("da", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
     ("no", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
     ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
     ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
-    ("is", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
-    ("fo", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("is", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
+    ("fo", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("non", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
     ("sv", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
 ])
 def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
     assert ancestors(tag)[:3] == chain
     assert family(tag) == "Indo-European > Germanic > Northwest Germanic > North Germanic"
+
+
+@pytest.mark.parametrize("tag, phrases", [
+    ("nb", ["norw1259-classification: indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258",
+            "Gooskens 2020", "p. 761", "Dano-Norwegian (Bokmål)",
+            "more closely related to Icelandic and Faroese than to Swedish and Danish"]),
+    ("nn", ["norw1262-classification: indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258",
+            "Gooskens 2020", "p. 761", "New-Norwegian (Nynorsk)",
+            "more closely related to Icelandic and Faroese than to Swedish and Danish"]),
+    ("x-clade-icel1246", ["icel1246-classification: indo1319/clas1257/germ1287/nort3152/nort3160/west2805",
+                          "icel1247-classification", "faro1244-classification"]),
+])
+def test_norwegian_and_icelandic_faroese_edges_have_records(tag, phrases):
+    source = _raw_data("genealogy.json")["sources"][tag]
+    for phrase in phrases:
+        assert phrase in source
+
+
+def test_icelandic_and_faroese_are_nearer_to_each_other_than_to_norwegian():
+    assert ancestry_similarity("is", "fo") > ancestry_similarity("is", "nb")
+    assert ancestry_similarity("fo", "nn") == ancestry_similarity("is", "nn")
 
 
 def test_tulu_keeps_its_dravidian_link():
