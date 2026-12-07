@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.3a2](https://github.com/TigreGotico/linguatag/tree/7.2.3a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a1...7.2.3a2)
+
+**Merged pull requests:**
+
+- refactor: run the doc-page check once per page [\#428](https://github.com/TigreGotico/linguatag/pull/428) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.3a1](https://github.com/TigreGotico/linguatag/tree/7.2.3a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.2a1...7.2.3a1)
@@ -384,10 +392,6 @@
 ## [0.25.4a1](https://github.com/TigreGotico/linguatag/tree/0.25.4a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.3a1...0.25.4a1)
-
-**Merged pull requests:**
-
-- fix: agree parent and first weighted link in lineage data [\#312](https://github.com/TigreGotico/linguatag/pull/312) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.3a1](https://github.com/TigreGotico/linguatag/tree/0.25.3a1) (2026-12-04)
 
