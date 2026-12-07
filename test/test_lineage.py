@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 127
+    assert len(data["sources"]) == 126
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -962,7 +962,7 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
      "subdivided genetically into East Germanic (Danish and Swedish)"),
     ("sv", "x-clade-eastnord", "Gooskens 2020", "printed p. 763",
      "Figure 32.1"),
-    ("es-CO", "x-clade-cast1243", "Montes Giraldo 1982", "printed p. 50, note 11",
+    ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
      "del andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
 ])
 def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phrase):
@@ -988,18 +988,17 @@ def test_the_east_nordic_clade_is_not_a_glottolog_group():
     source = _raw_data("genealogy.json")["sources"]["x-clade-eastnord"]
     assert "Inference:" in source
     assert "Gooskens 2020" in source and "printed p. 763" in source
-    assert "no East" in source
+    assert "Inference: Glottolog 5.4 has no East Nordic node" in source
 
 
-def test_colombian_spanish_descends_from_the_castilic_clade():
-    assert parent("es-CO") == "x-clade-cast1243"
-    assert parent("x-clade-cast1243") == "x-clade-iberrom"
-    assert catalog_ids("x-clade-cast1243") == {"glottolog_code": "cast1243"}
-    assert ancestors("es-CO")[:3] == ["x-clade-cast1243", "x-clade-iberrom", "la-x-hispania"]
-    assert parent("es-ES") == "es-ES-x-medieval"
-    assert "es-CO" in ancestors("es-CO-x-paisa")
-    assert ancestors("es-CO-x-paisa")[:2] == ["es-CO", "x-clade-cast1243"]
-    assert family_path("es-CO") == ("Indo-European", "Italic", "Romance", "Ibero-Romance")
+def test_colombian_spanish_keeps_its_parent_and_its_lects():
+    assert parent("es-CO") == "es-ES"
+    assert "x-clade-cast1243" not in _genealogy()
+    assert ancestors("es-CO-x-paisa")[:2] == ["es-CO", "es-ES"]
+    source = _raw_data("genealogy.json")["sources"]["es-CO"]
+    assert "Inference: es-ES starts in 1500" in source
+    assert "«sistema castellano»" in source
+    assert _raw_data("times.json")["years"]["es-ES"][0] == 1500
 
 
 def test_cantonese_start_year_cites_its_earliest_work():
