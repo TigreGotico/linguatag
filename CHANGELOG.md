@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.0a1](https://github.com/TigreGotico/linguatag/tree/2.4.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.3.0a1...2.4.0a1)
+
+**Merged pull requests:**
+
+- feat: add the Kabyle tribes of Naït-Zerrad 2004 as areas [\#375](https://github.com/TigreGotico/linguatag/pull/375) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.3.0a1](https://github.com/TigreGotico/linguatag/tree/2.3.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.2.0a1...2.3.0a1)
