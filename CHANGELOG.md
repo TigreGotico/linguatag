@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.1a1](https://github.com/TigreGotico/linguatag/tree/2.4.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.0a2...2.4.1a1)
+
+**Merged pull requests:**
+
+- fix: raise TypeError for None in script and region calls [\#379](https://github.com/TigreGotico/linguatag/pull/379) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.4.0a2](https://github.com/TigreGotico/linguatag/tree/2.4.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.0a1...2.4.0a2)
@@ -356,10 +364,6 @@
 ## [0.23.3a1](https://github.com/TigreGotico/linguatag/tree/0.23.3a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.2a1...0.23.3a1)
-
-**Merged pull requests:**
-
-- feat: closest\_lang can stay within the requested language [\#258](https://github.com/TigreGotico/linguatag/pull/258) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
 
