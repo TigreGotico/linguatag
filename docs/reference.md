@@ -30,6 +30,17 @@ from linguatag import standard_tag
 print(standard_tag("pt-PT-x-porto"))  # pt-PT
 ```
 
+`canonical_tag(tag: str) -> tuple` gives the canonical tag and the rule that made it. The rule is one of `renamed`, `deprecated`, `iso639-3`, `macrolanguage` and `lect-fallback`, in this order of precedence, or `None` when no rule changed the tag. `renamed` reads `data/renames.tsv`. `lect-fallback` gives the longest RFC 4647 Lookup prefix that is a data key, when the full tag is not a data key. The result never gets a subtag, such as a region, that the input does not have.
+
+```python
+from linguatag import canonical_tag
+
+print(canonical_tag("por"))             # ('pt', 'iso639-3')
+print(canonical_tag("cmn"))             # ('zh', 'macrolanguage')
+print(canonical_tag("es-CL-x-andino"))  # ('es-CL-x-norte', 'renamed')
+print(canonical_tag("zh-Hant-TW"))      # ('zh', 'lect-fallback')
+```
+
 ## Read the subtags of a tag
 
 `parse_tag(tag: str, strict: bool = True) -> LanguageTag` gives the subtags of a tag and replaces nothing. It reads underscores as hyphens and ignores case. `LanguageTag` has the fields `language`, `extlangs`, `script`, `region`, `variants`, `extensions`, `private` and `whole`. `whole` holds a private-use tag or a grandfathered tag that has no replacement. For a string that is not a well-formed tag, `parse_tag` raises `LanguageTagError`, a `ValueError`. With `strict=False`, it keeps the longest well-formed prefix and an over-long private-use part, and reads a POSIX locale.

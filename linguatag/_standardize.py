@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from dataclasses import replace
 from functools import lru_cache
-from typing import Dict
+from typing import Dict, Optional, Tuple
 
-from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, require_str, standardize
+from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse, _posix_to_tag, renamed_tags, require_str, standardize
 
 __all__ = ["standardize_lang"]
 
@@ -124,3 +124,40 @@ def standard_tag(tag: str) -> str:
     if not parsed.language:
         return "und"
     return "-".join(part for part in (parsed.language, parsed.script, parsed.region) if part)
+
+
+_ALIAS_REASONS = {"overlong": "iso639-3", "bibliographic": "iso639-3",
+                  "deprecated": "deprecated", "legacy": "deprecated",
+                  "macrolanguage": "macrolanguage"}
+
+
+def _is_key(tag: str) -> bool:
+    return tag in _raw_data("genealogy.json")["nodes"] or tag in _raw_data("lects.json")["lects"]
+
+
+@lru_cache(maxsize=4096)
+def canonical_tag(tag: str) -> Tuple[str, Optional[str]]:
+    """The canonical tag for ``tag`` and the rule that made it, or ``None``
+    when no rule changed the tag. The rules, in order of precedence:
+
+    ``renamed`` (a row of ``data/renames.tsv``), ``deprecated`` (an IANA
+    Preferred-Value), ``iso639-3`` (a three-letter code with a two-letter
+    code), ``macrolanguage`` (the CLDR fold) and ``lect-fallback`` (the
+    longest RFC 4647 Lookup prefix that is a data key, when the full tag is
+    not). The result never gets a subtag that ``tag`` does not have."""
+    require_str(tag)
+    from linguatag._lects import lookup_tags  # _lects imports this module
+    renamed = renamed_tags().get(tag)
+    if renamed is not None:
+        return renamed, "renamed"
+    folded = standardize_lang(tag, macro=True)
+    language = _posix_to_tag(tag.strip()).replace("_", "-").partition("-")[0].lower()
+    alias = _raw_data("aliases.json")["language"].get(language)
+    reason = _ALIAS_REASONS.get(alias[1]) if alias else None
+    if reason is None and folded != standardize_lang(tag):
+        reason = "macrolanguage"
+    if not _is_key(folded):
+        known = next((t for t in lookup_tags(folded)[1:] if _is_key(t)), None)
+        if known is not None:
+            return known, reason or "lect-fallback"
+    return folded, reason
