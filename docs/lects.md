@@ -74,7 +74,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | 1 |
 | `bn-x-south-western` | South-Western Bengali | `bn-x-occident` | - |
 | `bn-x-western` | Western Bengali | `bn-x-occident` | 2 |
-| `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `x-clade-sino1245` | - |
+| `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `sit` | - |
 | `ca-x-alguer` | Alguerese (l'alguerès, Catalan of Alghero, Sardinia) | `ca` | - |
 | `ca-x-balear` | Balearic Catalan | `ca-x-medieval` | - |
 | `ca-x-medieval` | Old Catalan | `la-x-hispania` | - |
@@ -86,7 +86,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `cdo-Latn-x-buc` | Eastern Min (Fuzhou) — Bàng-uâ-cê | `cdo` | - |
 | `cel-x-brittoni` | - | `x-clade-bryt1239` | - |
 | `cel-x-gallaeci` | Gallaecian Celtic | `cel` | - |
-| `cel-x-goidelic` | Proto-Goidelic (reconstructed) | `x-clade-goid1240` | - |
+| `cel-x-goidelic` | Proto-Goidelic (reconstructed) | `cel` | - |
 | `da-x-copenhag` | Danish (Copenhagen / Rigsdansk) | `da` | 1 |
 | `de-x-alemanni` | Alemannic German | `de-CH` | 4 |
 | `en-GB-x-scotland` | Scottish English | `en-GB` | - |
@@ -141,11 +141,11 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `fa-x-tehran` | Tehran Persian (Standard Iranian) | `fa` | - |
 | `fa-x-yazdi` | Yazdi Persian | `fa-x-tehran` | - |
 | `fr-FR-x-midi` | Southern French (Midi) | `fr-FR` | 1 |
-| `gem-x-ingvaeon` | Proto-Ingvaeonic (North Sea Germanic) | `x-clade-west2793` | - |
-| `gem-x-north` | Proto-North Germanic (Proto-Norse) | `x-clade-nort3160` | - |
-| `gem-x-north-west` | Proto-Northwest Germanic | `x-clade-nort3152` | - |
-| `gem-x-suebi` | Suebi (Germanic) | `x-clade-west2793` | - |
-| `gem-x-west` | - | `x-clade-west2793` | - |
+| `gem-x-ingvaeon` | Proto-Ingvaeonic (North Sea Germanic) | `gem-x-west` | - |
+| `gem-x-north` | Proto-North Germanic (Proto-Norse) | `gem-x-north-west` | - |
+| `gem-x-north-west` | Proto-Northwest Germanic | `gem` | - |
+| `gem-x-suebi` | Suebi (Germanic) | `gem-x-west` | - |
+| `gem-x-west` | - | `gem-x-north-west` | - |
 | `gl-ES-x-central` | Central Galician | `gl-ES` | - |
 | `gl-ES-x-eonavia` | Eonavian (Galician-Asturian, gallego-asturiano) | `gl-ES` | - |
 | `gl-ES-x-occident` | Western Galician | `gl-ES` | - |
@@ -158,7 +158,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `inc-x-magadhi-apabhram` | - | `inc-x-magadhi` | - |
 | `inc-x-owr` | - | `psu-x-apabhram` | - |
 | `inc-x-takka` | - | `sa` | - |
-| `ine-x-italic` | Proto-Italic | `x-clade-ital1284` | - |
+| `ine-x-italic` | Proto-Italic | `ine` | - |
 | `it-IT-x-abruzzo` | Abruzzese | `x-clade-italorom` | 1 |
 | `it-IT-x-calabria` | Calabrian | `x-clade-italorom` | 1 |
 | `it-IT-x-marche` | Marchigiano | `it-IT` | 3 |
@@ -183,7 +183,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `la-x-late` | Late Latin | `la` | - |
 | `li-x-rheindok` | Limburgish (Rheinische Dokumenta notation) | `li` | - |
 | `lmo-x-milanese` | Lombard (classical Milanese orthography) | `lmo` | - |
-| `mni-x-proto-kuki-chin` | Proto-Kuki-Chin (reconstructed) | `x-clade-sino1245` | - |
+| `mni-x-proto-kuki-chin` | Proto-Kuki-Chin (reconstructed) | `sit` | - |
 | `mwl-x-ifanes` | Ifanês (Mirandese septentrional) | `mwl` | - |
 | `mwl-x-sendim` | Sendinês (Mirandese meridional) | `mwl` | - |
 | `mwr-x-northern` | Northern Marwari | `mwr` | 3 |
@@ -244,7 +244,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `sat-x-proto-munda` | Proto-Munda (reconstructed) | `x-clade-aust1305` | - |
 | `sc-x-campidan` | Campidanese Sardinian | `sc` | - |
 | `sc-x-logudoro` | Logudorese Sardinian | `sc` | - |
-| `sem-x-central` | Proto-Central-Semitic | `x-clade-cent2236` | - |
+| `sem-x-central` | Proto-Central-Semitic | `sem-x-west` | - |
 | `sem-x-ethiopic` | Proto-Ethiopian-Semitic (family node) | `sem-x-west` | - |
 | `sem-x-west` | Proto-West-Semitic | `sem` | - |
 | `sv-x-rikssven` | Swedish (Rikssvenska) | `sv` | - |

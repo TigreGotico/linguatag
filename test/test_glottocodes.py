@@ -90,3 +90,20 @@ def test_the_level_check_flags_a_dialect_code_on_a_language_node(tmp_path):
     assert "FLAG nrf\tnorm1245\tdialect" in out
     assert out.splitlines()[-1].endswith(": 2 checked, %d records missing, 1 flagged" % (
         sum(1 for node in _raw_data("genealogy.json")["nodes"].values() if node.get("glottolog_code")) - 2))
+
+
+# tag -> reason it still hangs from a clade with its own glottocode
+SAME_CODE_CLADE = {
+    "dra": "dra and ta-x-proto-dravidia both carry drav1251, so the clade has no single node to merge into",
+    "ta-x-proto-dravidia": "dra and ta-x-proto-dravidia both carry drav1251, so the clade has no single node to merge into",
+    "kha-x-proto-mon-khmer": "carries aust1305 (Austroasiatic), which is wider than Mon-Khmer; the code is in doubt",
+}
+
+
+def test_no_node_hangs_from_a_clade_with_its_own_glottocode():
+    nodes = json.loads(GENEALOGY.read_text())["nodes"]
+    doubled = {tag for tag, node in nodes.items()
+               if node.get("glottolog_code")
+               and (node.get("parent") or "").startswith("x-clade-")
+               and nodes[node["parent"]].get("glottolog_code") == node["glottolog_code"]}
+    assert sorted(doubled) == sorted(SAME_CODE_CLADE)

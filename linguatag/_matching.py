@@ -8,7 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Optional, Sequence, Tuple
 
-from linguatag._bcp47 import LanguageTagError, _raw_registry, is_region, is_script, maximize, parse
+from linguatag._bcp47 import LanguageTagError, _raw_registry, is_region, is_script, maximize, parse, renamed_tags
 from linguatag._distance import is_paradigm, tag_distance
 from linguatag._lects import LECT_MODES, lect_score, region_free_lect, without_private_use
 from linguatag._macrolanguage import MACRO_MEMBER, _cldr_defaults, cited_default, macro_distance
@@ -141,7 +141,8 @@ def _with_region_and_script(tag: str) -> str:
 
 
 def _language_distance(desired: str, supported: str) -> int:
-    a, b = standardize_lang(desired), standardize_lang(supported)
+    renamed = renamed_tags()
+    a, b = standardize_lang(renamed.get(desired, desired)), standardize_lang(renamed.get(supported, supported))
     # BCP 47 subtags are 1 to 8 characters long: a leading, trailing or
     # doubled separator makes a tag that names no language.
     if has_empty_subtag(a) or has_empty_subtag(b):

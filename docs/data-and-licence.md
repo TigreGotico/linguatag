@@ -32,7 +32,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 
 The figure shows the size of each file and how many records it holds.
 
-![Horizontal bars of the size and record count of the 15 JSON data files. The largest is genealogy.json, 1152 kB and 7,907 records, and genealogy.json and places.json hold 69 percent of the bytes.](figures/data-files.png)
+![Horizontal bars of the size and record count of the 15 JSON data files. The largest is genealogy.json, 1113 kB and 7,877 records, and genealogy.json and places.json hold 68 percent of the bytes.](figures/data-files.png)
 
 *Figure: the data files by size. `scripts/docs_figures.py` draws it from the files in `linguatag/data`. `genealogy.json` and `places.json` are the two largest.*
 
@@ -61,7 +61,7 @@ Nobody edits these files by hand. `scripts/extract_cldr.py` regenerates the CLDR
 
 ## Renamed tags
 
-`linguatag/data/renames.tsv` lists each data key that linguatag renamed. It is a tab-separated file with the header `old`, `new`, `version`. `version` is the first linguatag version that holds the `new` key. A program in any language can read the file. A consumer can apply each rename with a script. Each `new` is a key of the current data: when a key is renamed a second time, each row that points to it takes the newest key. `renamed_tags()` gives the same rows as a map from `old` to `new`:
+`linguatag/data/renames.tsv` lists each data key that linguatag renamed. It is a tab-separated file with the header `old`, `new`, `version`. `version` is the first linguatag version that holds the `new` key. A program in any language can read the file. A consumer can apply each rename with a script. Each `new` is a key of the current data: when a key is renamed a second time, each row that points to it takes the newest key. The genealogy lookups (`parent`, `ancestors`, `family_path`, `catalog_ids`, `ancestry_similarity`) and `lang_distance` read an `old` tag as its `new` tag. `renamed_tags()` gives the same rows as a map from `old` to `new`:
 
 ```python
 from linguatag import renamed_tags

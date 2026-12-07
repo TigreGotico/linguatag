@@ -475,7 +475,7 @@
 "pt-ST": [1600, null],
 "pt-TL": [1900, null],
 "pt-UY": [1800, null],
-"raj": [1500, null],
+"raj": [1400, null],
 "rif": [1900, null],
 "rm": [1400, null],
 "rmy": [1800, null],
@@ -530,7 +530,7 @@
 "sn": [1931, null],
 "so": [1972, null],
 "sog": [-100, 1000],
-"sq": [1462, null],
+"sq": [1350, null],
 "sr": [1300, null],
 "sr-ME": [2007, null],
 "src": [1000, null],
@@ -639,6 +639,8 @@
 "pt-BR": "Corôa 2021, Fórum Linguístico 18(3), p. 6757: «Os dados analisados apontam para um processo de diferenciação que começa já no século XVII». The source gives a century, not a year: 1601 is the chosen lower bound of the 17th century. The evidence rests on one study, the clitic placement in 283 letters to the king by 7 Brazilian-born scribes (p. 6749: «O corpus analisado é composto por 283 cartas escritas ao Rei por 07 escrivães brasileiros, ao longo do século XVII»), and the paper examines only 17th-century data (p. 6757: «Como examinamos apenas dados do século XVII»)",
 "pt-PT": "Araújo, Uma leitura léxico-semântica do Testamento de D. Afonso II, Pedaletra (UFPE), p. 1: the will is the «primeiro documento totalmente escrito em Língua Portuguesa», «datado do ano de 1214»",
 "ext": "González Salgado 2009, Revista de Estudios Extremeños 65(1), pp. 364-365, after Frago 1999: 47-60 and 48: «En otra carta, ésta de 1579, el cacereño Juan de Villalobos ofrece abundantes ejemplos del uso de los perfectos de tipo leonés: nos yzon retirar, no les quison cometer». Inference: 1579 is the earliest dated text with a feature of Alto Extremeño (Leonese-type preterites, from a writer of Cáceres). The same page cites a letter of 1574 from the south of Badajoz with rotacism and /-s/ elision, features of southern Extremaduran speech, not of Alto Extremeño, so that letter does not date ext. The first description of the speech is later: Martínez, «Lenguaje vulgar extremeño», El Folk-Lore Frexnense, December 1882 (Montero Curiel 1998, Anuario de Estudios Filológicos 21).",
+"raj": "Inference: raj is the parent of mwr; 1400 is the chosen lower bound of «the fifteenth century» (Tessitori 1914 p. 24, via mwr)",
+"sq": "WIKIPEDIA-ONLY: via the aat record (en 'Arbëresh language' oldid 1385627438 note 9): aat is «first mentioned in the Peloponnese in the second half of the 14th century». Inference: sq is the parent of aat; 1350 is the chosen lower bound of «the second half of the 14th century». The first written Albanian text is from 1462",
 "yue": "CUHK 2018 (The Chinese University of Hong Kong Press), One Language, Two Systems: A Phonological Study of Two Cantonese Language Manuals of 1888, chapter 1, Introduction, printed p. 3, footnote 2: «Yue’ou was a collection of close to a hundred Cantonese love songs, produced by Jiu Jiyung (Zhao Ziyong) in 1828.» Main text, printed p. 3: «the earliest extant work in Cantonese is a collection of folksongs that dates back to the early 19th century». The songs mix the vernacular with the classical («their composite style of mixing the vernacular with the classical») and do not fully show the speech of the time, so 1828 is the date of the earliest extant written Cantonese and a later bound for spoken Cantonese. Inference: the start year is the year of this work."
 }
 }

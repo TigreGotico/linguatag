@@ -10,7 +10,7 @@ import warnings
 from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 
-from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse as parse_tag
+from linguatag._bcp47 import LanguageTagError, _raw_data, _raw_registry, parse as parse_tag, renamed_tags
 from linguatag._lects import _as_known_lect, private_use
 from linguatag._regions import with_default_region
 from linguatag._standardize import standardize_lang
@@ -27,7 +27,7 @@ def _key(tag: str) -> str:
     """The data key of ``tag``: ``gl`` reads ``gl-ES`` (keyed by default-region
     tag), ``ks-Arab`` reads ``ks`` and ``sr-RS`` reads ``sr`` when they have no
     node of their own, and ``cmn`` reads its macrolanguage ``zh``."""
-    tag = standardize_lang(tag)
+    tag = standardize_lang(renamed_tags().get(tag, tag))
     if tag in _nodes():
         return tag
     regional = with_default_region(tag)

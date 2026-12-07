@@ -1,10 +1,10 @@
 {
- "nodes": 7731,
+ "nodes": 7702,
  "families": 232,
  "rows": [
   [
    "Atlantic-Congo",
-   1365,
+   1364,
    "family"
   ],
   [
@@ -14,7 +14,7 @@
   ],
   [
    "Indo-European",
-   823,
+   810,
    "family"
   ],
   [
@@ -24,7 +24,7 @@
   ],
   [
    "Afro-Asiatic",
-   409,
+   404,
    "family"
   ],
   [
@@ -69,7 +69,7 @@
   ],
   [
    "no family",
-   367,
+   357,
    "none"
   ]
  ]
