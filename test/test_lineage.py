@@ -945,6 +945,8 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
     assert "p. 11" in source
     assert "starting during the 16th and 17th centuries and continuing until the present" in source
     assert "lower bound" in source
+    assert "traditional two-period division" in source
+    assert "premature" in source
     assert "Sánchez Lancis 2001" in source
     assert "p. 399" in source
     assert "siglo XVIII" in source
