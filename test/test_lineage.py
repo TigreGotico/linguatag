@@ -781,6 +781,18 @@ def test_parent_is_the_first_weighted_link_except_pinned():
     assert sorted(set(KNOWN_DEFECTS["parent_vs_first_link"]) - disagree) == []
 
 
+def test_parent_is_the_first_parent_link():
+    """The first weighted link of kind ``parent`` names the ``parent`` field
+    itself, never an ancestor above a clade parent."""
+    nodes = _genealogy()
+    wrong = []
+    for tag, node in nodes.items():
+        links = [code for code, kind, _ in node.get("ancestors") or [] if kind == "parent"]
+        if links and links[0] != node.get("parent"):
+            wrong.append(tag)
+    assert wrong == []
+
+
 def test_no_node_starts_before_its_parent_except_pinned():
     nodes = _genealogy()
     years = _raw_data("times.json")["years"]
