@@ -582,7 +582,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 172
+    assert len(data["sources"]) == 173
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1054,6 +1054,26 @@ def test_cantonese_is_a_sister_of_mandarin_wu_and_gan():
     assert parent("yue") == parent("zh") == parent("wuu") == parent("gan") == "ltc"
     assert ancestry_similarity("yue", "zh") == ancestry_similarity("zh", "wuu")
     assert ancestry_similarity("yue", "zh") > ancestry_similarity("yue", "nan")
+
+
+def test_hakka_descends_from_middle_chinese():
+    assert ancestors("hak") == ["ltc", "och", "x-clade-sini1245", "sit", "x-clade-sino1245"]
+    assert ancestors("hak-Latn-x-phak-fa-su")[1:] == ancestors("hak")
+
+
+def test_hakka_is_a_sister_of_mandarin_and_cantonese():
+    # Glottolog 5.4 puts hakk1236 under Middle-Modern Sinitic [midd1354], as it puts mand1415 and yuec1235.
+    assert parent("hak") == parent("zh") == parent("yue") == "ltc"
+    assert ancestry_similarity("hak", "zh") == ancestry_similarity("zh", "wuu")
+    assert ancestry_similarity("hak", "yue") == ancestry_similarity("yue", "zh")
+    assert ancestry_similarity("hak", "zh") > ancestry_similarity("hak", "nan")
+
+
+def test_hakka_parent_cites_its_middle_chinese_source():
+    source = _raw_data("genealogy.json")["sources"]["hak"]
+    for phrase in ("Sagart 2002", "PDF p. 6", "southern variety of Late Middle Chinese",
+                   "hakk1236-classification", "sino1245/sini1245/clas1255/midd1354", "ltc"):
+        assert phrase in source
 
 
 def test_cantonese_parent_cites_its_middle_chinese_source():
