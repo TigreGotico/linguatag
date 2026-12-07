@@ -159,7 +159,7 @@ print(lect_steps("pt-x-central", "pt-x-minhoto"))  # 2
 print(lect_steps("pt", "en"))                      # None
 ```
 
-`lect_places(tag: str) -> Optional[dict]` gives the places where a lect is spoken: `regions` (ISO 3166-2 codes), `islands` and `cities`. `refs` maps each place or region code to its references, as `Author Year: page`. `works` maps each reference key to its full citation. It returns `None` when the tag is not a lect in the data.
+`lect_places(tag: str) -> Optional[dict]` gives the places where a lect is spoken: `regions` (ISO 3166-2 codes), `islands`, `cities` and `areas` (named areas with no ISO 3166-2 code). `refs` maps each place or region code to its references, as `Author Year: page`. `works` maps each reference key to its full citation. It returns `None` when the tag is not a lect in the data.
 
 ```python
 from linguatag import lect_places

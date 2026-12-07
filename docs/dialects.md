@@ -113,7 +113,7 @@ The tree is the genealogy in `linguatag/data/genealogy.json`. Each tag in it has
 
 ## Where a lect is spoken
 
-`lect_places` gives the regions, islands and cities of a lect, and the work and page behind each place. A place is in the list only when a primary work names it. [Genealogy](genealogy.md) describes the source rule.
+`lect_places` gives the regions, islands, cities and areas of a lect, and the work and page behind each place. A place is in the list only when a primary work names it. [Genealogy](genealogy.md) describes the source rule.
 
 ```python
 from linguatag import lect_places

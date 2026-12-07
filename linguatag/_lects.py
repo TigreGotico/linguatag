@@ -200,7 +200,8 @@ def lect_score(desired: str, supported: str, mode: str) -> int:
 def lect_places(tag: str) -> Optional[dict]:
     """The places where the lect ``tag`` is spoken, with the work behind each one.
 
-    The result holds ``regions`` (ISO 3166-2 codes), ``islands`` and ``cities``,
+    The result holds ``regions`` (ISO 3166-2 codes), ``islands``, ``cities``,
+    ``areas`` (named areas with no ISO 3166-2 code, such as a doab or a historical state),
     ``refs`` (each place to its ``"Author Year: page"`` references) and ``works``
     (each reference key to its full citation). A list is empty when no primary
     work names a place. ``None`` when ``tag`` is not a lect in the data. A tag with no region that
@@ -217,6 +218,6 @@ def lect_places(tag: str) -> Optional[dict]:
     refs = data["refs"].get(tag, {})
     keys = {ref.split(":")[0] for place_refs in refs.values() for ref in place_refs}
     return {"regions": list(entry["regions"]), "islands": list(entry["islands"]),
-            "cities": list(entry["cities"]),
+            "cities": list(entry["cities"]), "areas": list(entry["areas"]),
             "refs": {place: list(place_refs) for place, place_refs in refs.items()},
             "works": {key: data["works"][key] for key in sorted(keys)}}

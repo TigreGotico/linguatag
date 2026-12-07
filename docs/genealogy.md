@@ -173,13 +173,14 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 | `genealogy.json` | For each tag: its `parent`, its weighted `ancestors` when the spec lists them, its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent, and it can say that a weight is an editorial value; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
 | `places.json` | The latitude and longitude of each tag that has a point |
 | `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
-| `lects.json` | Each private-use lect with its name and the lists `regions`, `islands` and `cities` that it covers |
+| `lects.json` | Each private-use lect with its name and the lists `regions`, `islands`, `cities` and `areas` that it covers |
 | `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
 
-Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands and cities of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
+Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands, cities and areas of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 
 - `regions` holds ISO 3166-2 subdivision codes, for example `BR-RS` or `PT-20`. When the lect tag has a region subtag, each code is a subdivision of that country. A tag with no region subtag, such as `de-x-alemanni`, takes the codes of each country where the source places the lect.
 - `islands` and `cities` hold place names in the language of the source, in the current official spelling of that language. For example, a 1971 Portuguese source writes "Castelo-Branco", and the list holds "Castelo Branco". An English source keeps its English name, such as "Copenhagen".
+- `areas` holds named areas that have no ISO 3166-2 code, such as a historical state, a tract or a doab. A settlement goes in `cities`.
 - A place goes in a list only when a primary work names it: a dialect classification, an atlas or a study of speakers from that place.
 - The `refs` table gives, for each lect, the works for each place as `Author Year: page`. The `works` table gives the full citation of each work. A page marked `PDF p.` is a page of the PDF file, not a printed page.
 
