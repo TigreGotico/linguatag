@@ -32,7 +32,8 @@ INVERSION_FAIL = {
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
 INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
 OC_REASON = "sources differ: Glottolog and the Occitano-Romance tradition group oc with Catalan"
-NE_REASON = "no source places ne below sa"
+NE_REASON = ("sources differ on the place of ne: Turner 1931 groups it with hi and pa, Grierson 1916 with Rajasthani; "
+             "the data has no Midlands [midl1245] node, so ne meets hi only at sa")
 
 
 def _rows():
