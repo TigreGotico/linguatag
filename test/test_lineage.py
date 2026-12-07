@@ -1045,7 +1045,28 @@ def test_cantonese_start_year_cites_its_earliest_work():
 
 def test_hong_kong_cantonese_reads_the_sinitic_level():
     assert family_path("zh-HK") == ("Sino-Tibetan", "Sinitic")
-    assert ancestors("zh-HK")[0] == "x-clade-sini1245"
+    assert ancestors("yue") == ["ltc", "och", "x-clade-sini1245", "sit", "x-clade-sino1245"]
+    assert ancestors("zh-HK") == ancestors("yue")
+
+
+def test_cantonese_is_a_sister_of_mandarin_wu_and_gan():
+    # Glottolog 5.4 puts yuec1235, mand1415, wuch1236 and ganc1239 under Middle-Modern Sinitic [midd1354].
+    assert parent("yue") == parent("zh") == parent("wuu") == parent("gan") == "ltc"
+    assert ancestry_similarity("yue", "zh") == ancestry_similarity("zh", "wuu")
+    assert ancestry_similarity("yue", "zh") > ancestry_similarity("yue", "nan")
+
+
+def test_cantonese_parent_cites_its_middle_chinese_source():
+    source = _raw_data("genealogy.json")["sources"]["yue"]
+    for phrase in ("Sung 2026", "printed p. 16", "From Middle Chinese to present-day Yue dialects",
+                   "sino1245/sini1245/clas1255/midd1354/yuep1234/sout3432", "ltc"):
+        assert phrase in source
+
+
+def test_cantonese_period_starts_in_1828():
+    # zh runs from 1300; the overlap is 2025 - 1828 = 197 years of a 725-year span.
+    assert temporal_distance("yue", "zh") == pytest.approx(1 - 197 / 725)
+    assert temporal_distance("yue", "zh", reference_year=1828) == 1.0
 
 
 @pytest.mark.parametrize("tag, parent_tag", [
