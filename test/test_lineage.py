@@ -1282,5 +1282,6 @@ def test_nepali_hangs_from_the_northern_zone_clade_with_no_middle_indo_aryan_par
     assert "distinctly allied to Rājasthānī" in record and "p. 15" in record
     assert "Āvantya Apabhraṁśa" in record and "p. 127" in record
     assert "midl1245/indo1310/east1436" in record
+    assert "hind1269-classification" in record and "guja1252-classification" in record
     assert "sources differ" in record and "Masica 1991" in record
     assert "x-clade-indo1310" in sources["ne"]
