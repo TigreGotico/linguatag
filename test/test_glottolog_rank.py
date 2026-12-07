@@ -19,12 +19,15 @@ from linguatag import ancestry_similarity
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
 # Pairs that tie: the two relatives part at the same depth, so the rule gives them one value.
-TIE_FAIL = {}
+TIE_FAIL = {
+    "pt": "oc>fr",
+    "es": "oc>fr",
+}
 # Pairs that invert: a contact link lifts the farther relative past the closer one.
 INVERSION_FAIL = {}
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
 INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
-TIE_REASON = "the two relatives part at the same depth of the tree: one value, roadmap B6b"
+TIE_REASON = "sources differ: Glottolog puts oc with Catalan, the edge follows English Wikipedia (Gallo-Romance)"
 INVERSION_REASON = "a gap of the tree or a contact link inverts the pair, roadmap B6b"
 
 

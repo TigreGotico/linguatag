@@ -1228,11 +1228,9 @@ def test_a_moved_node_has_its_parent_field_and_parent_link_in_agreement(tag):
 
 
 # Chains read by hand from the Glottolog 5.4 classification lines (cldf-v5.4/values.csv):
-# occi1239 .../roma1334/ital1285/west2813/shif1234/sout3183/occi1240;
 # ital1282 .../roma1334/ital1285/ital1286/ital1287/cent2427;
 # nepa1254 .../midl1245/indo1310/east1436 and hind1269 .../midl1245/shau1239/indo1322/west2812/hind1270.
 @pytest.mark.parametrize("tag, chain, code", [
-    ("oc", ["la-x-hispania", "x-clade-west2813", "x-clade-ital1285", "x-clade-roma1334"], "sout3183"),
     ("la-x-italia", ["x-clade-ital1285", "x-clade-roma1334"], "ital1285"),
     ("x-clade-west2813", ["x-clade-ital1285", "x-clade-roma1334"], "ital1285"),
     ("ne", ["psu-x-apabhram", "psu", "sa"], "midl1245"),
@@ -1254,12 +1252,13 @@ def test_italian_and_romanian_part_above_italian_and_french():
     assert ancestry_similarity("it-IT", "fr-FR") > ancestry_similarity("it-IT", "ro-RO")
 
 
-def test_occitan_lects_follow_occitan_out_of_gallo_romance():
-    assert ancestors("oc-provenc")[:2] == ["oc", "la-x-hispania"]
-    assert family_path("oc-x-aranes") == ("Indo-European", "Italic", "Romance")
+def test_occitan_stays_under_gallo_romance_and_its_record_names_the_glottolog_difference():
+    assert ancestors("oc-provenc")[:3] == ["oc", "x-clade-gallorom", "la-x-gallia"]
+    assert "[sout3183]" in _raw_data("genealogy.json")["sources"]["oc"]
+    assert "the two sources differ" in _raw_data("genealogy.json")["sources"]["oc"]
 
 
-@pytest.mark.parametrize("tag", ["oc", "la-x-italia", "ne"])
+@pytest.mark.parametrize("tag", ["la-x-italia", "ne"])
 def test_a_second_round_node_has_its_parent_field_and_parent_link_in_agreement(tag):
     node = _raw_data("genealogy.json")["nodes"][tag]
     links = [target for target, kind, _ in node["ancestors"] if kind == "parent"]
