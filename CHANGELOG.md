@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.4a1](https://github.com/TigreGotico/linguatag/tree/7.2.4a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a4...7.2.4a1)
+
+**Merged pull requests:**
+
+- fix: merge 29 clades into the node that carries the same glottocode [\#434](https://github.com/TigreGotico/linguatag/pull/434) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.3a4](https://github.com/TigreGotico/linguatag/tree/7.2.3a4) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a3...7.2.3a4)
@@ -390,8 +398,6 @@
 **Merged pull requests:**
 
 - docs: state the data files that the import and each first call read [\#328](https://github.com/TigreGotico/linguatag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: raise TypeError for a tag that is not a str and for a str candidate list [\#327](https://github.com/TigreGotico/linguatag/pull/327) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: drop a variant, an extension or an unknown lect before the lineage lookup [\#326](https://github.com/TigreGotico/linguatag/pull/326) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
 
