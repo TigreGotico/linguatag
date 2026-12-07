@@ -961,7 +961,7 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
     ("da", "x-clade-sout3248", "Gooskens 2020", "printed p. 761",
      "subdivided genetically into East Germanic (Danish and Swedish)"),
     ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
-     "el andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
+     "del andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
 ])
 def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phrase):
     assert parent(tag) == parent_tag
