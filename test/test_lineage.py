@@ -137,8 +137,8 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
     ("kr", "x-clade-saha1256", "kanu1279"),
     ("raj", "x-clade-raja1256", "guja1255"), ("x-clade-raja1256", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
-    ("bgq", "x-clade-raja1256", "bagr1243"), ("gju", "x-clade-raja1256", "guja1253"),
-    ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr", "Shekhawati"), ("wry", "mwr", "Merwari"),
+    ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "x-clade-raja1256", "guja1253"),
+    ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr-x-northern", "Shekhawati"), ("wry", "mwr", "Merwari"),
 ])
 def test_a_lineage_edge_names_its_source(tag, parent, cited):
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
@@ -555,7 +555,7 @@ def test_two_indo_aryan_languages_are_nearer_than_two_branches():
 
 @pytest.mark.parametrize("tag", ["dhd", "mtr", "swv", "wry"])
 def test_a_marwari_member_is_indo_aryan(tag):
-    assert parent(tag) == "mwr"
+    assert "mwr" in ancestors(tag)
     assert family_path(tag) == ("Indo-European", "Indo-Iranian", "Indo-Aryan")
 
 
@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 142
+    assert len(data["sources"]) == 152
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1072,3 +1072,64 @@ def test_the_three_luri_languages_are_not_descendants_of_persian():
     assert linguatag.ancestors("lrc")[:5] == [
         "x-clade-luri1252", "x-clade-luri1257", "x-clade-mode1259",
         "x-clade-midd1352", "x-clade-sout3157"]
+
+
+WESTERN = "x-clade-west2812"
+EASTERN = "x-clade-east2726"
+
+
+@pytest.mark.parametrize("tag, parent_tag", [
+    # Grierson 1916, LSI IX part I, p. 1: five dialects of Western Hindi.
+    ("bgc", WESTERN), ("bra", WESTERN), ("bjj", WESTERN), ("bns", WESTERN),
+    # Grierson 1904, LSI VI, p. 1: three main dialects of Eastern Hindi.
+    ("awa", EASTERN), ("bfy", EASTERN), ("hne", EASTERN),
+    (WESTERN, "psu-x-apabhram"), (EASTERN, "psu-x-apabhram"),
+    # Grierson 1908, LSI IX part II, pp. 16-17: the Marwari groups.
+    ("gdx", "mwr-x-southern"), ("mki", "mwr-x-western"),
+    ("bgq", "mwr-x-northern"), ("swv", "mwr-x-northern"),
+    ("hi", "psu-x-apabhram"),
+])
+def test_hindi_dialects_and_marwari_sub_dialects_hang_where_grierson_puts_them(tag, parent_tag):
+    assert parent(tag) == parent_tag
+
+
+@pytest.mark.parametrize("tag", ["bgc", "bra", "bjj", "bns", "awa", "bfy", "hne", "gdx", "mki", "bgq", "swv"])
+def test_the_hindi_and_marwari_dialects_hold_the_indo_aryan_level(tag):
+    assert family_path(tag)[:3] == ("Indo-European", "Indo-Iranian", "Indo-Aryan")
+
+
+@pytest.mark.parametrize("tag, last", [(WESTERN, "Western Hindi"), (EASTERN, "Eastern Hindi")])
+def test_the_hindi_clades_name_their_level(tag, last):
+    assert family_path(tag) == ("Indo-European", "Indo-Iranian", "Indo-Aryan", last)
+
+
+@pytest.mark.parametrize("tag, clade", [("bgc", WESTERN), ("bra", WESTERN), ("bjj", WESTERN), ("bns", WESTERN),
+                                        ("awa", EASTERN), ("bfy", EASTERN), ("hne", EASTERN)])
+def test_a_hindi_dialect_reaches_hindi_through_apabhramsa(tag, clade):
+    assert ancestors(tag)[:2] == [clade, "psu-x-apabhram"]
+    assert ancestry_similarity("hi", tag) > 0.3
+
+
+@pytest.mark.parametrize("tag, quote", [
+    ("x-clade-west2812", "Grierson 1916, LSI vol. IX part I, p. 1: «Western Hindi has five dialects,—Hindōstānī, Bāṅgarū, Braj Bhākhā, Kanaujī, and Bundēlī.»"),
+    ("x-clade-east2726", "Grierson 1904, LSI vol. VI, p. 1: «This language, which includes three main dialects, Awadhī, Baghēlī, and Chhattīsgaṛhī»"),
+    ("bgc", "Grierson 1916, LSI vol. IX part I, p. 1: «Bāṅgarū is the dialect of Western Hindī which is spoken in the Eastern Panjab."),
+    ("bra", "Grierson 1916, LSI vol. IX part I, p. 1: «Braj Bhākhā is the dialect of the west central Dōāb"),
+    ("bjj", "Grierson 1916, LSI vol. IX part I, p. 1: «Kanaujī is really a form of Braj Bhākhā"),
+    ("bns", "Grierson 1916, LSI vol. IX part I, p. 1: «Bundēlī is spoken in Gwalior and Bundelkhand."),
+    ("awa", "Grierson 1904, LSI vol. VI, p. 1: «This language, which includes three main dialects, Awadhī, Baghēlī, and Chhattīsgaṛhī»"),
+    ("bfy", "Grierson 1904, LSI vol. VI, p. 1: «Indeed, Baghēlī differs so little from Awadhī"),
+    ("hne", "Grierson 1904, LSI vol. VI, p. 1: «This language, which includes three main dialects, Awadhī, Baghēlī, and Chhattīsgaṛhī»"),
+    ("gdx", "Grierson 1908, LSI vol. IX part II, p. 17"),
+    ("mki", "Grierson 1908, LSI vol. IX part II, p. 16: «which are grouped together as Western Mārwāṛī»"),
+    ("bgq", "Grierson 1908, LSI vol. IX part II, p. 17"),
+    ("swv", "Grierson 1908, LSI vol. IX part II, p. 16: «Shekhawati of Jaipur»"),
+])
+def test_a_hindi_or_marwari_edge_cites_grierson_with_its_page(tag, quote):
+    assert quote in _raw_data("genealogy.json")["sources"][tag]
+
+
+@pytest.mark.parametrize("tag", ["bgc", "hne"])
+def test_the_weighted_parent_link_follows_the_clade(tag):
+    node = _raw_data("genealogy.json")["nodes"][tag]
+    assert node["ancestors"][0][:2] == [node["parent"], "parent"]
