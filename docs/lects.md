@@ -66,14 +66,14 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `ayn-YE-x-manakha` | Manākhi Arabic | `ayn-YE` | - |
 | `ber-x-kabyle-atlas` | Kabyle-Atlas Berber | `ber` | - |
 | `bn-x-central` | Central or Standard Bengali | `bn-x-occident` | 1 |
-| `bn-x-eastern` | Eastern Bengali (Standard Eastern, Dacca) | `bn-x-oriental` | 1 |
+| `bn-x-eastern` | Eastern Bengali (Standard Eastern, Dacca) | `bn-x-oriental` | 5 |
 | `bn-x-eastern-central` | East-Central Bengali | `bn-x-eastern` | 3 |
 | `bn-x-northern` | Northern Bengali | `bn-x-occident` | - |
 | `bn-x-occident` | Western branch of Bengali | `bn` | - |
-| `bn-x-oriental` | Eastern branch of Bengali | `bn` | - |
+| `bn-x-oriental` | Eastern branch of Bengali | `bn` | 1 |
 | `bn-x-south-eastern` | South-Eastern Bengali (eastern littoral) | `bn-x-oriental` | 1 |
 | `bn-x-south-western` | South-Western Bengali | `bn-x-occident` | - |
-| `bn-x-western` | Western Bengali | `bn-x-occident` | - |
+| `bn-x-western` | Western Bengali | `bn-x-occident` | 2 |
 | `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `x-clade-sino1245` | - |
 | `ca-x-alguer` | Alguerese (l'alguerès, Catalan of Alghero, Sardinia) | `ca` | - |
 | `ca-x-balear` | Balearic Catalan | `ca-x-medieval` | - |
