@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.1.0a2](https://github.com/TigreGotico/linguatag/tree/7.1.0a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a1...7.1.0a2)
+
+**Merged pull requests:**
+
+- fix: cite Marnette 2024 and Wright 2003 for the fr-FR start year [\#410](https://github.com/TigreGotico/linguatag/pull/410) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: put yue under Middle Chinese, with its Glottolog sisters [\#407](https://github.com/TigreGotico/linguatag/pull/407) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a1](https://github.com/TigreGotico/linguatag/tree/7.1.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.0.0a1...7.1.0a1)
