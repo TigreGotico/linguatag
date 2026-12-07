@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a1](https://github.com/TigreGotico/linguatag/tree/3.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a2...3.0.0a1)
+
+**Breaking changes:**
+
+- feat!: reparent Nordic, Persian, Luri, Hindi and Marwari nodes by their sources [\#388](https://github.com/TigreGotico/linguatag/pull/388) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.4.3a2](https://github.com/TigreGotico/linguatag/tree/2.4.3a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a1...2.4.3a2)
@@ -366,7 +374,6 @@
 **Merged pull requests:**
 
 - docs: the README states that most genealogy links have no source record [\#272](https://github.com/TigreGotico/linguatag/pull/272) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: period and lineage-source tests read the public API and can fail [\#271](https://github.com/TigreGotico/linguatag/pull/271) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a1](https://github.com/TigreGotico/linguatag/tree/0.23.5a1) (2026-12-02)
 
@@ -375,10 +382,6 @@
 ## [0.23.4a1](https://github.com/TigreGotico/linguatag/tree/0.23.4a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.3a2...0.23.4a1)
-
-**Merged pull requests:**
-
-- fix: within\_language keeps the region for the nearest match and honours a stated script [\#268](https://github.com/TigreGotico/linguatag/pull/268) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.3a2](https://github.com/TigreGotico/linguatag/tree/0.23.3a2) (2026-12-02)
 
