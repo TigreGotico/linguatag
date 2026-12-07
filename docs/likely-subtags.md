@@ -93,5 +93,16 @@ print(maximize("und"))    # None
 
 `maximize` returns a `LanguageTag`, or `None`. It replaces an encompassed language with its macrolanguage, as section 4.3 requires, so `cmn` becomes `zh`. It returns `None` for `und` and for a language with no CLDR entry. Because it uses CLDR alone, `en` gives `US`. Use `default_region` when you want the motherland. linguatag has no "remove likely subtags" call.
 
+The two calls give different regions for `pt`:
+
+```python
+from linguatag import default_region, maximize
+
+print(maximize("pt"))        # pt-Latn-BR
+print(default_region("pt"))  # PT
+```
+
+`maximize` reads the entry `"pt": "pt-Latn-BR"` in `linguatag/data/likely_subtags.json`, the CLDR 49 likely subtags data. CLDR picks Brazil because Brazil has the most speakers of Portuguese. `default_region` checks `OVERRIDES` in `linguatag/_regions.py` before it uses the CLDR region. That map gives `"pt": ("Latn", "PT")`, because Portuguese first appeared in the medieval Kingdom of Galicia and the County of Portugal. The comment beside the entry cites the source.
+
 ---
 [← Parsing and normalising tags](parsing.md) · [Home](index.md) · [Matching →](matching.md)
