@@ -169,26 +169,6 @@
   "ancestor": "fa",
   "ancestor_start": 1000
  },
- "fa-x-isfahani": {
-  "start": 1200,
-  "ancestor": "fa-x-tehran",
-  "ancestor_start": 1800
- },
- "fa-x-kermani": {
-  "start": 1200,
-  "ancestor": "fa-x-tehran",
-  "ancestor_start": 1800
- },
- "fa-x-khorasan": {
-  "start": 1200,
-  "ancestor": "fa-x-tehran",
-  "ancestor_start": 1800
- },
- "fa-x-shirazi": {
-  "start": 1200,
-  "ancestor": "fa-x-tehran",
-  "ancestor_start": 1800
- },
  "fa-x-yazdi": {
   "start": 1200,
   "ancestor": "fa-x-tehran",

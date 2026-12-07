@@ -8,8 +8,6 @@ from linguatag._regions import with_default_region
 
 PERSIAN = ["fa-x-early", "fa-x-enp", "fa-x-isfahani", "fa-x-kermani", "fa-x-khorasan",
            "fa-x-mashhadi", "fa-x-shirazi", "fa-x-tehran", "fa-x-yazdi"]
-# The sources make these city lects sisters under fa; the shipped tree puts
-# the other four under fa-x-tehran.
 CITIES = ["fa-x-isfahani", "fa-x-kermani", "fa-x-khorasan", "fa-x-shirazi", "fa-x-tehran"]
 TEHRAN = {"fa-IR": {"lects": ["fa-x-tehran"], "source": "test «x»"}}
 
@@ -162,12 +160,12 @@ def test_the_standard_lect_is_one_nearer_and_never_nearer_than_the_language(stan
     standards(TEHRAN)
     assert lang_distance("fa", "fa-x-tehran", "standard") == 1
     assert lang_distance("fa", "fa", "standard") == 0
-    assert lang_distance("fa", "fa-x-isfahani", "standard") == 3
+    assert lang_distance("fa", "fa-x-isfahani", "standard") == 2
 
 
 @pytest.mark.parametrize("a,b,steps", [
     ("fa-IR", "fa-x-tehran", 1), ("fa", "fa-x-tehran", 1),
-    ("pt-PT", "pt-PT-x-porto", 2), ("fa-AF", "fa-x-tehran", 2)])
+    ("pt-PT", "pt-PT-x-porto", 2), ("fa-AF", "fa-x-tehran", 3)])
 def test_a_default_region_meets_the_lects_of_its_language(a, b, steps):
     assert lect_steps(a, b) == steps
 
