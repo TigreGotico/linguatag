@@ -77,7 +77,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `brx-x-proto-boro-garo` | Proto-Boro-Garo (reconstructed) | `x-clade-sino1245` | - |
 | `ca-x-alguer` | Alguerese (l'alguerès, Catalan of Alghero, Sardinia) | `ca` | - |
 | `ca-x-balear` | Balearic Catalan | `ca-x-medieval` | - |
-| `ca-x-medieval` | Old Catalan | `x-clade-roma1334` | - |
+| `ca-x-medieval` | Old Catalan | `la-x-hispania` | - |
 | `ca-x-nord` | Northern Catalan (Rossellonès) | `ca-x-medieval` | - |
 | `ca-x-occident` | North-Western Catalan | `ca-x-medieval` | - |
 | `ca-x-valencia` | Valencian | `ca-x-medieval` | - |

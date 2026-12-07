@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 158
+    assert len(data["sources"]) == 168
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1187,3 +1187,42 @@ def test_portuguese_and_french_share_a_node_that_romanian_does_not():
     assert ancestors("pt-PT").index(western) < ancestors("pt-PT").index("x-clade-roma1334")
     assert parent(western) == "x-clade-roma1334"
     assert family_path(western) == ("Indo-European", "Italic", "Romance")
+
+
+# Chains read by hand from the Glottolog 5.4 classification lines (cldf-v5.4/values.csv):
+# stan1289 .../west2813/shif1234/sout3183; luxe1241 and east2295 .../west2793/high1289/fran1268/...;
+# oldh1241 .../west2793/high1289/high1286; tach1250 afro1255/berb1260/kaby1244/atla1275;
+# stan1324 .../atla1275/cent2194 (cent2194 is the language tzm); tari1263 and tach1249
+# afro1255/berb1260/grea1296/zena1250.
+@pytest.mark.parametrize("tag, chain, code", [
+    ("ca-x-medieval", ["la-x-hispania", "x-clade-west2813"], "sout3183"),
+    ("goh", ["x-clade-high1289", "gem-x-west"], "high1289"),
+    ("lb", ["x-clade-fran1268", "x-clade-high1289", "gem-x-west"], "fran1268"),
+    ("yi", ["x-clade-fran1268", "x-clade-high1289", "gem-x-west"], "fran1268"),
+    ("shi", ["x-clade-atla1275", "ber-x-kabyle-atlas", "ber"], "atla1275"),
+    ("tzm", ["x-clade-atla1275", "ber-x-kabyle-atlas", "ber"], "cent2194"),
+    ("zgh", ["tzm", "x-clade-atla1275", "ber-x-kabyle-atlas", "ber"], "cent2194"),
+    ("rif", ["x-clade-zena1250", "x-clade-grea1296", "ber"], "zena1250"),
+    ("shy", ["x-clade-zena1250", "x-clade-grea1296", "ber"], "zena1250"),
+])
+def test_a_tree_gap_edge_follows_glottolog_and_names_its_source(tag, chain, code):
+    assert ancestors(tag)[:len(chain)] == chain
+    source = _raw_data("genealogy.json")["sources"][tag]
+    assert "Glottolog 5.4" in source and f"[{code}]" in source and "Inference:" in source
+
+
+@pytest.mark.parametrize("tag, code", [
+    ("x-clade-high1289", "high1289"), ("x-clade-fran1268", "fran1268"), ("x-clade-atla1275", "atla1275"),
+    ("x-clade-grea1296", "grea1296"), ("x-clade-zena1250", "zena1250"),
+])
+def test_a_tree_gap_clade_carries_its_glottocode_and_source(tag, code):
+    assert catalog_ids(tag) == {"glottolog_code": code}
+    assert _raw_data("genealogy.json")["nodes"][tag]["clade"] is True
+    assert f"[{code}]" in _raw_data("genealogy.json")["sources"][tag]
+
+
+@pytest.mark.parametrize("tag", ["ca-x-medieval", "tzm", "zgh", "rif", "shy"])
+def test_a_moved_node_has_its_parent_field_and_parent_link_in_agreement(tag):
+    node = _raw_data("genealogy.json")["nodes"][tag]
+    links = [target for target, kind, _ in node["ancestors"] if kind == "parent"]
+    assert links == [node["parent"]]

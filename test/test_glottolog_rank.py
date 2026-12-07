@@ -20,22 +20,15 @@ TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read
 
 # Pairs that tie: the two relatives part at the same depth, so the rule gives them one value.
 TIE_FAIL = {
-    "pt": "oc>fr ca>it ca>ro it>ro",
-    "es": "oc>fr ca>it ca>ro it>ro",
-    "fr": "ca>it ca>ro it>ro",
+    "pt": "oc>fr it>ro",
+    "es": "oc>fr it>ro",
+    "fr": "it>ro",
     "it": "ca>ro fr>ro oc>ro pt>ro es>ro",
-    "de": "lb>en lb>fy yi>en yi>fy",
     "hi": "ne>pa",
     "mwr": "ne>bn ne>mr ne>pa ne>sd",
-    "kab": "shi>rif zgh>rif",
 }
-# Pairs that invert, each from a gap of the tree (roadmap row B6b): ca has no node for Old Catalan
-# under the Gallo-Romance split (ca-x-medieval), lb and yi sit one level too high under de, and the
-# adstrate link of bn and mr to hi lifts them past ne.
+# Pairs that invert: the adstrate link of bn and mr to hi lifts them past ne (roadmap row B6b).
 INVERSION_FAIL = {
-    "pt": "ca>fr",
-    "es": "ca>fr",
-    "de": "lb>nl yi>nl",
     "hi": "ne>bn ne>mr",
 }
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
