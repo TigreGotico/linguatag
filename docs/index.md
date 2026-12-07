@@ -10,7 +10,7 @@ see: getting-started.md
 
 This index lists the linguatag docs pages in reading order. linguatag reads BCP 47 language tags, gives a bare tag its default region and likely script, and measures how near two tags are. The first page is a walk-through. The pages after it explain one topic each.
 
-![Horizontal bars of the genealogy nodes in each top-level family. The 12 largest families are Atlantic-Congo, Austronesian, Indo-European, Sino-Tibetan, Afro-Asiatic, Nuclear Trans New Guinea, Otomanguean, Austroasiatic, Sign Language, Pama-Nyungan, Tai-Kadai and Bookkeeping. One more bar groups the other families, and one bar holds the nodes with no family. The Genealogy page explains the tree.](figures/genealogy-families.svg)
+![Horizontal bars of the genealogy nodes in each top-level family. The 12 largest families are Atlantic-Congo, Austronesian, Indo-European, Sino-Tibetan, Afro-Asiatic, Nuclear Trans New Guinea, Otomanguean, Austroasiatic, Sign Language, Pama-Nyungan, Tai-Kadai and Bookkeeping. One more bar groups the other families, and one bar holds the nodes with no family. The Genealogy page explains the tree.](figures/genealogy-families.png)
 
 | Page | What it covers |
 | --- | --- |

@@ -3,7 +3,7 @@
 <!-- agent-hint
 covers: how lang_distance measures two tags and how closest_lang picks a tag from a list.
 source: linguatag/_matching.py:lang_distance, linguatag/_matching.py:closest_lang, linguatag/_distance.py:tag_distance, linguatag/data/language_matching.json
-generated: no, but docs/figures/distance-ladder.svg comes from scripts/docs_figures.py. Edit the script, not the SVG
+generated: no, but docs/figures/distance-ladder.png comes from scripts/docs_figures.py. Edit the script, not the PNG
 verify: python scripts/docs_figures.py --check && python scripts/check_doc_page.py docs/matching.md
 see: dialects.md
 -->
@@ -117,7 +117,7 @@ print(lang_distance("de", "gsw"))   # 84
 
 The figure puts 13 pairs on one scale. The dashed line is `DEFAULT_MAX_LANGUAGE_DISTANCE`, 10.
 
-![Horizontal bars of lang_distance for 13 tag pairs, from pt to pt-PT at 0 up to und to en and yue to cmn at 100. The default limit is 10. Pairs at 10 or less: pt to pt-PT 0, nb to no 1, en-AU to en-GB 3, en-CA to en-US 4, arz to ar 5, pt to pt-BR 5, gsw to de 8, yue-HK to zh-HK 10. Pairs above the limit: zh-Hans to zh-Hant 54, de to gsw 84, en to fr 84, und to en 100, yue to cmn 100.](figures/distance-ladder.svg)
+![Horizontal bars of lang_distance for 13 tag pairs, from pt to pt-PT at 0 up to und to en and yue to cmn at 100. The default limit is 10. Pairs at 10 or less: pt to pt-PT 0, nb to no 1, en-AU to en-GB 3, en-CA to en-US 4, arz to ar 5, pt to pt-BR 5, gsw to de 8, yue-HK to zh-HK 10. Pairs above the limit: zh-Hans to zh-Hant 54, de to gsw 84, en to fr 84, und to en 100, yue to cmn 100.](figures/distance-ladder.png)
 
 *Figure: `lang_distance` of 13 pairs. Read the gap: none of these pairs falls between 10 and 54, which fits the rule that a different script is 50 apart and a different language is 80 apart.*
 

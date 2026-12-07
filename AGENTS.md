@@ -16,7 +16,7 @@ linguatag reads BCP 47 language tags: it normalises them, gives a bare tag its d
 | `linguatag/_lineage.py` | `parent`, `ancestors`, `family`, `ancestry_similarity`, `geographic_distance` and `temporal_distance` |
 | `linguatag/_writing_systems.py` | `script_features`, `script_distance` and `script_distance_by_name` |
 | `linguatag/data/` | The CLDR 49, IANA and dialect-tree JSON files |
-| `scripts/` | `extract_cldr.py`, which writes the CLDR and IANA files, `add_nodes.py`, which edits the genealogy, place, time and lect files, `check_doc_page.py`, which checks a README or docs page against the code, and `docs_figures.py`, which writes the SVG files of `docs/figures/` and the generated pages `docs/leader-languages.md` and `docs/lects.md` |
+| `scripts/` | `extract_cldr.py`, which writes the CLDR and IANA files, `add_nodes.py`, which edits the genealogy, place, time and lect files, `check_doc_page.py`, which checks a README or docs page against the code, and `docs_figures.py`, which writes the JSON data and the PNG figures of `docs/figures/` and the generated pages `docs/leader-languages.md` and `docs/lects.md` |
 | `test/` | The pytest suite |
 | `docs/` | The user docs, listed in `docs/index.md` |
 
@@ -46,5 +46,5 @@ The release workflow writes `linguatag/version.py` and `CHANGELOG.md`. Nobody ed
 
 1. Run `.venv/bin/python -m pytest -q test`.
 2. After a data change, run `python3 scripts/extract_cldr.py` and make sure each "in" count agrees with its "out" count.
-3. After a data change or a docs change, run `.venv/bin/python scripts/docs_figures.py --check`. It fails when a committed figure differs from the data. Run `python scripts/docs_figures.py --measure` only to record the timings again.
+3. After a data change or a docs change, run `.venv/bin/python scripts/docs_figures.py --check`. It fails when the committed JSON data of a figure differs from a fresh computation. Run `python scripts/docs_figures.py --measure` only to record the timings again.
 4. After a docs change, run `.venv/bin/python scripts/check_doc_page.py <page>` for each page that you changed. `test/test_doc_pages.py` runs it for every page with an agent hint.

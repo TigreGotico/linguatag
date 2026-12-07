@@ -1,87 +1,99 @@
 """Write the figures of docs/ from the repository's own data.
 
-    python scripts/docs_figures.py            # write docs/figures/*.svg
-    python scripts/docs_figures.py --check    # exit 1 when a committed SVG differs from a fresh one
+    python scripts/docs_figures.py            # write docs/figures/*.json and *.png
+    python scripts/docs_figures.py --check    # exit 1 when a committed .json differs from fresh data
     python scripts/docs_figures.py --measure  # time the calls again and write docs/figures/timings.tsv
 
 Inputs:
 
-- ``lang_distance`` on the tag pairs of ``LADDER``. Output: ``docs/figures/distance-ladder.svg``.
+- ``lang_distance`` on the tag pairs of ``LADDER``. Output: ``docs/figures/distance-ladder.png``.
 - ``linguatag/data/*.json``: the size and the record count of each file.
-  Output: ``docs/figures/data-files.svg``.
+  Output: ``docs/figures/data-files.png``.
 - ``docs/figures/timings.tsv``: the median of 7 fresh processes for each call,
-  written by ``--measure``. Output: ``docs/figures/call-timings.svg``.
+  written by ``--measure``. Output: ``docs/figures/call-timings.png``.
 - ``linguatag/data/genealogy.json``: the nodes of each top-level family.
-  Output: ``docs/figures/genealogy-families.svg``.
+  Output: ``docs/figures/genealogy-families.png``.
 - ``standardize_lang``, ``maximize``, ``default_region``, ``family`` and
   ``catalog_ids`` on the tags of ``LEADERS``. Output: ``docs/leader-languages.md``.
 - ``linguatag/data/lects.json`` with ``parent`` and ``lect_places``: the lect tags.
   Output: ``docs/lects.md``.
 
-The SVG files hold no timestamp, so two runs write the same bytes. A run of
+Each figure is a ``<stem>.json`` file with the plotted data and a ``<stem>.png`` file on a
+white background, written by ``plot_style.save``. ``--check`` compares only the JSON data,
+so it needs no matplotlib. Set ``DOCS_FIGURES_DATA_ONLY=1`` to write the JSON without the PNG. A run of
 ``--measure`` gives different numbers on each machine, so only ``--measure``
 changes ``timings.tsv``.
 """
 import json
 import re
-import math
 import statistics
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plot_style import save  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FIGURES = ROOT / "docs" / "figures"
 DATA = ROOT / "linguatag" / "data"
 TIMINGS = FIGURES / "timings.tsv"
 
-TEXT = "#808080"
-GRID = "#80808055"
-COLOURS = ["#4C8DD6", "#E0883A", "#A66CC9"]
-FONT = 'font-family="sans-serif" font-size="15"'
-
 LADDER = [("pt", "pt-PT"), ("nb", "no"), ("en-AU", "en-GB"), ("en-CA", "en-US"), ("pt", "pt-BR"),
           ("arz", "ar"), ("yue-HK", "zh-HK"), ("zh-Hans", "zh-Hant"), ("gsw", "de"), ("en", "fr"),
           ("de", "gsw"), ("yue", "cmn"), ("und", "en")]
 
 
-def svg(width: int, height: int, title: str, description: str, body: list) -> str:
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
-            f'height="{height}" role="img" aria-labelledby="t d">\n<title id="t">{title}</title>\n'
-            f'<desc id="d">{description}</desc>\n' + "\n".join(body) + "\n</svg>\n")
+def _bars(ax, labels, values, colours, notes, xmax, note_x=None):
+    """Horizontal bars, top row first, with a note right of each bar or at note_x."""
+    positions = range(len(labels))
+    ax.barh(positions, values, color=colours, height=0.7)
+    ax.set_yticks(list(positions), labels)
+    ax.invert_yaxis()
+    ax.grid(axis="y", visible=False)
+    for y, value, note in zip(positions, note_x or values, notes):
+        ax.text(value, y, f"  {note}", va="center", fontsize=9)
+    ax.set_xlim(right=xmax)
 
 
-def text(x, y, content, anchor="start", fill=TEXT) -> str:
-    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{fill}" {FONT}>{content}</text>'
-
-
-def distance_ladder() -> str:
+def distance_ladder() -> dict:
     from linguatag import DEFAULT_MAX_LANGUAGE_DISTANCE, lang_distance
 
     rows = sorted(((lang_distance(a, b), a, b) for a, b in LADDER), key=lambda row: (row[0], row[1]))
-    left, unit, top, row_height = 200, 4.2, 52, 26
-    height = top + row_height * len(rows) + 30
-    limit = left + DEFAULT_MAX_LANGUAGE_DISTANCE * unit
-    body = [f'<rect x="16" y="14" width="16" height="16" fill="{COLOURS[0]}"/>',
-            text(40, 28, "usable match"),
-            f'<rect x="170" y="14" width="16" height="16" fill="{COLOURS[1]}"/>',
-            text(194, 28, "not a usable match")]
-    for tick in range(0, 101, 20):
-        x = left + tick * unit
-        body.append(f'<line x1="{x:.0f}" y1="{top - 8}" x2="{x:.0f}" y2="{height - 26}" stroke="{GRID}"/>')
-        body.append(text(f"{x:.0f}", height - 6, str(tick), "middle"))
-    body.append(f'<line x1="{limit:.0f}" y1="{top - 8}" x2="{limit:.0f}" y2="{height - 26}" stroke="{TEXT}" '
-                f'stroke-dasharray="5 4"/>')
-    for index, (distance, a, b) in enumerate(rows):
-        y = top + index * row_height
-        body.append(text(left - 10, y + 17, f"{a} to {b}", "end"))
-        colour = COLOURS[0] if distance <= DEFAULT_MAX_LANGUAGE_DISTANCE else COLOURS[1]
-        body.append(f'<rect x="{left}" y="{y}" width="{max(distance * unit, 2):.1f}" height="20" fill="{colour}"/>')
-        body.append(text(f"{left + distance * unit + 8:.1f}", y + 17, str(distance)))
-    summary = ", ".join(f"{a} to {b} {d}" for d, a, b in rows)
-    return svg(720, height, "lang_distance of 13 tag pairs",
-               f"The distance of 13 tag pairs, with the default limit of {DEFAULT_MAX_LANGUAGE_DISTANCE}: {summary}.",
-               body)
+    return {"limit": DEFAULT_MAX_LANGUAGE_DISTANCE, "pairs": [[a, b, d] for d, a, b in rows]}
+
+
+def _listed(names) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def distance_ladder_alt() -> str:
+    data = distance_ladder()
+    pairs, limit = data["pairs"], data["limit"]
+    top = pairs[-1][2]
+    highest = _listed([f"{a} to {b}" for a, b, d in pairs if d == top])
+    near = ", ".join(f"{a} to {b} {d}" for a, b, d in pairs if d <= limit)
+    far = ", ".join(f"{a} to {b} {d}" for a, b, d in pairs if d > limit)
+    a, b, d = pairs[0]
+    return (f"Horizontal bars of lang_distance for {len(pairs)} tag pairs, from {a} to {b} at {d} up to {highest} "
+            f"at {top}. The default limit is {limit}. Pairs at {limit} or less: {near}. Pairs above the limit: {far}.")
+
+
+def draw_distance_ladder(fig, theme, data):
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    ax = fig.subplots()
+    usable, other = theme["series"][0], theme["series"][1]
+    pairs = data["pairs"]
+    _bars(ax, [f"{a} to {b}" for a, b, _ in pairs], [max(d, 0.6) for _, _, d in pairs],
+          [usable if d <= data["limit"] else other for _, _, d in pairs], [str(d) for _, _, d in pairs], 112,
+          [data["limit"] if data["limit"] - 4 < d < data["limit"] else d for _, _, d in pairs])
+    ax.axvline(data["limit"], color=theme["muted"], linestyle="--", linewidth=1)
+    ax.set_xlabel("lang_distance")
+    ax.legend(handles=[Patch(color=usable, label="usable match"), Patch(color=other, label="not a usable match"),
+                       Line2D([], [], color=theme["muted"], linestyle="--", label=f"default limit, {data['limit']}")],
+              loc="upper right")
 
 
 def _file_rows() -> list:
@@ -102,22 +114,19 @@ def data_files_alt() -> str:
             f"{share:.0f} percent of the bytes.")
 
 
-def data_files() -> str:
-    rows = _file_rows()
-    left, unit, top, row_height = 210, 1.8, 20, 30
-    height = top + row_height * len(rows) + 12
-    body = []
-    for index, (kilobytes, name, records) in enumerate(rows):
-        y = top + index * row_height
-        body.append(text(left - 10, y + 17, name, "end"))
-        body.append(f'<rect x="{left}" y="{y}" width="{kilobytes * unit:.1f}" height="22" fill="{COLOURS[0]}"/>')
-        body.append(text(f"{left + kilobytes * unit + 8:.1f}", y + 17, f"{kilobytes:.0f} kB, {records:,} records"))
-    summary = ", ".join(f"{name} {kilobytes:.0f} kB and {records:,} records" for kilobytes, name, records in rows)
-    return svg(720, height, "The data files of linguatag",
-               f"Size and record count of the {len(rows)} JSON data files: {summary}.", body)
+def data_files() -> dict:
+    return {"files": [[name, kilobytes, records] for kilobytes, name, records in _file_rows()]}
 
 
-def genealogy_families() -> str:
+def draw_data_files(fig, theme, data):
+    ax = fig.subplots()
+    files = data["files"]
+    _bars(ax, [name for name, _, _ in files], [kb for _, kb, _ in files], theme["series"][0],
+          [f"{kb:.0f} kB, {records:,} records" for _, kb, records in files], files[0][1] * 1.35)
+    ax.set_xlabel("size (kB)")
+
+
+def genealogy_families() -> dict:
     nodes = json.loads((DATA / "genealogy.json").read_text(encoding="utf-8"))["nodes"]
     counts = {}
     for node in nodes.values():
@@ -125,23 +134,30 @@ def genealogy_families() -> str:
         counts[family] = counts.get(family, 0) + 1
     unclassified = counts.pop("no family", 0)
     ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-    shown = ranked[:12]
     rest = ranked[12:]
-    rows = [(name, count, COLOURS[0]) for name, count in shown]
-    rows.append((f"{len(rest)} other families", sum(count for _, count in rest), COLOURS[1]))
-    rows.append(("no family", unclassified, COLOURS[2]))
-    left, top, row_height = 230, 20, 30
-    unit = (720 - left - 70) / max(count for _, count, _ in rows)
-    height = top + row_height * len(rows) + 12
-    body = []
-    for index, (name, count, colour) in enumerate(rows):
-        y = top + index * row_height
-        body.append(text(left - 10, y + 17, name, "end"))
-        body.append(f'<rect x="{left}" y="{y}" width="{count * unit:.1f}" height="22" fill="{colour}"/>')
-        body.append(text(f"{left + count * unit + 8:.1f}", y + 17, f"{count:,}"))
-    summary = ", ".join(f"{name} {count:,}" for name, count, _ in rows)
-    return svg(720, height, f"{len(nodes):,} genealogy nodes in {len(counts)} families",
-               f"Nodes of genealogy.json for each top-level family: {summary}.", body)
+    rows = [[name, count, "family"] for name, count in ranked[:12]]
+    rows.append([f"{len(rest)} other families", sum(count for _, count in rest), "other"])
+    rows.append(["no family", unclassified, "none"])
+    return {"nodes": len(nodes), "families": len(counts), "rows": rows}
+
+
+def genealogy_families_alt() -> str:
+    rows = genealogy_families()["rows"]
+    largest = [name for name, _, kind in rows if kind == "family"]
+    return (f"Horizontal bars of the genealogy nodes in each top-level family. The {len(largest)} largest families "
+            f"are {_listed(largest)}. One more bar groups the other families, and one bar holds the nodes with no "
+            f"family. The Genealogy page explains the tree.")
+
+
+def draw_genealogy_families(fig, theme, data):
+    ax = fig.subplots()
+    colour = {"family": theme["series"][0], "other": theme["series"][1], "none": theme["series"][2]}
+    rows = data["rows"]
+    top = max(count for _, count, _ in rows)
+    _bars(ax, [name for name, _, _ in rows], [count for _, count, _ in rows],
+          [colour[kind] for _, _, kind in rows], [f"{count:,}" for _, count, _ in rows], top * 1.15)
+    ax.set_title(f"{data['nodes']:,} genealogy nodes in {data['families']} families")
+    ax.set_xlabel("nodes")
 
 
 def _timing_rows() -> list:
@@ -160,29 +176,26 @@ def call_timings_alt() -> str:
             f"is {label}, {ms:.1f} ms, and the fastest is {fastest}, {fast_ms * 1000:.0f} microseconds.")
 
 
-def call_timings() -> str:
-    rows = _timing_rows()
-    low, high = -3, 2          # log10 of the axis ends in ms: 0.001 to 100
-    left, width, top, row_height = 250, 400, 20, 30
-    height = top + row_height * len(rows) + 36
+def call_timings() -> dict:
+    return {"calls": [[label, ms] for label, ms in _timing_rows()]}
 
-    def x(ms):
-        return left + (math.log10(ms) - low) / (high - low) * width
 
-    body = []
-    for tick, label in ((0.001, "1 µs"), (0.01, "10 µs"), (0.1, "0.1 ms"), (1, "1 ms"), (10, "10 ms"), (100, "100 ms")):
-        body.append(f'<line x1="{x(tick):.1f}" y1="{top - 8}" x2="{x(tick):.1f}" y2="{height - 30}" stroke="{GRID}"/>')
-        body.append(text(f"{x(tick):.1f}", height - 10, label, "middle"))
-    for index, (label, ms) in enumerate(rows):
-        y = top + index * row_height
-        colour = COLOURS[0] if label.startswith("first") or label == "import" else COLOURS[1]
-        body.append(text(left - 10, y + 17, label, "end"))
-        body.append(f'<rect x="{left}" y="{y}" width="{x(ms) - left:.1f}" height="22" fill="{colour}"/>')
-        shown = f"{ms * 1000:.0f} µs" if ms < 0.1 else f"{ms:.1f} ms"
-        body.append(text(f"{x(ms) + 8:.1f}", y + 17, shown))
-    summary = ", ".join(f"{label} {ms:.3g} ms" for label, ms in rows)
-    return svg(720, height, "Time of the first call and of a warm call",
-               f"Median milliseconds in a fresh process, on a log scale: {summary}.", body)
+def draw_call_timings(fig, theme, data):
+    from matplotlib.patches import Patch
+
+    ax = fig.subplots()
+    calls = data["calls"]
+    colours = [theme["series"][0] if label.startswith("first") or label == "import" else theme["series"][1]
+               for label, _ in calls]
+    _bars(ax, [label for label, _ in calls], [ms for _, ms in calls], colours,
+          [f"{ms * 1000:.0f} µs" if ms < 0.1 else f"{ms:.1f} ms" for _, ms in calls], 1000)
+    ax.legend(handles=[Patch(color=theme["series"][0], label="first call"),
+                       Patch(color=theme["series"][1], label="warm call")], loc="lower right")
+    ax.set_xscale("log")
+    ax.set_xlim(0.001, 1000)
+    ax.set_xticks([0.001, 0.01, 0.1, 1, 10, 100], ["1 µs", "10 µs", "0.1 ms", "1 ms", "10 ms", "100 ms"])
+    ax.minorticks_off()
+    ax.set_xlabel("median time in a fresh process (log scale)")
 
 
 FIRST_CALLS = {
@@ -341,13 +354,18 @@ def lects() -> str:
 GENERATED_PAGES = {"leader-languages.md": leader_languages, "lects.md": lects}
 
 
-FIGURE_FILES = {"distance-ladder.svg": distance_ladder, "data-files.svg": data_files,
-                "call-timings.svg": call_timings, "genealogy-families.svg": genealogy_families}
+#: The data function, the draw function and the height in inches of each figure, by file stem.
+FIGURES_BY_STEM = {"distance-ladder": (distance_ladder, draw_distance_ladder, 4.6),
+                   "data-files": (data_files, draw_data_files, 4.6),
+                   "call-timings": (call_timings, draw_call_timings, 3.0),
+                   "genealogy-families": (genealogy_families, draw_genealogy_families, 4.8)}
 
 
 #: The page and the alt-text writer of each figure that a page shows with an alt text from the data.
-ALT_TEXTS = {"data-files.svg": ("data-and-licence.md", data_files_alt),
-             "call-timings.svg": ("performance.md", call_timings_alt)}
+ALT_TEXTS = {"data-files.png": ("data-and-licence.md", data_files_alt),
+             "call-timings.png": ("performance.md", call_timings_alt),
+             "distance-ladder.png": ("matching.md", distance_ladder_alt),
+             "genealogy-families.png": ("index.md", genealogy_families_alt)}
 
 
 def _with_alt(page: str, name: str, alt: str) -> str:
@@ -365,16 +383,16 @@ def main(argv) -> int:
         print(__doc__)
         return 2
     status = 0
-    for name, make in FIGURE_FILES.items():
-        path = FIGURES / name
-        fresh = make()
+    for stem, (make, draw, height) in FIGURES_BY_STEM.items():
+        path = FIGURES / f"{stem}.json"
+        data = make()
         if argv:
+            fresh = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
             if not path.exists() or path.read_text(encoding="utf-8") != fresh:
                 print(f"{path} is out of date: run python scripts/docs_figures.py")
                 status = 1
         else:
-            FIGURES.mkdir(exist_ok=True)
-            path.write_text(fresh, encoding="utf-8")
+            save(str(FIGURES / stem), draw, data, height=height)
     for name, make in GENERATED_PAGES.items():
         path = ROOT / "docs" / name
         fresh = make()
