@@ -130,14 +130,14 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("pt-PT-x-coimbra", "pt-PT", "a montante de Coimbra"), ("pt-PT-x-terceira", "pt-PT", "Terceira Island"),
     ("pt-BR-x-mg", "pt-BR", "sub-falar mineiro"), ("pt-BR-x-ce", "pt-BR", "Ceará (Fortaleza)"),
     ("pt-BR-x-paraiba", "pt-BR", "Paraíba (João Pessoa)"), ("pt-BR-x-recife", "pt-BR", "dialeto recifense"),
-    ("mwr", "x-clade-raja1256", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
+    ("mwr", "raj", "Çaurasena Apabhraṃça"), ("rwr", "mwr", "macrolanguages"),
     ("ca-x-nord", "ca-x-medieval", "només tenia dos dialectes"), ("ca-x-occident", "ca-x-medieval", "només tenia dos dialectes"),
     ("ar-TR-x-kinderib", "ayp", "Untergruppe der Mardin-Dialekte"), ("pt-BR", "pt-PT-x-medieval", "aportou ao Brasil"),
     ("pt-PT-x-medieval", "roa-x-galaico-pt", "se originaram depois as duas línguas faladas em toda a faixa ocidental da península — o galego e o português"),
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
     ("kr", "x-clade-saha1256", "kanu1279"),
-    ("raj", "x-clade-raja1256", "guja1255"), ("x-clade-raja1256", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
-    ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "x-clade-raja1256", "guja1253"),
+    ("raj", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
+    ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "raj", "guja1253"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr-x-northern", "Shekhawati"), ("wry", "mwr", "Merwari"),
 ])
 def test_a_lineage_edge_names_its_source(tag, parent, cited):
@@ -582,7 +582,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 176
+    assert len(data["sources"]) == 175
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -745,9 +745,9 @@ def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
 def test_rajasthani_sits_with_its_members_not_directly_under_sanskrit():
     # Glottolog 5.4 raja1256-classification puts Rajasthani under Gujarati-Rajasthani [guja1255],
     # and Marwari (marw1260), Dhundari (dhun1238) and Merwari (merw1238) inside it.
-    assert "x-clade-raja1256" in ancestors("raj")
-    assert "x-clade-raja1256" in ancestors("mwr")
-    assert "x-clade-raja1256" in ancestors("bgq")
+    assert parent("raj") == "inc-x-owr"
+    assert "raj" in ancestors("mwr")
+    assert "raj" in ancestors("bgq")
     assert "inc-x-owr" in ancestors("mwr")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("raj", "hi")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("mwr", "hi")
@@ -823,14 +823,14 @@ def test_a_weighted_parent_link_follows_the_parent_field():
 @pytest.mark.parametrize("tag, chain", [
     # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
     # icel1247, faro1244, oldn1244 and swed1254. icel1246 is Icelandic-Faroese.
-    ("da", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
-    ("no", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
+    ("da", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
+    ("no", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
     ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
     ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
     ("is", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("fo", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
-    ("non", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
-    ("sv", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
+    ("non", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
+    ("sv", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
 ])
 def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
     assert ancestors(tag)[:3] == chain
@@ -884,7 +884,7 @@ def test_the_persian_branches_hang_where_their_sources_put_them(tag, parent_tag)
 
 @pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
 def test_the_persian_cluster_stays_together(a, b):
-    # Both pairs part under the Middle-Modern Persian clade or below it; Pashto parts higher, under x-clade-iran1269.
+    # Both pairs part under the Middle-Modern Persian clade or below it; Pashto parts higher, under ira.
     assert ancestry_similarity(a, b) > ancestry_similarity(a, "ps")
 
 
@@ -1078,7 +1078,7 @@ def test_cantonese_start_year_cites_its_earliest_work():
 
 def test_hong_kong_cantonese_reads_the_sinitic_level():
     assert family_path("zh-HK") == ("Sino-Tibetan", "Sinitic")
-    assert ancestors("yue") == ["ltc", "och", "x-clade-sini1245", "sit", "x-clade-sino1245"]
+    assert ancestors("yue") == ["ltc", "och", "x-clade-sini1245", "sit"]
     assert ancestors("zh-HK") == ancestors("yue")
 
 
@@ -1090,7 +1090,7 @@ def test_cantonese_is_a_sister_of_mandarin_wu_and_gan():
 
 
 def test_hakka_descends_from_middle_chinese():
-    assert ancestors("hak") == ["ltc", "och", "x-clade-sini1245", "sit", "x-clade-sino1245"]
+    assert ancestors("hak") == ["ltc", "och", "x-clade-sini1245", "sit"]
     assert ancestors("hak-Latn-x-phak-fa-su")[1:] == ancestors("hak")
 
 
@@ -1237,13 +1237,13 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
     # the descent stays a weighted link and is not a parent.
     assert "peo" not in ancestors("pal")
-    # Shared ancestor ira (6 branch points from the root); Indo-European has height 13: 0.75 ** 7.
-    assert ancestry_similarity("fa", "peo") == pytest.approx(0.13348388671875)
+    # Shared ancestor ira (3 branch points from the root); Indo-European has height 12: 0.75 ** 9.
+    assert ancestry_similarity("fa", "peo") == pytest.approx(0.07508468627929688)
 
 
 def test_persian_and_luri_part_at_the_start_of_middle_persian():
-    # The two lines part under the Middle-Modern Persian clade (7 branch points): 0.75 ** (13 - 7).
-    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.177978515625)
+    # The two lines part under the Middle-Modern Persian clade (4 branch points): 0.75 ** (12 - 4).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.1001129150390625)
 
 
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])

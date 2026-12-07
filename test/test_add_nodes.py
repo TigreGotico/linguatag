@@ -121,20 +121,20 @@ def test_a_move_to_the_root_removes_the_family(data, monkeypatch):
 
 
 def test_a_moved_clade_keeps_its_name_in_the_descendants(data, monkeypatch):
-    # x-clade-alba1267 is ["Indo-European"]; its children are ["Indo-European", "Albanian"].
-    run(data, monkeypatch, {"x-clade-alba1267": {"parent": "gem"}}, "--update")
+    # x-clade-anat1257 is ["Indo-European"]; its children are ["Indo-European", "Anatolian"].
+    run(data, monkeypatch, {"x-clade-anat1257": {"parent": "gem"}}, "--update")
     nodes = read(data, "genealogy.json")["nodes"]
-    assert nodes["x-clade-alba1267"]["family_path"] == ["Indo-European", "Germanic"]
-    assert nodes["aae"]["family_path"] == ["Indo-European", "Germanic", "Albanian"]
-    assert nodes["aae"]["family"] == "Indo-European > Germanic > Albanian"
+    assert nodes["x-clade-anat1257"]["family_path"] == ["Indo-European", "Germanic"]
+    assert nodes["hit"]["family_path"] == ["Indo-European", "Germanic", "Anatolian"]
+    assert nodes["hit"]["family"] == "Indo-European > Germanic > Anatolian"
 
 
 def test_a_descendant_with_a_catalog_update_still_takes_the_new_family(data, monkeypatch):
-    run(data, monkeypatch, {"x-clade-alba1267": {"parent": "gem"},
-                            "aae": {"parent": "x-clade-alba1267", "wikidata_qid": "Q35852"}}, "--update")
+    run(data, monkeypatch, {"x-clade-anat1257": {"parent": "gem"},
+                            "hit": {"parent": "x-clade-anat1257", "wikidata_qid": "Q35618"}}, "--update")
     nodes = read(data, "genealogy.json")["nodes"]
-    assert nodes["aae"]["family_path"] == ["Indo-European", "Germanic", "Albanian"]
-    assert nodes["aae"]["wikidata_qid"] == "Q35852"
+    assert nodes["hit"]["family_path"] == ["Indo-European", "Germanic", "Anatolian"]
+    assert nodes["hit"]["wikidata_qid"] == "Q35618"
 
 
 def test_a_lect_move_updates_the_lect_tree(data, monkeypatch):

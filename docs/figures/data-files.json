@@ -2,13 +2,13 @@
  "files": [
   [
    "genealogy.json",
-   1152.459,
-   7907
+   1112.989,
+   7877
   ],
   [
    "places.json",
-   195.875,
-   7253
+   194.658,
+   7225
   ],
   [
    "likely_subtags.json",
@@ -42,8 +42,8 @@
   ],
   [
    "times.json",
-   24.354,
-   637
+   24.832,
+   639
   ],
   [
    "language_matching.json",
