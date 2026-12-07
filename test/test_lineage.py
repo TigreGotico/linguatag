@@ -163,7 +163,6 @@ def test_modern_german_and_dutch_descend_through_their_middle_stage(tag, chain, 
     ("wa", ["x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
     ("nrf", ["x-clade-oila1234", "x-clade-gallorom", "la-x-gallia"]),
     ("frp", ["x-clade-gallorom", "la-x-gallia"]),
-    ("oc", ["x-clade-gallorom", "la-x-gallia"]),
 ])
 def test_the_oil_languages_sit_under_the_oil_clade(tag, chain):
     assert ancestors(tag)[:len(chain)] == chain
@@ -583,7 +582,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 168
+    assert len(data["sources"]) == 171
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1164,13 +1163,13 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
     # the descent stays a weighted link and is not a parent.
     assert "peo" not in ancestors("pal")
-    # Shared ancestor ira (6 branch points from the root); Indo-European has height 12: 0.75 ** 6.
-    assert ancestry_similarity("fa", "peo") == pytest.approx(0.177978515625)
+    # Shared ancestor ira (6 branch points from the root); Indo-European has height 13: 0.75 ** 7.
+    assert ancestry_similarity("fa", "peo") == pytest.approx(0.13348388671875)
 
 
 def test_persian_and_luri_part_at_the_start_of_middle_persian():
-    # The two lines part under the Middle-Modern Persian clade (7 branch points): 0.75 ** (12 - 7).
-    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.2373046875)
+    # The two lines part under the Middle-Modern Persian clade (7 branch points): 0.75 ** (13 - 7).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.177978515625)
 
 
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])
@@ -1185,7 +1184,7 @@ def test_portuguese_and_french_share_a_node_that_romanian_does_not():
     assert western in ancestors("pt-PT") and western in ancestors("fr-FR")
     assert western not in ancestors("ro-RO")
     assert ancestors("pt-PT").index(western) < ancestors("pt-PT").index("x-clade-roma1334")
-    assert parent(western) == "x-clade-roma1334"
+    assert parent(western) == "x-clade-ital1285"
     assert family_path(western) == ("Indo-European", "Italic", "Romance")
 
 
@@ -1226,3 +1225,48 @@ def test_a_moved_node_has_its_parent_field_and_parent_link_in_agreement(tag):
     node = _raw_data("genealogy.json")["nodes"][tag]
     links = [target for target, kind, _ in node["ancestors"] if kind == "parent"]
     assert links == [node["parent"]]
+
+
+# Chains read by hand from the Glottolog 5.4 classification lines (cldf-v5.4/values.csv):
+# occi1239 .../roma1334/ital1285/west2813/shif1234/sout3183/occi1240;
+# ital1282 .../roma1334/ital1285/ital1286/ital1287/cent2427;
+# nepa1254 .../midl1245/indo1310/east1436 and hind1269 .../midl1245/shau1239/indo1322/west2812/hind1270.
+@pytest.mark.parametrize("tag, chain, code", [
+    ("oc", ["la-x-hispania", "x-clade-west2813", "x-clade-ital1285", "x-clade-roma1334"], "sout3183"),
+    ("la-x-italia", ["x-clade-ital1285", "x-clade-roma1334"], "ital1285"),
+    ("x-clade-west2813", ["x-clade-ital1285", "x-clade-roma1334"], "ital1285"),
+    ("ne", ["psu-x-apabhram", "psu", "sa"], "midl1245"),
+])
+def test_a_tree_gap_edge_of_the_second_round_follows_glottolog(tag, chain, code):
+    assert ancestors(tag)[:len(chain)] == chain
+    source = _raw_data("genealogy.json")["sources"][tag]
+    assert "Glottolog 5.4" in source and f"[{code}]" in source and "Inference:" in source
+
+
+def test_italo_western_romance_is_a_clade_with_its_glottocode_and_source():
+    assert catalog_ids("x-clade-ital1285") == {"glottolog_code": "ital1285"}
+    assert _raw_data("genealogy.json")["nodes"]["x-clade-ital1285"]["clade"] is True
+    assert "[ital1285]" in _raw_data("genealogy.json")["sources"]["x-clade-ital1285"]
+
+
+def test_italian_and_romanian_part_above_italian_and_french():
+    # Italian and French part at Italo-Western Romance; Romanian parts at Romance.
+    assert ancestry_similarity("it-IT", "fr-FR") > ancestry_similarity("it-IT", "ro-RO")
+
+
+def test_occitan_lects_follow_occitan_out_of_gallo_romance():
+    assert ancestors("oc-provenc")[:2] == ["oc", "la-x-hispania"]
+    assert family_path("oc-x-aranes") == ("Indo-European", "Italic", "Romance")
+
+
+@pytest.mark.parametrize("tag", ["oc", "la-x-italia", "ne"])
+def test_a_second_round_node_has_its_parent_field_and_parent_link_in_agreement(tag):
+    node = _raw_data("genealogy.json")["nodes"][tag]
+    links = [target for target, kind, _ in node["ancestors"] if kind == "parent"]
+    assert links == [node["parent"]]
+
+
+def test_no_source_record_runs_a_citation_into_the_next_sentence():
+    run_together = re.compile(r"[a-z0-9\]\)] (?:Glottolog 5\.4|Inference:)")
+    sources = _raw_data("genealogy.json")["sources"]
+    assert [tag for tag in ("ca-x-medieval", "goh", "lb") if run_together.search(sources[tag])] == []

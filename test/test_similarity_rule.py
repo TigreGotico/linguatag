@@ -4,7 +4,7 @@ On the ``parent`` field, clades included. A branch point is a node with two or m
 children. A tag and its ancestor ``n`` parent steps apart give ``0.9 ** n``. Two other
 tags give ``0.75 ** max(1, height - depth)``: ``depth`` counts the branch points from the root to
 their nearest shared ancestor, and ``height`` is the largest number of branch points
-above and including any tag of that family (12 for Indo-European). A direct contact link of
+above and including any tag of that family (13 for Indo-European). A direct contact link of
 weight ``w`` lifts the value ``v`` of two such tags to ``v * (1 + w * (1 / 0.75 - 1))``, at most ``v / 0.75``. Two tags with no shared ancestor give ``w``. An ancestor pair gets no contact step. Expected values are worked out by hand from this rule and the tree in
 ``linguatag/data/genealogy.json``.
 """
@@ -23,30 +23,31 @@ from linguatag._lineage import _nodes
     ("es-ES", "es-CO", 0.9),
     # pt-PT-x-porto -> pt-PT-x-minho -> pt-PT: two steps, 0.9 ** 2 = 0.81.
     ("pt-PT", "pt-PT-x-porto", 0.81),
-    # Indo-European has height 12. pt-PT and es-ES share x-clade-iberrom, which has 7 branch
-    # points from the root to itself: 0.75 ** (12 - 7) = 0.2373046875.
+    # Indo-European has height 13. pt-PT and es-ES share x-clade-iberrom, which has 8 branch
+    # points from the root to itself: 0.75 ** (13 - 8) = 0.2373046875.
     ("pt-PT", "es-ES", 0.2373046875),
     ("es", "pt", 0.2373046875),
-    # Shared x-clade-west2813 (depth 5): 0.75 ** 7 = 0.13348388671875.
+    # Shared x-clade-west2813 (depth 6): 0.75 ** 7 = 0.13348388671875.
     ("pt-PT", "fr-FR", 0.13348388671875),
-    # Shared x-clade-roma1334 (depth 4): 0.75 ** 8 = 0.1001129150390625. Same for it and fr.
-    ("pt-PT", "ro", 0.1001129150390625),
+    # Shared x-clade-roma1334 (depth 4): 0.75 ** 9 = 0.0750846862792969.
+    ("pt-PT", "ro", 0.0750846862792969),
+    # it and fr share x-clade-ital1285 (depth 5): 0.75 ** 8 = 0.1001129150390625.
     ("it", "fr", 0.1001129150390625),
-    # Shared ine (depth 2): 0.75 ** 10 = 0.0563135. The depth of the French subtree does not matter.
-    ("it", "ru", 0.0563135147),
-    ("en-US", "ru", 0.0563135147),
-    ("de-DE", "mwr", 0.0563135147),
-    # Shared x-clade-midd1352 (depth 7): 0.75 ** 5 = 0.2373046875.
-    ("fa", "lrc", 0.2373046875),
-    # Shared ira (depth 6): 0.75 ** 6 = 0.177978515625.
-    ("fa", "mzn", 0.177978515625),
-    # Shared x-clade-iran1269 (depth 5): 0.75 ** 7.
-    ("fa", "ps", 0.13348388671875),
-    # Shared gem-x-west (depth 7): 0.75 ** 5. Shared gem-x-north-west (depth 5): 0.75 ** 7.
-    ("de-DE", "nl-NL", 0.2373046875),
-    ("de-DE", "is", 0.13348388671875),
-    # Two sisters under x-clade-luri1252 (depth 8): 0.75 ** 4.
-    ("lrc", "luz", 0.31640625),
+    # Shared ine (depth 2): 0.75 ** 11 = 0.0422351. The depth of the French subtree does not matter.
+    ("it", "ru", 0.0422351360),
+    ("en-US", "ru", 0.0422351360),
+    ("de-DE", "mwr", 0.0422351360),
+    # Shared x-clade-midd1352 (depth 7): 0.75 ** 6 = 0.177978515625.
+    ("fa", "lrc", 0.177978515625),
+    # Shared ira (depth 6): 0.75 ** 7 = 0.13348388671875.
+    ("fa", "mzn", 0.13348388671875),
+    # Shared x-clade-iran1269 (depth 5): 0.75 ** 8.
+    ("fa", "ps", 0.1001129150390625),
+    # Shared gem-x-west (depth 7): 0.75 ** 6. Shared gem-x-north-west (depth 5): 0.75 ** 8.
+    ("de-DE", "nl-NL", 0.177978515625),
+    ("de-DE", "is", 0.1001129150390625),
+    # Two sisters under x-clade-luri1252 (depth 8): 0.75 ** 5.
+    ("lrc", "luz", 0.2373046875),
     # pt-PT and pt-BR share pt-PT-x-medieval (depth 9): 0.75 ** 3.
     ("pt-PT", "pt-BR", 0.421875),
     ("es-PE-x-andino", "es-BO-x-andino", 0.421875),
@@ -58,11 +59,11 @@ from linguatag._lineage import _nodes
     # With no shared ancestor, a contact link gives its weight: ht lexifier fr-FR 0.65, gn 0.1.
     ("ht", "fr-FR", 0.65),
     ("es-AR-x-nordeste", "gn", 0.1),
-    # da and nb share gem-x-north (depth 6): v = 0.75 ** 6 = 0.177978515625. The nb link to da has
-    # weight 0.12: 0.177978515625 * (1 + 0.12 * (1 / 0.75 - 1)) = 0.177978515625 * 1.04.
-    ("da", "nb", 0.1850985),
-    # hi and bn share sa (depth 6): v = 0.75 ** 6 = 0.177978515625, adstrate weight 0.05: v * (1 + 0.05 / 3).
-    ("hi", "bn", 0.1809448),
+    # da and nb share gem-x-north (depth 6): v = 0.75 ** 7 = 0.13348388671875. The nb link to da has
+    # weight 0.12: 0.13348388671875 * (1 + 0.12 * (1 / 0.75 - 1)) = 0.13348388671875 * 1.04.
+    ("da", "nb", 0.13882324218750),
+    # hi and bn share sa (depth 6): v = 0.75 ** 7 = 0.13348388671875, adstrate weight 0.05: v * (1 + 0.05 / 3).
+    ("hi", "bn", 0.1357086),
     # Same node.
     ("pt-PT", "pt-PT", 1.0),
 ])

@@ -19,18 +19,9 @@ from linguatag import ancestry_similarity
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
 # Pairs that tie: the two relatives part at the same depth, so the rule gives them one value.
-TIE_FAIL = {
-    "pt": "oc>fr it>ro",
-    "es": "oc>fr it>ro",
-    "fr": "it>ro",
-    "it": "ca>ro fr>ro oc>ro pt>ro es>ro",
-    "hi": "ne>pa",
-    "mwr": "ne>bn ne>mr ne>pa ne>sd",
-}
-# Pairs that invert: the adstrate link of bn and mr to hi lifts them past ne (roadmap row B6b).
-INVERSION_FAIL = {
-    "hi": "ne>bn ne>mr",
-}
+TIE_FAIL = {}
+# Pairs that invert: a contact link lifts the farther relative past the closer one.
+INVERSION_FAIL = {}
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
 INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
 TIE_REASON = "the two relatives part at the same depth of the tree: one value, roadmap B6b"
