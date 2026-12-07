@@ -827,11 +827,10 @@ MARWARI_LECTS = [
     ("mwr-x-southern", "Southern Marwari", ["South Marwar", "Sirohi", "Palanpur"],
      {c: [G + "«In South Marwar, in the State of Sirōhī, and in the north of Palanpur in Gujarāt, the Mārwāṛī is affected by Gujarātī, and we have a southern sub-dialect»"]
       for c in ("South Marwar", "Sirohi", "Palanpur")}),
-    ("mwr-x-western", "Western Marwari", ["West Marwar", "Jaisalmer", "Thar", "Parkar"],
+    ("mwr-x-western", "Western Marwari", ["West Marwar", "Jaisalmer", "Thar and Parkar"],
      {"West Marwar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"],
       "Jaisalmer": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"],
-      "Thar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"],
-      "Parkar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"]}),
+      "Thar and Parkar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"]}),
     ("mwr-x-northern", "Northern Marwari", ["Bikaner", "Bahawalpur", "Shekhawati"],
      {c: [G + "«Finally there are a Northern Mārwāṛī in Bikaner, the neighbouring parts of Bahawalpur, and Shekhawati of Jaipur»"]
       for c in ("Bikaner", "Bahawalpur", "Shekhawati")}),

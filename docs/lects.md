@@ -189,7 +189,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `mwr-x-northern` | Northern Marwari | `mwr` | 3 |
 | `mwr-x-southern` | Southern Marwari | `mwr` | 3 |
 | `mwr-x-standard` | Standard Marwari | `mwr` | 1 |
-| `mwr-x-western` | Western Marwari | `mwr` | 4 |
+| `mwr-x-western` | Western Marwari | `mwr` | 3 |
 | `nl-BE-x-antwerp` | Antwerp Standard Dutch (Belgium) | `nl-BE` | 2 |
 | `nl-NL-x-groninge` | Groningen Standard Dutch (Netherlands) | `nl-NL` | 2 |
 | `nl-NL-x-limburg` | Limburg Standard Dutch (Netherlands) | `nl-NL` | 1 |
