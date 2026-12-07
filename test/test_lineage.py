@@ -81,7 +81,7 @@ def test_script_distance_of_latin_and_cyrillic():
 @pytest.mark.parametrize("tag, period", [
     ("mwl", [1609, None]), ("ca-x-valencia", [1343, None]), ("aat", [1350, None]),
     ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", [1601, None]),
-    ("pt-PT", [1214, None]), ("es", [900, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [790, None]),
+    ("pt-PT", [1214, None]), ("es", [1500, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [1350, None]),
     ("nl", [510, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
     ("kab", [1857, None]), ("es-CO", [1867, None]),
 ])
@@ -611,7 +611,7 @@ def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
     assert cited in _raw_data("genealogy.json")["sources"][_key(tag)]
 
 
-@pytest.mark.parametrize("tag, start", [("de", 790), ("es", 900), ("fr", 842), ("it", 960), ("nl", 510)])
+@pytest.mark.parametrize("tag, start", [("de", 1350), ("es", 1500), ("fr", 842), ("it", 960), ("nl", 510)])
 def test_the_cited_start_year_is_in_the_times_data(tag, start):
     years = _raw_data("times.json")["years"]
     assert years[_key(tag)][0] == start
@@ -926,3 +926,29 @@ def test_lect_places_gives_the_named_areas_of_hindostani():
     places = lect_places("hi-x-hindosta")
     assert places["areas"] == ["Western Rohilkhand", "Upper Gangetic Doab"]
     assert places["cities"] == ["Ambala"]
+
+
+def test_the_de_de_start_year_is_the_start_of_early_new_high_german():
+    source = _raw_data("times.json")["sources"]["de-DE"]
+    assert "Jänich 2026" in source
+    assert "p. 77" in source
+    assert "das Mhd. von 1050 bis 1350, das Fnhd. von 1350 bis 1650 und das Nhd. von 1650 bis 1950" in source
+    assert "Early New High German" in source
+    assert "1650" in source
+    assert not source.startswith("NOT FOUND")
+    assert temporal_distance("de-DE", "kab") == pytest.approx(1 - (2025 - 1857) / (2025 - 1350))
+
+
+def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
+    source = _raw_data("times.json")["sources"]["es-ES"]
+    assert "Flores & Melis 2015" in source
+    assert "p. 11" in source
+    assert "starting during the 16th and 17th centuries and continuing until the present" in source
+    assert "lower bound" in source
+    assert "traditional two-period division" in source
+    assert "premature" in source
+    assert "Sánchez Lancis 2001" in source
+    assert "p. 399" in source
+    assert "siglo XVIII" in source
+    assert not source.startswith("NOT FOUND")
+    assert temporal_distance("es-ES", "kab") == pytest.approx(1 - (2025 - 1857) / (2025 - 1500))

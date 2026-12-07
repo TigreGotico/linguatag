@@ -29,11 +29,6 @@
   "ancestor": "el",
   "ancestor_start": 1500
  },
- "de-DE": {
-  "start": 790,
-  "ancestor": "gmh",
-  "ancestor_start": 1050
- },
  "de-x-alemanni": {
   "start": 1000,
   "ancestor": "de-CH",
@@ -129,11 +124,6 @@
   "ancestor": "es-EC",
   "ancestor_start": 1700
  },
- "es-ES": {
-  "start": 900,
-  "ancestor": "es-ES-x-medieval",
-  "ancestor_start": 1200
- },
  "es-MX-x-norte": {
   "start": 1600,
   "ancestor": "es-MX",
@@ -168,6 +158,11 @@
   "start": 1600,
   "ancestor": "es-VE",
   "ancestor_start": 1700
+ },
+ "ext": {
+  "start": 1300,
+  "ancestor": "es-ES",
+  "ancestor_start": 1500
  },
  "fa-x-enp": {
   "start": 900,

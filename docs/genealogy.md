@@ -130,7 +130,7 @@ Without `normalize=False`, the distance is a share of half the circumference of 
 from linguatag import temporal_distance
 
 print(temporal_distance("la", "pt-PT"))                    # 1.0
-print(round(temporal_distance("pt-PT", "es-ES"), 4))       # 0.2791
+print(round(temporal_distance("pt-PT", "es-ES"), 4))       # 0.3527
 print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 ```
 

@@ -48,7 +48,4 @@ def test_an_undated_parent_does_not_hide_an_earlier_start():
 def test_leader_language_rows_of_the_list():
     rows = {t: v for t, v in LISTED.items()
             if t.split("-")[0] in LEADER_LANGUAGES and (t.count("-") == 0 or t.split("-")[1].isupper() and t.count("-") == 1)}
-    assert rows == {
-        "de-DE": {"start": 790, "ancestor": "gmh", "ancestor_start": 1050},
-        "es-ES": {"start": 900, "ancestor": "es-ES-x-medieval", "ancestor_start": 1200},
-    }
+    assert rows == {}
