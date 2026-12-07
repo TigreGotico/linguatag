@@ -26,8 +26,8 @@
 <rect x="210" y="230" width="71.8" height="22" fill="#4C8DD6"/>
 <text x="289.8" y="247" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">40 kB, 1,022 records</text>
 <text x="200" y="277" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">times.json</text>
-<rect x="210" y="260" width="36.2" height="22" fill="#4C8DD6"/>
-<text x="254.2" y="277" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">20 kB, 630 records</text>
+<rect x="210" y="260" width="36.7" height="22" fill="#4C8DD6"/>
+<text x="254.7" y="277" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">20 kB, 630 records</text>
 <text x="200" y="307" text-anchor="end" fill="#808080" font-family="sans-serif" font-size="15">language_matching.json</text>
 <rect x="210" y="290" width="31.2" height="22" fill="#4C8DD6"/>
 <text x="249.2" y="307" text-anchor="start" fill="#808080" font-family="sans-serif" font-size="15">17 kB, 391 records</text>
