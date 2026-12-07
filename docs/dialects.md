@@ -62,7 +62,7 @@ from linguatag import lect_steps
 
 print(lect_steps("fa", "fa-x-tehran"))     # 1
 print(lect_steps("fa-IR", "fa-x-tehran"))  # 1
-print(lect_steps("fa-AF", "fa-x-tehran"))  # 2
+print(lect_steps("fa-AF", "fa-x-tehran"))  # 3
 ```
 
 A request for the standard language scores a dialect of it by its steps plus 1, in both modes. `lang_distance` raises `ValueError` for a `lects` value other than `None`, `"dialect"` or `"standard"`. `closest_lang` computes the lect score only for a candidate within `max_distance`, so with no such candidate it returns `None` and does not raise:

@@ -133,11 +133,11 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `ext-PT-x-barranco` | Barranquenho | - | - |
 | `fa-x-early` | Early New Persian (Classical Persian) | `pal` | - |
 | `fa-x-enp` | Early New Persian (Perso-Arabic reading) | `fa` | - |
-| `fa-x-isfahani` | Isfahani Persian | `fa-x-tehran` | - |
-| `fa-x-kermani` | Kermani Persian | `fa-x-tehran` | - |
-| `fa-x-khorasan` | Khorasani Persian | `fa-x-tehran` | - |
+| `fa-x-isfahani` | Isfahani Persian | `fa` | - |
+| `fa-x-kermani` | Kermani Persian | `fa` | - |
+| `fa-x-khorasan` | Khorasani Persian | `fa` | - |
 | `fa-x-mashhadi` | Mashhadi Persian | `fa-x-khorasan` | - |
-| `fa-x-shirazi` | Shirazi Persian | `fa-x-tehran` | - |
+| `fa-x-shirazi` | Shirazi Persian | `fa` | - |
 | `fa-x-tehran` | Tehran Persian (Standard Iranian) | `fa` | - |
 | `fa-x-yazdi` | Yazdi Persian | `fa-x-tehran` | - |
 | `fr-FR-x-midi` | Southern French (Midi) | `fr-FR` | 1 |

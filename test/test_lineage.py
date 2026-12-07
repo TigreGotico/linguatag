@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 126
+    assert len(data["sources"]) == 134
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -828,6 +828,26 @@ def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
 
 def test_tulu_keeps_its_dravidian_link():
     assert ancestry_similarity("tcy", "kn") > 0.3
+
+
+@pytest.mark.parametrize("tag, parent_tag", [
+    # Encyclopaedia Iranica «Tajik iii»: «Fārsi of Iran, Tajiki, and Dari are
+    # distinct branches of the Persian language»; «Tajik ii»: «Early New
+    # Persian ... a continuation of spoken Middle Persian».
+    ("fa", "fa-x-early"),
+    ("fa-AF", "fa-x-early"),
+    ("tg", "fa-x-early"),
+    # Glottolog 5.4: Esfahani, Kermani, Fars and Khorasan Persian are
+    # descendants of Iranian Persian [west2369], as Tehrani [tehr1242] is.
+    ("fa-x-isfahani", "fa"),
+    ("fa-x-kermani", "fa"),
+    ("fa-x-shirazi", "fa"),
+    ("fa-x-khorasan", "fa"),
+    ("fa-x-tehran", "fa"),
+])
+def test_the_persian_branches_hang_where_their_sources_put_them(tag, parent_tag):
+    assert linguatag.parent(tag) == parent_tag
+    assert _genealogy()[tag]["ancestors"][0][0] == parent_tag
 
 
 @pytest.mark.parametrize("a, b", [("fa-AF", "tg"), ("fa-x-tehran", "fa-x-shirazi")])
