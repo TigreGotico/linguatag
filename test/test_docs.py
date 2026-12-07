@@ -12,9 +12,11 @@ PAGES = ["README.md", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "docs").
 
 @pytest.mark.parametrize("page", PAGES)
 def test_a_docs_page_matches_the_code(page):
-    result = subprocess.run([sys.executable, "scripts/check_doc_page.py", page],
-                            capture_output=True, text=True, cwd=ROOT)
+    # Run from docs/ so that a root-relative page path is also proved to work from another directory.
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_doc_page.py"), page],
+                            capture_output=True, text=True, cwd=ROOT / "docs")
     assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout.startswith("OK ")
 
 
 def test_the_figures_are_fresh():
