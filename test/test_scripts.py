@@ -23,7 +23,7 @@ NO_TYPOLOGY_RECORD = frozenset({
     "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mong", "Mroo", "Mtei",
     "Nkoo", "Olck", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
     "Rohg", "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
-    "Takr", "Tale", "Talu", "Tavt", "Tfng", "Tnsa", "Toto", "Ugar", "Vaii",
+    "Takr", "Tale", "Talu", "Tavt", "Tnsa", "Toto", "Ugar", "Vaii",
     "Wcho", "Xpeo", "Xsux", "Yiii",
 })
 
@@ -44,12 +44,6 @@ def test_each_leader_script_has_a_record_or_is_listed(tag):
     assert (code in RECORDS) != (code in NO_TYPOLOGY_RECORD)
     if code in RECORDS:
         assert script_features(code) == script_features(RECORDS[code]["name"])
-
-
-def test_tifinagh_is_listed_as_without_a_record():
-    assert "Tfng" in NO_TYPOLOGY_RECORD
-    with pytest.raises(KeyError, match="Tfng"):
-        script_features("Tfng")
 
 
 @pytest.mark.parametrize("code", sorted(RECORDS))
@@ -153,12 +147,11 @@ def test_each_leader_tag_has_script_features(tag, code):
     assert script_features(likely_script(tag)) == script_features(RECORDS[code]["name"])
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError, reason=(
-    "Tfng has no typology record: Unicode 16.0 section 19.3.1 gives the type and the "
-    "direction, but no sentence states how Neo-Tifinagh writes vowels (vowel_marking)"))
 def test_kabyle_in_tifinagh_has_script_features():
     assert likely_script("kab-Tfng") == "Tfng"
-    script_features(likely_script("kab-Tfng"))
+    assert script_features(likely_script("kab-Tfng")) == {
+        "name": "Tifinagh", "type": "alphabet", "directionality": "LTR", "has_case": False,
+        "vowel_marking": "full", "unicode_block": "Tifinagh", "ancestor_scripts": []}
 
 
 @pytest.mark.parametrize("code", sorted(RECORDS))
@@ -207,7 +200,7 @@ def test_thaana_is_nearer_to_arabic_than_to_latin_and_devanagari():
     assert script_distance_by_name("Thaana", "Arabic") < script_distance_by_name("Thaana", "Devanagari")
 
 
-@pytest.mark.parametrize("name", ["Tifinagh", "Berber", "Khmer", "Lao", "Sinhala", "Syriac", "Mongolian"])
+@pytest.mark.parametrize("name", ["Berber", "Khmer", "Lao", "Sinhala", "Syriac", "Mongolian"])
 def test_a_script_without_a_record_raises(name):
     with pytest.raises(KeyError):
         script_distance_by_name(name, "Latin")
