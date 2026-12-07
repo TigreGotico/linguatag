@@ -53,6 +53,6 @@ def test_leader_language_rows_of_the_list():
 
 def test_dutch_stages_hold_their_own_years():
     years = _raw_data("times.json")["years"]
-    assert years["odt"] == [510, 1100]
+    assert years["odt"] == [400, 1100]
     assert years["dum"] == [1100, 1500]
     assert years["nl-NL"] == [1500, None]
