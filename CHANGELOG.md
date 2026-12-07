@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0a1](https://github.com/TigreGotico/linguatag/tree/7.1.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.0.0a1...7.1.0a1)
+
+**Merged pull requests:**
+
+- feat\(genealogy\): give Nepali a sourced Northern zone clade [\#404](https://github.com/TigreGotico/linguatag/pull/404) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.0.0a1](https://github.com/TigreGotico/linguatag/tree/7.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/6.0.0a1...7.0.0a1)
@@ -366,10 +374,6 @@
 ## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a8...0.23.5a9)
-
-**Merged pull requests:**
-
-- fix: Dutch and the other West Germanic languages share the West Germanic node with German [\#286](https://github.com/TigreGotico/linguatag/pull/286) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a8](https://github.com/TigreGotico/linguatag/tree/0.23.5a8) (2026-12-03)
 
