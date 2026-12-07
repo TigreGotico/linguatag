@@ -253,7 +253,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 210
+    assert len(lects) == 214
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities", "areas"} for entry in lects.values())
 
@@ -820,6 +820,38 @@ def test_the_pt_br_x_sp_start_year_is_not_found_and_an_editorial_estimate():
     assert "Amaral 1920" in source and "printed p. 39 §15" in source
     assert "a gente do campo falava a língua geral até fins do seculo XVIII" in source
     assert _raw_data("times.json")["years"]["pt-BR-x-sp"][0] == 1800
+
+
+G = "Grierson 1908: 16 "
+MARWARI_LECTS = [
+    ("mwr-x-standard", "Standard Marwari", ["Marwar"],
+     {"Marwar": [G + "«Standard Mārwāṛī is spoken in the centre of the Marwar State»"]}),
+    ("mwr-x-southern", "Southern Marwari", ["South Marwar", "Sirohi", "Palanpur"],
+     {c: [G + "«In South Marwar, in the State of Sirōhī, and in the north of Palanpur in Gujarāt, the Mārwāṛī is affected by Gujarātī, and we have a southern sub-dialect»"]
+      for c in ("South Marwar", "Sirohi", "Palanpur")}),
+    ("mwr-x-western", "Western Marwari", ["West Marwar", "Jaisalmer", "Thar and Parkar"],
+     {"West Marwar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"],
+      "Jaisalmer": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"],
+      "Thar and Parkar": [G + "«In West Marwar, in Jaisalmer and in Thar and Parker of Sind, the influence of Sindhī makes itself felt»"]}),
+    ("mwr-x-northern", "Northern Marwari", ["Bikaner", "Bahawalpur", "Shekhawati"],
+     {c: [G + "«Finally there are a Northern Mārwāṛī in Bikaner, the neighbouring parts of Bahawalpur, and Shekhawati of Jaipur»"]
+      for c in ("Bikaner", "Bahawalpur", "Shekhawati")}),
+]
+
+
+@pytest.mark.parametrize("tag, name, areas, refs", MARWARI_LECTS)
+def test_marwari_lects_follow_grierson_1908(tag, name, areas, refs):
+    from linguatag._lects import lect_places
+    assert linguatag.parent(tag) == "mwr"
+    places = lect_places(tag)
+    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == ([], [], [], areas)
+    assert places["refs"] == refs
+    assert linguatag._bcp47._raw_data("lects.json")["lects"][tag]["name"] == name
+
+
+def test_eastern_marwari_is_the_mewari_language_node():
+    assert linguatag.parent("mtr") == "mwr"
+    assert "mwr-x-eastern" not in linguatag._bcp47._raw_data("lects.json")["lects"]
 
 
 def test_a_lect_place_with_refs_is_in_exactly_one_list():
