@@ -132,6 +132,8 @@ print(geographic_distance("pt-PT", "qqq-x-nothing"))                  # None
 
 Without `normalize=False`, the distance is a share of half the circumference of the Earth. With it, the distance is in kilometres.
 
+The start year of a tag is the year of the earliest attested distinct variety of that tag. A text from an earlier stage gives its year to the node of that stage, not to the modern language. For example, the Lex Salica words of 509-511 are Old Dutch, so `odt` starts in 510 and `nl-NL` starts in 1500, the start of Modern Dutch. A year from the first description of a variety is a latest bound, and its source record says so.
+
 `temporal_distance` is one minus the share of time in which two tags are both spoken. A tag with no end year is spoken until `reference_year`, which is 2025 by default. It returns `None` when a tag has no period:
 
 ```python
