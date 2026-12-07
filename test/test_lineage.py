@@ -1306,3 +1306,12 @@ def test_nepali_hangs_from_the_northern_zone_clade_with_no_middle_indo_aryan_par
     assert "hind1269-classification" in record and "guja1252-classification" in record
     assert "sources differ" in record and "Masica 1991" in record
     assert "x-clade-indo1310" in sources["ne"]
+
+
+def test_the_fr_fr_start_year_cites_scholarly_sources():
+    source = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "times.json").read_text(encoding="utf-8"))["sources"]["fr-FR"]
+    assert "Marnette 2024" in source
+    assert "Considered the first text in early Old French (OF), the Strasbourg Oaths (842)" in source
+    assert "closer to Gallo-Romance than to OF" in source
+    assert "Wright 2003" in source
+    assert "WIKIPEDIA-ONLY" not in source
