@@ -12,7 +12,7 @@ This page gives the signature and one example for each name that `from linguatag
 
 ## Normalise a tag
 
-`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises for a `str`. A tag that is not a `str`, such as `None`, raises `TypeError`, and so do `parse_tag`, `standard_tag`, `default_member`, `default_region`, `language_scope`, `likely_script`, `macrolanguage_members`, `region_members` and every function that measures or matches tags. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
+`standardize_lang(tag: str, macro: bool = False) -> str` puts a tag in one canonical form. It never raises for a `str`. A tag that is not a `str`, such as `None`, raises `TypeError`, and so do `parse_tag`, `standard_tag`, `default_member`, `default_region`, `language_scope`, `likely_script`, `macrolanguage_members`, `region_members` and every function that measures or matches tags. A script or a region that is not a `str` also raises `TypeError` in `script_features`, `script_distance_by_name` and `region_contains`, and `script_distance` raises `TypeError` for an argument that is not a `dict`. For a string that is not a well-formed tag, it replaces the language and the extlang and gives each subtag its BCP 47 case.
 
 ```python
 from linguatag import standardize_lang

@@ -250,9 +250,9 @@ def _tolerant(tag: str) -> LanguageTag:
     raise LanguageTagError(f"{tag!r} has no prefix that names a language")
 
 
-def require_str(tag) -> None:
+def require_str(tag, kind: str = "language tag") -> None:
     if not isinstance(tag, str):
-        raise TypeError(f"a language tag must be a str, not {type(tag).__name__}")
+        raise TypeError(f"a {kind} must be a str, not {type(tag).__name__}")
 
 
 @lru_cache(maxsize=4096)

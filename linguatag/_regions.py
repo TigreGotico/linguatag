@@ -161,4 +161,5 @@ def region_members(group: str) -> FrozenSet[str]:
 
 def region_contains(group: str, region: str) -> bool:
     """Whether ``region`` is inside the CLDR territory ``group``, at any depth."""
+    require_str(region, "region")
     return region.upper() in region_members(group)
