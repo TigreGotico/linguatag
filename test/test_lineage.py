@@ -583,7 +583,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 134
+    assert len(data["sources"]) == 142
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1033,3 +1033,42 @@ def test_cantonese_start_year_cites_its_earliest_work():
 def test_hong_kong_cantonese_reads_the_sinitic_level():
     assert family_path("zh-HK") == ("Sino-Tibetan", "Sinitic")
     assert ancestors("zh-HK")[0] == "x-clade-sini1245"
+
+
+@pytest.mark.parametrize("tag, parent_tag", [
+    # Glottolog 5.4: Luric [luri1252] is under Luric-Dezfulic [luri1257], under
+    # Modern Southwestern Iranian [mode1259], under Middle-Modern Persian
+    # [midd1352], under Southwestern Iranian [sout3157], under Iranian.
+    ("lrc", "x-clade-luri1252"),
+    ("luz", "x-clade-luri1252"),
+    ("bqi", "x-clade-luri1252"),
+    ("x-clade-luri1252", "x-clade-luri1257"),
+    ("x-clade-luri1257", "x-clade-mode1259"),
+    ("x-clade-mode1259", "x-clade-midd1352"),
+    ("x-clade-midd1352", "x-clade-sout3157"),
+    ("x-clade-sout3157", "ira"),
+    # Borjian 2004, p. 296: Mazandarani is Northwestern, not Southwestern.
+    ("mzn", "ira"),
+])
+def test_luri_sits_under_southwestern_iranian_beside_persian(tag, parent_tag):
+    assert linguatag.parent(tag) == parent_tag
+
+
+@pytest.mark.parametrize("tag", ["lrc", "luz", "bqi"])
+def test_luri_family_path_names_the_southwestern_iranian_levels(tag):
+    # Taheri-Ardali, Borjian and Anonby 2025, p. 554: Bakhtiari is «classified
+    # as Southwestern within the Iranian family».
+    assert linguatag.family_path(tag) == (
+        "Indo-European", "Indo-Iranian", "Iranian", "Southwestern Iranian",
+        "Middle-Modern Persian", "Modern Southwestern Iranian",
+        "Luric-Dezfulic", "Luric")
+    assert linguatag.family_path("mzn") == ("Indo-European", "Indo-Iranian", "Iranian")
+
+
+def test_the_three_luri_languages_are_not_descendants_of_persian():
+    for tag in ("lrc", "luz", "bqi"):
+        assert "fa" not in linguatag.ancestors(tag)
+        assert "pal" not in linguatag.ancestors(tag)
+    assert linguatag.ancestors("lrc")[:5] == [
+        "x-clade-luri1252", "x-clade-luri1257", "x-clade-mode1259",
+        "x-clade-midd1352", "x-clade-sout3157"]
