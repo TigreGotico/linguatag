@@ -82,7 +82,7 @@ def test_script_distance_of_latin_and_cyrillic():
     ("mwl", [1609, None]), ("ca-x-valencia", [1343, None]), ("aat", [1350, None]),
     ("aae", [1450, None]), ("an-x-cheso", [1200, None]), ("acm-IQ", None), ("pt-BR", [1601, None]),
     ("pt-PT", [1214, None]), ("es", [1500, None]), ("fr", [842, None]), ("it", [960, None]), ("de", [1350, None]),
-    ("nl", [510, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
+    ("nl", [1500, None]), ("da", [1241, None]), ("bn", [950, None]), ("hi", [1191, None]), ("mwr", [1400, None]),
     ("kab", [1857, None]), ("es-CO", [1867, None]),
 ])
 def test_a_cited_period(tag, period):
@@ -609,7 +609,7 @@ def test_a_leader_edge_cites_its_glottolog_parent(tag, cited):
     assert cited in _raw_data("genealogy.json")["sources"][_key(tag)]
 
 
-@pytest.mark.parametrize("tag, start", [("de", 1350), ("es", 1500), ("fr", 842), ("it", 960), ("nl", 510)])
+@pytest.mark.parametrize("tag, start", [("de", 1350), ("es", 1500), ("fr", 842), ("it", 960), ("nl", 1500)])
 def test_the_cited_start_year_is_in_the_times_data(tag, start):
     years = _raw_data("times.json")["years"]
     assert years[_key(tag)][0] == start
