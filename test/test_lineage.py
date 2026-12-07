@@ -313,7 +313,8 @@ KAB_OC = "occidental (OC : At Menguellat, At Yiraten, At Aïssi, At Yanni...)"
 KAB_OR = "oriental (OR-Ouest : At Mlikeche, At Abbas, OR-Centre : At Aïdel, At Khiar, OR-Est : At Sliman...)"
 KAB_EOC = "extrême occidental (EOC : Tizi-Ghennif, Boghni, Draa el Mizan...)"
 KAB_EOR = "extrême oriental (EOR : Aoqas, Melbou, At Smail...)"
-# Printed on PDF p. 2 of Naït-Zerrad 2004; the page prints "Ighi-Ali".
+# Locators follow the OpenEdition copy of Naït-Zerrad 2004 (6 pages): list on PDF p. 3 (§7), notes on p. 4.
+KAB_REF = "Naït-Zerrad 2004: PDF p. {} «{}»"
 KAB_PLACES = {
     "kab-x-ext-occident": (["Tizi-Ghennif", "Boghni", "Draa el Mizan"], [], {
         "Tizi-Ghennif": KAB_EOC, "Boghni": KAB_EOC, "Draa el Mizan": KAB_EOC}),
@@ -321,7 +322,7 @@ KAB_PLACES = {
         n: KAB_OC for n in ("At Menguellat", "At Yiraten", "At Aïssi", "At Yanni")}),
     "kab-x-oriental": ([], [], {}),
     "kab-x-oriental-ouest": (["Ighil-Ali"], ["At Mlikeche", "At Abbas"], {
-        "Ighil-Ali": "OR-Ouest : Ighi-Ali (notes personnelles)", "At Mlikeche": KAB_OR, "At Abbas": KAB_OR}),
+        "Ighil-Ali": "OR-Ouest : Ighil-Ali (notes personnelles)", "At Mlikeche": KAB_OR, "At Abbas": KAB_OR}),
     "kab-x-oriental-centre": (["Tiwal"], ["At Aïdel", "At Khiar"], {
         "Tiwal": "OR-Centre : Tiwal (notes personnelles)", "At Aïdel": KAB_OR, "At Khiar": KAB_OR}),
     "kab-x-oriental-est": ([], ["At Sliman"], {"At Sliman": KAB_OR}),
@@ -335,7 +336,7 @@ def test_kabyle_lects_list_their_cities_areas_and_printed_quotes(tag, cities, ar
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
     assert (entry["cities"], entry["areas"], entry["regions"], entry["islands"]) == (cities, areas, [], [])
     refs = linguatag._bcp47._raw_data("lects.json")["refs"].get(tag, {})
-    assert refs == {n: [f"Naït-Zerrad 2004: PDF p. 2 «{q}»"] for n, q in quotes.items()}
+    assert refs == {n: [KAB_REF.format("4" if q.endswith("(notes personnelles)") else "3 (§7)", q)] for n, q in quotes.items()}
 
 
 @pytest.mark.parametrize("tag, name, parent", [
@@ -358,7 +359,7 @@ def test_kabyle_and_hindi_lects_follow_the_dialect_surveys(tag, name, parent):
 def test_kabyle_lect_refs_carry_page_and_quote():
     refs = linguatag._bcp47._raw_data("lects.json")["refs"]
     assert refs["kab-x-ext-oriental"]["Aoqas"] == [
-        "Naït-Zerrad 2004: PDF p. 2 «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
+        "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
     quote = ["Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
     assert refs["hi-x-hindosta"] == {c: quote for c in ("Ambala", "Western Rohilkhand", "Upper Gangetic Doab")}
     assert refs["bn-x-central"]["Hooghly"] == [
@@ -368,9 +369,9 @@ def test_kabyle_lect_refs_carry_page_and_quote():
 def test_leader_lect_places_cite_the_dialect_surveys():
     from linguatag._lects import lect_places
     assert lect_places("kab-x-oriental-ouest")["refs"]["Ighil-Ali"] == [
-        "Naït-Zerrad 2004: PDF p. 2 «OR-Ouest : Ighi-Ali (notes personnelles)»"]
+        "Naït-Zerrad 2004: PDF p. 4 «OR-Ouest : Ighil-Ali (notes personnelles)»"]
     assert lect_places("kab-x-oriental-centre")["refs"]["Tiwal"] == [
-        "Naït-Zerrad 2004: PDF p. 2 «OR-Centre : Tiwal (notes personnelles)»"]
+        "Naït-Zerrad 2004: PDF p. 4 «OR-Centre : Tiwal (notes personnelles)»"]
     assert geographic_distance("hi", "mwr") is None  # no saved source gives mwr a point
 
 
