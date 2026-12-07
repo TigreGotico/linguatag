@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.0a1](https://github.com/TigreGotico/linguatag/tree/2.3.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.2.0a1...2.3.0a1)
+
+**Merged pull requests:**
+
+- feat: add places with Grierson 1903 refs to the Bengali lects [\#372](https://github.com/TigreGotico/linguatag/pull/372) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.2.0a1](https://github.com/TigreGotico/linguatag/tree/2.2.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.1.0a1...2.2.0a1)
@@ -350,10 +358,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.0a1...0.23.1a1)
 
-**Merged pull requests:**
-
-- fix: a macrolanguage and its members match, and a tie goes to the default member [\#253](https://github.com/TigreGotico/linguatag/pull/253) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.23.0a1](https://github.com/TigreGotico/linguatag/tree/0.23.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a4...0.23.0a1)
@@ -365,10 +369,6 @@
 ## [0.22.1a3](https://github.com/TigreGotico/linguatag/tree/0.22.1a3) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.22.1a2...0.22.1a3)
-
-**Merged pull requests:**
-
-- feat: region\_contains and region\_members over the CLDR containment data [\#252](https://github.com/TigreGotico/linguatag/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.22.1a2](https://github.com/TigreGotico/linguatag/tree/0.22.1a2) (2026-12-02)
 
