@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0a1](https://github.com/TigreGotico/linguatag/tree/2.2.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.1.0a1...2.2.0a1)
+
+**Merged pull requests:**
+
+- feat: add the Marwari lects of Grierson 1908 with cited places [\#370](https://github.com/TigreGotico/linguatag/pull/370) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.1.0a1](https://github.com/TigreGotico/linguatag/tree/2.1.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.2a1...2.1.0a1)
@@ -361,8 +369,6 @@
 **Merged pull requests:**
 
 - feat: region\_contains and region\_members over the CLDR containment data [\#252](https://github.com/TigreGotico/linguatag/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- perf: load matching data on first use [\#251](https://github.com/TigreGotico/linguatag/pull/251) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: remove redirect helpers, defensive layers and narration [\#250](https://github.com/TigreGotico/linguatag/pull/250) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.22.1a2](https://github.com/TigreGotico/linguatag/tree/0.22.1a2) (2026-12-02)
 
