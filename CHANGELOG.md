@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0a4](https://github.com/TigreGotico/linguatag/tree/7.1.0a4) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a3...7.1.0a4)
+
+**Merged pull requests:**
+
+- test: pin script features for the twelve leader tags, xfail kab-Tfng [\#408](https://github.com/TigreGotico/linguatag/pull/408) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a3](https://github.com/TigreGotico/linguatag/tree/7.1.0a3) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a2...7.1.0a3)
@@ -369,10 +377,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.6a1...0.23.7a1)
 
-**Merged pull requests:**
-
-- fix: cite Grierson for the mwr default member [\#293](https://github.com/TigreGotico/linguatag/pull/293) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.23.6a1](https://github.com/TigreGotico/linguatag/tree/0.23.6a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a10...0.23.6a1)
@@ -385,7 +389,6 @@
 
 - refactor: trim docstrings and one-caller helpers in linguatag [\#296](https://github.com/TigreGotico/linguatag/pull/296) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: cite the Glottolog parent of each leader-language edge [\#295](https://github.com/TigreGotico/linguatag/pull/295) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: cite the lect region records and add regions for the andino and litoral Spanish lects [\#294](https://github.com/TigreGotico/linguatag/pull/294) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a9](https://github.com/TigreGotico/linguatag/tree/0.23.5a9) (2026-12-03)
 
