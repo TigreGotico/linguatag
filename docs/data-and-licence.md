@@ -24,7 +24,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 | `language_matching.json` | CLDR 49 `supplemental/languageMatching.json`, `written-new`: paradigm locales, match variables and `languageMatch` rules | `lang_distance` (UTS #35 section 4.4) |
 | `territory_containment.json` | CLDR 49 `supplemental/territoryContainment.json`: the regions in each macroregion | the region clusters of `lang_distance` |
 | `territory_members.json` | CLDR 49 `supplemental/territoryInfo.json`: the share of each territory that speaks each individual language of a macrolanguage | the member lect that a macrolanguage with a region reads in `parent`, `ancestors` and `catalog_ids` |
-| `genealogy.json` | the same spec files at one commit: the parent, weighted ancestors, family and clade flag of each tag | `parent`, `ancestors`, `family` and `ancestry_similarity` |
+| `genealogy.json` | the same spec files at one commit: the parent, ancestor links (only contact links use their weight), family and clade flag of each tag | `parent`, `ancestors`, `family` and `ancestry_similarity` |
 | `places.json` | the same spec files: the latitude and longitude of each tag | `geographic_distance` |
 | `times.json` | the same spec files: the start and end year of each tag | `temporal_distance` |
 | `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | `lect_places`, which gives the regions, islands, cities and areas of each lect; the `standards` table, which `lang_distance` and `closest_lang` read with `lects="standard"` ([Dialects](dialects.md)) |
@@ -139,7 +139,7 @@ $ python scripts/add_nodes.py nodes.json
 4. Give `place` as `[latitude, longitude]` and `years` as `[start, end]`, where `start` is the year of the earliest attested distinct variety and `end` is `null` for a living language.
 5. Write the source of each fact in the pull request.
 
-The script refuses a tag that is not standard, a parent that the data does not hold, a cycle, a malformed glottocode or QID, and an unknown field. It refuses a tag that the data already holds, unless you give `--update`. An update changes only the keys that the file gives. When the parent changes, the update drops the weighted `ancestors` and takes the family of the new parent.
+The script refuses a tag that is not standard, a parent that the data does not hold, a cycle, a malformed glottocode or QID, and an unknown field. It refuses a tag that the data already holds, unless you give `--update`. An update changes only the keys that the file gives. When the parent changes, the update drops the `ancestors` links and takes the family of the new parent.
 
 The tree models regional descent in more depth than Glottolog. A parent can differ from the Glottolog tree; `glottolog_code` keeps the link.
 

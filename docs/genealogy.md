@@ -103,6 +103,7 @@ A key with the value `None` means that the catalog has no entry for the variety.
 - Two other tags give `0.75 ** max(1, height - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The height is the largest number of branch points from the root down to any tag of that family, the tag included (13 for Indo-European). The value depends on how deep in the family the two lines part, so a well-resolved subtree on one side does not lower it. A chain of nodes with one child, such as a series of historical stages, does not change the value.
 - A direct contact link of weight `w` between two such tags (adstrate, superstrate, substrate or lexifier) lifts the value `v` to `v * (1 + w * (1 / 0.75 - 1))`. The result stays at or below `v / 0.75`, the value of the next descent level, so a contact link never lifts a pair past it. An ancestor pair gets no contact step, so no value exceeds 1.0.
 - Two tags with no shared ancestor give the weight of their contact link, or 0.0. So `ht` and `fr-FR` give 0.65, the weight of the lexifier link.
+- Only the four contact kinds use the weight. The third item of a `parent` (717 links), `ancestor` (59), `related` (15), `proto_language` (10) or `parent_dialect` (9) link is not read. Descent reads only the `parent` field.
 
 When a deeper level is added to a family, the height grows and every value of that family changes by the same factor, so the order stays.
 
@@ -180,7 +181,7 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 
 | File | Holds |
 | --- | --- |
-| `genealogy.json` | For each tag: its `parent`, its weighted `ancestors` when the spec lists them, its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent, and it can say that a weight is an editorial value; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
+| `genealogy.json` | For each tag: its `parent`, its `ancestors` when the spec lists them (each link is `[tag, kind, weight]`, and only adstrate, superstrate, substrate and lexifier links use the weight), its `family`, its `family_path` and `clade` when the tag is a clade node. The `sources` table gives the source of the edge from a tag to its parent, and it can say that a weight is an editorial value; `NOT FOUND` marks an edge that a source check found no source for. A tag that is not in the table has no source check |
 | `places.json` | The latitude and longitude of each tag that has a point |
 | `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. The start year of a node is not earlier than the start year of its nearest ancestor that has one. The test data lists the known exceptions. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands`, `cities` and `areas` that it covers |
