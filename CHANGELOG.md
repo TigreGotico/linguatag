@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.4.2a1](https://github.com/TigreGotico/linguatag/tree/2.4.2a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.1a1...2.4.2a1)
+
+**Merged pull requests:**
+
+- fix: start de-DE at 1350 and es-ES at 1500 [\#380](https://github.com/TigreGotico/linguatag/pull/380) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.4.1a1](https://github.com/TigreGotico/linguatag/tree/2.4.1a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.0a2...2.4.1a1)
@@ -368,10 +376,6 @@
 ## [0.23.2a1](https://github.com/TigreGotico/linguatag/tree/0.23.2a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.1a1...0.23.2a1)
-
-**Merged pull requests:**
-
-- fix: a first match reads no registry of languages after the macrolanguage rule [\#260](https://github.com/TigreGotico/linguatag/pull/260) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.1a1](https://github.com/TigreGotico/linguatag/tree/0.23.1a1) (2026-12-02)
 
