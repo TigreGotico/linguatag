@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.1a1](https://github.com/TigreGotico/linguatag/tree/7.1.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a6...7.1.1a1)
+
+**Merged pull requests:**
+
+- fix: hang Hakka from Middle Chinese [\#418](https://github.com/TigreGotico/linguatag/pull/418) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.1.0a6](https://github.com/TigreGotico/linguatag/tree/7.1.0a6) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.1.0a5...7.1.0a6)
@@ -376,10 +384,6 @@
 ## [0.25.0a1](https://github.com/TigreGotico/linguatag/tree/0.25.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.24.0a1...0.25.0a1)
-
-**Merged pull requests:**
-
-- feat: add the Massachusetts and California emigrant lects pt-US-x-micaelen, pt-US-x-mineiro, pt-US-x-calif [\#300](https://github.com/TigreGotico/linguatag/pull/300) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.0a1](https://github.com/TigreGotico/linguatag/tree/0.24.0a1) (2026-12-03)
 
