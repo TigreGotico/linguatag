@@ -607,6 +607,7 @@
 "yej": [900, null],
 "yi": [1000, null],
 "yo": [1800, null],
+"yue": [1828, null],
 "za": [1957, null],
 "zgh": [2001, null],
 "zh": [1300, null],
@@ -632,6 +633,7 @@
 "nl-NL": "Schoonheim & van der Sijs 2005, Meer dan hebban olla uogala, Onze Taal 74, pp. 267-268: «De Germaanse woorden die vermeld zijn in de Lex Salica gelden dan ook als het oudste Nederlands», the law «opgetekend tussen 509 en 511»",
 "pt-BR-x-sp": "NOT FOUND: no source gives 1800 as a start year. It is an editorial estimate that equals the end of the língua geral in the countryside of São Paulo. Amaral 1920, O Dialecto Caipira, printed p. 39 §15, quoting Teodoro Sampaio: «a gente do campo falava a língua geral até fins do seculo XVIII».",
 "pt-BR": "Corôa 2021, Fórum Linguístico 18(3), p. 6757: «Os dados analisados apontam para um processo de diferenciação que começa já no século XVII». The source gives a century, not a year: 1601 is the chosen lower bound of the 17th century. The evidence rests on one study, the clitic placement in 283 letters to the king by 7 Brazilian-born scribes (p. 6749: «O corpus analisado é composto por 283 cartas escritas ao Rei por 07 escrivães brasileiros, ao longo do século XVII»), and the paper examines only 17th-century data (p. 6757: «Como examinamos apenas dados do século XVII»)",
-"pt-PT": "Araújo, Uma leitura léxico-semântica do Testamento de D. Afonso II, Pedaletra (UFPE), p. 1: the will is the «primeiro documento totalmente escrito em Língua Portuguesa», «datado do ano de 1214»"
+"pt-PT": "Araújo, Uma leitura léxico-semântica do Testamento de D. Afonso II, Pedaletra (UFPE), p. 1: the will is the «primeiro documento totalmente escrito em Língua Portuguesa», «datado do ano de 1214»",
+"yue": "CUHK 2018 (The Chinese University of Hong Kong Press), One Language, Two Systems: A Phonological Study of Two Cantonese Language Manuals of 1888, chapter 1, Introduction, printed p. 3, footnote 2: «Yue’ou was a collection of close to a hundred Cantonese love songs, produced by Jiu Jiyung (Zhao Ziyong) in 1828.» Main text, printed p. 3: «the earliest extant work in Cantonese is a collection of folksongs that dates back to the early 19th century». The songs mix the vernacular with the classical («their composite style of mixing the vernacular with the classical») and do not fully show the speech of the time, so 1828 is the date of the earliest extant written Cantonese and a later bound for spoken Cantonese. Inference: the start year is the year of this work."
 }
 }

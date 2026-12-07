@@ -599,7 +599,7 @@ def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
 @pytest.mark.parametrize("tag, cited", [
     ("pt-PT", "Standard European Portuguese [stan1329]"), ("pt-BR", "Brazilian Portuguese [braz1246]"),
     ("fr", "Global French [glob1239]"), ("it", "Central Italian Romance [cent2427]"),
-    ("da", "South Scandinavian [sout3248]"), ("kab", "Kabyle-Atlas Berber [kaby1244]"),
+    ("da", "South Scandinavian [sout3248]"), ("sv", "North Scandinavian [nort3266]"), ("kab", "Kabyle-Atlas Berber [kaby1244]"),
     ("hi", "Hindustani [hind1270]"), ("bn", "Gauda-Banga [gaud1238]"),
     ("es", "Old Spanish [olds1249]"), ("rwr", "Rajasthani [raja1256]"),
     ("mve", "Rajasthani [raja1256]"), ("dhd", "Rajasthani [raja1256]"),
@@ -812,14 +812,14 @@ def test_a_weighted_parent_link_follows_the_parent_field():
 @pytest.mark.parametrize("tag, chain", [
     # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
     # icel1247, faro1244, oldn1244 and swed1254.
-    ("da", ["x-clade-sout3248", "gem-x-north", "x-clade-nort3160"]),
+    ("da", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
     ("no", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
     ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
     ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
     ("is", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
     ("fo", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
     ("non", ["x-clade-west2805", "gem-x-north", "x-clade-nort3160"]),
-    ("sv", ["x-clade-nort3266", "gem-x-north", "x-clade-nort3160"]),
+    ("sv", ["x-clade-eastnord", "gem-x-north", "x-clade-nort3160"]),
 ])
 def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
     assert ancestors(tag)[:3] == chain
@@ -958,9 +958,11 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
      "The normative variety of standard Italian is historically a variety of Central Italo-Romance"),
     ("es-ES", "es-ES-x-medieval", "Melis, Flores & Bogard 2003", "printed p. 1",
      "establecen dos grandes etapas en su evolución: el español medieval y el español moderno"),
-    ("da", "x-clade-sout3248", "Gooskens 2020", "printed p. 761",
+    ("da", "x-clade-eastnord", "Gooskens 2020", "printed p. 761",
      "subdivided genetically into East Germanic (Danish and Swedish)"),
-    ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
+    ("sv", "x-clade-eastnord", "Gooskens 2020", "printed p. 763",
+     "Figure 32.1"),
+    ("es-CO", "x-clade-cast1243", "Montes Giraldo 1982", "printed p. 50, note 11",
      "del andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
 ])
 def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phrase):
@@ -970,3 +972,45 @@ def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phra
     assert page in source
     assert phrase in source
     assert "Catalog only" not in source
+
+
+def test_danish_and_swedish_hang_from_the_east_nordic_clade():
+    assert parent("da") == parent("sv") == "x-clade-eastnord"
+    assert parent("x-clade-eastnord") == "gem-x-north"
+    assert _genealogy()["x-clade-eastnord"]["clade"] is True
+    assert "x-clade-sout3248" not in _genealogy()
+    assert "x-clade-nort3266" not in _genealogy()
+    assert "East Nordic batch" not in _raw_data("genealogy.json")["sources"]["da"]
+    assert family_path("da") == family_path("sv") == family_path("no")
+
+
+def test_the_east_nordic_clade_is_not_a_glottolog_group():
+    source = _raw_data("genealogy.json")["sources"]["x-clade-eastnord"]
+    assert "Inference:" in source
+    assert "Gooskens 2020" in source and "printed p. 763" in source
+    assert "no East" in source
+
+
+def test_colombian_spanish_descends_from_the_castilic_clade():
+    assert parent("es-CO") == "x-clade-cast1243"
+    assert parent("x-clade-cast1243") == "x-clade-iberrom"
+    assert catalog_ids("x-clade-cast1243") == {"glottolog_code": "cast1243"}
+    assert ancestors("es-CO")[:3] == ["x-clade-cast1243", "x-clade-iberrom", "la-x-hispania"]
+    assert parent("es-ES") == "es-ES-x-medieval"
+    assert "es-CO" in ancestors("es-CO-x-paisa")
+    assert ancestors("es-CO-x-paisa")[:2] == ["es-CO", "x-clade-cast1243"]
+    assert family_path("es-CO") == ("Indo-European", "Italic", "Romance", "Ibero-Romance")
+
+
+def test_cantonese_start_year_cites_its_earliest_work():
+    assert _raw_data("times.json")["years"]["yue"] == [1828, None]
+    source = _raw_data("times.json")["sources"]["yue"]
+    for phrase in ("CUHK 2018", "printed p. 3", "footnote 2", "the earliest extant work in Cantonese",
+                   "Yue\u2019ou", "Zhao Ziyong", "1828", "vernacular", "classical"):
+        assert phrase in source
+    assert temporal_distance("zh-HK", "yue") == 0.0
+
+
+def test_hong_kong_cantonese_reads_the_sinitic_level():
+    assert family_path("zh-HK") == ("Sino-Tibetan", "Sinitic")
+    assert ancestors("zh-HK")[0] == "x-clade-sini1245"
