@@ -44,14 +44,14 @@ LADDER = [("pt", "pt-PT"), ("nb", "no"), ("en-AU", "en-GB"), ("en-CA", "en-US"),
           ("de", "gsw"), ("yue", "cmn"), ("und", "en")]
 
 
-def _bars(ax, labels, values, colours, notes, xmax):
-    """Horizontal bars, top row first, with a note right of each bar."""
+def _bars(ax, labels, values, colours, notes, xmax, note_x=None):
+    """Horizontal bars, top row first, with a note right of each bar or at note_x."""
     positions = range(len(labels))
     ax.barh(positions, values, color=colours, height=0.7)
     ax.set_yticks(list(positions), labels)
     ax.invert_yaxis()
     ax.grid(axis="y", visible=False)
-    for y, value, note in zip(positions, values, notes):
+    for y, value, note in zip(positions, note_x or values, notes):
         ax.text(value, y, f"  {note}", va="center", fontsize=9)
     ax.set_xlim(right=xmax)
 
@@ -63,6 +63,22 @@ def distance_ladder() -> dict:
     return {"limit": DEFAULT_MAX_LANGUAGE_DISTANCE, "pairs": [[a, b, d] for d, a, b in rows]}
 
 
+def _listed(names) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def distance_ladder_alt() -> str:
+    data = distance_ladder()
+    pairs, limit = data["pairs"], data["limit"]
+    top = pairs[-1][2]
+    highest = _listed([f"{a} to {b}" for a, b, d in pairs if d == top])
+    near = ", ".join(f"{a} to {b} {d}" for a, b, d in pairs if d <= limit)
+    far = ", ".join(f"{a} to {b} {d}" for a, b, d in pairs if d > limit)
+    a, b, d = pairs[0]
+    return (f"Horizontal bars of lang_distance for {len(pairs)} tag pairs, from {a} to {b} at {d} up to {highest} "
+            f"at {top}. The default limit is {limit}. Pairs at {limit} or less: {near}. Pairs above the limit: {far}.")
+
+
 def draw_distance_ladder(fig, theme, data):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
@@ -71,7 +87,8 @@ def draw_distance_ladder(fig, theme, data):
     usable, other = theme["series"][0], theme["series"][1]
     pairs = data["pairs"]
     _bars(ax, [f"{a} to {b}" for a, b, _ in pairs], [max(d, 0.6) for _, _, d in pairs],
-          [usable if d <= data["limit"] else other for _, _, d in pairs], [str(d) for _, _, d in pairs], 112)
+          [usable if d <= data["limit"] else other for _, _, d in pairs], [str(d) for _, _, d in pairs], 112,
+          [data["limit"] if data["limit"] - 4 < d < data["limit"] else d for _, _, d in pairs])
     ax.axvline(data["limit"], color=theme["muted"], linestyle="--", linewidth=1)
     ax.set_xlabel("lang_distance")
     ax.legend(handles=[Patch(color=usable, label="usable match"), Patch(color=other, label="not a usable match"),
@@ -105,7 +122,7 @@ def draw_data_files(fig, theme, data):
     ax = fig.subplots()
     files = data["files"]
     _bars(ax, [name for name, _, _ in files], [kb for _, kb, _ in files], theme["series"][0],
-          [f"{kb:.0f} kB, {records:,} records" for _, kb, records in files], files[0][1] * 1.6)
+          [f"{kb:.0f} kB, {records:,} records" for _, kb, records in files], files[0][1] * 1.35)
     ax.set_xlabel("size (kB)")
 
 
@@ -122,6 +139,14 @@ def genealogy_families() -> dict:
     rows.append([f"{len(rest)} other families", sum(count for _, count in rest), "other"])
     rows.append(["no family", unclassified, "none"])
     return {"nodes": len(nodes), "families": len(counts), "rows": rows}
+
+
+def genealogy_families_alt() -> str:
+    rows = genealogy_families()["rows"]
+    largest = [name for name, _, kind in rows if kind == "family"]
+    return (f"Horizontal bars of the genealogy nodes in each top-level family. The {len(largest)} largest families "
+            f"are {_listed(largest)}. One more bar groups the other families, and one bar holds the nodes with no "
+            f"family. The Genealogy page explains the tree.")
 
 
 def draw_genealogy_families(fig, theme, data):
@@ -156,12 +181,16 @@ def call_timings() -> dict:
 
 
 def draw_call_timings(fig, theme, data):
+    from matplotlib.patches import Patch
+
     ax = fig.subplots()
     calls = data["calls"]
     colours = [theme["series"][0] if label.startswith("first") or label == "import" else theme["series"][1]
                for label, _ in calls]
     _bars(ax, [label for label, _ in calls], [ms for _, ms in calls], colours,
           [f"{ms * 1000:.0f} µs" if ms < 0.1 else f"{ms:.1f} ms" for _, ms in calls], 1000)
+    ax.legend(handles=[Patch(color=theme["series"][0], label="first call"),
+                       Patch(color=theme["series"][1], label="warm call")], loc="lower right")
     ax.set_xscale("log")
     ax.set_xlim(0.001, 1000)
     ax.set_xticks([0.001, 0.01, 0.1, 1, 10, 100], ["1 µs", "10 µs", "0.1 ms", "1 ms", "10 ms", "100 ms"])
@@ -334,7 +363,9 @@ FIGURES_BY_STEM = {"distance-ladder": (distance_ladder, draw_distance_ladder, 4.
 
 #: The page and the alt-text writer of each figure that a page shows with an alt text from the data.
 ALT_TEXTS = {"data-files.png": ("data-and-licence.md", data_files_alt),
-             "call-timings.png": ("performance.md", call_timings_alt)}
+             "call-timings.png": ("performance.md", call_timings_alt),
+             "distance-ladder.png": ("matching.md", distance_ladder_alt),
+             "genealogy-families.png": ("index.md", genealogy_families_alt)}
 
 
 def _with_alt(page: str, name: str, alt: str) -> str:
