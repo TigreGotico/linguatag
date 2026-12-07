@@ -255,7 +255,7 @@ def test_lects_hold_the_private_use_tags_of_the_genealogy():
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
     assert len(lects) == 214
     assert all(tag in nodes and "-x-" in tag for tag in lects)
-    assert all(set(entry) == {"name", "regions", "islands", "cities"} for entry in lects.values())
+    assert all(set(entry) == {"name", "regions", "islands", "cities", "areas"} for entry in lects.values())
 
 
 def test_a_lect_region_is_a_subdivision_of_the_lect_country():
@@ -324,6 +324,7 @@ def test_a_spanish_lect_sits_under_its_country(tag, parent):
 def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
     assert (entry["name"], entry["cities"], entry["regions"], entry["islands"]) == (name, cities, [], [])
+    assert entry["areas"] == (["Western Rohilkhand", "Upper Gangetic Doab"] if tag == "hi-x-hindosta" else [])
     assert linguatag.parent(tag) == parent
 
 
@@ -331,8 +332,8 @@ def test_kabyle_lect_refs_carry_page_and_quote():
     refs = linguatag._bcp47._raw_data("lects.json")["refs"]
     assert refs["kab-x-ext-oriental"]["Aoqas"] == [
         "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
-    assert refs["hi-x-hindosta"]["Ambala"] == [
-        "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
+    quote = ["Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
+    assert refs["hi-x-hindosta"] == {c: quote for c in ("Ambala", "Western Rohilkhand", "Upper Gangetic Doab")}
     assert refs["bn-x-central"]["Hooghly"] == [
         "Grierson 1903: 18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"]
 
@@ -357,7 +358,8 @@ def test_every_lect_place_cites_a_listed_work():
     data = linguatag._bcp47._raw_data("lects.json")
     cited = 0
     for tag, entry in data["lects"].items():
-        places = entry["regions"] + entry["islands"] + entry["cities"]
+        places = entry["regions"] + entry["islands"] + entry["cities"] + entry["areas"]
+        assert len(places) == len(set(places)), tag
         assert sorted(data["refs"].get(tag, {})) == sorted(places), tag
         for refs in data["refs"].get(tag, {}).values():
             assert refs and all(ref.split(":")[0] in data["works"] for ref in refs), tag
@@ -678,7 +680,7 @@ def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
     lect = linguatag._bcp47._raw_data("lects.json")
     assert linguatag.parent("pt-US-x-calif") == "pt-PT-x-acores"
     assert lect["lects"]["pt-US-x-calif"] == {"name": "California Azorean Portuguese", "regions": [],
-                                              "islands": [], "cities": []}
+                                              "islands": [], "cities": [], "areas": []}
     assert "PDF p. 129 (printed p. 127): «a maneira especial como as assimila e modifica a grande maioria dos "\
            "falantes de português, pelo menos na Califórnia»" in data["sources"]["pt-US-x-calif"]
     assert lect["works"]["Parreira 1971-75"].startswith("Parreira, Miguel Abreu de Castro. 1971-75.")
@@ -837,12 +839,12 @@ MARWARI_LECTS = [
 ]
 
 
-@pytest.mark.parametrize("tag, name, cities, refs", MARWARI_LECTS)
-def test_marwari_lects_follow_grierson_1908(tag, name, cities, refs):
+@pytest.mark.parametrize("tag, name, areas, refs", MARWARI_LECTS)
+def test_marwari_lects_follow_grierson_1908(tag, name, areas, refs):
     from linguatag._lects import lect_places
     assert linguatag.parent(tag) == "mwr"
     places = lect_places(tag)
-    assert (places["regions"], places["islands"], places["cities"]) == ([], [], cities)
+    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == ([], [], [], areas)
     assert places["refs"] == refs
     assert linguatag._bcp47._raw_data("lects.json")["lects"][tag]["name"] == name
 
@@ -850,3 +852,19 @@ def test_marwari_lects_follow_grierson_1908(tag, name, cities, refs):
 def test_eastern_marwari_is_the_mewari_language_node():
     assert linguatag.parent("mtr") == "mwr"
     assert "mwr-x-eastern" not in linguatag._bcp47._raw_data("lects.json")["lects"]
+
+
+def test_a_lect_place_with_refs_is_in_exactly_one_list():
+    from linguatag._lects import lect_places
+    for tag, entry in linguatag._bcp47._raw_data("lects.json")["lects"].items():
+        places = lect_places(tag)
+        lists = [places[key] for key in ("regions", "islands", "cities", "areas")]
+        for place in places["refs"]:
+            assert sum(place in names for names in lists) == 1, (tag, place)
+
+
+def test_lect_places_gives_the_named_areas_of_hindostani():
+    from linguatag._lects import lect_places
+    places = lect_places("hi-x-hindosta")
+    assert places["areas"] == ["Western Rohilkhand", "Upper Gangetic Doab"]
+    assert places["cities"] == ["Ambala"]

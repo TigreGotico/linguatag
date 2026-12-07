@@ -302,7 +302,7 @@ see: dialects.md, genealogy.md
 This page lists the %d lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
-- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
+- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands, cities and areas of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
 
 ## Standard lects
 
@@ -328,7 +328,7 @@ def lects() -> str:
     lines = ["| Tag | Name | Parent | Places |", "| --- | --- | --- | --- |"]
     for tag in tags:
         info = lect_places(tag)
-        places = sum(len(info[key]) for key in ("regions", "islands", "cities")) if info else 0
+        places = sum(len(info[key]) for key in ("regions", "islands", "cities", "areas")) if info else 0
         name = data[tag]["name"] if tag in data else "-"
         lines.append(f"| `{tag}` | {name} | {('`' + parent(tag) + '`') if parent(tag) else '-'} | {places or '-'} |")
     standards = json.loads((DATA / "lects.json").read_text(encoding="utf-8"))["standards"]

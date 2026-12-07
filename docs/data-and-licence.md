@@ -27,7 +27,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 | `genealogy.json` | the same spec files at one commit: the parent, weighted ancestors, family and clade flag of each tag | `parent`, `ancestors`, `family` and `ancestry_similarity` |
 | `places.json` | the same spec files: the latitude and longitude of each tag | `geographic_distance` |
 | `times.json` | the same spec files: the start and end year of each tag | `temporal_distance` and the temporal decay of `ancestry_similarity` |
-| `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | `lect_places`, which gives the regions, islands and cities of each lect; the `standards` table, which `lang_distance` and `closest_lang` read with `lects="standard"` ([Dialects](dialects.md)) |
+| `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | `lect_places`, which gives the regions, islands, cities and areas of each lect; the `standards` table, which `lang_distance` and `closest_lang` read with `lects="standard"` ([Dialects](dialects.md)) |
 | `scripts.json` | the orthography2ipa script typology at the same commit | `script_distance` and `script_distance_by_name` |
 
 The figure shows the size of each file and how many records it holds.

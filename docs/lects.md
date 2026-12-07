@@ -11,7 +11,7 @@ see: dialects.md, genealogy.md
 This page lists the 223 lect tags of linguatag: each tag with a private-use `-x-` subtag in `linguatag/data/genealogy.json` or `linguatag/data/lects.json`. A lect tag names a variety: a dialect, a historical stage or a written form, such as `pt-PT-x-porto`. Pass it to `closest_lang` with the `lects` argument ([Dialects](dialects.md)), or to `lect_places` and `parent` ([Genealogy, place and time](genealogy.md)). The script `scripts/docs_figures.py` writes the table from the data file and the public API. Do not edit the table by hand.
 
 - **Parent** is the result of `parent`.
-- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands and cities of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
+- **Name** and **Places** come from `lects.json`. **Places** counts the regions, islands, cities and areas of `lect_places`. A dash means that the data lists none, or that `lects.json` has no entry for the tag.
 
 ## Standard lects
 
@@ -153,7 +153,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `gl-ES-x-reintegr` | Galician (reintegrationist orthography) | `gl-ES` | - |
 | `gmh-x-wikt` | Middle High German (Wiktionary title-form spelling) | `gmh` | - |
 | `hak-Latn-x-phak-fa-su` | Hakka Chinese — Phák-fa-sṳ | `hak` | - |
-| `hi-x-hindosta` | Hindōstānī (Western Hindi) | `hi` | 1 |
+| `hi-x-hindosta` | Hindōstānī (Western Hindi) | `hi` | 3 |
 | `inc-x-magadhi` | - | `sa` | - |
 | `inc-x-magadhi-apabhram` | - | `inc-x-magadhi` | - |
 | `inc-x-owr` | - | `psu-x-apabhram` | - |
