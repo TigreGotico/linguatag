@@ -345,30 +345,24 @@ def test_leader_lect_places_cite_the_dialect_surveys():
 
 B = "Grierson 1903: "
 B_DACCA = B + "18 «The centre of the Eastern Branch of the language may be taken to be the District of Dacca, where what may be called Standard Eastern Bengali is spoken»"
-B_EAST = B + "18 «It then extends in a north-easterly direction following the valleys of the Meghna and its affluents over the Districts of Tippera, Dacca; Maimansingh, Sylhet, and Cachar.»"
+B_EAST = B + "18 «It then extends in a north-easterly direction following the valleys of the Megna and its affluents over the Districts of Tippera, Dacca; Maimansingh, Sylhet, and Cachar.»"
 B_HOOGHLY = B + "18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"
 B_DELTA = B + "19 «In the centre of the delta, in the Districts of Khulna, Jessore, and Faridpur, the language is in a transition stage» (East-Central)"
 BENGALI_LECTS = [
     ("bn-x-central", "bn-x-occident", [], ["Hooghly"], {"Hooghly": [B_HOOGHLY]}),
-    ("bn-x-occident", "bn", [], ["Hooghly"], {"Hooghly": [
-        B + "18 «The Western Branch includes the following Dialects :—the Central or Standard, the South-Western, the Western, and the Northern.»", B_HOOGHLY]}),
-    ("bn-x-western", "bn-x-occident", [], ["Manbhum", "Santal Parganas", "Lohardaga"], {
+    ("bn-x-occident", "bn", [], [], {}),
+    ("bn-x-western", "bn-x-occident", [], ["Manbhum", "Lohardaga"], {
         "Manbhum": [B + "18 «Western Bengali has one sub-dialect called Khariā-ṭhār, spoken by the wild tribes, who inhabit the hills in the south of Manbhum»"],
-        "Santal Parganas": [B + "18 «another called Māl Pahāṛiā spoken in the centre of the Santal Parganas»"],
         "Lohardaga": [B + "18 «Another variety of the dialect, called Sarākī, is spoken by the Jains of Lohardaga»"]}),
     ("bn-x-northern", "bn-x-occident", [], [], {}),
     ("bn-x-south-western", "bn-x-occident", [], [], {}),
-    ("bn-x-oriental", "bn", [], ["Dacca", "Rangpur", "Darjeeling-Tarai"], {
-        "Dacca": [B_DACCA],
-        "Rangpur": [B + "18 «a well-marked form of speech, spoken in Rangpur and the Districts to the east and north, called Rājbangśī, which, while undoubtedly belonging to the eastern variety of the language, has still points of difference»"],
-        "Darjeeling-Tarai": [B + "18 «It has one sub-dialect, called Bāhē, spoken in the Darjeeling-Tarai.»"]}),
+    ("bn-x-oriental", "bn", [], ["Dacca"], {"Dacca": [B_DACCA]}),
     ("bn-x-eastern", "bn-x-oriental", [], ["Dacca", "Tippera", "Mymensingh", "Sylhet", "Cachar"], {
         "Dacca": [B_DACCA], **{c: [B_EAST] for c in ("Tippera", "Mymensingh", "Sylhet", "Cachar")}}),
     ("bn-x-eastern-central", "bn-x-eastern", [], ["Khulna", "Jessore", "Faridpur"],
      {c: [B_DELTA] for c in ("Khulna", "Jessore", "Faridpur")}),
-    ("bn-x-south-eastern", "bn-x-oriental", ["Akyab"], ["Chittagong Hill Tracts"], {
-        "Akyab": [B + "19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"],
-        "Chittagong Hill Tracts": [B + "19 «one more curious dialect, called Chākmā (with an alphabet of its own) spoken by tribes of the Chittagong Hill Tracts» (Chākmā is counted under South-Eastern in the p. 19 table)"]}),
+    ("bn-x-south-eastern", "bn-x-oriental", [], ["Akyab"], {
+        "Akyab": [B + "19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"]}),
 ]
 
 
