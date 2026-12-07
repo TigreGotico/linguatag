@@ -1,8 +1,20 @@
 # Changelog
 
+## [5.0.0a1](https://github.com/TigreGotico/linguatag/tree/5.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.2a1...5.0.0a1)
+
+**Breaking changes:**
+
+- feat!: replace the rule of ancestry\_similarity with the branch-point descent rule \(B6\) [\#396](https://github.com/TigreGotico/linguatag/pull/396) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.2a1](https://github.com/TigreGotico/linguatag/tree/4.0.2a1) (2026-12-07)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.0a1...4.0.2a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.1a1...4.0.2a1)
+
+## [4.0.1a1](https://github.com/TigreGotico/linguatag/tree/4.0.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.0a1...4.0.1a1)
 
 **Merged pull requests:**
 
@@ -367,10 +379,6 @@
 ## [0.23.5a5](https://github.com/TigreGotico/linguatag/tree/0.23.5a5) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.23.5a4...0.23.5a5)
-
-**Merged pull requests:**
-
-- test: value tests from CLDR 49 and the cited lect sources [\#280](https://github.com/TigreGotico/linguatag/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.5a4](https://github.com/TigreGotico/linguatag/tree/0.23.5a4) (2026-12-02)
 
