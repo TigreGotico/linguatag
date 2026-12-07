@@ -10,7 +10,7 @@
   "ht": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
   "ist": "conflict: parent x-clade-italorom, first weighted link la; the owner has not chosen",
   "jam": "no-parent: the node has weighted links and no parent; the first link is en-GB",
-  "lb": "conflict: parent x-clade-west2793, first weighted link goh; the owner has not chosen",
+  "lb": "conflict: parent x-clade-fran1268, first weighted link goh; the owner has not chosen",
   "nrf": "conflict: parent x-clade-oila1234, first weighted link la; the owner has not chosen",
   "pcd": "conflict: parent x-clade-cent2283, first weighted link la; the owner has not chosen",
   "pcm": "no-parent: the node has weighted links and no parent; the first link is en-GB",
@@ -24,7 +24,7 @@
   "sxc": "no-parent: the node has weighted links and no parent; the first link is grc",
   "tet": "conflict: parent x-clade-mala1545, first weighted link id; the owner has not chosen",
   "tpi": "no-parent: the node has weighted links and no parent; the first link is en-GB",
-  "yi": "conflict: parent x-clade-west2793, first weighted link goh; the owner has not chosen"
+  "yi": "conflict: parent x-clade-fran1268, first weighted link goh; the owner has not chosen"
  },
  "starts_before_parent": {
   "adf-OM": "starts 1400, parent acx-OM starts 1700; the owner has not chosen a year",

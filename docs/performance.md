@@ -15,8 +15,8 @@ This page shows what the first call of each function costs, what a later call co
 `import linguatag` reads no data file. The first call of a function reads the files that it needs, and later calls reuse them. In a fresh process:
 
 - `standardize_lang("en")` reads `subtags.json` and `aliases.json`.
-- `lang_distance("pt", "es")` and `closest_lang("pt", ["pt-BR", "es"])` read these two files, and also `default_members.json`, `likely_subtags.json`, `territory_containment.json` and `language_matching.json`.
-- `ancestry_similarity("pt", "es")` reads `subtags.json`, `aliases.json`, `likely_subtags.json` and `genealogy.json`.
+- `lang_distance("pt", "es")` and `closest_lang("pt", ["pt-BR", "es"])` read these two files, and also `default_members.json`, `likely_subtags.json`, `territory_containment.json`, `language_matching.json` and `renames.tsv`.
+- `ancestry_similarity("pt", "es")` reads `subtags.json`, `aliases.json`, `likely_subtags.json`, `genealogy.json` and `renames.tsv`.
 
 No call of this list reads `language_subtags.json`, because a tag with no alias needs none of its records.
 

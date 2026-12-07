@@ -903,7 +903,7 @@ def test_the_old_north_chilean_tag_is_unknown():
     assert old not in linguatag._bcp47._raw_data("lects.json")["lects"]
     assert linguatag.lect_places(old) is None
     assert linguatag.standard_tag(old) == "es-CL"
-    assert linguatag.parent(old) == "es-ES"
+    assert linguatag.parent(old) == linguatag.parent("es-CL-x-norte")
     assert linguatag.lookup_tags(old) == [old, "es-CL", "es"]
     assert linguatag.closest_lang(old, ["es-ES", "es-CL"]) == "es-CL"
 
