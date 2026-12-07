@@ -40,7 +40,7 @@ def test_no_node_starts_before_its_parent():
 
 def test_an_undated_parent_does_not_hide_an_earlier_start():
     years = dict(_raw_data("times.json")["years"])
-    assert "nl-NL" not in _offenders(years)
+    del years["dum"], years["odt"]
     years["nl-NL"] = [50, None]
     assert _offenders(years)["nl-NL"] == {"start": 50, "ancestor": "gem-x-north-west", "ancestor_start": 100}
 
@@ -49,3 +49,10 @@ def test_leader_language_rows_of_the_list():
     rows = {t: v for t, v in LISTED.items()
             if t.split("-")[0] in LEADER_LANGUAGES and (t.count("-") == 0 or t.split("-")[1].isupper() and t.count("-") == 1)}
     assert rows == {}
+
+
+def test_dutch_stages_hold_their_own_years():
+    years = _raw_data("times.json")["years"]
+    assert years["odt"] == [400, 1100]
+    assert years["dum"] == [1100, 1500]
+    assert years["nl-NL"] == [1500, None]
