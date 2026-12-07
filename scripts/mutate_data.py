@@ -31,7 +31,6 @@ SNAPSHOT_TESTS = (
 
 # mutation label -> reason no behavioural test fails
 KNOWN_GAPS = {
-    "1": "the es-AR ancestor weights are editorial values: Meo-Zilio 1965 cites the Italian contact, not a number",
     "9": "aliases.json reaches standardize only through the compiled alias_rules.json, which only the freshness test checks",
 }
 
@@ -40,10 +39,11 @@ DATA = ROOT / "linguatag" / "data"
 
 
 def mut_genealogy_weight(d):
-    anc = d["nodes"]["es-AR"]["ancestors"][0]
+    # Only contact links carry a weight that the code reads.
+    anc = d["nodes"]["ht"]["ancestors"][0]
     old = anc[2]
     anc[2] = 0.3
-    return "nodes.es-AR.ancestors[0][2]", old, 0.3
+    return "nodes.ht.ancestors[0][2]", old, 0.3
 
 
 def mut_time_nonleader(d):
