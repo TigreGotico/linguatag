@@ -1021,6 +1021,14 @@ def test_colombian_spanish_keeps_its_parent_and_its_lects():
     assert _raw_data("times.json")["years"]["es-ES"][0] == 1500
 
 
+def test_extremaduran_start_year_cites_its_first_description():
+    assert _raw_data("times.json")["years"]["ext"] == [1883, None]
+    source = _raw_data("times.json")["sources"]["ext"]
+    for phrase in ("González Salgado 2009", "p. 351", "Martínez (1883-1884: 38)",
+                   "«¿Es un dialecto el lenguaje vulgar extremeño?", "Inference:", "not Alto Extremeño alone"):
+        assert phrase in source
+
+
 def test_cantonese_start_year_cites_its_earliest_work():
     assert _raw_data("times.json")["years"]["yue"] == [1828, None]
     source = _raw_data("times.json")["sources"]["yue"]

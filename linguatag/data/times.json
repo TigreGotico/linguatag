@@ -216,7 +216,7 @@
 "eu-x-nafarra-garaia": [1600, null],
 "eu-x-roncal": [1600, 1991],
 "eu-x-zuberera": [1600, null],
-"ext": [1300, null],
+"ext": [1883, null],
 "ext-PT-x-barranco": [1600, null],
 "fa": [1000, null],
 "fa-AF": [1000, null],
@@ -634,6 +634,7 @@
 "pt-BR-x-sp": "NOT FOUND: no source gives 1800 as a start year. It is an editorial estimate that equals the end of the língua geral in the countryside of São Paulo. Amaral 1920, O Dialecto Caipira, printed p. 39 §15, quoting Teodoro Sampaio: «a gente do campo falava a língua geral até fins do seculo XVIII».",
 "pt-BR": "Corôa 2021, Fórum Linguístico 18(3), p. 6757: «Os dados analisados apontam para um processo de diferenciação que começa já no século XVII». The source gives a century, not a year: 1601 is the chosen lower bound of the 17th century. The evidence rests on one study, the clitic placement in 283 letters to the king by 7 Brazilian-born scribes (p. 6749: «O corpus analisado é composto por 283 cartas escritas ao Rei por 07 escrivães brasileiros, ao longo do século XVII»), and the paper examines only 17th-century data (p. 6757: «Como examinamos apenas dados do século XVII»)",
 "pt-PT": "Araújo, Uma leitura léxico-semântica do Testamento de D. Afonso II, Pedaletra (UFPE), p. 1: the will is the «primeiro documento totalmente escrito em Língua Portuguesa», «datado do ano de 1214»",
+"ext": "González Salgado 2009, Revista de Estudios Extremeños 65(1), p. 351, quoting Martínez (1883-1884: 38), «El lenguaje vulgar extremeño», El Folk-Lore Frexnense: «¿Es un dialecto el lenguaje vulgar extremeño? Difícil me parece responder a esta pregunta.» Inference: 1883 is the year of the earliest description that names and describes an Extremaduran speech; no earlier text attests the variety (González Salgado 2009: 364 on the medieval Cáceres documents; Fernández de Molina 2014: 6 dates the first testimonies to the last decades of the 19th century). Martínez describes Extremadura as a whole, not Alto Extremeño alone, and leaves the dialect status open. Montero Curiel 1998 (Anuario de Estudios Filológicos 21) dates the first issue of the journal to the end of 1882.",
 "yue": "CUHK 2018 (The Chinese University of Hong Kong Press), One Language, Two Systems: A Phonological Study of Two Cantonese Language Manuals of 1888, chapter 1, Introduction, printed p. 3, footnote 2: «Yue’ou was a collection of close to a hundred Cantonese love songs, produced by Jiu Jiyung (Zhao Ziyong) in 1828.» Main text, printed p. 3: «the earliest extant work in Cantonese is a collection of folksongs that dates back to the early 19th century». The songs mix the vernacular with the classical («their composite style of mixing the vernacular with the classical») and do not fully show the speech of the time, so 1828 is the date of the earliest extant written Cantonese and a later bound for spoken Cantonese. Inference: the start year is the year of this work."
 }
 }
