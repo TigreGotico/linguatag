@@ -316,12 +316,8 @@ def test_a_spanish_lect_sits_under_its_country(tag, parent):
     ("kab-x-oriental-ouest", "Eastern Kabyle, West (OR-Ouest)", "kab-x-oriental", ["Ighil-Ali"]),
     ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
     ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
-    ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
-    ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
-    ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
-    ("bn-x-south-eastern", "South-Eastern Bengali (eastern littoral)", "bn-x-oriental", ["Akyab"]),
 ])
-def test_kabyle_hindi_and_bengali_lects_follow_the_dialect_surveys(tag, name, parent, cities):
+def test_kabyle_and_hindi_lects_follow_the_dialect_surveys(tag, name, parent, cities):
     entry = linguatag._bcp47._raw_data("lects.json")["lects"][tag]
     assert (entry["name"], entry["cities"], entry["regions"], entry["islands"]) == (name, cities, [], [])
     assert entry["areas"] == (["Western Rohilkhand", "Upper Gangetic Doab"] if tag == "hi-x-hindosta" else [])
@@ -342,11 +338,47 @@ def test_leader_lect_places_cite_the_dialect_surveys():
     from linguatag._lects import lect_places
     assert lect_places("kab-x-oriental-ouest")["refs"] == {"Ighil-Ali": [
         "Naït-Zerrad 2004: PDF p. 4 «OR-Ouest : Ighil-Ali (notes personnelles)»"]}
-    assert lect_places("bn-x-south-eastern")["refs"] == {"Akyab": [
-        "Grierson 1903: 19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"]}
     assert lect_places("kab-x-oriental-centre")["refs"] == {"Tiwal": [
         "Naït-Zerrad 2004: PDF p. 4 «OR-Centre : Tiwal (notes personnelles)»"]}
     assert geographic_distance("hi", "mwr") is None  # no saved source gives mwr a point
+
+
+B = "Grierson 1903: "
+B_DACCA = B + "18 «The centre of the Eastern Branch of the language may be taken to be the District of Dacca, where what may be called Standard Eastern Bengali is spoken»"
+B_EAST = B + "18 «It then extends in a north-easterly direction following the valleys of the Meghna and its affluents over the Districts of Tippera, Dacca; Maimansingh, Sylhet, and Cachar.»"
+B_HOOGHLY = B + "18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"
+B_DELTA = B + "19 «In the centre of the delta, in the Districts of Khulna, Jessore, and Faridpur, the language is in a transition stage» (East-Central)"
+BENGALI_LECTS = [
+    ("bn-x-central", "bn-x-occident", [], ["Hooghly"], {"Hooghly": [B_HOOGHLY]}),
+    ("bn-x-occident", "bn", [], ["Hooghly"], {"Hooghly": [
+        B + "18 «The Western Branch includes the following Dialects :—the Central or Standard, the South-Western, the Western, and the Northern.»", B_HOOGHLY]}),
+    ("bn-x-western", "bn-x-occident", [], ["Manbhum", "Santal Parganas", "Lohardaga"], {
+        "Manbhum": [B + "18 «Western Bengali has one sub-dialect called Khariā-ṭhār, spoken by the wild tribes, who inhabit the hills in the south of Manbhum»"],
+        "Santal Parganas": [B + "18 «another called Māl Pahāṛiā spoken in the centre of the Santal Parganas»"],
+        "Lohardaga": [B + "18 «Another variety of the dialect, called Sarākī, is spoken by the Jains of Lohardaga»"]}),
+    ("bn-x-northern", "bn-x-occident", [], [], {}),
+    ("bn-x-south-western", "bn-x-occident", [], [], {}),
+    ("bn-x-oriental", "bn", [], ["Dacca", "Rangpur", "Darjeeling-Tarai"], {
+        "Dacca": [B_DACCA],
+        "Rangpur": [B + "18 «a well-marked form of speech, spoken in Rangpur and the Districts to the east and north, called Rājbangśī, which, while undoubtedly belonging to the eastern variety of the language, has still points of difference»"],
+        "Darjeeling-Tarai": [B + "18 «It has one sub-dialect, called Bāhē, spoken in the Darjeeling-Tarai.»"]}),
+    ("bn-x-eastern", "bn-x-oriental", [], ["Dacca", "Tippera", "Mymensingh", "Sylhet", "Cachar"], {
+        "Dacca": [B_DACCA], **{c: [B_EAST] for c in ("Tippera", "Mymensingh", "Sylhet", "Cachar")}}),
+    ("bn-x-eastern-central", "bn-x-eastern", [], ["Khulna", "Jessore", "Faridpur"],
+     {c: [B_DELTA] for c in ("Khulna", "Jessore", "Faridpur")}),
+    ("bn-x-south-eastern", "bn-x-oriental", ["Akyab"], ["Chittagong Hill Tracts"], {
+        "Akyab": [B + "19 (table) «Add—South-Eastern Bengali, spoken in Akyab (Burmah)»"],
+        "Chittagong Hill Tracts": [B + "19 «one more curious dialect, called Chākmā (with an alphabet of its own) spoken by tribes of the Chittagong Hill Tracts» (Chākmā is counted under South-Eastern in the p. 19 table)"]}),
+]
+
+
+@pytest.mark.parametrize("tag, parent, cities, areas, refs", BENGALI_LECTS)
+def test_bengali_lect_places_follow_grierson_1903(tag, parent, cities, areas, refs):
+    from linguatag._lects import lect_places
+    assert linguatag.parent(tag) == parent
+    places = lect_places(tag)
+    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == ([], [], cities, areas)
+    assert places["refs"] == refs
 
 
 def test_alentejo_lect_name_follows_cintra():
