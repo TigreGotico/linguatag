@@ -315,7 +315,7 @@ def test_a_spanish_lect_sits_under_its_country(tag, parent):
     ("kab-x-oriental-centre", "Eastern Kabyle, Centre (OR-Centre)", "kab-x-oriental", ["Tiwal"]),
     ("kab-x-oriental-ouest", "Eastern Kabyle, West (OR-Ouest)", "kab-x-oriental", ["Ighil-Ali"]),
     ("kab-x-ext-oriental", "Extreme Eastern Kabyle (EOR)", "kab", ["Aoqas", "Melbou"]),
-    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala"]),
+    ("hi-x-hindosta", "Hindōstānī (Western Hindi)", "hi", ["Ambala", "Western Rohilkhand", "Upper Gangetic Doab"]),
     ("bn-x-central", "Central or Standard Bengali", "bn-x-occident", ["Hooghly"]),
     ("bn-x-eastern", "Eastern Bengali (Standard Eastern, Dacca)", "bn-x-oriental", ["Dacca"]),
     ("bn-x-eastern-central", "East-Central Bengali", "bn-x-eastern", ["Khulna", "Jessore", "Faridpur"]),
@@ -331,8 +331,8 @@ def test_kabyle_lect_refs_carry_page_and_quote():
     refs = linguatag._bcp47._raw_data("lects.json")["refs"]
     assert refs["kab-x-ext-oriental"]["Aoqas"] == [
         "Naït-Zerrad 2004: PDF p. 3 (§7) «extrême oriental (EOR : Aoqas, Melbou, At Smail...)»"]
-    assert refs["hi-x-hindosta"]["Ambala"] == [
-        "Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
+    quote = ["Grierson 1916: 1 «Hindōstānī, as a local vernacular, is spoken in Western Rohilkhand, the Upper Gangetic Dōāb, and the Panjab District of Ambala»"]
+    assert refs["hi-x-hindosta"] == {c: quote for c in ("Ambala", "Western Rohilkhand", "Upper Gangetic Doab")}
     assert refs["bn-x-central"]["Hooghly"] == [
         "Grierson 1903: 18 «the purest and most admired Bengali is spoken in the area marked as Central, and that, perhaps, that spoken in the District of Hooghly»"]
 
