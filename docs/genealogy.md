@@ -100,22 +100,24 @@ A key with the value `None` means that the catalog has no entry for the variety.
 `ancestry_similarity` is 1.0 for the same tag and 0.0 for two tags with no common ancestor. It reads the `parent` field, and the clades count as nodes. A branch point is a node with two or more children.
 
 - A tag and one of its ancestors, `n` parent steps apart, give `0.9 ** n`. A lect has the same value against its language at every depth of the tree.
-- Two other tags give `0.6 ** (level - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The level is the number of branch points above the deeper tag, plus one for that tag. A chain of nodes with one child, such as a series of historical stages, does not change the value.
-- A direct contact link between the two tags (adstrate, superstrate, substrate or lexifier) of weight `w` lifts the value `v` to `1 - (1 - v)(1 - w)`. So `ht` and `fr-FR`, which have no shared ancestor, give 0.65, the weight of the lexifier link.
+- Two other tags give `0.6 ** (height - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The height is the largest number of branch points from the root down to any tag of that family, the tag included (12 for Indo-European). The value depends on how deep in the family the two lines part, so a well-resolved subtree on one side does not lower it. A chain of nodes with one child, such as a series of historical stages, does not change the value.
+- A direct contact link between the two tags (adstrate, superstrate, substrate or lexifier) of weight `w` lifts a value `v` above 0 to `v * (1 + w * (1 / 0.6 - 1))`. When the two tags have no shared ancestor, the value is `w`. So `ht` and `fr-FR` give 0.65, the weight of the lexifier link.
+
+A contact link never lifts a pair past the next descent level, because a weight of 1.0 gives `v / 0.6`. When a deeper level is added to a family, the height grows and every value of that family changes by the same factor, so the order stays.
 
 ```python
 from linguatag import ancestry_similarity
 
 print(round(ancestry_similarity("pt-PT", "pt-PT-x-porto"), 4))  # 0.81
-print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.216
-print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.0168
+print(round(ancestry_similarity("pt-PT", "es-ES"), 4))           # 0.0778
+print(round(ancestry_similarity("pt-PT", "de-DE"), 4))           # 0.006
 print(round(ancestry_similarity("ht", "fr-FR"), 4))              # 0.65
 print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
 ```
 
 The rule uses no year. The arguments `max_depth`, `temporal_decay` and `decay_halflife` have no effect and give a `DeprecationWarning`.
 
-The values are coarse. Two relatives that part at the same branch depth give the same value, so the number does not order them as Glottolog does. A pair with a weak contact link, such as `da` and `nb`, can score below a pair of sister languages.
+The values are coarse. Two relatives that part at the same depth give the same value, so the number does not order them as Glottolog does. A weak contact link, such as the one of `nb` to `da`, can leave a pair below a pair of sister languages.
 
 `geographic_distance` gives the great-circle distance of the points of two tags. A point stands for an area, so trust the number for dialects of one language and not for a language spoken on several continents. It returns `None` when a tag has no point:
 

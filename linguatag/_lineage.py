@@ -151,26 +151,38 @@ def _contact_weight(a: str, b: str) -> float:
                 if code == other and kind in _CONTACT_KINDS), default=0.0)
 
 
+def _level(tag: str) -> int:
+    return _branch_points(_chain(tag)[1:]) + 1
+
+
+@lru_cache(maxsize=None)
+def _heights() -> Dict[str, int]:
+    """The largest level of any node, for each root."""
+    height: Dict[str, int] = {}
+    for tag in _nodes():
+        root = _chain(tag)[-1]
+        height[root] = max(height.get(root, 0), _level(tag))
+    return height
+
+
 @lru_cache(maxsize=4096)
 def _similarity(a: str, b: str) -> float:
     if a == b:
         return 1.0
     chain_a, chain_b = _chain(a), _chain(b)
-    if not chain_a or not chain_b:
-        return 0.0
+    shared = next((node for node in chain_a if node in chain_b), None)
     if a in chain_b:
         descent = _ANCESTOR_STEP ** chain_b.index(a)
     elif b in chain_a:
         descent = _ANCESTOR_STEP ** chain_a.index(b)
+    elif shared is None:
+        descent = 0.0
     else:
-        shared = next((node for node in chain_a if node in chain_b), None)
-        if shared is None:
-            descent = 0.0
-        else:
-            level = max(_branch_points(chain_a[1:]), _branch_points(chain_b[1:])) + 1
-            depth = _branch_points(_chain(shared))
-            descent = _BRANCH_STEP ** (level - depth)
-    return 1 - (1 - descent) * (1 - _contact_weight(a, b))
+        descent = _BRANCH_STEP ** (_heights()[chain_a[-1]] - _branch_points(_chain(shared)))
+    contact = _contact_weight(a, b)
+    if descent == 0.0:
+        return contact
+    return descent * (1 + contact * (1 / _BRANCH_STEP - 1))
 
 
 def ancestry_similarity(a: str, b: str, max_depth: Optional[int] = None,
@@ -179,18 +191,21 @@ def ancestry_similarity(a: str, b: str, max_depth: Optional[int] = None,
     """How strongly two tags are linked by descent, from 0.0 to 1.0.
 
     1.0 is the same tag and 0.0 no shared ancestor. A tag and its ancestor,
-    ``n`` parent steps apart, give ``0.9 ** n``. Two other tags give ``0.6 **
-    (level - depth)``: ``depth`` counts the branching nodes (two or more
-    children) from the root to their nearest shared ancestor, and ``level``
-    the branching nodes above the deeper tag, plus one. A direct contact link
-    (adstrate, superstrate, substrate or lexifier) of weight ``w`` raises a
-    value ``v`` to ``1 - (1 - v)(1 - w)``.
+    ``n`` parent steps apart, give ``0.9 ** n``. Two other tags give
+    ``0.6 ** (height - depth)``: ``depth`` counts the branching nodes (two or
+    more children) from the root to their nearest shared ancestor, and
+    ``height`` is the largest number of branching nodes above and including any
+    tag of that family. A direct contact link (adstrate, superstrate,
+    substrate or lexifier) of weight ``w`` lifts a value ``v`` to
+    ``v * (1 + w * (1 / 0.6 - 1))``, or gives ``w`` when ``v`` is 0.
 
     ``max_depth``, ``temporal_decay`` and ``decay_halflife`` have no effect.
     """
-    if max_depth is not None or temporal_decay is not None or decay_halflife is not None:
-        warnings.warn("max_depth, temporal_decay and decay_halflife of ancestry_similarity have no "
-                      "effect and will be removed", DeprecationWarning, stacklevel=2)
+    passed = [name for name, value in (("max_depth", max_depth), ("temporal_decay", temporal_decay),
+                                       ("decay_halflife", decay_halflife)) if value is not None]
+    if passed:
+        warnings.warn(f"{', '.join(passed)} of ancestry_similarity has no effect and will be removed",
+                      DeprecationWarning, stacklevel=2)
     return _similarity(_key(a), _key(b))
 
 
