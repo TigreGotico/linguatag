@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.7a1](https://github.com/TigreGotico/linguatag/tree/7.2.7a1) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.6a1...7.2.7a1)
+
+**Merged pull requests:**
+
+- fix: source the leader-chain periods and remove the unsourced ones [\#443](https://github.com/TigreGotico/linguatag/pull/443) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.6a1](https://github.com/TigreGotico/linguatag/tree/7.2.6a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.5a1...7.2.6a1)
@@ -382,10 +390,6 @@
 ## [0.26.3a1](https://github.com/TigreGotico/linguatag/tree/0.26.3a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.2a1...0.26.3a1)
-
-**Merged pull requests:**
-
-- fix: the script calls take ISO 15924 codes, and two different scripts are never at distance 0 [\#334](https://github.com/TigreGotico/linguatag/pull/334) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.2a1](https://github.com/TigreGotico/linguatag/tree/0.26.2a1) (2026-12-05)
 
