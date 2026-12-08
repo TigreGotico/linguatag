@@ -52,7 +52,9 @@ print(OVERRIDES["yue"])    # ('Hans', 'CN')
 
 Each entry gives the script and the region of the default. An override holds only for its own script, so `yue-Hant` keeps the CLDR region `HK` and `en-Dsrt` keeps `US`. When several countries share the area where a language first appeared, the CLDR pick is one of them and stays.
 
-Each entry in `OVERRIDES` cites its source in a comment beside it in `linguatag/_regions.py`. An entry added to the map cites its source in the same way.
+The rule for an override is origin: the entry gives the region where the language first appeared. `ar` is the exception. A bare `ar` is Modern Standard Arabic, the standard of no single country, so its region is `001`.
+
+Each entry in `OVERRIDES` cites its source in a comment beside it in `linguatag/_regions.py`. An entry added to the map cites its source in the same way. The comment gives the work, the page and a quote, or `NOT FOUND` when no source is known.
 
 A bare `ar` is Modern Standard Arabic. It is the standard of no single country.
 
@@ -102,7 +104,7 @@ print(maximize("pt"))        # pt-Latn-BR
 print(default_region("pt"))  # PT
 ```
 
-`maximize` reads the entry `"pt": "pt-Latn-BR"` in `linguatag/data/likely_subtags.json`, the CLDR 49 likely subtags data. CLDR picks Brazil because Brazil has the most speakers of Portuguese. `default_region` checks `OVERRIDES` in `linguatag/_regions.py` before it uses the CLDR region. That map gives `"pt": ("Latn", "PT")`, because Portuguese first appeared in the medieval Kingdom of Galicia and the County of Portugal. The comment beside the entry cites the source.
+`maximize` reads the entry `"pt": "pt-Latn-BR"` in `linguatag/data/likely_subtags.json`, the CLDR 49 likely subtags data. CLDR picks Brazil because Brazil has the most speakers of Portuguese. `default_region` checks `OVERRIDES` in `linguatag/_regions.py` before it uses the CLDR region. That map gives `"pt": ("Latn", "PT")`, because Leite de Vasconcellos (1911, p. 16) places the change from Vulgar Latin to Galician-Portuguese in the north of Lusitania. The comment beside the entry cites the source.
 
 ---
 [← Parsing and normalising tags](parsing.md) · [Home](index.md) · [Matching →](matching.md)

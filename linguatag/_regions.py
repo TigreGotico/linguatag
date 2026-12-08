@@ -20,25 +20,33 @@ __all__ = ["OVERRIDES", "default_region", "likely_script", "region_contains", "r
 #: in; a tag that names another script keeps the CLDR region (`yue-Hant` is
 #: HK, `en-Dsrt` is US).
 OVERRIDES: Dict[str, Tuple[str, str]] = {
-    # A bare `ar` is Modern Standard Arabic, the standard of no single
-    # country. CLDR spells it `ar-001`, "Arabic (world)"; its likely region
-    # for `ar` is EG.
+    # Rule: the region of the language's historical origin. `ar` is the
+    # exception: a bare `ar` is Modern Standard Arabic, the standard of no
+    # single country, so it takes `001` (CLDR `ar-001`, "Arabic (world)").
+    # Partial support only: Bergstrand Othman 2025, Frontiers in Education,
+    # art. 1518728, p. 1: "Modern Standard Arabic is mostly used in formal
+    # settings like education and writing, while SpA is naturally acquired".
     "ar": ("Arab", "001"),
-    # "English is a West Germanic language of the Indo-European language
-    # family that emerged in early medieval England"
-    # https://en.wikipedia.org/wiki/English_language
+    # Origin. Jespersen, Growth and Structure of the English Language, 4th ed.
+    # (1923), §20 p. 18: "The existence of the English language as a separate
+    # idiom began when Germanic tribes had occupied all the lowlands of Great
+    # Britain and when accordingly the invasions from the continent were
+    # discontinued".
     "en": ("Latn", "GB"),
-    # Portuguese "evolved from several dialects of Vulgar Latin in the
-    # medieval Kingdom of Galicia and the County of Portugal"
-    # https://en.wikipedia.org/wiki/Portuguese_language
+    # Origin. J. Leite de Vasconcellos, Lições de philologia portuguesa,
+    # Lisboa 1911, p. 16: "Ao mesmo tempo que o latim vulgar se transformava
+    # em galleco-português na Lusitania do Norte (tomo a expressão Norte em
+    # sentido lato)".
     "pt": ("Latn", "PT"),
-    # "Urdu originated geographically in the upper Ganga-Yamuna doab, in and
-    # around the Delhi region of India"
-    # https://en.wikipedia.org/wiki/Urdu
+    # Origin. Grierson, Linguistic Survey of India IX/1, n.d., p. 42:
+    # "Vernacular Hindostani is the language of the Upper Gangetic Doab and
+    # of Western Rohilkhand".
     "ur": ("Arab", "IN"),
-    # Cantonese "originated in the city of Guangzhou (formerly romanized as
-    # Canton) and its surrounding Pearl River Delta."
-    # https://en.wikipedia.org/wiki/Cantonese
+    # Origin. The source supports Canton (Guangzhou) as the centre of
+    # Cantonese, not as its origin. J. Dyer Ball, Cantonese Made Easy, 2nd
+    # ed., Hongkong 1888, p. xv: "even in the city of Canton itself, the seat
+    # and centre of pure Cantonese, ... the standard, however, being the Sai
+    # Kwán wá, or West end speech".
     "yue": ("Hans", "CN"),
 }
 

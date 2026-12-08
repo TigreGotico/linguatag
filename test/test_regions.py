@@ -223,3 +223,20 @@ def test_a_tag_with_no_known_region_reads_the_default_region(tag):
 ])
 def test_an_unknown_region_takes_the_default_region(tag, expected):
     assert with_default_region(tag) == expected
+
+
+REGIONS_SRC = (Path(matching.__file__).parent / "_regions.py").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("language", sorted(OVERRIDES))
+def test_every_override_cites_a_page(language):
+    import re
+    lines = REGIONS_SRC.splitlines()
+    row = next(i for i, line in enumerate(lines) if line.strip().startswith(f'"{language}": ('))
+    comment = []
+    for line in reversed(lines[:row]):
+        if not line.strip().startswith("#"):
+            break
+        comment.append(line)
+    text = " ".join(comment)
+    assert re.search(r"\bp\. [0-9xvi]+|NOT FOUND", text), text
