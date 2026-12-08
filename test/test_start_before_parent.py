@@ -41,6 +41,7 @@ def test_no_node_starts_before_its_parent():
 def test_an_undated_parent_does_not_hide_an_earlier_start():
     years = dict(_raw_data("times.json")["years"])
     del years["dum"], years["odt"]
+    years["gem-x-north-west"] = [100, 500]
     years["nl-NL"] = [50, None]
     assert _offenders(years)["nl-NL"] == {"start": 50, "ancestor": "gem-x-north-west", "ancestor_start": 100}
 
