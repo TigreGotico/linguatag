@@ -22,18 +22,17 @@ TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read
 TIE_FAIL = {
     "pt": "oc>fr",
     "es": "oc>fr",
-    "hi": "ne>pa",
-    "mwr": "ne>bn ne>mr ne>pa ne>sd",
+    "mwr": "gu>hi gu>ur",
 }
 # Pairs that invert: a contact link lifts the farther relative past the closer one.
 INVERSION_FAIL = {
-    "hi": "ne>bn ne>mr",
+    "mwr": "gu>ne",
 }
 TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
 INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
 OC_REASON = "sources differ: Glottolog and the Occitano-Romance tradition group oc with Catalan"
-NE_REASON = ("sources differ on the place of ne: Turner 1931 groups it with hi and pa, Grierson 1916 with Rajasthani; "
-             "the data has no Midlands [midl1245] node, so ne meets hi only at sa")
+GU_REASON = ("sources differ: Glottolog groups gu with Rajasthani [guja1255]; Grierson 1927, LSI I.1, p. 126 derives gu "
+             "from the Gaurjara and Rajasthani from the Avantya Apabhramsa, and p. 127 puts Pahari (ne) under the Avantya")
 
 
 def _rows():
@@ -45,8 +44,7 @@ def _rows():
                     for b in farther:
                         pair, marks = f"{a}>{b}", []
                         if pair in TIE_FAIL.get(lang, ()) or pair in INVERSION_FAIL.get(lang, ()):
-                            reason = NE_REASON if a == "ne" else OC_REASON
-                            marks.append(pytest.mark.xfail(strict=True, reason=reason))
+                            marks.append(pytest.mark.xfail(strict=True, reason=GU_REASON if lang == "mwr" else OC_REASON))
                         yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
 
 
