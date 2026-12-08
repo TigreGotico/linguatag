@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.6a1](https://github.com/TigreGotico/linguatag/tree/7.2.6a1) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.5a1...7.2.6a1)
+
+**Merged pull requests:**
+
+- fix: follow Grierson 1927 for the Indo-Aryan Apabhramsa level \(B6e\) [\#440](https://github.com/TigreGotico/linguatag/pull/440) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.5a1](https://github.com/TigreGotico/linguatag/tree/7.2.5a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.4a2...7.2.5a1)
