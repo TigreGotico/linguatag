@@ -4,7 +4,7 @@ node never starts before its parent. The known offenders are listed in
 import json
 from pathlib import Path
 
-from linguatag import parent
+from linguatag import ancestry_similarity, parent, temporal_distance
 from linguatag._bcp47 import _raw_data
 from linguatag._lineage import _nodes
 
@@ -56,3 +56,9 @@ def test_dutch_stages_hold_their_own_years():
     assert years["odt"] == [400, 1100]
     assert years["dum"] == [1100, 1500]
     assert years["nl-NL"] == [1500, None]
+
+
+def test_an_undated_node_has_no_temporal_distance():
+    assert "es-CO-x-paisa" not in _raw_data("times.json")["years"]
+    assert temporal_distance("es-CO-x-paisa", "es-CO") is None
+    assert ancestry_similarity("es-CO-x-paisa", "es-CO") == 0.9
