@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.4a2](https://github.com/TigreGotico/linguatag/tree/7.2.4a2) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.4a1...7.2.4a2)
+
+**Merged pull requests:**
+
+- docs: cite a primary source and page for each region override [\#437](https://github.com/TigreGotico/linguatag/pull/437) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.4a1](https://github.com/TigreGotico/linguatag/tree/7.2.4a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.3a4...7.2.4a1)
@@ -379,10 +387,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a2...0.26.0a1)
 
-**Merged pull requests:**
-
-- feat: a shipped list of renamed tags and a check against the tags that orthography2ipa uses [\#329](https://github.com/TigreGotico/linguatag/pull/329) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.25.7a2](https://github.com/TigreGotico/linguatag/tree/0.25.7a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.7a1...0.25.7a2)
@@ -394,10 +398,6 @@
 ## [0.25.6a1](https://github.com/TigreGotico/linguatag/tree/0.25.6a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.25.5a1...0.25.6a1)
-
-**Merged pull requests:**
-
-- docs: state the data files that the import and each first call read [\#328](https://github.com/TigreGotico/linguatag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.5a1](https://github.com/TigreGotico/linguatag/tree/0.25.5a1) (2026-12-04)
 
