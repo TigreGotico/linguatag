@@ -136,7 +136,12 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("pt-PT-x-medieval", "roa-x-galaico-pt", "se originaram depois as duas línguas faladas em toda a faixa ocidental da península — o galego e o português"),
     ("pt-PT", "pt-PT-x-medieval", "Teyssier inova ao considerar"),
     ("kr", "x-clade-saha1256", "kanu1279"),
-    ("raj", "inc-x-owr", "Gujarati-Rajasthani [guja1255]"),
+    ("raj", "inc-x-avantya", "the Āvantya … was the parent of Rājasthānī"),
+    ("gu", "inc-x-gaurjara", "yet another, Gaurjara, of the modern Gujarātī"),
+    ("psu-x-apabhram", "inc-x-nagara", "which was the parent of Western Hindī"),
+    ("inc-x-nagara", "psu", "«Nāgara Apabhraṁśa»"), ("inc-x-avantya", "inc-x-nagara", "most important progenitor"),
+    ("inc-x-gaurjara", "inc-x-nagara", "Gaurjara"), ("x-clade-indo1310", "inc-x-avantya", "Āvantya Apabhraṁśa"),
+    ("ne", "x-clade-indo1310", "Turner names no Prakrit stage"),
     ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "raj", "guja1253"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr-x-northern", "Shekhawati"), ("wry", "mwr", "Merwari"),
 ])
@@ -539,7 +544,7 @@ def test_braga_and_porto_are_minhoto_varieties(tag):
 
 
 @pytest.mark.parametrize("tag, stage", [
-    ("hi", "psu-x-apabhram"), ("bn", "inc-x-magadhi-apabhram"), ("gu", "inc-x-owr"),
+    ("hi", "psu-x-apabhram"), ("bn", "inc-x-magadhi-apabhram"), ("gu", "inc-x-gaurjara"),
     ("as", "inc-x-magadhi-apabhram"), ("or", "inc-x-magadhi-apabhram"),
     ("mr", "pmh"), ("pa", "inc-x-takka"),
 ])
@@ -582,7 +587,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 175
+    assert len(data["sources"]) == 178
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -743,12 +748,12 @@ def test_the_california_lect_rests_on_the_azorean_origin_of_its_speakers():
 
 
 def test_rajasthani_sits_with_its_members_not_directly_under_sanskrit():
-    # Glottolog 5.4 raja1256-classification puts Rajasthani under Gujarati-Rajasthani [guja1255],
-    # and Marwari (marw1260), Dhundari (dhun1238) and Merwari (merw1238) inside it.
-    assert parent("raj") == "inc-x-owr"
+    # Grierson 1927, LSI I.1, p. 126 derives Rajasthani from the Avantya Apabhramsa; Glottolog 5.4
+    # puts Marwari (marw1260), Dhundari (dhun1238) and Merwari (merw1238) inside Rajasthani.
+    assert parent("raj") == "inc-x-avantya"
     assert "raj" in ancestors("mwr")
     assert "raj" in ancestors("bgq")
-    assert "inc-x-owr" in ancestors("mwr")
+    assert "inc-x-avantya" in ancestors("mwr")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("raj", "hi")
     assert ancestry_similarity("raj", "mwr") > ancestry_similarity("mwr", "hi")
 
@@ -1344,11 +1349,11 @@ def test_no_source_record_runs_a_citation_into_the_next_sentence():
     assert [tag for tag in ("ca-x-medieval", "goh", "lb") if run_together.search(sources[tag])] == []
 
 
-def test_nepali_hangs_from_the_northern_zone_clade_with_no_middle_indo_aryan_parent():
+def test_nepali_hangs_from_the_northern_zone_clade_under_the_avantya_apabhramsa():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
     nodes, sources = data["nodes"], data["sources"]
     assert nodes["ne"]["parent"] == "x-clade-indo1310"
-    assert nodes["x-clade-indo1310"]["parent"] == "sa"
+    assert nodes["x-clade-indo1310"]["parent"] == "inc-x-avantya"
     assert nodes["x-clade-indo1310"]["glottolog_code"] == "indo1310"
     assert nodes["x-clade-indo1310"]["clade"] is True
     record = sources["x-clade-indo1310"]
