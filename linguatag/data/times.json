@@ -186,9 +186,9 @@
 "eu-x-zuberera": [1600, null],
 "ext": [1579, null],
 "ext-PT-x-barranco": [1600, null],
+"fa": [1000, null],
 "fa-AF": [1000, null],
 "fa-x-early": [800, 1400],
-"fa-x-enp": [900, 1600],
 "fa-x-isfahani": [1200, null],
 "fa-x-kermani": [1200, null],
 "fa-x-khorasan": [1200, null],
@@ -603,7 +603,6 @@
 "sq": "WIKIPEDIA-ONLY: via the aat record (en 'Arbëresh language' oldid 1385627438 note 9): aat is «first mentioned in the Peloponnese in the second half of the 14th century». Inference: sq is the parent of aat; 1350 is the chosen lower bound of «the second half of the 14th century». The first written Albanian text is from 1462",
 "yue": "CUHK 2018 (The Chinese University of Hong Kong Press), One Language, Two Systems: A Phonological Study of Two Cantonese Language Manuals of 1888, chapter 1, Introduction, printed p. 3, footnote 2: «Yue’ou was a collection of close to a hundred Cantonese love songs, produced by Jiu Jiyung (Zhao Ziyong) in 1828.» Main text, printed p. 3: «the earliest extant work in Cantonese is a collection of folksongs that dates back to the early 19th century». The songs mix the vernacular with the classical («their composite style of mixing the vernacular with the classical») and do not fully show the speech of the time, so 1828 is the date of the earliest extant written Cantonese and a later bound for spoken Cantonese. Inference: the start year is the year of this work.",
 "cbk-PH-x-ternate": "Relayed from the orthography2ipa spec cbk-PH-x-ternate at 1c30a9d, not read at a page: «The variety was brought by Mardijker settlers from Ternate (Moluccas) in 1663», in notes that cite Sippola 2013, Ternate Chabacano, APiCS Online ch. 44 (apics-online.info/contributions/44)",
-"fa-x-enp": "Paul 2000 (rev. 2013), PERSIAN LANGUAGE i. Early New Persian, Encyclopaedia Iranica, relayed from the orthography2ipa spec fa-x-enp at 1c30a9d: «Early New Persian (ENP, ~10th-16th c.)». 900 and 1600 are the chosen bounds of «~10th-16th c.»",
 "yej": "WIKIPEDIA-ONLY: relayed from the orthography2ipa spec yej at 1c30a9d (Wikipedia: Yevanic, after Krivoruchko): «attested from a 10th-century Hebrew-Greek glossary». 900 is the chosen lower bound of the 10th century",
 "cpg": "WIKIPEDIA-ONLY: relayed from the orthography2ipa spec cpg at 1c30a9d (Wikipedia: Cappadocian Greek): spoken in Cappadocia «until the 1923 Greek-Turkish population exchange». The end year 1923 has this source, but no source gives a start year, and a period with no start year is not supported, so cpg has no period"
 }
