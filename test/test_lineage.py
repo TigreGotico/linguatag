@@ -47,8 +47,8 @@ def test_a_shared_branch_is_nearer_than_a_shared_family(near, far):
     ("mwl", "aae", 1 - (2025 - 1609) / (2025 - 1450)),
     ("mwl", "ca-x-valencia", 1 - (2025 - 1609) / (2025 - 1343)),
     ("aae", "ca-x-valencia", 1 - (2025 - 1450) / (2025 - 1343)),
-    # Etruscan -700 to 100 and Latin -100 to 600 share 200 of 1300 years.
-    ("ett", "la", 1 - 200 / 1300),
+    # Old Dutch 400 to 1100 and Old High German 750 to 1050 share 300 of 700 years.
+    ("odt", "goh", 1 - 300 / 700),
 ])
 def test_temporal_distance_is_one_minus_the_shared_share(a, b, expected):
     assert temporal_distance(a, b) == pytest.approx(expected)

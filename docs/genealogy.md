@@ -140,7 +140,7 @@ The start year of a tag is the year of the earliest attested distinct variety of
 ```python
 from linguatag import temporal_distance
 
-print(temporal_distance("la", "pt-PT"))                    # 1.0
+print(temporal_distance("goh", "pt-PT"))                   # 1.0
 print(round(temporal_distance("pt-PT", "es-ES"), 4))       # 0.3527
 print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 ```
