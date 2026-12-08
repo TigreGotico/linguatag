@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.5a1](https://github.com/TigreGotico/linguatag/tree/7.2.5a1) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.4a2...7.2.5a1)
+
+**Merged pull requests:**
+
+- fix: remove 40 unsourced start years that precede their parent [\#439](https://github.com/TigreGotico/linguatag/pull/439) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.4a2](https://github.com/TigreGotico/linguatag/tree/7.2.4a2) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.4a1...7.2.4a2)
@@ -374,10 +382,6 @@
 ## [0.26.2a1](https://github.com/TigreGotico/linguatag/tree/0.26.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.1a1...0.26.2a1)
-
-**Merged pull requests:**
-
-- fix: an Oïl node, sourced parent edges, es lects under their country, the Glottolog code of Spanish [\#330](https://github.com/TigreGotico/linguatag/pull/330) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.1a1](https://github.com/TigreGotico/linguatag/tree/0.26.1a1) (2026-12-05)
 
