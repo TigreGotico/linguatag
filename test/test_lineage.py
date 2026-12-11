@@ -257,7 +257,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 218
+    assert len(lects) == 232
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities", "areas"} for entry in lects.values())
 
@@ -587,7 +587,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 180
+    assert len(data["sources"]) == 194
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -974,7 +974,6 @@ PCD = B + "83 «il couvre une aire très vaste comprenant, en Belgique, l’Oues
 LOR = B + "83 «il est parlé dans les départements de Meurthe-et-Moselle, de la Meuse et des Vosges»"
 CHA = B + "84 «en France, il est parlé dans l’Aube, dans certaines parties des Ardennes, en Marne et en Haute-Marne ; en Belgique, il est encore en usage dans quelques villages de la basse-Semois, à la limite méridionale des provinces de Namur et de Luxembourg (Bohan, Bagimont, Pussemange, Sugny, Corbion, Membre)»"
 OIL_LECTS = [
-    ("wa-x-wallon", "wa", [], ["Givet", "Fumay", "Revin"], ["Romance Belgium"], WA),
     ("pcd-x-picard", "pcd", ["FR-59", "FR-62", "FR-80", "FR-60"], [],
      ["Tournai", "Ath", "Mons", "Soignies", "Thuin"], PCD),
     ("roa-x-lorrain", "x-clade-oila1234", ["FR-54", "FR-55", "FR-88"], [], [], LOR),
@@ -992,6 +991,66 @@ def test_oil_lects_follow_benit_2002(tag, parent, regions, cities, areas, ref):
     assert places["refs"] == {place: [ref] for place in regions + cities + areas}
     assert list(places["works"]) == ["Bénit 2002"]
 
+
+BN = "Billy & Nadiras 1969: "
+ET = "Etalab 2024: "
+# zone, tag, name, parent, canton count per department (point of each canton in the Etalab polygon)
+ARCHIVES_OIL = [
+    ("1.1", "roa-x-francien", "Francien", {"28": 1, "60": 15, "75": 20, "78": 35, "91": 39, "92": 33, "93": 32, "94": 35, "95": 37}),
+    ("1.4", "nrf-x-normand", "Normand", {"14": 38, "27": 36, "50": 52, "61": 26, "76": 51}),
+    ("1.5", "roa-x-gallo", "Gallo", {"22": 23, "35": 40, "44": 42, "56": 10}),
+    ("1.6", "roa-x-manceau", "Manceau", {"53": 20, "72": 25}),
+    ("1.7", "roa-x-angevin", "Angevin", {"49": 31, "53": 6, "72": 7}),
+    ("1.8", "roa-x-poitevin", "Poitevin", {"79": 30, "85": 30, "86": 28}),
+    ("1.9", "roa-x-saintong", "Saintongeais", {"16": 25, "17": 38, "33": 7}),
+    ("1.10", "roa-x-tourange", "Tourangeau", {"37": 30}),
+    ("1.11", "roa-x-percher", "Percheron", {"28": 6, "41": 2, "61": 9}),
+    ("1.12", "roa-x-orleanai", "Orléanais", {"28": 18, "41": 22, "45": 36}),
+    ("1.13", "roa-x-berricho", "Berrichon", {"18": 30, "36": 21}),
+    ("1.14", "roa-x-bourbonn", "Bourbonnais", {"03": 29, "42": 3, "71": 1}),
+    ("1.15", "roa-x-bourguig", "Bourguignon", {"21": 35, "42": 2, "58": 28, "71": 40, "89": 6}),
+    ("1.18", "roa-x-comtois", "Comtois d'oïl", {"25": 26, "39": 15, "70": 30, "90": 11}),
+]
+
+
+@pytest.mark.parametrize("zone, tag, name, cantons", ARCHIVES_OIL)
+def test_oil_lects_follow_the_archives_nationales_map(zone, tag, name, cantons):
+    from linguatag._lects import lect_places
+    total = sum(cantons.values())
+    places = lect_places(tag)
+    assert places["regions"] == sorted(f"FR-{code}" for code in cantons)
+    assert (places["islands"], places["cities"], places["areas"]) == ([], [], [])
+    assert set(places["refs"]) == set(places["regions"])
+    for code, count in cantons.items():
+        assert places["refs"][f"FR-{code}"] == [
+            f"{BN}zone {zone} {name}, {count} of {total} cantons in FR-{code}",
+            f"{ET}zone {zone} {name}, FR-{code} holds the representative point of {count} cantons"]
+    assert list(places["works"]) == ["Billy & Nadiras 1969", "Etalab 2024"]
+
+
+@pytest.mark.parametrize("tag, parent", [
+    ("roa-x-francien", "x-clade-cent2283"), ("nrf-x-normand", "nrf"), ("roa-x-gallo", "x-clade-cent2283"),
+    ("roa-x-manceau", "x-clade-cent2283"), ("roa-x-angevin", "x-clade-cent2283"),
+    ("roa-x-poitevin", "x-clade-cent2283"), ("roa-x-saintong", "x-clade-cent2283"),
+    ("roa-x-tourange", "x-clade-cent2283"), ("roa-x-percher", "x-clade-cent2283"),
+    ("roa-x-orleanai", "x-clade-cent2283"), ("roa-x-berricho", "x-clade-cent2283"),
+    ("roa-x-bourbonn", "x-clade-cent2283"), ("roa-x-bourguig", "x-clade-cent2283"),
+    ("roa-x-comtois", "x-clade-cent2283")])
+def test_archives_oil_lects_have_a_sourced_parent(tag, parent):
+    assert linguatag.parent(tag) == parent
+    assert tag in _raw_data("genealogy.json")["sources"]
+
+
+def test_wallon_holds_the_one_canton_of_givet():
+    from linguatag._lects import lect_places
+    places = lect_places("wa-x-wallon")
+    assert linguatag.parent("wa-x-wallon") == "wa"
+    assert places["regions"] == ["FR-08"]
+    assert (places["cities"], places["areas"]) == (["Givet", "Fumay", "Revin"], ["Romance Belgium"])
+    assert places["refs"] == {place: [WA] for place in places["cities"] + places["areas"]} | {"FR-08": [
+        BN + "zone 1.2 wallon, 1 of 1 cantons in FR-08",
+        ET + "zone 1.2 wallon, FR-08 holds the representative point of 1 cantons"]}
+    assert list(places["works"]) == ["Billy & Nadiras 1969", "Bénit 2002", "Etalab 2024"]
 
 
 def test_a_lect_place_with_refs_is_in_exactly_one_list():
