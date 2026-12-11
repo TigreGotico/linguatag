@@ -255,7 +255,7 @@ def require_str(tag, kind: str = "language tag") -> None:
         raise TypeError(f"a {kind} must be a str, not {type(tag).__name__}")
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def parse(tag: str, strict: bool = True) -> LanguageTag:
     """The subtags of ``tag`` in BCP 47 case, nothing replaced. ``_`` is ``-``
     and ``root`` is ``und`` (UTS #35 section 3.8).
@@ -502,7 +502,7 @@ def _canonical(tag: LanguageTag, macrolanguage: bool) -> LanguageTag:
                    extensions=tuple(sorted(tag.extensions)))
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def standardize(tag: str, macrolanguage: bool = False) -> str:
     """``tag`` in canonical form (RFC 5646 section 4.5) with the CLDR alias
     rules (the macrolanguage ones only with ``macrolanguage``) and without a
@@ -532,7 +532,7 @@ def _lookup(tag: LanguageTag) -> Optional[LanguageTag]:
     return None
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def maximize(tag: str) -> Optional[LanguageTag]:
     """UTS #35 section 4.3, "Add Likely Subtags": ``tag``, canonical with the
     macrolanguage rules, with its empty script and region filled from CLDR

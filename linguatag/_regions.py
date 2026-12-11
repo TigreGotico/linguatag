@@ -69,7 +69,7 @@ def _split(tag: str) -> Tuple[str, Optional[str], Optional[str], bool]:
     return language, script, region, extended
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def default_region(tag: str) -> Optional[str]:
     """The region `tag` names, or the one it defaults to: `pt-BR` is `BR`, `en`
     is `GB`, `zh-Hant` is `TW`, `ar` is `001`, `cmn` is `CN`. The tag is
@@ -101,7 +101,7 @@ def default_region(tag: str) -> Optional[str]:
     return maximized.region if maximized else None
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def with_default_region(tag: str) -> str:
     """`tag`, standardized, with its default region inserted: `en` is `en-GB`,
     `zh-Hant` is `zh-Hant-TW`, `gl-x-central` is `gl-ES-x-central`. A tag with
