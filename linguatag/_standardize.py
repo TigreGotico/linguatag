@@ -70,7 +70,7 @@ def _fold(tag: str) -> str:
     return "-".join(out)
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def standardize_lang(tag: str, macro: bool = False) -> str:
     """The canonical form of ``tag`` (RFC 5646 section 4.5), from the CLDR 49
     alias rules and the IANA registry. Rules and examples: ``docs/parsing.md``.

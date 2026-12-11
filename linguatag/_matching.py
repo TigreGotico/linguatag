@@ -59,7 +59,7 @@ _NOT_MANDARIN = frozenset(
 _DIFFERENT_LANGUAGE_DISTANCE = 100
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=1 << 15)
 def _parseable_prefix(tag: str) -> str:
     """The longest leading part of ``tag`` that is a well-formed BCP 47 tag.
 
@@ -134,7 +134,7 @@ def _und_without_location(tag: str) -> str:
     return "und"
 
 
-@lru_cache(maxsize=8192)
+@lru_cache(maxsize=1 << 15)
 def _with_region_and_script(tag: str) -> str:
     """``tag`` with its default region and its likely script: the form that is measured."""
     return _with_likely_script(with_default_region(tag))
