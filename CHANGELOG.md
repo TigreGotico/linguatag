@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.3.0a2](https://github.com/TigreGotico/linguatag/tree/7.3.0a2) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.3.0a1...7.3.0a2)
+
+**Merged pull requests:**
+
+- perf: faster closest\_lang over large candidate lists [\#447](https://github.com/TigreGotico/linguatag/pull/447) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.3.0a1](https://github.com/TigreGotico/linguatag/tree/7.3.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.7a1...7.3.0a1)
@@ -346,10 +354,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.29.0a1...1.0.0a1)
 
-**Breaking changes:**
-
-- refactor!: remove linguatag.bcp47, shorten docstrings, drop one-caller helpers [\#339](https://github.com/TigreGotico/linguatag/pull/339) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.29.0a1](https://github.com/TigreGotico/linguatag/tree/0.29.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.2a1...0.29.0a1)
@@ -390,10 +394,6 @@
 ## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.3a1...0.26.4a1)
-
-**Merged pull requests:**
-
-- fix: weighted parent links follow the tree, and North Germanic follows its sources [\#338](https://github.com/TigreGotico/linguatag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.3a1](https://github.com/TigreGotico/linguatag/tree/0.26.3a1) (2026-12-05)
 
