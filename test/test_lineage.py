@@ -587,7 +587,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 178
+    assert len(data["sources"]) == 180
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -978,7 +978,7 @@ OIL_LECTS = [
     ("pcd-x-picard", "pcd", ["FR-59", "FR-62", "FR-80", "FR-60"], [],
      ["Tournai", "Ath", "Mons", "Soignies", "Thuin"], PCD),
     ("roa-x-lorrain", "x-clade-oila1234", ["FR-54", "FR-55", "FR-88"], [], [], LOR),
-    ("roa-x-champen", "x-clade-oila1234", ["FR-10", "FR-08", "FR-51", "FR-52"],
+    ("roa-x-champen", "x-clade-cent2283", ["FR-10", "FR-08", "FR-51", "FR-52"],
      ["Bohan", "Bagimont", "Pussemange", "Sugny", "Corbion", "Membre"], [], CHA),
 ]
 

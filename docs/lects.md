@@ -234,7 +234,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `pt-US-x-calif` | California Azorean Portuguese | `pt-PT-x-acores` | - |
 | `pt-US-x-micaelen` | New England Azorean Portuguese (Micaelense) | `pt-PT-x-sao-miguel` | 1 |
 | `pt-US-x-mineiro` | Brazilian Portuguese of Massachusetts | `pt-BR-x-mg` | 1 |
-| `roa-x-champen` | Champenois | `x-clade-oila1234` | 10 |
+| `roa-x-champen` | Champenois | `x-clade-cent2283` | 10 |
 | `roa-x-galaico-pt` | Galaico-Portuguese | `x-clade-iberrom` | - |
 | `roa-x-lorrain` | Lorrain | `x-clade-oila1234` | 3 |
 | `ru-x-arkhange` | Arkhangelsk Russian | `ru-x-northern` | - |
