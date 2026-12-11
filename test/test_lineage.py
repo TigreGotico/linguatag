@@ -257,7 +257,7 @@ def test_a_chain_terminates_on_a_cycle(monkeypatch):
 def test_lects_hold_the_private_use_tags_of_the_genealogy():
     lects = linguatag._bcp47._raw_data("lects.json")["lects"]
     nodes = linguatag._bcp47._raw_data("genealogy.json")["nodes"]
-    assert len(lects) == 214
+    assert len(lects) == 218
     assert all(tag in nodes and "-x-" in tag for tag in lects)
     assert all(set(entry) == {"name", "regions", "islands", "cities", "areas"} for entry in lects.values())
 
@@ -587,7 +587,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 178
+    assert len(data["sources"]) == 180
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -967,6 +967,31 @@ def test_marwari_lects_follow_grierson_1908(tag, name, areas, refs):
 def test_eastern_marwari_is_the_mewari_language_node():
     assert linguatag.parent("mtr") == "mwr"
     assert "mwr-x-eastern" not in linguatag._bcp47._raw_data("lects.json")["lects"]
+
+B = "Bénit 2002: "
+WA = B + "83 «il couvre la majeure partie de la Belgique de tradition romane, mais il est également parlé en France dans le couloir de Givet, Fumay, Revin»"
+PCD = B + "83 «il couvre une aire très vaste comprenant, en Belgique, l’Ouest du Hainaut (arrondissements de Tournai, Ath, Mons, Soignies, et, en partie, de Thuin), et, en France, les départements du Nord (à l’exception d’une zone flamande), du Pas-de-Calais, de la Somme, une partie de l’Oise»"
+LOR = B + "83 «il est parlé dans les départements de Meurthe-et-Moselle, de la Meuse et des Vosges»"
+CHA = B + "84 «en France, il est parlé dans l’Aube, dans certaines parties des Ardennes, en Marne et en Haute-Marne ; en Belgique, il est encore en usage dans quelques villages de la basse-Semois, à la limite méridionale des provinces de Namur et de Luxembourg (Bohan, Bagimont, Pussemange, Sugny, Corbion, Membre)»"
+OIL_LECTS = [
+    ("wa-x-wallon", "wa", [], ["Givet", "Fumay", "Revin"], ["Romance Belgium"], WA),
+    ("pcd-x-picard", "pcd", ["FR-59", "FR-62", "FR-80", "FR-60"], [],
+     ["Tournai", "Ath", "Mons", "Soignies", "Thuin"], PCD),
+    ("roa-x-lorrain", "x-clade-oila1234", ["FR-54", "FR-55", "FR-88"], [], [], LOR),
+    ("roa-x-champen", "x-clade-cent2283", ["FR-10", "FR-08", "FR-51", "FR-52"],
+     ["Bohan", "Bagimont", "Pussemange", "Sugny", "Corbion", "Membre"], [], CHA),
+]
+
+
+@pytest.mark.parametrize("tag, parent, regions, cities, areas, ref", OIL_LECTS)
+def test_oil_lects_follow_benit_2002(tag, parent, regions, cities, areas, ref):
+    from linguatag._lects import lect_places
+    assert linguatag.parent(tag) == parent
+    places = lect_places(tag)
+    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == (regions, [], cities, areas)
+    assert places["refs"] == {place: [ref] for place in regions + cities + areas}
+    assert list(places["works"]) == ["Bénit 2002"]
+
 
 
 def test_a_lect_place_with_refs_is_in_exactly_one_list():
