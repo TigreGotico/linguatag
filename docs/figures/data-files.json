@@ -2,8 +2,8 @@
  "files": [
   [
    "genealogy.json",
-   1115.684,
-   7883
+   1116.386,
+   7887
   ],
   [
    "places.json",
@@ -21,14 +21,14 @@
    8276
   ],
   [
+   "lects.json",
+   66.435,
+   370
+  ],
+  [
    "alias_rules.json",
    62.806,
    4
-  ],
-  [
-   "lects.json",
-   58.029,
-   361
   ],
   [
    "aliases.json",
