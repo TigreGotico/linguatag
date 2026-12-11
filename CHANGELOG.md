@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.3.0a1](https://github.com/TigreGotico/linguatag/tree/7.3.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.7a1...7.3.0a1)
+
+**Merged pull requests:**
+
+- feat: French oïl lects with places from Bénit 2002 [\#445](https://github.com/TigreGotico/linguatag/pull/445) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.2.7a1](https://github.com/TigreGotico/linguatag/tree/7.2.7a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.2.6a1...7.2.7a1)
