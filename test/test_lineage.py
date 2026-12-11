@@ -973,7 +973,7 @@ WA = B + "83 «il couvre la majeure partie de la Belgique de tradition romane, m
 PCD = B + "83 «il couvre une aire très vaste comprenant, en Belgique, l’Ouest du Hainaut (arrondissements de Tournai, Ath, Mons, Soignies, et, en partie, de Thuin), et, en France, les départements du Nord (à l’exception d’une zone flamande), du Pas-de-Calais, de la Somme, une partie de l’Oise»"
 LOR = B + "83 «il est parlé dans les départements de Meurthe-et-Moselle, de la Meuse et des Vosges»"
 CHA = B + "84 «en France, il est parlé dans l’Aube, dans certaines parties des Ardennes, en Marne et en Haute-Marne ; en Belgique, il est encore en usage dans quelques villages de la basse-Semois, à la limite méridionale des provinces de Namur et de Luxembourg (Bohan, Bagimont, Pussemange, Sugny, Corbion, Membre)»"
-BN = "Billy & Nadiras 1969: "
+BN = "Billy & Nadiras n.d.: "
 ET = "Etalab 2024: "
 # tag, parent, Bénit regions, cities, areas, Bénit quote, map zone, name, zone cantons, extra departments of the map
 OIL_LECTS = [
@@ -1001,7 +1001,7 @@ def test_oil_lects_follow_benit_2002_and_the_archives_map(tag, parent, regions, 
             f"{BN}zone {zone} {name}, {count} of {total} cantons in FR-{code}",
             f"{ET}zone {zone} {name}, FR-{code} holds the representative point of {count} cantons"]
     assert places["refs"] == expected
-    assert list(places["works"]) == ["Billy & Nadiras 1969", "Bénit 2002", "Etalab 2024"]
+    assert list(places["works"]) == ["Billy & Nadiras n.d.", "Bénit 2002", "Etalab 2024"]
 
 
 # zone, tag, name, parent, canton count per department (point of each canton in the Etalab polygon)
@@ -1035,7 +1035,7 @@ def test_oil_lects_follow_the_archives_nationales_map(zone, tag, name, cantons):
         assert places["refs"][f"FR-{code}"] == [
             f"{BN}zone {zone} {name}, {count} of {total} cantons in FR-{code}",
             f"{ET}zone {zone} {name}, FR-{code} holds the representative point of {count} cantons"]
-    assert list(places["works"]) == ["Billy & Nadiras 1969", "Etalab 2024"]
+    assert list(places["works"]) == ["Billy & Nadiras n.d.", "Etalab 2024"]
 
 
 @pytest.mark.parametrize("tag, parent", [
@@ -1060,7 +1060,7 @@ def test_wallon_holds_the_one_canton_of_givet():
     assert places["refs"] == {place: [WA] for place in places["cities"] + places["areas"]} | {"FR-08": [
         BN + "zone 1.2 wallon, 1 of 1 cantons in FR-08",
         ET + "zone 1.2 wallon, FR-08 holds the representative point of 1 cantons"]}
-    assert list(places["works"]) == ["Billy & Nadiras 1969", "Bénit 2002", "Etalab 2024"]
+    assert list(places["works"]) == ["Billy & Nadiras n.d.", "Bénit 2002", "Etalab 2024"]
 
 
 def test_a_lect_place_with_refs_is_in_exactly_one_list():
