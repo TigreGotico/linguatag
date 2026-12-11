@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.0a1](https://github.com/TigreGotico/linguatag/tree/7.4.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.3.0a2...7.4.0a1)
+
+**Merged pull requests:**
+
+- feat: places for the oïl varieties from the Archives nationales map [\#449](https://github.com/TigreGotico/linguatag/pull/449) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.3.0a2](https://github.com/TigreGotico/linguatag/tree/7.3.0a2) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.3.0a1...7.3.0a2)
@@ -389,7 +397,6 @@
 **Merged pull requests:**
 
 - feat: a table of standard lects, read by the standard mode [\#345](https://github.com/TigreGotico/linguatag/pull/345) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: typology records for more scripts, and Hans and Hant read the Han record [\#341](https://github.com/TigreGotico/linguatag/pull/341) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
 
