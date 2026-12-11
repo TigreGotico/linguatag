@@ -973,27 +973,37 @@ WA = B + "83 «il couvre la majeure partie de la Belgique de tradition romane, m
 PCD = B + "83 «il couvre une aire très vaste comprenant, en Belgique, l’Ouest du Hainaut (arrondissements de Tournai, Ath, Mons, Soignies, et, en partie, de Thuin), et, en France, les départements du Nord (à l’exception d’une zone flamande), du Pas-de-Calais, de la Somme, une partie de l’Oise»"
 LOR = B + "83 «il est parlé dans les départements de Meurthe-et-Moselle, de la Meuse et des Vosges»"
 CHA = B + "84 «en France, il est parlé dans l’Aube, dans certaines parties des Ardennes, en Marne et en Haute-Marne ; en Belgique, il est encore en usage dans quelques villages de la basse-Semois, à la limite méridionale des provinces de Namur et de Luxembourg (Bohan, Bagimont, Pussemange, Sugny, Corbion, Membre)»"
+BN = "Billy & Nadiras 1969: "
+ET = "Etalab 2024: "
+# tag, parent, Bénit regions, cities, areas, Bénit quote, map zone, name, zone cantons, extra departments of the map
 OIL_LECTS = [
     ("pcd-x-picard", "pcd", ["FR-59", "FR-62", "FR-80", "FR-60"], [],
-     ["Tournai", "Ath", "Mons", "Soignies", "Thuin"], PCD),
-    ("roa-x-lorrain", "x-clade-oila1234", ["FR-54", "FR-55", "FR-88"], [], [], LOR),
+     ["Tournai", "Ath", "Mons", "Soignies", "Thuin"], PCD, "1.3", "Picard", 183, {"02": 12, "76": 3}),
+    ("roa-x-lorrain", "x-clade-oila1234", ["FR-54", "FR-55", "FR-88"], [], [], LOR,
+     "1.17", "Lorrain", 123, {"08": 1, "57": 22, "67": 3, "68": 2}),
     ("roa-x-champen", "x-clade-cent2283", ["FR-10", "FR-08", "FR-51", "FR-52"],
-     ["Bohan", "Bagimont", "Pussemange", "Sugny", "Corbion", "Membre"], [], CHA),
+     ["Bohan", "Bagimont", "Pussemange", "Sugny", "Corbion", "Membre"], [], CHA,
+     "1.16", "Champenois", 212, {"02": 26, "77": 41, "89": 30}),
 ]
 
 
-@pytest.mark.parametrize("tag, parent, regions, cities, areas, ref", OIL_LECTS)
-def test_oil_lects_follow_benit_2002(tag, parent, regions, cities, areas, ref):
+@pytest.mark.parametrize("tag, parent, regions, cities, areas, ref, zone, name, total, extra", OIL_LECTS)
+def test_oil_lects_follow_benit_2002_and_the_archives_map(tag, parent, regions, cities, areas, ref, zone, name, total, extra):
     from linguatag._lects import lect_places
     assert linguatag.parent(tag) == parent
     places = lect_places(tag)
-    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == (regions, [], cities, areas)
-    assert places["refs"] == {place: [ref] for place in regions + cities + areas}
-    assert list(places["works"]) == ["Bénit 2002"]
+    added = [f"FR-{code}" for code in extra]
+    assert (places["regions"], places["islands"], places["cities"], places["areas"]) == (
+        regions + added, [], cities, areas)
+    expected = {place: [ref] for place in regions + cities + areas}
+    for code, count in extra.items():
+        expected[f"FR-{code}"] = [
+            f"{BN}zone {zone} {name}, {count} of {total} cantons in FR-{code}",
+            f"{ET}zone {zone} {name}, FR-{code} holds the representative point of {count} cantons"]
+    assert places["refs"] == expected
+    assert list(places["works"]) == ["Billy & Nadiras 1969", "Bénit 2002", "Etalab 2024"]
 
 
-BN = "Billy & Nadiras 1969: "
-ET = "Etalab 2024: "
 # zone, tag, name, parent, canton count per department (point of each canton in the Etalab polygon)
 ARCHIVES_OIL = [
     ("1.1", "roa-x-francien", "Francien", {"28": 1, "60": 15, "75": 20, "78": 35, "91": 39, "92": 33, "93": 32, "94": 35, "95": 37}),

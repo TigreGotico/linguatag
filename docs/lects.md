@@ -199,7 +199,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `nl-NL-x-polder` | Polder Dutch (Netherlands) | `nl-NL` | - |
 | `nrf-x-normand` | Normand | `nrf` | 5 |
 | `oc-x-aranes` | Aranese (Gascon Occitan) | `oc` | - |
-| `pcd-x-picard` | Picard | `pcd` | 9 |
+| `pcd-x-picard` | Picard | `pcd` | 11 |
 | `psu-x-apabhram` | - | `inc-x-nagara` | - |
 | `pt-BR-x-bahia` | Bahian Portuguese | `pt-BR` | 3 |
 | `pt-BR-x-caipira` | Caipira Portuguese | `pt-BR` | 1 |
@@ -239,12 +239,12 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `roa-x-berricho` | Berrichon | `x-clade-cent2283` | 2 |
 | `roa-x-bourbonn` | Bourbonnais | `x-clade-cent2283` | 3 |
 | `roa-x-bourguig` | Bourguignon | `x-clade-cent2283` | 5 |
-| `roa-x-champen` | Champenois | `x-clade-cent2283` | 10 |
+| `roa-x-champen` | Champenois | `x-clade-cent2283` | 13 |
 | `roa-x-comtois` | Comtois d'oïl | `x-clade-cent2283` | 4 |
 | `roa-x-francien` | Francien | `x-clade-cent2283` | 9 |
 | `roa-x-galaico-pt` | Galaico-Portuguese | `x-clade-iberrom` | - |
 | `roa-x-gallo` | Gallo | `x-clade-cent2283` | 4 |
-| `roa-x-lorrain` | Lorrain | `x-clade-oila1234` | 3 |
+| `roa-x-lorrain` | Lorrain | `x-clade-oila1234` | 7 |
 | `roa-x-manceau` | Manceau | `x-clade-cent2283` | 2 |
 | `roa-x-orleanai` | Orléanais | `x-clade-cent2283` | 3 |
 | `roa-x-percher` | Percheron | `x-clade-cent2283` | 3 |
