@@ -147,7 +147,7 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 ## Compare writing systems
 
-`scripts.json` holds 28 records, which are 27 writing systems and `Qaaa`, the private-use code of the IPA reconstruction. `script_distance_by_name` compares two of the 28 records of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+`script_distance_by_name` compares two of the 28 records of `scripts.json`, which are 27 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
 Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
 
