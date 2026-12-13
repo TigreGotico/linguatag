@@ -376,7 +376,6 @@ def test_leader_lect_places_cite_the_dialect_surveys():
         "Naït-Zerrad 2004: PDF p. 4 «OR-Ouest : Ighil-Ali (notes personnelles)»"]
     assert lect_places("kab-x-oriental-centre")["refs"]["Tiwal"] == [
         "Naït-Zerrad 2004: PDF p. 4 «OR-Centre : Tiwal (notes personnelles)»"]
-    assert geographic_distance("hi", "mwr") is None  # no saved source gives mwr a point
 
 
 B = "Grierson 1903: "
@@ -1498,3 +1497,19 @@ def test_a_leader_place_is_near_its_glottolog_point(tag, lat, lon):
     angle = math.acos(math.sin(lat1) * math.sin(lat2)
                       + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1))
     assert 6371.0088 * angle < 100
+
+
+def test_marwari_has_the_point_of_its_default_member():
+    import math
+    from linguatag import geographic_distance
+    assert geographic_distance("mwr", "rwr", normalize=False) == 0
+    # Haversine on the Glottolog 5.4 points: rwr (marw1260) and hi (hind1269).
+    lat1, lon1, lat2, lon2 = map(math.radians, (27.002, 75.0656, *_place("hi")))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    expected = 2 * 6371.0088 * math.asin(math.sqrt(h))
+    assert geographic_distance("mwr", "hi", normalize=False) == pytest.approx(expected, rel=0.1)
+
+
+def _place(tag):
+    return json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "places.json")
+                      .read_text(encoding="utf-8"))["places"][tag]

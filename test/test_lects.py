@@ -253,3 +253,18 @@ def test_a_bare_pt_porto_is_three_dialect_steps_away():
 def test_a_bare_tag_with_no_lects_in_its_default_region_is_unchanged():
     assert lect_steps("fr-x-zzz", "fr") == 1
     assert lang_distance("fr", "pt-PT-x-porto", "dialect") == 84
+
+
+def test_mirandese_lects_name_their_places_with_their_works():
+    sendim = linguatag.lect_places("mwl-x-sendim")
+    assert sendim["cities"] == ["Sendim"]
+    assert sendim["refs"]["Sendim"] == [
+        "Leite de Vasconcellos 1900: PDF p. 196 «sendinês, ou mirandês meridional (Sendim).»"]
+    assert sendim["works"]["Leite de Vasconcellos 1900"].startswith("Leite de Vasconcellos, José. 1900.")
+    ifanes = linguatag.lect_places("mwl-x-ifanes")
+    assert ifanes["cities"] == ["Ifanes"]
+    ref = ifanes["refs"]["Ifanes"][0]
+    assert "Infainç" in ref
+    assert "Leite de Vasconcellos 1900: 86 (PDF p. 110) «A pronúncia mirandesa é Infanheç e Eifanheç»" in ref
+    assert "PDF p. 196 «mirandês septentrional, ou raiano (S. Martinho, etc.)»" in ref
+    assert "sendim.net/gramatica" in ifanes["works"]["Gramática mirandesa"]
