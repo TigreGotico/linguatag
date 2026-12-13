@@ -593,14 +593,16 @@ def test_no_sourced_lineage_edge_is_not_found():
 
 # Expected parents come from the cited records, not from the data:
 # Glottolog 5.4 (cldf-v5.4/values.csv): mwr under Rajasthani [raja1256] (marw1260 classification
-# ends raja1256/mewa1254), Dutch [dutc1256] under Middle-Modern Dutch [midd1347] (the data node
-# `dum`), German [stan1295] under Middle-Modern High German [midd1349] (the data node `gmh`, with
-# CELT, Indiana University, for the Middle High German dates), Kabyle [kaby1243] under
+# ends raja1256/mewa1254; Glottolog has no mwr or raj code, so raj is matched by name), Kabyle [kaby1243] under
 # Kabyle-Atlas Berber [kaby1244], French [stan1290] under Central Oil [cent2283], Standard
 # European Portuguese [stan1329] under the medieval stage; Chatterji 1926 p. 84 and p. 91 for
 # `hi` (Śaurasenī Apabhraṅśa) and `bn` (Māgadhī Apabhraṅśa); Hajek & Stevens 2008 p. 519 for
 # `it` (Central Italo-Romance); Gooskens 2020 p. 761 for `da` (East Nordic);
 # Montes Giraldo 1982 p. 50 n. 11 for `es-CO` (the Castilian system, `es-ES`).
+# Glottolog puts Middle Dutch [midd1321, ISO dum] and Middle High German [midd1343, ISO gmh] beside
+# the modern branches, not above them, so it does not confirm `nl` -> `dum` or `de` -> `gmh`. These two
+# rows follow the data's own edge sources: Donaldson 1983 p. 128 for Dutch, and CELT (Middle High
+# German develops into Early New High German) for German.
 @pytest.mark.parametrize("tag, expected", [
     ("pt", "pt-PT-x-medieval"), ("pt-BR", "pt-PT-x-medieval"), ("hi", "psu-x-apabhram"),
     ("bn", "inc-x-magadhi-apabhram"), ("mwr", "raj"), ("nl", "dum"), ("de", "gmh"),
