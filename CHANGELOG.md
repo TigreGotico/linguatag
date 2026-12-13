@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.1a2](https://github.com/TigreGotico/linguatag/tree/7.4.1a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a1...7.4.1a2)
+
+**Merged pull requests:**
+
+- docs: correct the height and script counts on the genealogy page [\#453](https://github.com/TigreGotico/linguatag/pull/453) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.1a1](https://github.com/TigreGotico/linguatag/tree/7.4.1a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.0a1...7.4.1a1)
@@ -382,10 +390,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.1a1...0.28.2a1)
 
-**Merged pull requests:**
-
-- fix: places for two Kabyle lects and one Bengali lect, from their surveys [\#346](https://github.com/TigreGotico/linguatag/pull/346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.28.1a1](https://github.com/TigreGotico/linguatag/tree/0.28.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.0a1...0.28.1a1)
@@ -397,10 +401,6 @@
 ## [0.27.0a1](https://github.com/TigreGotico/linguatag/tree/0.27.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.26.4a1...0.27.0a1)
-
-**Merged pull requests:**
-
-- feat: a table of standard lects, read by the standard mode [\#345](https://github.com/TigreGotico/linguatag/pull/345) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.4a1](https://github.com/TigreGotico/linguatag/tree/0.26.4a1) (2026-12-05)
 
