@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.1a1](https://github.com/TigreGotico/linguatag/tree/7.4.1a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.0a1...7.4.1a1)
+
+**Merged pull requests:**
+
+- fix: put Atlantic-Congo under alv, not nic [\#451](https://github.com/TigreGotico/linguatag/pull/451) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.0a1](https://github.com/TigreGotico/linguatag/tree/7.4.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.3.0a2...7.4.0a1)
@@ -381,10 +389,6 @@
 ## [0.28.1a1](https://github.com/TigreGotico/linguatag/tree/0.28.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.0a1...0.28.1a1)
-
-**Merged pull requests:**
-
-- fix: the Tulu and Albanian parent fields follow their links and sources [\#342](https://github.com/TigreGotico/linguatag/pull/342) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.28.0a1](https://github.com/TigreGotico/linguatag/tree/0.28.0a1) (2026-12-05)
 
