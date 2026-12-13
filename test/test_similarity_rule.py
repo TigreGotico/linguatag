@@ -133,4 +133,4 @@ def test_a_removed_argument_warns_and_changes_nothing(keyword, value):
 def test_the_default_call_does_not_warn():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        sim("pt-PT", "es-ES")
+        assert sim("pt-PT", "es-ES") == pytest.approx(0.2373046875)
