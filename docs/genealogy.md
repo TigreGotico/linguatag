@@ -100,7 +100,7 @@ A key with the value `None` means that the catalog has no entry for the variety.
 `ancestry_similarity` is 1.0 for the same tag and 0.0 for two tags with no common ancestor. It reads the `parent` field, and the clades count as nodes. A branch point is a node with two or more children.
 
 - A tag and one of its ancestors, `n` parent steps apart, give `0.9 ** n`. A lect has the same value against its language at every depth of the tree.
-- Two other tags give `0.75 ** max(1, height - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The height is the largest number of branch points from the root down to any tag of that family, the tag included (13 for Indo-European). The value depends on how deep in the family the two lines part, so a well-resolved subtree on one side does not lower it. A chain of nodes with one child, such as a series of historical stages, does not change the value.
+- Two other tags give `0.75 ** max(1, height - depth)`. The depth is the number of branch points from the root down to their nearest shared ancestor, that ancestor included. The height is one more than the largest number of branch points that a tag of that family has among its ancestors, the root included and the tag itself left out (12 for Indo-European). The value depends on how deep in the family the two lines part, so a well-resolved subtree on one side does not lower it. A chain of nodes with one child, such as a series of historical stages, does not change the value.
 - A direct contact link of weight `w` between two such tags (adstrate, superstrate, substrate or lexifier) lifts the value `v` to `v * (1 + w * (1 / 0.75 - 1))`. The result stays at or below `v / 0.75`, the value of the next descent level, so a contact link never lifts a pair past it. An ancestor pair gets no contact step, so no value exceeds 1.0.
 - Two tags with no shared ancestor give the weight of their contact link, or 0.0. So `ht` and `fr-FR` give 0.65, the weight of the lexifier link.
 - Only the four contact kinds use the weight. The third item of a `parent` (717 links), `ancestor` (59), `related` (15), `proto_language` (10) or `parent_dialect` (9) link is not read. Descent reads only the `parent` field.
@@ -147,7 +147,7 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 ## Compare writing systems
 
-`script_distance_by_name` compares two of the 26 writing systems of `scripts.json` by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+`script_distance_by_name` compares two of the 28 records of `scripts.json`, which are 27 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and ancestor scripts. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
 Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
 
@@ -185,7 +185,7 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 | `places.json` | The latitude and longitude of each tag that has a point |
 | `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. The start year of a node is not earlier than the start year of its nearest ancestor that has one. The test data lists the known exceptions. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands`, `cities` and `areas` that it covers |
-| `scripts.json` | The 26 writing systems by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
+| `scripts.json` | The 28 records by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
 
 Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands, cities and areas of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 
