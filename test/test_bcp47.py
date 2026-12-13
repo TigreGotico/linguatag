@@ -57,7 +57,10 @@ def test_a_caller_cannot_change_a_registry_record():
 
 def test_a_caller_can_still_copy_and_serialize_package_data():
     data = load_data("lects.json")
-    assert isinstance(data, dict) and isinstance(data["lects"], dict)
+    raw = json.loads((DATA / "lects.json").read_text())
+    assert data["source"] == raw["source"]
+    assert json.loads(json.dumps(data["lects"]["afb-SA-x-dawasir"])) == raw["lects"]["afb-SA-x-dawasir"]
+    assert len(data["lects"]) == len(raw["lects"]) == 232
     assert json.loads(json.dumps(data)) == json.loads((DATA / "lects.json").read_text())
     assert pickle.loads(pickle.dumps(data)) == data
     copied = copy.deepcopy(data)

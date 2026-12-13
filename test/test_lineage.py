@@ -591,12 +591,27 @@ def test_no_sourced_lineage_edge_is_not_found():
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
-@pytest.mark.parametrize("tag", [
-    "pt", "hi", "bn", "mwr", "pt-BR", "nl", "de", "es", "fr", "it", "da", "kab", "es-CO",
+# Expected parents come from the cited records, not from the data:
+# Glottolog 5.4 (cldf-v5.4/values.csv): mwr under Rajasthani [raja1256] (marw1260 classification
+# ends raja1256/mewa1254; Glottolog has no mwr or raj code, so raj is matched by name), Kabyle [kaby1243] under
+# Kabyle-Atlas Berber [kaby1244], French [stan1290] under Central Oil [cent2283], Standard
+# European Portuguese [stan1329] under the medieval stage; Chatterji 1926 p. 84 and p. 91 for
+# `hi` (Śaurasenī Apabhraṅśa) and `bn` (Māgadhī Apabhraṅśa); Hajek & Stevens 2008 p. 519 for
+# `it` (Central Italo-Romance); Gooskens 2020 p. 761 for `da` (East Nordic);
+# Montes Giraldo 1982 p. 50 n. 11 for `es-CO` (the Castilian system, `es-ES`).
+# Glottolog puts Middle Dutch [midd1321, ISO dum] and Middle High German [midd1343, ISO gmh] beside
+# the modern branches, not above them, so it does not confirm `nl` -> `dum` or `de` -> `gmh`. These two
+# rows follow the data's own edge sources: Donaldson 1983 p. 128 for Dutch, and CELT (Middle High
+# German develops into Early New High German) for German.
+@pytest.mark.parametrize("tag, expected", [
+    ("pt", "pt-PT-x-medieval"), ("pt-BR", "pt-PT-x-medieval"), ("hi", "psu-x-apabhram"),
+    ("bn", "inc-x-magadhi-apabhram"), ("mwr", "raj"), ("nl", "dum"), ("de", "gmh"),
+    ("es", "es-ES-x-medieval"), ("fr", "x-clade-cent2283"), ("it", "x-clade-italorom"),
+    ("da", "x-clade-eastnord"), ("kab", "ber-x-kabyle-atlas"), ("es-CO", "es-ES"),
 ])
-def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag):
+def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag, expected):
     data = _raw_data("genealogy.json")
-    assert parent(tag) is not None
+    assert parent(tag) == expected
     assert data["sources"].get(_key(tag))
 
 
@@ -1467,3 +1482,19 @@ def test_the_fr_fr_start_year_cites_scholarly_sources():
     assert "closer to Gallo-Romance than to OF" in source
     assert "Wright 2003" in source
     assert "WIKIPEDIA-ONLY" not in source
+
+
+# Coordinates: Glottolog 5.4 (cldf-v5.4/languages.csv) languoid lat/long, except `es-CO`:
+# Bogotá city centre, 4.711 N 74.072 W (GeoNames), since Glottolog has no Colombian Spanish languoid.
+# hi hind1269 (25.0, 77.0); de-DE stan1295 German (48.649, 12.4676); kab kaby1243 (36.4103, 4.76137);
+# pt-PT stan1329 (39.91, -8.1); rwr marw1260 Marwari (India) (27.002, 75.0656); bn beng1280 (24.0, 90.0).
+@pytest.mark.parametrize("tag, lat, lon", [
+    ("es-CO", 4.711, -74.072), ("de-DE", 48.649, 12.4676), ("hi", 25.0, 77.0),
+    ("kab", 36.4103, 4.76137), ("pt-PT", 39.91, -8.1), ("rwr", 27.002, 75.0656), ("bn", 24.0, 90.0),
+])
+def test_a_leader_place_is_near_its_glottolog_point(tag, lat, lon):
+    places = _raw_data("places.json")["places"]
+    (lat1, lon1), (lat2, lon2) = (map(math.radians, point) for point in (places[_key(tag)], (lat, lon)))
+    angle = math.acos(math.sin(lat1) * math.sin(lat2)
+                      + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1))
+    assert 6371.0088 * angle < 100

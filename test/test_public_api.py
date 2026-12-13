@@ -7,7 +7,7 @@ import linguatag
 def test_parse_tag_reads_the_subtags():
     tag = linguatag.parse_tag("pt_latn_pt")
     assert (tag.language, tag.script, tag.region, tag.whole) == ("pt", "Latn", "PT", None)
-    assert isinstance(tag, linguatag.LanguageTag)
+    assert str(tag) == "pt-Latn-PT"
 
 
 def test_parse_tag_reads_a_private_use_tag_whole():
