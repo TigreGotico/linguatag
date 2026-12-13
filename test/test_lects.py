@@ -253,3 +253,15 @@ def test_a_bare_pt_porto_is_three_dialect_steps_away():
 def test_a_bare_tag_with_no_lects_in_its_default_region_is_unchanged():
     assert lect_steps("fr-x-zzz", "fr") == 1
     assert lang_distance("fr", "pt-PT-x-porto", "dialect") == 84
+
+
+def test_mirandese_lects_name_their_places_with_their_works():
+    sendim = linguatag.lect_places("mwl-x-sendim")
+    assert sendim["cities"] == ["Sendim"]
+    assert sendim["refs"]["Sendim"] == [
+        "Leite de Vasconcellos 1900: PDF p. 196 «sendinês, ou mirandês meridional (Sendim).»"]
+    assert sendim["works"]["Leite de Vasconcellos 1900"].startswith("Leite de Vasconcellos, José. 1900.")
+    ifanes = linguatag.lect_places("mwl-x-ifanes")
+    assert ifanes["cities"] == ["Ifanes"]
+    assert len(ifanes["refs"]["Ifanes"]) == 1 and "Infainç" in ifanes["refs"]["Ifanes"][0]
+    assert "sendim.net/gramatica" in ifanes["works"]["Gramática mirandesa"]

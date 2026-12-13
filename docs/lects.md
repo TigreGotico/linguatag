@@ -187,8 +187,8 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `li-x-rheindok` | Limburgish (Rheinische Dokumenta notation) | `li` | - |
 | `lmo-x-milanese` | Lombard (classical Milanese orthography) | `lmo` | - |
 | `mni-x-proto-kuki-chin` | Proto-Kuki-Chin (reconstructed) | `sit` | - |
-| `mwl-x-ifanes` | Ifanês (Mirandese septentrional) | `mwl` | - |
-| `mwl-x-sendim` | Sendinês (Mirandese meridional) | `mwl` | - |
+| `mwl-x-ifanes` | Ifanês (Mirandese septentrional) | `mwl` | 1 |
+| `mwl-x-sendim` | Sendinês (Mirandese meridional) | `mwl` | 1 |
 | `mwr-x-northern` | Northern Marwari | `mwr` | 3 |
 | `mwr-x-southern` | Southern Marwari | `mwr` | 3 |
 | `mwr-x-standard` | Standard Marwari | `mwr` | 1 |
