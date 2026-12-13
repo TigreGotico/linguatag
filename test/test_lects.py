@@ -263,5 +263,8 @@ def test_mirandese_lects_name_their_places_with_their_works():
     assert sendim["works"]["Leite de Vasconcellos 1900"].startswith("Leite de Vasconcellos, José. 1900.")
     ifanes = linguatag.lect_places("mwl-x-ifanes")
     assert ifanes["cities"] == ["Ifanes"]
-    assert len(ifanes["refs"]["Ifanes"]) == 1 and "Infainç" in ifanes["refs"]["Ifanes"][0]
+    ref = ifanes["refs"]["Ifanes"][0]
+    assert "Infainç" in ref
+    assert "Leite de Vasconcellos 1900: 86 (PDF p. 110) «A pronúncia mirandesa é Infanheç e Eifanheç»" in ref
+    assert "PDF p. 196 «mirandês septentrional, ou raiano (S. Martinho, etc.)»" in ref
     assert "sendim.net/gramatica" in ifanes["works"]["Gramática mirandesa"]

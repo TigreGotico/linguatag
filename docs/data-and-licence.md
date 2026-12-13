@@ -3,7 +3,7 @@
 <!-- agent-hint
 covers: the data files that linguatag reads, how to regenerate them, and their licences.
 source: linguatag/data/*.json, scripts/extract_cldr.py, scripts/add_nodes.py, NOTICE, LICENSE-CLDR
-generated: no for the page. scripts/extract_cldr.py writes the CLDR and IANA files, and scripts/add_nodes.py edits genealogy.json, places.json and times.json, so never edit the JSON by hand. scripts/docs_figures.py writes docs/figures/data-files.png.
+generated: no for the page. scripts/extract_cldr.py writes the CLDR and IANA files, and scripts/add_nodes.py edits genealogy.json, places.json and times.json, so never edit the JSON by hand. The `mwr` row of `places.json` does not come from the spec files: it copies the point of `rwr`, and `default_members.json` cites it. scripts/docs_figures.py writes docs/figures/data-files.png.
 verify: python scripts/docs_figures.py --check && python scripts/check_doc_page.py docs/data-and-licence.md
 see: ../NOTICE, ../LICENSE-CLDR
 -->
@@ -25,7 +25,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 | `territory_containment.json` | CLDR 49 `supplemental/territoryContainment.json`: the regions in each macroregion | the region clusters of `lang_distance` |
 | `territory_members.json` | CLDR 49 `supplemental/territoryInfo.json`: the share of each territory that speaks each individual language of a macrolanguage | the member lect that a macrolanguage with a region reads in `parent`, `ancestors` and `catalog_ids` |
 | `genealogy.json` | the same spec files at one commit: the parent, ancestor links (only contact links use their weight), family and clade flag of each tag | `parent`, `ancestors`, `family` and `ancestry_similarity` |
-| `places.json` | the same spec files: the latitude and longitude of each tag | `geographic_distance` |
+| `places.json` | the same spec files: the latitude and longitude of each tag. The point of `mwr` is the point of its default member `rwr` (Glottolog 5.4 marw1260), cited in `default_members.json` | `geographic_distance` |
 | `times.json` | the same spec files: the start and end year of each tag | `temporal_distance` |
 | `lects.json` | the same spec files: the name of each private-use lect, with coverage lists that people fill | `lect_places`, which gives the regions, islands, cities and areas of each lect; the `standards` table, which `lang_distance` and `closest_lang` read with `lects="standard"` ([Dialects](dialects.md)) |
 | `scripts.json` | the orthography2ipa script typology at the same commit | `script_distance` and `script_distance_by_name` |
