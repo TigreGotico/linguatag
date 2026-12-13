@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.2a1](https://github.com/TigreGotico/linguatag/tree/7.4.2a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a3...7.4.2a1)
+
+**Merged pull requests:**
+
+- fix: give mwr a place point and the Mirandese lects their places [\#457](https://github.com/TigreGotico/linguatag/pull/457) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.1a3](https://github.com/TigreGotico/linguatag/tree/7.4.1a3) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a2...7.4.1a3)
@@ -389,10 +397,6 @@
 ## [0.29.0a1](https://github.com/TigreGotico/linguatag/tree/0.29.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/0.28.2a1...0.29.0a1)
-
-**Merged pull requests:**
-
-- feat: the standard lects of European Portuguese, Bengali, Danish and Italian [\#351](https://github.com/TigreGotico/linguatag/pull/351) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.28.2a1](https://github.com/TigreGotico/linguatag/tree/0.28.2a1) (2026-12-05)
 
