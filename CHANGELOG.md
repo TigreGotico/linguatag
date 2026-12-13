@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.1a3](https://github.com/TigreGotico/linguatag/tree/7.4.1a3) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a2...7.4.1a3)
+
+**Merged pull requests:**
+
+- test: make the leader-lineage, place, default-call and API tests able to fail [\#455](https://github.com/TigreGotico/linguatag/pull/455) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.1a2](https://github.com/TigreGotico/linguatag/tree/7.4.1a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a1...7.4.1a2)
