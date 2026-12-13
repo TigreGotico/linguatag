@@ -1,7 +1,7 @@
 """A clade merged into the node with the same glottocode stays readable under its old tag."""
 import pytest
 
-from linguatag import ancestry_similarity, canonical_tag, catalog_ids, parent
+from linguatag import ancestry_similarity, canonical_tag, catalog_ids, parent, renamed_tags
 
 MERGED = [
     ("x-clade-afro1255", "afa"),
@@ -24,7 +24,6 @@ MERGED = [
     ("x-clade-nort3152", "gem-x-north-west"),
     ("x-clade-nort3160", "gem-x-north"),
     ("x-clade-quec1387", "qu"),
-    ("x-clade-raja1256", "raj"),
     ("x-clade-sard1257", "sc"),
     ("x-clade-semi1276", "sem"),
     ("x-clade-sino1245", "sit"),
@@ -37,7 +36,7 @@ MERGED = [
 
 
 def test_every_merged_clade_has_a_row():
-    assert len(MERGED) == 29
+    assert len(MERGED) == 28
 
 
 @pytest.mark.parametrize("old, new", MERGED)
@@ -47,3 +46,9 @@ def test_a_merged_clade_reads_as_its_node(old, new):
     assert parent(old) == parent(new)
     for other in ("pt-PT", "kab", "hi-IN"):
         assert ancestry_similarity(old, other) == ancestry_similarity(new, other)
+
+
+def test_an_alias_nothing_reads_is_not_renamed():
+    assert canonical_tag("x-clade-raja1256")[1] != "renamed"
+    assert "x-clade-raja1256" not in renamed_tags()
+    assert "x-clade-west2793" in renamed_tags()
