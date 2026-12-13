@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.3a1](https://github.com/TigreGotico/linguatag/tree/7.4.3a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.2a1...7.4.3a1)
+
+**Merged pull requests:**
+
+- fix: khi is an ISO 639-5 collection with no family [\#460](https://github.com/TigreGotico/linguatag/pull/460) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.2a1](https://github.com/TigreGotico/linguatag/tree/7.4.2a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.1a3...7.4.2a1)
@@ -385,10 +393,6 @@
 ## [1.0.1a1](https://github.com/TigreGotico/linguatag/tree/1.0.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.0a1...1.0.1a1)
-
-**Merged pull requests:**
-
-- fix: raise TypeError for None in lookups, standard\_tag gives und for an empty subtag [\#353](https://github.com/TigreGotico/linguatag/pull/353) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.0a1](https://github.com/TigreGotico/linguatag/tree/1.0.0a1) (2026-12-05)
 
