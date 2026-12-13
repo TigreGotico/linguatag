@@ -6,7 +6,7 @@ from linguatag import ancestry_similarity, canonical_tag, catalog_ids, parent
 MERGED = [
     ("x-clade-afro1255", "afa"),
     ("x-clade-alba1267", "sq"),
-    ("x-clade-atla1278", "nic"),
+    ("x-clade-atla1278", "alv"),
     ("x-clade-berb1260", "ber"),
     ("x-clade-celt1248", "cel"),
     ("x-clade-cent2236", "sem-x-central"),
