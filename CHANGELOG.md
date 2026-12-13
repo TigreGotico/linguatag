@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.3a2](https://github.com/TigreGotico/linguatag/tree/7.4.3a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.3a1...7.4.3a2)
+
+**Merged pull requests:**
+
+- chore: drop the x-clade-raja1256 rename row that nothing reads [\#459](https://github.com/TigreGotico/linguatag/pull/459) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.3a1](https://github.com/TigreGotico/linguatag/tree/7.4.3a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.2a1...7.4.3a1)
@@ -385,10 +393,6 @@
 ## [1.0.2a1](https://github.com/TigreGotico/linguatag/tree/1.0.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.1a1...1.0.2a1)
-
-**Merged pull requests:**
-
-- fix: the es-CL-x-andino refs quote the sentence that names the provinces [\#355](https://github.com/TigreGotico/linguatag/pull/355) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.1a1](https://github.com/TigreGotico/linguatag/tree/1.0.1a1) (2026-12-05)
 
