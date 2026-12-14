@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.0a1](https://github.com/TigreGotico/linguatag/tree/7.5.0a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.5a2...7.5.0a1)
+
+**Merged pull requests:**
+
+- feat: Norwegian no stands for Bokmål nb [\#468](https://github.com/TigreGotico/linguatag/pull/468) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.5a2](https://github.com/TigreGotico/linguatag/tree/7.4.5a2) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.5a1...7.4.5a2)
@@ -386,10 +394,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.0a1...2.0.1a1)
 
-**Merged pull requests:**
-
-- fix: source the pt-PT-x-medieval edge to Nunes 1945 [\#363](https://github.com/TigreGotico/linguatag/pull/363) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [2.0.0a1](https://github.com/TigreGotico/linguatag/tree/2.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.4a1...2.0.0a1)
@@ -397,10 +401,6 @@
 ## [1.0.4a1](https://github.com/TigreGotico/linguatag/tree/1.0.4a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.3a1...1.0.4a1)
-
-**Breaking changes:**
-
-- fix!: rename the lect es-CL-x-andino to es-CL-x-norte [\#364](https://github.com/TigreGotico/linguatag/pull/364) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.3a1](https://github.com/TigreGotico/linguatag/tree/1.0.3a1) (2026-12-06)
 
