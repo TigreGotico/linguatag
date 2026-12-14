@@ -81,6 +81,15 @@ def test_the_glottocode_of_a_leader_language_is_pinned(tag, code):
     assert catalog_ids(tag)["glottolog_code"] == code
 
 
+def test_the_chinese_macrolanguage_has_no_glottocode():
+    # Glottolog 5.4 has no entry for zho: cldf-v5.4/languages.csv lists mand1415 for cmn only.
+    # docs/data-and-licence.md: "Write `null` when the catalog has no entry for the variety."
+    ids = catalog_ids("zh")
+    assert ids["glottolog_code"] is None
+    assert ids["wikidata_qid"] == "Q7850"
+    assert catalog_ids("zh-HK")["glottolog_code"] == "yuec1235"
+
+
 def test_the_level_check_flags_a_dialect_code_on_a_language_node(tmp_path):
     for code, level in (("stan1288", "language"), ("norm1245", "dialect")):
         (tmp_path / f"glottolog_{code}.json").write_text(json.dumps({"level": level, "name": code}))

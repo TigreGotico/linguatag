@@ -7611,7 +7611,7 @@
 "zgm": {"parent": "tai", "family": "Tai-Kadai", "family_path": ["Tai-Kadai"], "glottolog_code": "minz1236"},
 "zgn": {"parent": "tai", "family": "Tai-Kadai", "family_path": ["Tai-Kadai"], "glottolog_code": "guib1244"},
 "zgr": {"parent": "x-clade-aust1307", "family": "Austronesian", "family_path": ["Austronesian"], "glottolog_code": "mago1248"},
-"zh": {"parent": "ltc", "ancestors": [["ltc", "parent", 0.88], ["och", "ancestor", 0.08]], "family": "Sino-Tibetan > Sinitic", "family_path": ["Sino-Tibetan", "Sinitic"], "glottolog_code": "mand1415", "wikidata_qid": "Q7850"},
+"zh": {"parent": "ltc", "ancestors": [["ltc", "parent", 0.88], ["och", "ancestor", 0.08]], "family": "Sino-Tibetan > Sinitic", "family_path": ["Sino-Tibetan", "Sinitic"], "glottolog_code": null, "wikidata_qid": "Q7850"},
 "zh-Hani": {"parent": "zh", "ancestors": [["zh", "parent", 1.0]], "family": "Sino-Tibetan > Sinitic", "family_path": ["Sino-Tibetan", "Sinitic"]},
 "zhb": {"parent": "sit", "family": "Sino-Tibetan", "family_path": ["Sino-Tibetan"], "glottolog_code": "zhab1238"},
 "zhd": {"parent": "tai", "family": "Tai-Kadai", "family_path": ["Tai-Kadai"], "glottolog_code": "daiz1235"},
