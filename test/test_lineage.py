@@ -193,8 +193,8 @@ def test_common_brittonic_is_a_language_node_with_no_start_year():
     assert "Jackson 1953 was not read" in _raw_data("genealogy.json")["sources"]["cel-x-brittoni"]
 
 
-# Count of the `sources` records in genealogy.json. A new edge source raises it; an empty
-# `sources` map must fail the test below.
+# Floor on the `sources` records in genealogy.json, the count on dev. A lost or emptied
+# `sources` map fails the test below.
 MIN_EDGE_SOURCES = 195
 
 
