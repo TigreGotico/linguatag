@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.5a1](https://github.com/TigreGotico/linguatag/tree/7.4.5a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.4a1...7.4.5a1)
+
+**Merged pull requests:**
+
+- fix: give the Spanish creoles the joined Glottolog path as family [\#466](https://github.com/TigreGotico/linguatag/pull/466) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.4a1](https://github.com/TigreGotico/linguatag/tree/7.4.4a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.3a2...7.4.4a1)
