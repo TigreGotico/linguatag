@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.1a1](https://github.com/TigreGotico/linguatag/tree/7.5.1a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.0a1...7.5.1a1)
+
+**Merged pull requests:**
+
+- fix: correct lect place references found by the M7 audit [\#473](https://github.com/TigreGotico/linguatag/pull/473) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.0a1](https://github.com/TigreGotico/linguatag/tree/7.5.0a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.5a2...7.5.0a1)
@@ -385,10 +393,6 @@
 ## [2.0.2a1](https://github.com/TigreGotico/linguatag/tree/2.0.2a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.1a1...2.0.2a1)
-
-**Merged pull requests:**
-
-- fix: cite sources for three unsourced data values, test the abugida order [\#367](https://github.com/TigreGotico/linguatag/pull/367) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.0.1a1](https://github.com/TigreGotico/linguatag/tree/2.0.1a1) (2026-12-06)
 
