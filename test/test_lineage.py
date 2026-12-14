@@ -442,8 +442,6 @@ def test_every_lect_place_cites_a_listed_work():
                                  "regiões não urbanas de Florianópolis, a capital de Santa Catarina»"),
     ("pt-BR-x-pr", "BR-PR", "Nascentes 1955: 218 «o sulista, compreendendo São Paulo, Paraná, Santa Catarina…» "
                             "(Paraná is part of the sulista subfalar)"),
-    ("de-x-alemanni", "DE-BW", "Klausmann 2020: 391 «Oberrhein-Alemannischen, das zwischen Rastatt und "
-                               "Freiburg gesprochen wird»"),
     ("es-CL-x-norte", "CL-AP", "Espinosa 2003: PDF p. 2 «La Primera Región de Chile, administrativamente se "
                                 "compone de tres provincias: Parinacota, Arica e Iquique», "
                                 "PDF p. 6 «El español andino de Chile…»"),
@@ -485,7 +483,7 @@ def test_lect_region_refs_carry_the_source_quote(tag, place, ref):
     ("es-EC-x-costa", ["EC-E", "EC-G", "EC-R", "EC-M"], [], []),
     ("es-CL-x-norte", ["CL-AP", "CL-TA", "CL-AN", "CL-AT", "CL-CO"], [], []),
     ("es-AR-x-nordeste", ["AR-W", "AR-N"], [], []),
-    ("de-x-alemanni", ["DE-BW", "DE-BY"], [], ["Freiburg i. Breisgau", "Augsburg"]),
+    ("de-x-alemanni", [], [], ["Freiburg i. Breisgau", "Augsburg"]),
     ("pt-BR-x-pr", ["BR-PR"], [], ["Curitiba"]),
     ("pt-PT-x-algarve", ["PT-08"], [], []),
     ("fr-FR-x-midi", [], [], ["Douzens"]),
@@ -1522,3 +1520,29 @@ def test_marwari_has_the_point_of_its_default_member():
 def _place(tag):
     return json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "places.json")
                       .read_text(encoding="utf-8"))["places"][tag]
+
+
+FUNCHAL = "Paulino 2016: PDF p. 21 «Região do Funchal (Ilha da Madeira, Arquipélago da Madeira)»"
+
+
+def test_madeira_places_cite_the_page_that_names_madeira():
+    from linguatag._lects import lect_places
+    places = lect_places("pt-PT-x-madeira")
+    assert places["refs"] == {
+        "PT-30": [FUNCHAL], "Madeira": [FUNCHAL], "Funchal": ["Paulino 2016: PDF p. 29"]}
+
+
+def test_alemannic_lect_names_only_places_with_a_label_on_the_map():
+    from linguatag._lects import lect_places
+    places = lect_places("de-x-alemanni")
+    assert places["regions"] == []
+    assert places["cities"] == ["Freiburg i. Breisgau", "Augsburg"]
+    assert places["refs"] == {
+        "Freiburg i. Breisgau": ["Lameli 2008: PDF p. 3 (Karte 1)"],
+        "Augsburg": ["Lameli 2008: PDF p. 3 (Karte 1)"]}
+
+
+def test_tuscan_livorno_cites_the_section_that_names_the_livornese_variety():
+    from linguatag._lects import lect_places
+    assert lect_places("it-IT-x-toscana")["refs"]["Livorno"] == [
+        "Calamai 2011: §4 Vitalità attuale e tendenze nell’uso del dialetto «attribuibili soprattutto alla varietà livornese»"]

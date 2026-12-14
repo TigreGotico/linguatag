@@ -88,7 +88,7 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `cel-x-gallaeci` | Gallaecian Celtic | `cel` | - |
 | `cel-x-goidelic` | Proto-Goidelic (reconstructed) | `cel` | - |
 | `da-x-copenhag` | Danish (Copenhagen / Rigsdansk) | `da` | 1 |
-| `de-x-alemanni` | Alemannic German | `de-CH` | 4 |
+| `de-x-alemanni` | Alemannic German | `de-CH` | 2 |
 | `en-GB-x-scotland` | Scottish English | `en-GB` | - |
 | `enm-x-yola` | - | `enm` | - |
 | `es-AR-x-cordoba` | Cordobés Spanish | `es-AR` | 2 |

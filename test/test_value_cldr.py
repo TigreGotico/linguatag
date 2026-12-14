@@ -130,7 +130,7 @@ def test_unknown_lect_mode_raises_value_error():
 MG = "Montes Giraldo 1982"
 LECT_PLACES = [
     ("es-CO-x-llanero", ["CO-ARA", "CO-CAS"], [], ["Arauca"],
-     {"CO-ARA": [f"{MG}: 44, 46"], "CO-CAS": [f"{MG}: 44, 46"], "Arauca": [f"{MG}: 46"]}),
+     {"CO-ARA": [f"{MG}: 44, 46"], "CO-CAS": [f"{MG}: 44"], "Arauca": [f"{MG}: 46"]}),
     ("es-CO-x-pacifico", ["CO-CHO"], [], ["Buenaventura", "Tumaco"],
      {"CO-CHO": [f"{MG}: 44, 45"], "Buenaventura": [f"{MG}: 44"], "Tumaco": [f"{MG}: 44"]}),
     ("es-CO-x-paisa", ["CO-ANT", "CO-CAL"], [], [],
