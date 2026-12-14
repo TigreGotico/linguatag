@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.4a1](https://github.com/TigreGotico/linguatag/tree/7.4.4a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.3a2...7.4.4a1)
+
+**Merged pull requests:**
+
+- fix: spell the Lisbon lect pt-PT-x-lisbon in docs and lect code [\#465](https://github.com/TigreGotico/linguatag/pull/465) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.3a2](https://github.com/TigreGotico/linguatag/tree/7.4.3a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.3a1...7.4.3a2)
@@ -385,10 +393,6 @@
 ## [1.0.3a1](https://github.com/TigreGotico/linguatag/tree/1.0.3a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/1.0.2a1...1.0.3a1)
-
-**Merged pull requests:**
-
-- fix: give pt-BR a sourced start year of 1601 [\#357](https://github.com/TigreGotico/linguatag/pull/357) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.2a1](https://github.com/TigreGotico/linguatag/tree/1.0.2a1) (2026-12-05)
 
