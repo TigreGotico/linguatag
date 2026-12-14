@@ -122,7 +122,7 @@ def lookup_tags(tag: str) -> List[str]:
     specific first: one subtag goes at a time from the end, and a singleton
     goes with the subtag after it.
 
-    ``pt-PT-x-lisboa-foo`` gives ``pt-PT-x-lisboa-foo``, ``pt-PT-x-lisboa``,
+    ``pt-PT-x-lisbon-foo`` gives ``pt-PT-x-lisbon-foo``, ``pt-PT-x-lisbon``,
     ``pt-PT`` and ``pt``. The tag is standardized first."""
     tags = [standardize_lang(tag)]
     while "-" in tags[-1] and not tags[-1].lower().startswith("x-"):
