@@ -104,7 +104,7 @@ print(closest_lang("pt-BR-x-sp-foo", ["pt", "pt-BR", "pt-BR-x-sp"], lects="stand
 ```python
 from linguatag import lookup_tags
 
-print(lookup_tags("pt-PT-x-lisboa-foo"))  # ['pt-PT-x-lisboa-foo', 'pt-PT-x-lisboa', 'pt-PT', 'pt']
+print(lookup_tags("pt-PT-x-lisbon-foo"))  # ['pt-PT-x-lisbon-foo', 'pt-PT-x-lisbon', 'pt-PT', 'pt']
 ```
 
 ## The dialect tree

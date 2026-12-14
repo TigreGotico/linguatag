@@ -171,7 +171,7 @@ def test_an_unknown_subtag_after_a_lect_reads_the_lect(tag, candidates, expected
 
 
 @pytest.mark.parametrize("tag, expected", [
-    ("pt-PT-x-lisboa-foo", ["pt-PT-x-lisboa-foo", "pt-PT-x-lisboa", "pt-PT", "pt"]),
+    ("pt-PT-x-lisbon-foo", ["pt-PT-x-lisbon-foo", "pt-PT-x-lisbon", "pt-PT", "pt"]),
     ("pt_br", ["pt-BR", "pt"]),
     ("zh-Hant-TW", ["zh-Hant-TW", "zh-Hant", "zh"]),
     ("eu", ["eu"]),
