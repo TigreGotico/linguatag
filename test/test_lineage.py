@@ -193,8 +193,14 @@ def test_common_brittonic_is_a_language_node_with_no_start_year():
     assert "Jackson 1953 was not read" in _raw_data("genealogy.json")["sources"]["cel-x-brittoni"]
 
 
+# Floor on the `sources` records in genealogy.json, the count on dev. A lost or emptied
+# `sources` map fails the test below.
+MIN_EDGE_SOURCES = 195
+
+
 def test_every_edge_source_belongs_to_a_node():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    assert len(data["sources"]) >= MIN_EDGE_SOURCES
     assert set(data["sources"]) <= set(data["nodes"])
     assert all(data["sources"].values())
 
@@ -703,8 +709,6 @@ def test_castelo_branco_is_in_the_beira_baixa_alto_alentejo_variety():
 
 _NODES = json.loads((Path(linguatag.__file__).parent / "data" / "genealogy.json").read_text("utf-8"))["nodes"]
 _LEVELS = set(json.loads((Path(linguatag.__file__).parent / "data" / "family_levels.json").read_text("utf-8"))["levels"])
-# A creole class as `family` over the path of the lexifier language (docs/genealogy.md).
-_CREOLE_CLASS_NODES = {"cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"}
 
 
 def test_every_top_level_name_is_in_the_family_level_list():
@@ -721,8 +725,13 @@ def test_every_listed_top_level_name_is_used():
 def test_family_is_the_joined_path_for_every_node_with_a_path():
     differ = {code: (family(code), family_path(code)) for code in _NODES
               if family_path(code) and family(code) != " > ".join(family_path(code))}
-    assert set(differ) == _CREOLE_CLASS_NODES
-    assert {family(code) for code in differ} == {"Spanish Creole"}
+    assert differ == {}
+
+
+@pytest.mark.parametrize("tag", ["cbk-PH", "cbk-PH-x-cavite", "cbk-PH-x-ternate", "pln"])
+def test_a_spanish_creole_reads_the_glottolog_path_of_its_lexifier_group(tag):
+    # Glottolog 5.4 puts chav1241, cavi1254, tern1248 and pale1260 under West Ibero-Romance (Castilic).
+    assert family(tag) == "Indo-European > Italic > Romance > Ibero-Romance"
 
 
 def test_a_node_with_no_path_names_no_family():
