@@ -193,8 +193,14 @@ def test_common_brittonic_is_a_language_node_with_no_start_year():
     assert "Jackson 1953 was not read" in _raw_data("genealogy.json")["sources"]["cel-x-brittoni"]
 
 
+# Floor on the `sources` records in genealogy.json, the count on dev. A lost or emptied
+# `sources` map fails the test below.
+MIN_EDGE_SOURCES = 195
+
+
 def test_every_edge_source_belongs_to_a_node():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
+    assert len(data["sources"]) >= MIN_EDGE_SOURCES
     assert set(data["sources"]) <= set(data["nodes"])
     assert all(data["sources"].values())
 
