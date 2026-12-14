@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.4.5a2](https://github.com/TigreGotico/linguatag/tree/7.4.5a2) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.5a1...7.4.5a2)
+
+**Merged pull requests:**
+
+- test: pin the count of genealogy edge source records [\#464](https://github.com/TigreGotico/linguatag/pull/464) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.4.5a1](https://github.com/TigreGotico/linguatag/tree/7.4.5a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.4.4a1...7.4.5a1)
@@ -393,10 +401,6 @@
 **Breaking changes:**
 
 - fix!: rename the lect es-CL-x-andino to es-CL-x-norte [\#364](https://github.com/TigreGotico/linguatag/pull/364) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
-**Merged pull requests:**
-
-- fix: within\_language prefers the candidate without a deprecated subtag [\#362](https://github.com/TigreGotico/linguatag/pull/362) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.3a1](https://github.com/TigreGotico/linguatag/tree/1.0.3a1) (2026-12-06)
 
