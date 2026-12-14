@@ -56,7 +56,7 @@ def test_a_non_macrolanguage_has_no_members(tag):
 
 
 @pytest.mark.parametrize("tag, expected", [
-    ("mwr", "rwr"), ("zh", "cmn"), ("sq", "als"), ("ar", "arb"), ("pt", None), ("rwr", None), ("no", None)])
+    ("mwr", "rwr"), ("zh", "cmn"), ("sq", "als"), ("ar", "arb"), ("pt", None), ("rwr", None), ("no", "nb")])
 def test_default_member(tag, expected):
     assert default_member(tag) == expected
 
@@ -135,3 +135,8 @@ def test_a_match_outside_the_table_reads_no_registry_of_languages():
 @pytest.mark.parametrize("macro", ["mwr", "mwr-Latn", "mwr-IN", "mwr-Arab-PK"])
 def test_a_macrolanguage_distance_is_the_same_both_ways(macro, member):
     assert lang_distance(macro, member) == lang_distance(member, macro)
+
+
+def test_norwegian_stands_for_bokmal():
+    # SSB 2025: 11,1 % of pupils have Nynorsk as main form, so Bokmål is the majority.
+    assert default_member("no") == "nb"
