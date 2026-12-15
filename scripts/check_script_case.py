@@ -38,6 +38,11 @@ UCD_SCRIPTS = {
     "Toto": ["Toto"], "Wcho": ["Wancho"], "Tnsa": ["Tangsa"],
     "Hmnp": ["Nyiakeng_Puachue_Hmong"], "Pauc": ["Pau_Cin_Hau"],
     "Rohg": ["Hanifi_Rohingya"], "Mand": ["Mandaic"], "Vaii": ["Vai"],
+    "Copt": ["Coptic"], "Cprt": ["Cypriot"], "Linb": ["Linear_B"], "Runr": ["Runic"],
+    "Armi": ["Imperial_Aramaic"], "Prti": ["Inscriptional_Parthian"],
+    "Phli": ["Inscriptional_Pahlavi"], "Avst": ["Avestan"], "Xpeo": ["Old_Persian"],
+    "Egyp": ["Egyptian_Hieroglyphs"], "Merc": ["Meroitic_Cursive"], "Tagb": ["Tagbanwa"],
+    "Batk": ["Batak"],
 }
 
 
