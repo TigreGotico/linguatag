@@ -1168,7 +1168,7 @@ PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
 
 def _saved_text(path):
     """The visible text of a saved HTML page, with runs of white space folded."""
-    raw = re.sub(r"<(script|style)[^>]*>.*?</\\1>", "", path.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+    raw = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", path.read_text(encoding="utf-8", errors="replace"), flags=re.S)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
 
 
@@ -1193,12 +1193,17 @@ def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phra
     assert "Catalog only" not in source
 
 
-def test_the_es_es_edge_record_cites_alvarez_rodriguez_with_his_caveat():
+def test_the_es_es_edge_record_cites_alvarez_rodriguez_as_disputing_the_received_view():
     source = _raw_data("genealogy.json")["sources"]["es-ES"]
     assert "Álvarez Rodríguez 2000, Español antiguo frente a castellano antiguo, CLAC 2:3-12, printed p. 4" in source
     assert "«de castellano pasa a ser y a llamarse español»" in source
     assert "«no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón»" in source
-    assert "León and Aragón also feed it" in source
+    assert "He disputes this view" in source
+    assert "«el español moderno es español expandido, y las áreas leonesa y aragonesa no cambiaron de lengua con la creciente castellanización»" in source
+    assert "«ha de llamarse española desde sus orígenes»" in source
+    assert "Inference: the node es-ES-x-medieval is named Castilian and has the Glottolog code olds1249" in source
+    assert "because La Rioja, León and Aragón share in it" in source
+    assert "feed" not in source
     assert "Melis, Flores & Bogard 2003" in source and "printed p. 1" in source
     assert "the source does not use the word descends" in source
 
@@ -1207,15 +1212,19 @@ ALVAREZ = PAPERS / "Languages" / "Romance" / "lineage" / "alvarez_rodriguez2000_
 
 
 @pytest.mark.skipif(not ALVAREZ.is_file(), reason="the saved Álvarez Rodríguez 2000 text is not on this machine")
-def test_the_saved_alvarez_text_has_the_quote_on_printed_page_4_and_the_caveat_in_the_abstract():
+def test_the_saved_alvarez_text_has_the_quotes_on_the_printed_pages():
     lines = ALVAREZ.read_text(encoding="utf-8").splitlines()
     # A page header is the first line that holds only the page number; later such lines are footnote numbers.
     marks = {}
     for i, line in enumerate(lines):
-        if line.strip() in {"4", "5"}:
+        if line.strip() in {"4", "5", "10", "11"}:
             marks.setdefault(line.strip(), i)
     page4 = re.sub(r"\s+", " ", " ".join(lines[marks["4"]:marks["5"]]))
     assert "de castellano pasa a ser y a llamarse español" in page4
+    page10 = re.sub(r"\s+", " ", " ".join(lines[marks["10"]:marks["11"]]))
+    assert "el español moderno es español expandido, y las áreas leonesa y aragonesa no cambiaron de lengua con la creciente castellanización" in page10
+    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in page10
+    assert "ha de llamarse española desde sus orígenes" in re.sub(r"\s+", " ", " ".join(lines[marks["11"]:]))
     abstract = re.sub(r"\s+", " ", " ".join(lines[:marks["4"]]))
     assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in abstract
 
@@ -1660,21 +1669,20 @@ def test_alemannic_lect_names_only_places_with_a_label_on_the_map():
         "Augsburg": ["Lameli 2008: PDF p. 3 (Karte 1)"]}
 
 
-def test_tuscan_livorno_cites_the_section_that_names_the_livornese_variety():
+def test_tuscan_livorno_cites_the_section_that_lists_the_pisano_livornese_variety():
     from linguatag._lects import lect_places
     assert lect_places("it-IT-x-toscana")["refs"]["Livorno"] == [
-        "Calamai 2011: §3.2 I principali tratti delle varietà più importanti «ora suddiviso in due differenti varietà, il lucchese e il pisano-livornese»"]
+        "Calamai 2011: §2 Le varietà dialettali «dieci varietà toscane (fiorentino, senese, pisano-livornese, lucchese»"]
 
 
 @pytest.mark.skipif(not (PAPERS / "Languages" / "Romance" / "Italian" / "treccani_edi_dialetti_toscani.html").is_file(),
                     reason="the saved Calamai 2011 page is not on this machine")
-def test_the_saved_calamai_section_3_2_names_the_pisano_livornese_variety():
+def test_the_saved_calamai_section_2_lists_the_pisano_livornese_variety():
     text = _saved_text(PAPERS / "Languages" / "Romance" / "Italian" / "treccani_edi_dialetti_toscani.html")
-    quote = "ora suddiviso in due differenti varietà, il lucchese e il pisano-livornese"
-    heading = "I principali tratti delle varietà più importanti"
-    # The heading occurs twice: in the table of contents and over the section.
-    section = text[text.rindex(heading):text.index("Vitalità attuale e tendenze nell’uso del dialetto", text.rindex(heading))]
-    assert quote in section
+    quote = "dieci varietà toscane (fiorentino, senese, pisano-livornese, lucchese"
+    # Each heading occurs twice: in the table of contents and over its section. Section 2 ends at "Profilo linguistico".
+    start = text.rindex("Le varietà dialettali")
+    assert quote in text[start:text.index("Profilo linguistico", start)]
 
 
 def test_no_node_under_the_gujarati_rajasthani_clade_is_in_the_glottolog_northern_zone():
