@@ -3,6 +3,7 @@
 Each expected value comes from the cited data and the formula in the docstring
 of the function, worked out by hand.
 """
+import html
 import json
 import math
 import re
@@ -1162,6 +1163,15 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
     assert temporal_distance("es-ES", "kab") == pytest.approx(1 - (2025 - 1857) / (2025 - 1500))
 
 
+PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
+
+
+def _saved_text(path):
+    """The visible text of a saved HTML page, with runs of white space folded."""
+    raw = re.sub(r"<(script|style)[^>]*>.*?</\\1>", "", path.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+
+
 @pytest.mark.parametrize("tag, parent_tag, work, page, phrase", [
     ("it-IT", "x-clade-italorom", "Hajek & Stevens 2008", "printed p. 519",
      "The normative variety of standard Italian is historically a variety of Central Italo-Romance"),
@@ -1181,6 +1191,33 @@ def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phra
     assert page in source
     assert phrase in source
     assert "Catalog only" not in source
+
+
+def test_the_es_es_edge_record_cites_alvarez_rodriguez_with_his_caveat():
+    source = _raw_data("genealogy.json")["sources"]["es-ES"]
+    assert "Álvarez Rodríguez 2000, Español antiguo frente a castellano antiguo, CLAC 2:3-12, printed p. 4" in source
+    assert "«de castellano pasa a ser y a llamarse español»" in source
+    assert "«no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón»" in source
+    assert "León and Aragón also feed it" in source
+    assert "Melis, Flores & Bogard 2003" in source and "printed p. 1" in source
+    assert "the source does not use the word descends" in source
+
+
+ALVAREZ = PAPERS / "Languages" / "Romance" / "lineage" / "alvarez_rodriguez2000_espanol_antiguo_frente_castellano_antiguo_clac2.txt"
+
+
+@pytest.mark.skipif(not ALVAREZ.is_file(), reason="the saved Álvarez Rodríguez 2000 text is not on this machine")
+def test_the_saved_alvarez_text_has_the_quote_on_printed_page_4_and_the_caveat_in_the_abstract():
+    lines = ALVAREZ.read_text(encoding="utf-8").splitlines()
+    # A page header is the first line that holds only the page number; later such lines are footnote numbers.
+    marks = {}
+    for i, line in enumerate(lines):
+        if line.strip() in {"4", "5"}:
+            marks.setdefault(line.strip(), i)
+    page4 = re.sub(r"\s+", " ", " ".join(lines[marks["4"]:marks["5"]]))
+    assert "de castellano pasa a ser y a llamarse español" in page4
+    abstract = re.sub(r"\s+", " ", " ".join(lines[:marks["4"]]))
+    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in abstract
 
 
 # The rows of Glottolog 5.4 values.csv (cldf-v5.4), `<glottocode>-classification`, from the root down.
@@ -1569,6 +1606,26 @@ def test_the_fr_fr_start_year_cites_scholarly_sources():
     assert "closer to Gallo-Romance than to OF" in source
     assert "Wright 2003" in source
     assert "WIKIPEDIA-ONLY" not in source
+    assert "Université Montpellier 3" in source
+    assert "no named author" in source and "secondary source" in source
+    assert 'Les Serments de Strasbourg (842) constituent le plus ancien texte "français" conservé' in source
+    assert "14 février 842" in source
+    assert "unanimes pour indiquer que les Serments appartiennent au gallo-roman" in source
+    assert "oldest surviving Gallo-Romance text, by tradition the first French one" in source
+    assert "Cerquiglini 2013: 107, cited by the page" in source
+    assert "roman original (842)" in source and "makes no first-text claim" in source
+
+
+@pytest.mark.skipif(not (PAPERS / "Languages" / "Romance" / "French" / "montpellier3_langues_romanes_serments_de_strasbourg.html").is_file(),
+                    reason="the saved Montpellier 3 page is not on this machine")
+def test_the_saved_french_pages_say_what_the_fr_fr_record_quotes():
+    french = PAPERS / "Languages" / "Romance" / "French"
+    page = _saved_text(french / "montpellier3_langues_romanes_serments_de_strasbourg.html")
+    assert 'Les Serments de Strasbourg (842) constituent le plus ancien texte "français" conservé' in page
+    assert "cérémonie solennelle du 14 février 842" in page
+    assert "les linguistes sont aujourd'hui unanimes pour indiquer que les Serments appartiennent au gallo-roman" in page
+    assert "Cerquiglini (2013 : 107)" in page
+    assert "roman original (842)" in _saved_text(french / "cefan_laval_serments_de_strasbourg.html")
 
 
 # Coordinates: Glottolog 5.4 (cldf-v5.4/languages.csv) languoid lat/long, except `es-CO`:
@@ -1626,7 +1683,18 @@ def test_alemannic_lect_names_only_places_with_a_label_on_the_map():
 def test_tuscan_livorno_cites_the_section_that_names_the_livornese_variety():
     from linguatag._lects import lect_places
     assert lect_places("it-IT-x-toscana")["refs"]["Livorno"] == [
-        "Calamai 2011: §4 Vitalità attuale e tendenze nell’uso del dialetto «attribuibili soprattutto alla varietà livornese»"]
+        "Calamai 2011: §3.2 I principali tratti delle varietà più importanti «ora suddiviso in due differenti varietà, il lucchese e il pisano-livornese»"]
+
+
+@pytest.mark.skipif(not (PAPERS / "Languages" / "Romance" / "Italian" / "treccani_edi_dialetti_toscani.html").is_file(),
+                    reason="the saved Calamai 2011 page is not on this machine")
+def test_the_saved_calamai_section_3_2_names_the_pisano_livornese_variety():
+    text = _saved_text(PAPERS / "Languages" / "Romance" / "Italian" / "treccani_edi_dialetti_toscani.html")
+    quote = "ora suddiviso in due differenti varietà, il lucchese e il pisano-livornese"
+    heading = "I principali tratti delle varietà più importanti"
+    # The heading occurs twice: in the table of contents and over the section.
+    section = text[text.rindex(heading):text.index("Vitalità attuale e tendenze nell’uso del dialetto", text.rindex(heading))]
+    assert quote in section
 
 
 def test_no_node_under_the_gujarati_rajasthani_clade_is_in_the_glottolog_northern_zone():
