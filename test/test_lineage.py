@@ -149,6 +149,18 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("pt-PT-x-braga", "pt-PT-x-minho", "minhoto central"), ("ca-x-balear", "ca-x-medieval", "Recasens"),
     ("pt-UY", "pt-BR", "sul-rio-grandense"), ("ar-IQ-x-qeltu", "ayp", "Euphrat Qeltu [euph1239]"), ("ayp", "ar-x-mashriqi", "east2729"),
     ("pt-AO", "pt-PT", "norma padrão europeia"), ("pt-MZ", "pt-PT", "a norma de referência em Moçambique"),
+    ("x-clade-ira-west", "ira", "most fundamental division"), ("x-clade-ira-east", "ira", "most fundamental division"),
+    ("x-clade-sout3157", "x-clade-ira-west", "southwestern and northwestern"),
+    ("peo", "x-clade-sout3157", "typical representative of South-Western Iranian"),
+    ("mzn", "x-clade-ira-west", "North-Western or Median branch"),
+    ("glk", "x-clade-ira-west", "Gilaki in Gilān"), ("tly", "x-clade-ira-west", "Ṭāleši"),
+    ("zza", "x-clade-ira-west", "Zaza (Dimli)"), ("diq", "x-clade-ira-west", "Zaza (Dimli)"),
+    ("ku", "x-clade-ira-west", "Kurdish dialects found in western Persia"), ("ckb", "x-clade-ira-west", "Kurdish dialects found in western Persia"),
+    ("bal", "x-clade-ira-west", "Baluchi found in West Pakistan"), ("xpr", "x-clade-ira-west", "Parthian (North-Western)"),
+    ("kho", "x-clade-ira-east", "chief Eastern Middle Iranian languages are Khotanese"),
+    ("ps", "x-clade-ira-east", "most widely spread of the eastern Iranian languages"),
+    ("sog", "x-clade-ira-east", "Bactrian, Chorasmian, and Sogdian (North-Eastern)"),
+    ("os", "x-clade-ira-east", "Ossetic; Yaghnobi"),
     ("pt-PT-x-alfena", "pt-PT", "Douro Litoral"), ("pt-PT-x-viana", "pt-PT", "Baixo-Minho"),
     ("pt-PT-x-coimbra", "pt-PT", "a montante de Coimbra"), ("pt-PT-x-terceira", "pt-PT", "Terceira Island"),
     ("pt-BR-x-mg", "pt-BR", "sub-falar mineiro"), ("pt-BR-x-ce", "pt-BR", "Ceará (Fortaleza)"),
@@ -613,7 +625,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 199
+    assert len(data["sources"]) == 215
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1304,9 +1316,10 @@ def test_cantonese_period_starts_in_1828():
     ("x-clade-luri1257", "x-clade-mode1259"),
     ("x-clade-mode1259", "x-clade-midd1352"),
     ("x-clade-midd1352", "x-clade-sout3157"),
-    ("x-clade-sout3157", "ira"),
+    ("x-clade-sout3157", "x-clade-ira-west"),
+    ("x-clade-ira-west", "ira"),
     # Borjian 2004, p. 296: Mazandarani is Northwestern, not Southwestern.
-    ("mzn", "ira"),
+    ("mzn", "x-clade-ira-west"),
 ])
 def test_luri_sits_under_southwestern_iranian_beside_persian(tag, parent_tag):
     assert linguatag.parent(tag) == parent_tag
@@ -1408,13 +1421,14 @@ def test_old_persian_stays_a_weighted_ancestor_of_middle_persian():
     # Glottolog puts oldp1254 under sout3157 and has no edge to pahl1241, so
     # the descent stays a weighted link and is not a parent.
     assert "peo" not in ancestors("pal")
-    # Shared ancestor ira (3 branch points from the root); Indo-European has height 12: 0.75 ** 9.
-    assert ancestry_similarity("fa", "peo") == pytest.approx(0.07508468627929688)
+    # Shared x-clade-sout3157 (5 branch points from the root); Indo-European has height 12: 0.75 ** 7.
+    assert ancestry_similarity("fa", "peo") == pytest.approx(0.13348388671875)
 
 
 def test_persian_and_luri_part_at_the_start_of_middle_persian():
-    # The two lines part under the Middle-Modern Persian clade (4 branch points): 0.75 ** (12 - 4).
-    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.1001129150390625)
+    # The two lines part under the Middle-Modern Persian clade (6 branch points: ira, the Western Iranian
+    # clade and x-clade-sout3157 now branch): 0.75 ** (12 - 6).
+    assert ancestry_similarity("fa", "lrc") == pytest.approx(0.177978515625)
 
 
 @pytest.mark.parametrize("tag", ["la-x-hispania", "la-x-gallia", "eml", "mxi"])
@@ -1628,3 +1642,19 @@ def test_no_node_under_the_gujarati_rajasthani_clade_is_in_the_glottolog_norther
     assert not guja & northern
     assert "x-clade-indo1310" not in guja
     assert "Recorded dissent: Grierson 1927" in _raw_data("genealogy.json")["sources"]["x-clade-indo1310"]
+
+
+def test_fa_persian_is_south_western_by_chaining_two_sources():
+    source = _raw_data("genealogy.json")["sources"]["fa"]
+    assert "descended from Old Persian" in source
+    assert "typical representative of South-Western Iranian" in source
+    assert "x-clade-ira-west" in ancestors("fa")
+    assert ancestors("fa").index("x-clade-sout3157") < ancestors("fa").index("x-clade-ira-west")
+
+
+@pytest.mark.parametrize("tag", ["x-clade-ira-west", "x-clade-ira-east"])
+def test_the_iranian_branch_clades_have_no_glottolog_code(tag):
+    # Glottolog 5.4 has no Western or Eastern Iranian node.
+    assert _raw_data("genealogy.json")["nodes"][tag]["glottolog_code"] is None
+    assert _raw_data("genealogy.json")["nodes"][tag]["clade"] is True
+    assert linguatag.parent(tag) == "ira"
