@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.9a1](https://github.com/TigreGotico/linguatag/tree/7.5.9a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.8a1...7.5.9a1)
+
+**Merged pull requests:**
+
+- fix: script records for six Unicode scripts from chapters 16 to 19 \(audit C3\) [\#489](https://github.com/TigreGotico/linguatag/pull/489) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.8a1](https://github.com/TigreGotico/linguatag/tree/7.5.8a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.7a1...7.5.8a1)
