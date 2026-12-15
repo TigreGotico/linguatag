@@ -81,6 +81,58 @@ print(family("cmn"))                     # Sino-Tibetan > Sinitic
 print(ancestry_similarity("pes", "fa"))  # 1.0
 ```
 
+## Read a collective code
+
+An ISO 639-5 code, such as `roa`, names a group of languages. Some of these codes are nodes of the tree, such as `ine`, `gem` and `sla`. For others the tree holds the same group under a clade key. A code of the second kind reads its clade in every function on this page, so `roa` and `x-clade-roma1334` give the same answer:
+
+```python
+from linguatag import ancestry_similarity, family_path, parent
+
+print(parent("roa"))                         # la-x-late
+print(family_path("inc"))                    # ('Indo-European', 'Indo-Iranian')
+print(round(ancestry_similarity("hi", "inc"), 4))  # 0.5905
+```
+
+A code resolves only when a Wikidata item holds both its ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node. The table lists the 35 codes that resolve. The IANA registry has 117 codes of scope `collection`. Of the other 82, 25 are nodes already. The remaining 57 stay unresolved. For 55 of them no Wikidata item links the code to a Glottolog group that the tree holds. For `euq` and `mun`, the node that holds the Glottolog code is a single language (`eu`) or a proto-language (`sat-x-proto-munda`) and not a clade.
+
+| Code | Group | Node | Glottolog |
+| --- | --- | --- | --- |
+| `aav` | Austroasiatic | `x-clade-aust1305` | `aust1305` |
+| `aql` | Algic | `x-clade-algi1248` | `algi1248` |
+| `auf` | Arawan | `x-clade-araw1282` | `araw1282` |
+| `awd` | Arawakan | `x-clade-araw1281` | `araw1281` |
+| `cba` | Chibchan | `x-clade-chib1249` | `chib1249` |
+| `cdd` | Caddoan | `x-clade-cadd1255` | `cadd1255` |
+| `csu` | Central Sudanic | `x-clade-cent2225` | `cent2225` |
+| `dmn` | Mande | `x-clade-mand1469` | `mand1469` |
+| `egx` | Egyptian | `x-clade-egyp1245` | `egyp1245` |
+| `esx` | Eskimo-Aleut | `x-clade-eski1264` | `eski1264` |
+| `gme` | East Germanic | `x-clade-east2805` | `east2805` |
+| `gmq` | North Germanic | `gem-x-north` | `nort3160` |
+| `gmw` | West Germanic | `gem-x-west` | `west2793` |
+| `grk` | Greek | `x-clade-gree1276` | `gree1276` |
+| `hmx` | Hmong-Mien | `x-clade-hmon1336` | `hmon1336` |
+| `hyx` | Armenian | `x-clade-arme1241` | `arme1241` |
+| `inc` | Indo-Aryan | `x-clade-indo1321` | `indo1321` |
+| `iro` | Iroquoian | `x-clade-iroq1247` | `iroq1247` |
+| `itc` | Italic | `ine-x-italic` | `ital1284` |
+| `map` | Austronesian | `x-clade-aust1307` | `aust1307` |
+| `myn` | Mayan | `x-clade-maya1287` | `maya1287` |
+| `nub` | Nubian | `x-clade-nubi1251` | `nubi1251` |
+| `omq` | Oto-Manguean | `x-clade-otom1299` | `otom1299` |
+| `roa` | Romance | `x-clade-roma1334` | `roma1334` |
+| `sal` | Salishan | `x-clade-sali1255` | `sali1255` |
+| `sgn` | Sign language | `x-clade-sign1238` | `sign1238` |
+| `sio` | Siouan | `x-clade-siou1252` | `siou1252` |
+| `smi` | Sami | `x-clade-saam1281` | `saam1281` |
+| `son` | Songhay | `x-clade-song1307` | `song1307` |
+| `tup` | Tupian | `x-clade-tupi1275` | `tupi1275` |
+| `tuw` | Tungusic | `x-clade-tung1282` | `tung1282` |
+| `wak` | Wakashan | `x-clade-waka1280` | `waka1280` |
+| `xnd` | Na-Dene | `x-clade-atha1245` | `atha1245` |
+| `zhx` | Sinitic | `x-clade-sini1245` | `sini1245` |
+| `zlw` | West Slavic | `x-clade-west2792` | `west2792` |
+
 ## Find a tag in other catalogs
 
 The tree models regional descent in more depth than Glottolog, so its shape can differ from the Glottolog tree. `catalog_ids` links each node to the other catalogs:
