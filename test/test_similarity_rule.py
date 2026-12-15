@@ -114,7 +114,6 @@ def test_no_pair_with_a_direct_link_scores_above_one():
     assert sim("kea", "pt-PT") <= 1.0
 
 
-@pytest.mark.xfail(strict=True, reason="nb links to da with a superstrate weight of 0.12: TigreGotico/linguatag#394")
 def test_danish_is_nearer_to_bokmal_than_to_swedish():
     assert sim("da", "nb") > sim("da", "sv")
 
