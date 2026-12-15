@@ -104,6 +104,29 @@ def test_a_period_record_has_a_source(tag):
     assert sources[_key(tag)]
 
 
+LEADER_LANGUAGES = ["pt", "es", "fr", "it", "de", "nl", "da", "kab", "hi", "bn", "mwr"]
+
+
+@pytest.mark.parametrize("tag", LEADER_LANGUAGES)
+def test_every_dated_node_on_a_leader_chain_has_a_period_record(tag):
+    times = _raw_data("times.json")
+    dated = [node for node in [_key(tag), *ancestors(tag)] if node in times["years"]]
+    assert [node for node in dated if not times["sources"].get(node)] == []
+
+
+def test_a_period_that_starts_before_our_era_counts_its_overlap_in_years():
+    # inc-x-magadhi is [-600, 600] and sa is [-1500, open]: the shared span is
+    # 600 - (-600) = 1200 years of the 2025 - (-1500) = 3525 years in all.
+    assert temporal_distance("inc-x-magadhi", "sa") == pytest.approx(1 - 1200 / 3525)
+    assert temporal_distance("sa", "inc-x-magadhi") == pytest.approx(1 - 1200 / 3525)
+
+
+def test_gem_x_north_has_no_period_without_a_source():
+    assert "gem-x-north" not in _raw_data("times.json")["years"]
+    assert _raw_data("times.json")["sources"]["gem-x-north"].startswith("NOT FOUND")
+    assert temporal_distance("gem-x-north", "da") is None
+
+
 @pytest.mark.parametrize("other", ["pt-PT", "pt"])
 def test_pt_br_is_one_minus_the_shared_span_over_the_whole_span_to_pt_pt(other):
     # pt reads the pt-PT period. Both are open-ended to 2025: the shared span
