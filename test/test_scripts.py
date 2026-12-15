@@ -21,7 +21,10 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 # the section says Lao consonants carry no inherent vowel), and section 13.5.1
 # says Mongolian is "written vertically from top to bottom in columns running
 # from left to right", which the directionality values LTR and RTL cannot hold.
+# Jpan stays too: IANA calls it "Han + Hiragana + Katakana", and neither the Han
+# record nor the kana record describes a script that needs both in each sentence.
 NO_TYPOLOGY_RECORD = frozenset({
+    "Jpan",
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
     "Copt", "Cprt", "Egyp", "Goth", "Ital",
     "Java", "Kali", "Lana", "Laoo",
@@ -84,8 +87,8 @@ def test_coverage_list_matches_the_genealogy_nodes():
     # `Kana` (Katakana) has no key of its own: it reads the record of the two
     # Japanese syllabaries, `Hrkt`, whose name is Kana.
     assert script_features("Kana") == script_features("Hrkt")
-    # `Hans` and `Hant` are aliases of the Han record, `Hani`. Jpan, Kore, Latf
-    # and Latg are aliases too (see `test_iana_composites_and_variants_read_one_record`).
+    # `Hans` and `Hant` are aliases of the Han record, `Hani`. Kore, Latf and
+    # Latg are aliases too (see `test_iana_composites_and_variants_read_one_record`).
     assert script_features("Hans") == script_features("Hant") == script_features("Hani")
     assert scripts - set(RECORDS) - set(DATA["aliases"]) - {"Kana"} == NO_TYPOLOGY_RECORD
 
@@ -258,7 +261,7 @@ def test_a_record_from_a_unicode_section_holds_the_stated_features(code):
     assert "section " in RECORDS[code]["source"] and "«" in RECORDS[code]["source"]
 
 
-@pytest.mark.parametrize("code, record", [("Latf", "Latn"), ("Latg", "Latn"), ("Jpan", "Hrkt"), ("Kore", "Hang")])
+@pytest.mark.parametrize("code, record", [("Latf", "Latn"), ("Latg", "Latn"), ("Kore", "Hang")])
 def test_iana_composites_and_variants_read_one_record(code, record):
     # IANA: Latf "Latin (Fraktur variant)", Latg "Latin (Gaelic variant)",
     # Jpan "Japanese (alias for Han + Hiragana + Katakana)", Kore "Korean
