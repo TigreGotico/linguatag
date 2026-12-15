@@ -93,7 +93,11 @@ print(family_path("inc"))                    # ('Indo-European', 'Indo-Iranian')
 print(round(ancestry_similarity("hi", "inc"), 4))  # 0.5905
 ```
 
-A code resolves only when a Wikidata item holds both its ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node. The table lists the 35 codes that resolve. The IANA registry has 117 codes of scope `collection`. Of the other 82, 25 are nodes already. The remaining 57 stay unresolved. For 55 of them no Wikidata item links the code to a Glottolog group that the tree holds. For `euq` and `mun`, the node that holds the Glottolog code is a single language (`eu`) or a proto-language (`sat-x-proto-munda`) and not a clade.
+A code resolves when one of two sources links it to a node. The first source is a Wikidata item that holds both its ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node. The second source is for a code whose Wikidata item has no usable Glottolog code, as for `zle`, `zls`, `azc` and `kro`: the IANA description of the code, such as "East Slavic languages", equals the Glottolog 5.4 name of the node, "East Slavic", and the node is a clade of the same group.
+
+The table lists the 39 codes that resolve. The IANA registry has 117 codes of scope `collection`. 25 of them are nodes already. The other 53 stay unresolved, because they have no link in Wikidata and no node of the tree has the name of the group. Five codes have a name match that is not a clade of the same group: `euq`, `qwe` and `sqj` name a language node (`eu`, `qu`, `sq`), `mun` names the proto-language `sat-x-proto-munda`, and `art` names a clade that holds one of the many artificial languages of the tree. `ijo` names a group that is narrower than its clade, `x-clade-ijoi1239`. These codes read no node.
+
+`closest_lang` and `lang_distance` do not read the genealogy, so a collective code gets no special treatment there.
 
 | Code | Group | Node | Glottolog |
 | --- | --- | --- | --- |
@@ -101,6 +105,7 @@ A code resolves only when a Wikidata item holds both its ISO 639-5 code (P1798) 
 | `aql` | Algic | `x-clade-algi1248` | `algi1248` |
 | `auf` | Arawan | `x-clade-araw1282` | `araw1282` |
 | `awd` | Arawakan | `x-clade-araw1281` | `araw1281` |
+| `azc` | Uto-Aztecan | `x-clade-utoa1244` | `utoa1244` |
 | `cba` | Chibchan | `x-clade-chib1249` | `chib1249` |
 | `cdd` | Caddoan | `x-clade-cadd1255` | `cadd1255` |
 | `csu` | Central Sudanic | `x-clade-cent2225` | `cent2225` |
@@ -116,6 +121,7 @@ A code resolves only when a Wikidata item holds both its ISO 639-5 code (P1798) 
 | `inc` | Indo-Aryan | `x-clade-indo1321` | `indo1321` |
 | `iro` | Iroquoian | `x-clade-iroq1247` | `iroq1247` |
 | `itc` | Italic | `ine-x-italic` | `ital1284` |
+| `kro` | Kru | `x-clade-krua1234` | `krua1234` |
 | `map` | Austronesian | `x-clade-aust1307` | `aust1307` |
 | `myn` | Mayan | `x-clade-maya1287` | `maya1287` |
 | `nub` | Nubian | `x-clade-nubi1251` | `nubi1251` |
@@ -131,6 +137,8 @@ A code resolves only when a Wikidata item holds both its ISO 639-5 code (P1798) 
 | `wak` | Wakashan | `x-clade-waka1280` | `waka1280` |
 | `xnd` | Na-Dene | `x-clade-atha1245` | `atha1245` |
 | `zhx` | Sinitic | `x-clade-sini1245` | `sini1245` |
+| `zle` | East Slavic | `x-clade-east1426` | `east1426` |
+| `zls` | South Slavic | `x-clade-sout3147` | `sout3147` |
 | `zlw` | West Slavic | `x-clade-west2792` | `west2792` |
 
 ## Find a tag in other catalogs

@@ -20,11 +20,15 @@ _EARTH_RADIUS_KM = 6371.0088
 
 # ISO 639-5 collective codes with no node of their own, to the node of the
 # clade that has the same extent. Each pair has a Wikidata item that holds the
-# ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node.
+# ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node. The
+# exceptions are azc, kro, zle and zls: Wikidata gives them no usable Glottolog
+# code, so the IANA description ("East Slavic languages") equals the Glottolog
+# 5.4 name of the node ("East Slavic", a family).
 _COLLECTIVE_NODES = {
     "aav": "x-clade-aust1305",  # Q33199, Austroasiatic
     "aql": "x-clade-algi1248",  # Q721612, Algic
     "auf": "x-clade-araw1282",  # Q626772, Arawan
+    "azc": "x-clade-utoa1244",  # IANA name, Uto-Aztecan
     "awd": "x-clade-araw1281",  # Q626753, Arawakan
     "cba": "x-clade-chib1249",  # Q520478, Chibchan
     "cdd": "x-clade-cadd1255",  # Q1025090, Caddoan
@@ -41,6 +45,7 @@ _COLLECTIVE_NODES = {
     "inc": "x-clade-indo1321",  # Q33577, Indo-Aryan
     "iro": "x-clade-iroq1247",  # Q33623, Iroquoian
     "itc": "ine-x-italic",  # Q131848, Italic
+    "kro": "x-clade-krua1234",  # IANA name, Kru
     "map": "x-clade-aust1307",  # Q49228, Austronesian
     "myn": "x-clade-maya1287",  # Q33738, Mayan
     "nub": "x-clade-nubi1251",  # Q1517194, Nubian
@@ -57,6 +62,8 @@ _COLLECTIVE_NODES = {
     "xnd": "x-clade-atha1245",  # Q26986, Na-Dene
     "zhx": "x-clade-sini1245",  # Q33857, Sinitic
     "zlw": "x-clade-west2792",  # Q145852, West Slavic
+    "zle": "x-clade-east1426",  # IANA name, East Slavic
+    "zls": "x-clade-sout3147",  # IANA name, South Slavic
 }
 
 

@@ -11,7 +11,9 @@ from linguatag import _lineage
 from linguatag._lineage import _nodes
 
 # Wikidata SPARQL, 2026-12-15: items with P1798 (ISO 639-5) and P1394 (Glottolog).
-# Each code maps to the node whose glottolog_code equals the P1394 value.
+# Each code maps to the node whose glottolog_code equals the P1394 value. The
+# codes azc, kro, zle and zls have no usable P1394: the IANA description equals
+# the Glottolog 5.4 name of the node.
 GLOTTOLOG_OF_CODE = {
     "aav": "aust1305", "aql": "algi1248", "auf": "araw1282", "awd": "araw1281", "cba": "chib1249",
     "cdd": "cadd1255", "csu": "cent2225", "dmn": "mand1469", "egx": "egyp1245", "esx": "eski1264",
@@ -19,10 +21,11 @@ GLOTTOLOG_OF_CODE = {
     "hyx": "arme1241", "inc": "indo1321", "iro": "iroq1247", "itc": "ital1284", "map": "aust1307",
     "myn": "maya1287", "nub": "nubi1251", "omq": "otom1299", "roa": "roma1334", "sal": "sali1255",
     "sgn": "sign1238", "sio": "siou1252", "smi": "saam1281", "son": "song1307", "tup": "tupi1275",
+    "azc": "utoa1244", "kro": "krua1234", "zle": "east1426", "zls": "sout3147",
     "tuw": "tung1282", "wak": "waka1280", "xnd": "atha1245", "zhx": "sini1245", "zlw": "west2792",
 }
-# Wikidata links a Glottolog code, but the node of that code is not a clade.
-NOT_A_CLADE = {"euq", "mun"}
+# A name or Wikidata match exists, but the node is a language, a proto-language or another extent.
+NOT_A_CLADE = {"euq", "mun", "qwe", "sqj", "art", "ijo"}
 
 
 def _classes():
@@ -49,7 +52,7 @@ def test_hi_and_inc_share_ancestry():
 
 
 def test_class_counts():
-    assert _classes() == {"node": 25, "alias": 35, "unresolved": 57}
+    assert _classes() == {"node": 25, "alias": 39, "unresolved": 53}
 
 
 def test_alias_codes_are_the_sourced_list():
@@ -90,3 +93,19 @@ def test_docs_list_the_resolved_codes():
     rows = re.findall(r"^\| `([a-z]{3})` \| [^|]+ \| `([^`]+)` \| `([^`]+)` \|$", page, re.M)
     assert {code: node for code, node, _ in rows} == _lineage._COLLECTIVE_NODES
     assert {code: glotto for code, _, glotto in rows} == GLOTTOLOG_OF_CODE
+
+
+def test_aav_reads_the_clade_and_not_the_proto_language():
+    # both nodes hold aust1305
+    assert _lineage._COLLECTIVE_NODES["aav"] == "x-clade-aust1305"
+    assert _nodes()["x-clade-aust1305"]["clade"] is True
+
+
+def test_no_code_reads_a_proto_language():
+    assert not [node for node in _lineage._COLLECTIVE_NODES.values() if "-x-proto-" in node]
+
+
+@pytest.mark.parametrize("tag, code", [("ru", "zle"), ("bg", "zls"), ("azd", "azc"), ("bet", "kro")])
+def test_a_member_is_near_its_collective_code(tag, code):
+    node = _lineage._COLLECTIVE_NODES[code]
+    assert ancestry_similarity(tag, code) == ancestry_similarity(tag, node) > 0
