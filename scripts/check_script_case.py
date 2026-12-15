@@ -44,7 +44,7 @@ UCD_SCRIPTS = {
     "Egyp": ["Egyptian_Hieroglyphs"], "Merc": ["Meroitic_Cursive"], "Tagb": ["Tagbanwa"],
     "Batk": ["Batak"],
     "Talu": ["New_Tai_Lue"], "Tavt": ["Tai_Viet"], "Yiii": ["Yi"],
-    "Bopo": ["Bopomofo"], "Nkoo": ["Nko"], "Bamu": ["Bamum"],
+    "Bopo": ["Bopomofo"], "Nkoo": ["Nko"], "Bamu": ["Bamum"], "Osge": ["Osage"],
 }
 
 
