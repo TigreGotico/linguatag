@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.4a1](https://github.com/TigreGotico/linguatag/tree/7.5.4a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.3a1...7.5.4a1)
+
+**Merged pull requests:**
+
+- fix: place Occitan under sout3183 and add the Gujarati-Rajasthani clade [\#478](https://github.com/TigreGotico/linguatag/pull/478) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.3a1](https://github.com/TigreGotico/linguatag/tree/7.5.3a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.2a1...7.5.3a1)
@@ -385,10 +393,6 @@
 ## [2.3.0a1](https://github.com/TigreGotico/linguatag/tree/2.3.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.2.0a1...2.3.0a1)
-
-**Merged pull requests:**
-
-- feat: add places with Grierson 1903 refs to the Bengali lects [\#372](https://github.com/TigreGotico/linguatag/pull/372) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.2.0a1](https://github.com/TigreGotico/linguatag/tree/2.2.0a1) (2026-12-07)
 
