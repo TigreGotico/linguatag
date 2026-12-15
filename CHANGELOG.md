@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.5.12a1](https://github.com/TigreGotico/linguatag/tree/7.5.12a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.11a1...7.5.12a1)
+
+**Merged pull requests:**
+
+- fix: strengthen two leader-language source records [\#496](https://github.com/TigreGotico/linguatag/pull/496) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: resolve ISO 639-5 collective codes to the clade node [\#495](https://github.com/TigreGotico/linguatag/pull/495) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.11a1](https://github.com/TigreGotico/linguatag/tree/7.5.11a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.10a1...7.5.11a1)
@@ -385,10 +394,6 @@
 ## [4.0.0a1](https://github.com/TigreGotico/linguatag/tree/4.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/3.0.0a1...4.0.0a1)
-
-**Breaking changes:**
-
-- feat!: add the Western Romance level and put Pahlavi under Middle-Modern Persian [\#391](https://github.com/TigreGotico/linguatag/pull/391) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.0a1](https://github.com/TigreGotico/linguatag/tree/3.0.0a1) (2026-12-07)
 
