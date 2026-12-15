@@ -123,4 +123,4 @@ def test_unresolved_codes_read_an_alias_or_no_node():
         assert _lineage._key(code) == language
     bare = [code for code in unresolved if code not in aliased]
     assert len(bare) == 50
-    assert [code for code in bare if parent(code) is not None or family(code) != ""] == []
+    assert [code for code in bare if _lineage._key(code) in nodes] == []
