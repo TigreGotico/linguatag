@@ -15,16 +15,21 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 
 # Scripts that likely_script gives for a genealogy node and that scripts.json
 # has no typology record for. A record needs a saved source for each feature.
-# This set can only shrink.
+# This set can only shrink. Laoo and Mong stay in it for a reason, not for a
+# lack of work: Unicode 16.0 section 16.2.1 gives Lao no writing direction and
+# no type (the chapter introduction calls Thai and Lao "mostly abugidas", and
+# the section says Lao consonants carry no inherent vowel), and section 13.5.1
+# says Mongolian is "written vertically from top to bottom in columns running
+# from left to right", which the directionality values LTR and RTL cannot hold.
 NO_TYPOLOGY_RECORD = frozenset({
     "Armi", "Avst", "Bali", "Bamu", "Batk", "Bopo", "Brah", "Cakm", "Cans", "Cham",
-    "Copt", "Cprt", "Egyp", "Gonm", "Goth", "Hmnp", "Ital",
-    "Java", "Jpan", "Kali", "Kore", "Lana", "Laoo", "Latf", "Latg",
-    "Lepc", "Linb", "Lisu", "Mand", "Merc", "Mong", "Mroo", "Mtei",
-    "Nkoo", "Olck", "Osge", "Pauc", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
-    "Rohg", "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
-    "Takr", "Tale", "Talu", "Tavt", "Tnsa", "Toto", "Ugar", "Vaii",
-    "Wcho", "Xpeo", "Xsux", "Yiii",
+    "Copt", "Cprt", "Egyp", "Goth", "Ital",
+    "Java", "Kali", "Lana", "Laoo",
+    "Linb", "Lisu", "Merc", "Mong", "Mtei",
+    "Nkoo", "Osge", "Phli", "Phnx", "Plrd", "Prti", "Rjng",
+    "Runr", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Tagb",
+    "Takr", "Tale", "Talu", "Tavt", "Ugar",
+    "Xpeo", "Xsux", "Yiii",
 })
 
 LEADER_TAGS = ["pt", "es", "fr", "it", "de", "nl", "da", "hi", "mwr", "bn", "kab"]
@@ -79,9 +84,10 @@ def test_coverage_list_matches_the_genealogy_nodes():
     # `Kana` (Katakana) has no key of its own: it reads the record of the two
     # Japanese syllabaries, `Hrkt`, whose name is Kana.
     assert script_features("Kana") == script_features("Hrkt")
-    # `Hans` and `Hant` are aliases of the Han record, `Hani`.
+    # `Hans` and `Hant` are aliases of the Han record, `Hani`. Jpan, Kore, Latf
+    # and Latg are aliases too (see `test_iana_composites_and_variants_read_one_record`).
     assert script_features("Hans") == script_features("Hant") == script_features("Hani")
-    assert scripts - set(RECORDS) - {"Kana", "Hans", "Hant"} == NO_TYPOLOGY_RECORD
+    assert scripts - set(RECORDS) - set(DATA["aliases"]) - {"Kana"} == NO_TYPOLOGY_RECORD
 
 
 def test_every_key_is_the_iana_subtag_of_its_name():
@@ -224,3 +230,48 @@ def test_the_abugida_lies_between_the_alphabet_and_the_syllabary():
 def test_the_type_distances_cite_the_unicode_ordering():
     assert "section 6.1" in DATA["type_distances_source"]
     assert "Abugidas represent a kind of blend of syllabic and alphabetic characteristics" in DATA["type_distances_source"]
+
+
+NEW_FROM_UNICODE = {
+    "Gonm": ("Masaram Gondi", "abugida", "LTR", "inherent", []),
+    "Lepc": ("Lepcha", "abugida", "LTR", "inherent", ["Tibetan", "Brahmi"]),
+    "Olck": ("Ol Chiki", "alphabet", "LTR", "full", []),
+    "Mroo": ("Mro", "alphabet", "LTR", "full", []),
+    "Toto": ("Toto", "alphabet", "LTR", "full", []),
+    "Wcho": ("Wancho", "alphabet", "LTR", "full", []),
+    "Tnsa": ("Tangsa", "alphabet", "LTR", "full", []),
+    "Hmnp": ("Nyiakeng Puachue Hmong", "alphabet", "LTR", "full", []),
+    "Pauc": ("Pau Cin Hau", "alphabet", "LTR", "full", []),
+    "Rohg": ("Hanifi Rohingya", "alphabet", "RTL", "full", []),
+    "Mand": ("Mandaic", "alphabet", "RTL", "full", []),
+    "Vaii": ("Vai", "syllabary", "LTR", "full", []),
+}
+
+
+@pytest.mark.parametrize("code", sorted(NEW_FROM_UNICODE))
+def test_a_record_from_a_unicode_section_holds_the_stated_features(code):
+    name, type_, direction, vowels, ancestors = NEW_FROM_UNICODE[code]
+    assert script_features(code) == {"name": name, "type": type_, "directionality": direction,
+                                     "has_case": False, "vowel_marking": vowels,
+                                     "unicode_block": name, "ancestor_scripts": ancestors}
+    assert code not in NO_TYPOLOGY_RECORD
+    assert "section " in RECORDS[code]["source"] and "«" in RECORDS[code]["source"]
+
+
+@pytest.mark.parametrize("code, record", [("Latf", "Latn"), ("Latg", "Latn"), ("Jpan", "Hrkt"), ("Kore", "Hang")])
+def test_iana_composites_and_variants_read_one_record(code, record):
+    # IANA: Latf "Latin (Fraktur variant)", Latg "Latin (Gaelic variant)",
+    # Jpan "Japanese (alias for Han + Hiragana + Katakana)", Kore "Korean
+    # (alias for Hangul + Han)".
+    iana = json.loads((ROOT / "test" / "data" / "iana_script_descriptions.json").read_text(encoding="utf-8"))
+    assert DATA["aliases"][code] == record
+    assert code in iana and code not in RECORDS and code not in NO_TYPOLOGY_RECORD
+    assert script_features(code) == script_features(record)
+    assert script_distance_by_name(code, record) == 0.0
+
+
+@pytest.mark.parametrize("code", ["Laoo", "Mong"])
+def test_lao_and_mongolian_have_no_record_for_a_stated_reason(code):
+    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+    with pytest.raises(KeyError):
+        script_features(code)

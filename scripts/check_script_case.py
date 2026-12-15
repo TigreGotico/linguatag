@@ -34,6 +34,10 @@ UCD_SCRIPTS = {
     "Cher": ["Cherokee"], "Gujr": ["Gujarati"], "Orya": ["Oriya"], "Mlym": ["Malayalam"],
     "Tfng": ["Tifinagh"], "Mymr": ["Myanmar"], "Thaa": ["Thaana"],
     "Khmr": ["Khmer"],
+    "Gonm": ["Masaram_Gondi"], "Lepc": ["Lepcha"], "Olck": ["Ol_Chiki"], "Mroo": ["Mro"],
+    "Toto": ["Toto"], "Wcho": ["Wancho"], "Tnsa": ["Tangsa"],
+    "Hmnp": ["Nyiakeng_Puachue_Hmong"], "Pauc": ["Pau_Cin_Hau"],
+    "Rohg": ["Hanifi_Rohingya"], "Mand": ["Mandaic"], "Vaii": ["Vai"],
 }
 
 
