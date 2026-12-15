@@ -7,7 +7,6 @@ in a closer tier must score above one in a farther tier.
 The test tracks a roadmap target: for leader languages, ``ancestry_similarity``
 follows the Glottolog branch order. ``docs/genealogy.md`` does not promise this
 (it says the shape can differ).
-Pairs in ``INVERSION_FAIL`` fail by design and are strict xfail.
 """
 import json
 from pathlib import Path
@@ -18,14 +17,6 @@ from linguatag import ancestry_similarity
 
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
-# A pair that inverts by design: Grierson 1927, LSI I.1, p. 127 puts Nepali under the Avantya Apabhramsa,
-# so mwr and ne share a node below the one that mwr shares with gu.
-INVERSION_FAIL = {
-    "mwr": {"gu>ne"},
-}
-NE_REASON = ("kept by design: Grierson 1927, LSI I.1, p. 127 puts Pahari (ne) under the Avantya Apabhramsa, "
-             "the parent of Rajasthani (mwr) on p. 126; Glottolog puts ne under the Northern zone [indo1310]")
-
 
 def _rows():
     for lang, entry in TIERS.items():
@@ -34,10 +25,7 @@ def _rows():
             for farther in tiers[i + 1:]:
                 for a in closer:
                     for b in farther:
-                        pair, marks = f"{a}>{b}", []
-                        if pair in INVERSION_FAIL.get(lang, ()):
-                            marks.append(pytest.mark.xfail(strict=True, reason=NE_REASON))
-                        yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
+                        yield pytest.param(lang, a, b, id=f"{lang}:{a}>{b}")
 
 
 @pytest.mark.parametrize("lang,closer,farther", list(_rows()))

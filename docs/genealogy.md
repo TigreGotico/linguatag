@@ -119,7 +119,7 @@ print(ancestry_similarity("pt-PT", "pt-PT"))                   # 1.0
 
 The rule uses no year. The arguments `max_depth`, `temporal_decay` and `decay_halflife` have no effect and give a `DeprecationWarning`.
 
-The values are coarse. Two relatives that part at the same depth give the same value, so the number does not order them as Glottolog does. A weak contact link, such as the one of `nb` to `da`, can leave a pair below a pair of sister languages.
+The values are coarse. Two relatives that part at the same depth give the same value, so the number does not order them as Glottolog does. A contact link lifts a pair by less than the next descent level, so it never lifts a pair above a pair that meets deeper in the tree. The link of `nb` to `da` puts `da` and `nb` above `da` and `sv`, which meet at the same node, and no further.
 
 `geographic_distance` gives the great-circle distance of the points of two tags. A point stands for an area, so trust the number for dialects of one language and not for a language spoken on several continents. It returns `None` when a tag has no point:
 
