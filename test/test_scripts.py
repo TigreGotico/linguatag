@@ -17,23 +17,15 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 
 # Scripts that likely_script gives for a genealogy node and that scripts.json
 # has no typology record for. A record needs a saved source for each feature.
-# This set can only shrink. Laoo and Mong stay in it for a reason, not for a
-# lack of work: Unicode 16.0 section 16.2.1 gives Lao no writing direction and
-# no type (the chapter introduction calls Thai and Lao "mostly abugidas", and
-# the section says Lao consonants carry no inherent vowel), and section 13.5.1
-# says Mongolian is "written vertically from top to bottom in columns running
-# from left to right", which the directionality values LTR and RTL cannot hold.
-# Jpan stays too: IANA calls it "Han + Hiragana + Katakana", and neither the Han
-# record nor the kana record describes a script that needs both in each sentence.
-# Of the other codes, Phnx, Ugar, Xsux, Ital, Goth, Brah, Takr, Sora, Bali, Java,
-# Rjng and Sogd have a section in Unicode chapters 7 to 17 that lacks a feature
-# (see `test_a_script_with_a_missing_feature_has_no_record`); the rest have a
-# section in a chapter that no record cites yet, or none.
+# This set can only shrink. Laoo, Mong and Jpan stay in it for a reason that is
+# final, not for a lack of work (see `FINAL_EXCLUSIONS`). Of the other codes,
+# the ones in `MISSING_FEATURE` have a section in Unicode chapters 7 to 19 that
+# lacks a feature, and Cans, Osge, Sgnw and Seal have no section in a saved
+# chapter (see `test_a_script_with_no_saved_section_has_no_record`).
 NO_TYPOLOGY_RECORD = frozenset({
-    "Bali", "Bamu", "Bopo", "Brah", "Cakm", "Cans", "Cham", "Goth", "Ital", "Java",
-    "Jpan", "Kali", "Lana", "Laoo", "Lisu", "Mong", "Mtei", "Nkoo", "Osge", "Phnx",
-    "Plrd", "Rjng", "Saur", "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Takr",
-    "Tale", "Talu", "Tavt", "Ugar", "Xsux", "Yiii",
+    "Bali", "Brah", "Cakm", "Cans", "Cham", "Goth", "Ital", "Java", "Jpan", "Kali",
+    "Lana", "Laoo", "Lisu", "Mong", "Mtei", "Osge", "Phnx", "Plrd", "Rjng", "Saur",
+    "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Takr", "Tale", "Ugar", "Xsux",
 })
 
 LEADER_TAGS = ["pt", "es", "fr", "it", "de", "nl", "da", "hi", "mwr", "bn", "kab"]
@@ -211,7 +203,7 @@ def test_thaana_is_nearer_to_arabic_than_to_latin_and_devanagari():
     assert script_distance_by_name("Thaana", "Arabic") < script_distance_by_name("Thaana", "Devanagari")
 
 
-@pytest.mark.parametrize("name", ["Berber", "Lao", "Sinhala", "Syriac", "Mongolian"])
+@pytest.mark.parametrize("name", ["Berber", "Lao", "Sinhala", "Chakma", "Mongolian"])
 def test_a_script_without_a_record_raises(name):
     with pytest.raises(KeyError):
         script_distance_by_name(name, "Latin")
@@ -274,11 +266,52 @@ def test_iana_composites_and_variants_read_one_record(code, record):
     assert script_distance_by_name(code, record) == 0.0
 
 
-@pytest.mark.parametrize("code", ["Laoo", "Mong"])
-def test_lao_and_mongolian_have_no_record_for_a_stated_reason(code):
-    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+# Chapter file of each record's section number, in the saved Unicode 16.0 core specification.
+CHAPTER_FILES = {
+    "7": "unicode16_core_ch7_europe_I.md",
+    "8": "unicode16_core_ch8_europe_II.md",
+    "9": "unicode16_core_ch9_middle_east_I.md",
+    "10": "unicode16_core_ch10_middle_east_II.md",
+    "11": "unicode16_core_ch11_cuneiform_hieroglyphs.md",
+    "13": "unicode16_core_ch13_south_central_asia_II.md",
+    "16": "unicode16_core_ch16_southeast_asia.md",
+    "17": "unicode16_core_ch17_southeast_asia_II.md",
+    "18": "unicode16_core_ch18_east_asia.md",
+    "19": "unicode16_core_ch19_africa.md",
+}
+STANDARDS = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Reference" / "Standards"
+
+
+# Laoo, Mong and Jpan have no record and never get one. Each reason is a
+# fact of the source, so no further section can change it.
+FINAL_EXCLUSIONS = {
+    "Laoo": "Unicode 16.0 section 16.2.1 gives Lao no writing direction and no type",
+    "Mong": "Unicode 16.0 section 13.5.1 says Mongolian is written vertically, which LTR and RTL cannot hold",
+    "Jpan": "IANA calls Jpan a composite of Han, Hiragana and Katakana, and no record describes that",
+}
+
+
+@pytest.mark.parametrize("code", sorted(FINAL_EXCLUSIONS))
+def test_lao_mongolian_and_japanese_have_no_record_and_the_exclusion_is_final(code):
+    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS and code not in DATA["aliases"]
     with pytest.raises(KeyError):
         script_features(code)
+
+
+def test_the_final_exclusions_are_the_only_codes_with_a_reason_that_no_section_can_change():
+    assert set(FINAL_EXCLUSIONS) == {"Laoo", "Mong", "Jpan"}
+    assert set(FINAL_EXCLUSIONS) <= NO_TYPOLOGY_RECORD
+
+
+def test_the_iana_description_of_jpan_is_a_composite():
+    iana = json.loads((ROOT / "test" / "data" / "iana_script_descriptions.json").read_text(encoding="utf-8"))
+    assert iana["Jpan"] == ["Japanese (alias for Han + Hiragana + Katakana)"]
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+def test_the_saved_mongolian_section_says_vertical_writing():
+    text = (STANDARDS / CHAPTER_FILES["13"]).read_text(encoding="utf-8")
+    assert "written vertically from top to bottom in columns running from left to right" in text
 
 
 SECTIONS_7_TO_17 = {
@@ -297,17 +330,6 @@ SECTIONS_7_TO_17 = {
     "Batk": ("Batak", "abugida", "LTR", False, "inherent", "Batak", ["Brahmi"]),
 }
 
-# Chapter file of each record's section number, in the saved Unicode 16.0 core specification.
-CHAPTER_FILES = {
-    "7": "unicode16_core_ch7_europe_I.md",
-    "8": "unicode16_core_ch8_europe_II.md",
-    "10": "unicode16_core_ch10_middle_east_II.md",
-    "11": "unicode16_core_ch11_cuneiform_hieroglyphs.md",
-    "17": "unicode16_core_ch17_southeast_asia_II.md",
-}
-STANDARDS = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Reference" / "Standards"
-
-
 @pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_17))
 def test_a_record_from_chapters_7_to_17_holds_the_stated_features(code):
     name, type_, direction, case, vowels, block, ancestors = SECTIONS_7_TO_17[code]
@@ -318,16 +340,143 @@ def test_a_record_from_chapters_7_to_17_holds_the_stated_features(code):
     assert CASED[code] > 0 if case else CASED[code] == 0
 
 
-@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
-@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_17))
-def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
+# Records of Unicode 16.0 core specification chapters 9 to 19 that no earlier
+# record cites: name, type, directionality, vowel marking, unicode block, ancestors.
+SECTIONS_9_TO_19 = {
+    "Syrc": ("Syriac", "abjad", "RTL", "partial", "Syriac", ["Aramaic", "Phoenician"]),
+    "Talu": ("New Tai Lue", "abugida", "LTR", "inherent", "New Tai Lue", ["Tai Tham", "Mon"]),
+    "Tavt": ("Tai Viet", "alphabet", "LTR", "full", "Tai Viet", []),
+    "Yiii": ("Yi", "syllabary", "LTR", "full", "Yi Syllables", ["Traditional Yi"]),
+    "Bopo": ("Bopomofo", "mixed", "LTR", "full", "Bopomofo", []),
+    "Nkoo": ("N’Ko", "alphabet", "RTL", "full", "NKo", []),
+    "Bamu": ("Bamum", "syllabary", "LTR", "full", "Bamum", []),
+}
+# The sections that each record cites, in order of first mention.
+SECTIONS_9_TO_19_CITED = {"Syrc": ["9.3.1", "10.4.1"], "Talu": ["16.6.1"], "Tavt": ["16.8.1"],
+                          "Yiii": ["18.7.1"], "Bopo": ["18.3.1"], "Nkoo": ["19.4.1"], "Bamu": ["19.6.1"]}
+
+
+@pytest.mark.parametrize("code", sorted(SECTIONS_9_TO_19))
+def test_a_record_from_chapters_9_to_19_holds_the_stated_features(code):
+    name, type_, direction, vowels, block, ancestors = SECTIONS_9_TO_19[code]
+    assert script_features(code) == {"name": name, "type": type_, "directionality": direction,
+                                     "has_case": False, "vowel_marking": vowels,
+                                     "unicode_block": block, "ancestor_scripts": ancestors}
+    assert code not in NO_TYPOLOGY_RECORD
+    assert CASED[code] == 0
+    assert script_features(name) == script_features(code)
+
+
+@pytest.mark.parametrize("code", sorted(SECTIONS_9_TO_19))
+def test_a_record_from_chapters_9_to_19_cites_its_sections(code):
+    cited = re.findall(r"section (\d+\.\d+\.\d+)", RECORDS[code]["source"])
+    assert list(dict.fromkeys(cited)) == SECTIONS_9_TO_19_CITED[code]
+
+
+@pytest.mark.parametrize("code", ["Syrc", "Talu", "Yiii", "Bopo", "Nkoo", "Tavt"])
+def test_each_inference_of_a_record_is_stated(code):
+    # A feature that no quote gives outright is marked in the source.
     source = RECORDS[code]["source"]
-    chapter = re.search(r"section (\d+)\.", source).group(1)
-    text = (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8")
-    quotes = re.findall(r"«(.*?)»", source)
-    assert len(quotes) >= 3
-    for quote in quotes:
-        assert quote in text, quote
+    assert "inference" in source or "none, because" in source
+
+
+def test_syriac_ancestry_is_an_inference_from_two_sections():
+    source = RECORDS["Syrc"]["source"]
+    assert "ancestor_scripts [Aramaic, Phoenician] is an inference" in source
+    assert "places the Syriac language, not the script, in the Aramaic branch" in source
+
+
+def test_syriac_is_nearer_to_arabic_and_hebrew_than_to_latin():
+    assert script_distance_by_name("Syrc", "Arab") < script_distance_by_name("Syrc", "Latn")
+    assert script_distance_by_name("Syrc", "Hebr") < script_distance_by_name("Syrc", "Latn")
+    assert script_distance_by_name("Syrc", "Armi") < script_distance_by_name("Syrc", "Latn")
+
+
+def test_new_tai_lue_ends_its_chain_at_mon():
+    # Section 16.6.1 gives New Tai Lue from Lanna (Tai Tham) and Lanna from Mon, and no more.
+    assert script_features("Talu")["ancestor_scripts"] == ["Tai Tham", "Mon"]
+    assert "does not say that Mon descends from Brahmi" in RECORDS["Talu"]["source"]
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_17) + sorted(SECTIONS_9_TO_19))
+def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
+    # A quote belongs to the chapter of the section number that precedes it.
+    source = RECORDS[code]["source"]
+    chapter, quotes = None, 0
+    for part in re.finditer(r"section (\d+)\.\d+|«(.*?)»", source):
+        if part.group(1):
+            chapter = part.group(1)
+            continue
+        quotes += 1
+        text = (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8")
+        assert part.group(2) in text, part.group(2)
+    assert quotes >= 3
+
+
+# Codes whose section in a saved chapter lacks a feature, with the chapter file
+# key, the heading of the section and the features it does not state.
+MISSING_FEATURE = {
+    "Sinh": ("13", "#13.2.1 Sinhala", ["directionality"]),
+    "Mtei": ("13", "#13.7.1 Meetei Mayek", ["directionality"]),
+    "Cakm": ("13", "#13.13.1 Chakma", ["directionality"]),
+    "Saur": ("13", "#13.15.1 Saurashtra", ["directionality"]),
+    "Tale": ("16", "#16.5.1 Tai Le", ["directionality", "type"]),
+    "Lana": ("16", "#16.7.1 Tai Tham", ["directionality"]),
+    "Kali": ("16", "#16.9.1 Kayah Li", ["directionality"]),
+    "Cham": ("16", "#16.10.1 Cham", ["directionality"]),
+    "Lisu": ("18", "#18.9.1 Lisu", ["directionality"]),
+    "Plrd": ("18", "#18.10.1 Miao", ["type"]),
+}
+FEATURE_WORDS = {
+    "directionality": r"(left|right)[ -]to[ -](left|right)|top[ -]to[ -]bottom|directionality",
+    "type": r"\b(alphabet|abugida|syllabary|abjad)\b",
+}
+
+
+@pytest.mark.parametrize("code", sorted(MISSING_FEATURE))
+def test_a_script_whose_section_lacks_a_feature_has_no_record(code):
+    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+    with pytest.raises(KeyError):
+        script_features(code)
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+@pytest.mark.parametrize("code", sorted(MISSING_FEATURE))
+def test_the_saved_section_of_each_of_those_scripts_lacks_the_feature(code):
+    chapter, heading, missing = MISSING_FEATURE[code]
+    lines = (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8").split("\n")
+    start = next(i for i, line in enumerate(lines) if line.strip().startswith(heading))
+    end = next(i for i in range(start + 1, len(lines)) if re.match(r"\s*#\d+\.\d+", lines[i]))
+    section = "\n".join(lines[start:end])
+    assert len(section) > 1500
+    for feature in missing:
+        assert not re.search(FEATURE_WORDS[feature], section, re.I), (code, feature)
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+def test_the_saved_sections_that_state_a_direction_match_the_words_of_the_check():
+    # Control for the check above: the same words find the direction in a section that states one.
+    lines = (STANDARDS / CHAPTER_FILES["18"]).read_text(encoding="utf-8").split("\n")
+    start = next(i for i, line in enumerate(lines) if line.strip().startswith("#18.7.1 Yi"))
+    end = next(i for i in range(start + 1, len(lines)) if re.match(r"\s*#\d+\.\d+", lines[i]))
+    assert re.search(FEATURE_WORDS["directionality"], "\n".join(lines[start:end]), re.I)
+
+
+NO_SAVED_SECTION = {"Cans": "Canadian Aboriginal", "Osge": "Osage", "Sgnw": "SignWriting"}
+
+
+@pytest.mark.parametrize("code", sorted(NO_SAVED_SECTION) + ["Seal"])
+def test_a_script_with_no_saved_section_has_no_record(code):
+    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+@pytest.mark.parametrize("code", sorted(NO_SAVED_SECTION))
+def test_no_saved_chapter_has_a_section_heading_for_those_scripts(code):
+    for path in STANDARDS.glob("unicode16_core_ch*.md"):
+        for line in path.read_text(encoding="utf-8").split("\n"):
+            assert not (re.match(r"\s*#\d+\.\d+", line) and NO_SAVED_SECTION[code] in line), path.name
 
 
 @pytest.mark.parametrize("code, missing", [
