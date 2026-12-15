@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.8a1](https://github.com/TigreGotico/linguatag/tree/7.5.8a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.7a1...7.5.8a1)
+
+**Merged pull requests:**
+
+- fix: add Western and Eastern Iranian clades \(audit B6, fa pairs\) [\#484](https://github.com/TigreGotico/linguatag/pull/484) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.7a1](https://github.com/TigreGotico/linguatag/tree/7.5.7a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.6a1...7.5.7a1)
@@ -385,10 +393,6 @@
 ## [2.4.2a1](https://github.com/TigreGotico/linguatag/tree/2.4.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.1a1...2.4.2a1)
-
-**Merged pull requests:**
-
-- fix: start de-DE at 1350 and es-ES at 1500 [\#380](https://github.com/TigreGotico/linguatag/pull/380) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.4.1a1](https://github.com/TigreGotico/linguatag/tree/2.4.1a1) (2026-12-07)
 
