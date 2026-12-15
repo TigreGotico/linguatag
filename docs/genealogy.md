@@ -157,7 +157,7 @@ The name `Odia` reads the Oriya record, `Orya` (section 12.5.1).
 
 The Gujarati, Oriya, Malayalam, Myanmar and Thaana records cite the Unicode Standard 16.0 core specification for four features. Their case feature comes from the Unicode Character Database 16.0.0.
 
-A script has case when one of its code points has the derived property `Cased`. `scripts/check_script_case.py` counts these code points for each record. The Georgian record has 173 such code points and the Cherokee record has 172, so both say case. Most Georgian and Cherokee text is still caseless: Georgian case does not extend to title casing, and most existing Cherokee text is caseless. The test suite requires that `has_case` agrees with the count for every record.
+A script has case when one of its code points has the derived property `Cased`. `scripts/check_script_case.py` counts these code points for each record. The Georgian record has 173 such code points and the Cherokee record has 172, so both say case. Georgian has two case pairings: Mkhedruli with Mtavruli, and Asomtavruli with Nuskhuri. Most Georgian and Cherokee text is still caseless: Georgian case does not extend to title casing, and most existing Cherokee text is caseless. The test suite requires that `has_case` agrees with the count for every record.
 
 Two different scripts are at least 0.05 apart. This floor is the weight of case. An unknown script raises `KeyError`.
 

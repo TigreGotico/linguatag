@@ -134,7 +134,7 @@ def test_georgian_and_cherokee_have_case(code, count):
                                           ("Geor", "Grek", 0.05)])
 def test_case_counts_in_the_distance_of_georgian_and_cherokee(a, b, expected):
     # Case weighs 0.05; Latn has case. Geor/Latn: ancestors {Greek, Phoenician} vs
-    # {Etruscan, Greek, Phoenician} gives 0.25/3 with no case term, was 0.25/3 + 0.05.
+    # {Etruscan, Greek, Phoenician} gives 0.25/3 with no case term.
     assert script_distance_by_name(a, b) == pytest.approx(expected)
 
 
@@ -431,7 +431,7 @@ def test_every_quote_of_the_georgian_and_cherokee_case_statement_is_verbatim(cod
             continue
         quotes += 1
         assert part.group(2) in (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8"), part.group(2)
-    assert quotes == 3
+    assert quotes == (4 if code == "Geor" else 3)
 
 
 # Codes whose section in a saved chapter lacks a feature, with the chapter file
