@@ -18,6 +18,55 @@ from linguatag._standardize import standardize_lang
 _EARTH_RADIUS_KM = 6371.0088
 
 
+# ISO 639-5 collective codes with no node of their own, to the node of the
+# clade that has the same extent. Each pair has a Wikidata item that holds the
+# ISO 639-5 code (P1798) and the Glottolog 5.4 code (P1394) of the node. The
+# exceptions are azc, kro, zle and zls: Wikidata gives them no usable Glottolog
+# code, so the IANA description ("East Slavic languages") equals the Glottolog
+# 5.4 name of the node ("East Slavic", a family).
+_COLLECTIVE_NODES = {
+    "aav": "x-clade-aust1305",  # Q33199, Austroasiatic
+    "aql": "x-clade-algi1248",  # Q721612, Algic
+    "auf": "x-clade-araw1282",  # Q626772, Arawan
+    "azc": "x-clade-utoa1244",  # IANA name, Uto-Aztecan
+    "awd": "x-clade-araw1281",  # Q626753, Arawakan
+    "cba": "x-clade-chib1249",  # Q520478, Chibchan
+    "cdd": "x-clade-cadd1255",  # Q1025090, Caddoan
+    "csu": "x-clade-cent2225",  # Q190822, Central Sudanic
+    "dmn": "x-clade-mand1469",  # Q33681, Mande
+    "egx": "x-clade-egyp1245",  # Q34610803, Egyptian
+    "esx": "x-clade-eski1264",  # Q25946, Eskimo-Aleut
+    "gme": "x-clade-east2805",  # Q108662, East Germanic
+    "gmq": "gem-x-north",  # Q106085, North Germanic
+    "gmw": "gem-x-west",  # Q26721, West Germanic
+    "grk": "x-clade-gree1276",  # Q9129, Greek
+    "hmx": "x-clade-hmon1336",  # Q33322, Hmong-Mien
+    "hyx": "x-clade-arme1241",  # Q12627235, Armenian
+    "inc": "x-clade-indo1321",  # Q33577, Indo-Aryan
+    "iro": "x-clade-iroq1247",  # Q33623, Iroquoian
+    "itc": "ine-x-italic",  # Q131848, Italic
+    "kro": "x-clade-krua1234",  # IANA name, Kru
+    "map": "x-clade-aust1307",  # Q49228, Austronesian
+    "myn": "x-clade-maya1287",  # Q33738, Mayan
+    "nub": "x-clade-nubi1251",  # Q1517194, Nubian
+    "omq": "x-clade-otom1299",  # Q33669, Oto-Manguean
+    "roa": "x-clade-roma1334",  # Q19814, Romance
+    "sal": "x-clade-sali1255",  # Q33985, Salishan
+    "sgn": "x-clade-sign1238",  # Q34228, sign language
+    "sio": "x-clade-siou1252",  # Q34181, Siouan
+    "smi": "x-clade-saam1281",  # Q56463, Sami
+    "son": "x-clade-song1307",  # Q505198, Songhay
+    "tup": "x-clade-tupi1275",  # Q34070, Tupian
+    "tuw": "x-clade-tung1282",  # Q34230, Tungusic
+    "wak": "x-clade-waka1280",  # Q60069, Wakashan
+    "xnd": "x-clade-atha1245",  # Q26986, Na-Dene
+    "zhx": "x-clade-sini1245",  # Q33857, Sinitic
+    "zlw": "x-clade-west2792",  # Q145852, West Slavic
+    "zle": "x-clade-east1426",  # IANA name, East Slavic
+    "zls": "x-clade-sout3147",  # IANA name, South Slavic
+}
+
+
 def _nodes() -> Dict[str, dict]:
     return _raw_data("genealogy.json")["nodes"]
 
@@ -26,10 +75,13 @@ def _nodes() -> Dict[str, dict]:
 def _key(tag: str) -> str:
     """The data key of ``tag``: ``gl`` reads ``gl-ES`` (keyed by default-region
     tag), ``ks-Arab`` reads ``ks`` and ``sr-RS`` reads ``sr`` when they have no
-    node of their own, and ``cmn`` reads its macrolanguage ``zh``."""
+    node of their own, and ``cmn`` reads its macrolanguage ``zh``. A collective code with no node of
+    its own, such as ``roa``, reads the node of its clade."""
     tag = standardize_lang(renamed_tags().get(tag, tag))
     if tag in _nodes():
         return tag
+    if tag in _COLLECTIVE_NODES:
+        return _COLLECTIVE_NODES[tag]
     regional = with_default_region(tag)
     if regional in _nodes():
         return regional
