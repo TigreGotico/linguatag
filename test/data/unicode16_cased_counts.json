@@ -5,8 +5,10 @@
   "Armi": 0,
   "Armn": 84,
   "Avst": 0,
+  "Bamu": 0,
   "Batk": 0,
   "Beng": 0,
+  "Bopo": 0,
   "Cher": 172,
   "Copt": 121,
   "Cprt": 0,
@@ -34,6 +36,7 @@
   "Mlym": 0,
   "Mroo": 0,
   "Mymr": 0,
+  "Nkoo": 0,
   "Olck": 0,
   "Orya": 0,
   "Pauc": 0,
@@ -42,7 +45,9 @@
   "Rohg": 0,
   "Runr": 0,
   "Tagb": 0,
+  "Talu": 0,
   "Taml": 0,
+  "Tavt": 0,
   "Telu": 0,
   "Tfng": 0,
   "Thaa": 0,
@@ -52,6 +57,7 @@
   "Toto": 0,
   "Vaii": 0,
   "Wcho": 0,
-  "Xpeo": 0
+  "Xpeo": 0,
+  "Yiii": 0
  }
 }
