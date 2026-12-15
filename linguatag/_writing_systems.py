@@ -56,8 +56,8 @@ def script_distance(a: dict, b: dict) -> float:
     feature dicts of :func:`script_features`.
 
     The weights are 0.40 for the type, 0.15 for the direction, 0.15 for the
-    vowel marking, 0.05 for case and 0.25 for the scripts that the two do not
-    share as ancestors. Two systems with different names are at least 0.05
+    vowel marking, 0.05 for case and 0.25 for the part of the two lineages
+    (the script and its ancestors) that they do not share. Two systems with different names are at least 0.05
     apart.
     """
     for features in (a, b):
@@ -69,8 +69,9 @@ def script_distance(a: dict, b: dict) -> float:
     direction_d = 0.0 if a["directionality"] == b["directionality"] else 1.0
     vowel_d = abs(_VOWEL_ORDER[a["vowel_marking"]] - _VOWEL_ORDER[b["vowel_marking"]]) / 3.0
     case_d = 0.0 if a["has_case"] == b["has_case"] else 1.0
-    roots_a, roots_b = set(a["ancestor_scripts"]), set(b["ancestor_scripts"])
-    shared = len(roots_a & roots_b) / len(roots_a | roots_b) if roots_a and roots_b else 0.0
+    lineage_a = {a["name"], *a["ancestor_scripts"]}
+    lineage_b = {b["name"], *b["ancestor_scripts"]}
+    shared = len(lineage_a & lineage_b) / len(lineage_a | lineage_b)
     combined = 0.40 * type_d + 0.15 * direction_d + 0.15 * vowel_d + 0.05 * case_d + 0.25 * (1.0 - shared)
     return min(max(combined, _DIFFERENT_SCRIPT_FLOOR), 1.0)
 

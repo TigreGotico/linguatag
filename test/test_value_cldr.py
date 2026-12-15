@@ -49,30 +49,31 @@ def test_maximize_matches_cldr_49(tag, expected):
 
 
 # script_distance = 0.40 type + 0.15 direction + 0.15 vowel + 0.05 case
-# + 0.25 (1 - Jaccard of ancestor scripts); the type distance is from the
+# + 0.25 (1 - Jaccard of the lineages, each the script and its ancestor scripts); the type distance is from the
 # type_distances rows, the vowel distance is the order full 0, partial 1,
 # inherent 2, none 3 over 3.
 SCRIPT_PAIRS = [
-    # types 0, direction 0, vowel 0, case 0; ancestors {Etruscan,Greek,Phoenician}
-    # vs {Phoenician}: Jaccard 1/3; 0.25 * 2/3
-    ("Latin", "Greek", 0.25 * 2 / 3),
+    # types 0, direction 0, vowel 0, case 0; lineages {Latin,Etruscan,Greek,Phoenician}
+    # vs {Greek,Phoenician}: Jaccard 2/4; 0.25 * 1/2
+    ("Latin", "Greek", 0.25 / 2),
     # alphabet/abjad 0.3 -> 0.12; RTL 0.15; full/partial 1/3 -> 0.05; case 0.05;
-    # ancestors share only Phoenician of 5: 0.25 * 4/5 = 0.20; sum 0.57
-    ("Latin", "Arabic", 0.57),
+    # lineages share only Phoenician of 7: 0.25 * 6/7; sum 0.37 + 0.25 * 6/7
+    ("Latin", "Arabic", 0.37 + 0.25 * 6 / 7),
     # alphabet/logographic 0.9 -> 0.36; direction 0; full/none 1 -> 0.15; case 0.05;
     # Hanzi has no ancestors: 0.25; sum 0.81
     ("Latin", "Hanzi", 0.81),
-    # same type, direction, vowel, case; ancestors share 2 of 3: 0.25 * 1/3
-    ("Arabic", "Hebrew", 0.25 / 3),
+    # same type, direction, vowel, case; lineages {Arabic,Nabataean,Aramaic,Phoenician}
+    # and {Hebrew,Aramaic,Phoenician} share 2 of 5: 0.25 * 3/5
+    ("Arabic", "Hebrew", 0.25 * 3 / 5),
     # abjad/abugida 0.4 -> 0.16; RTL 0.15; partial/inherent 1/3 -> 0.05; case 0;
     # no shared ancestor 0.25; sum 0.61
     ("Arabic", "Devanagari", 0.61),
     # featural/syllabary 0.5 -> 0.20; direction 0; vowel full/full 0; case 0;
     # both have no ancestors: 0.25; sum 0.45
     ("Hangul", "Kana", 0.45),
-    # same features, same ancestors: 0, raised to the floor 0.05 of two
-    # different scripts
-    ("Devanagari", "Bengali", 0.05),
+    # same features; lineages {Devanagari,Brahmi} and {Bengali,Brahmi} share 1 of 3:
+    # 0.25 * 2/3
+    ("Devanagari", "Bengali", 0.25 * 2 / 3),
 ]
 
 
