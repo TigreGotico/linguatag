@@ -25,7 +25,7 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 NO_TYPOLOGY_RECORD = frozenset({
     "Bali", "Brah", "Cakm", "Cans", "Cham", "Goth", "Ital", "Java", "Jpan", "Kali",
     "Lana", "Laoo", "Lisu", "Mong", "Mtei", "Osge", "Phnx", "Plrd", "Rjng", "Saur",
-    "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Takr", "Tale", "Ugar", "Xsux",
+    "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Takr", "Tale", "Ugar", "Xsux",
 })
 
 LEADER_TAGS = ["pt", "es", "fr", "it", "de", "nl", "da", "hi", "mwr", "bn", "kab"]
@@ -343,7 +343,6 @@ def test_a_record_from_chapters_7_to_17_holds_the_stated_features(code):
 # Records of Unicode 16.0 core specification chapters 9 to 19 that no earlier
 # record cites: name, type, directionality, vowel marking, unicode block, ancestors.
 SECTIONS_9_TO_19 = {
-    "Syrc": ("Syriac", "abjad", "RTL", "partial", "Syriac", ["Aramaic", "Phoenician"]),
     "Talu": ("New Tai Lue", "abugida", "LTR", "inherent", "New Tai Lue", ["Tai Tham", "Mon"]),
     "Tavt": ("Tai Viet", "alphabet", "LTR", "full", "Tai Viet", []),
     "Yiii": ("Yi", "syllabary", "LTR", "full", "Yi Syllables", ["Traditional Yi"]),
@@ -352,7 +351,7 @@ SECTIONS_9_TO_19 = {
     "Bamu": ("Bamum", "syllabary", "LTR", "full", "Bamum", []),
 }
 # The sections that each record cites, in order of first mention.
-SECTIONS_9_TO_19_CITED = {"Syrc": ["9.3.1", "10.4.1"], "Talu": ["16.6.1"], "Tavt": ["16.8.1"],
+SECTIONS_9_TO_19_CITED = {"Talu": ["16.6.1"], "Tavt": ["16.8.1"],
                           "Yiii": ["18.7.1"], "Bopo": ["18.3.1"], "Nkoo": ["19.4.1"], "Bamu": ["19.6.1"]}
 
 
@@ -373,23 +372,21 @@ def test_a_record_from_chapters_9_to_19_cites_its_sections(code):
     assert list(dict.fromkeys(cited)) == SECTIONS_9_TO_19_CITED[code]
 
 
-@pytest.mark.parametrize("code", ["Syrc", "Talu", "Yiii", "Bopo", "Nkoo", "Tavt"])
+@pytest.mark.parametrize("code", ["Talu", "Yiii", "Bopo", "Nkoo", "Tavt"])
 def test_each_inference_of_a_record_is_stated(code):
     # A feature that no quote gives outright is marked in the source.
     source = RECORDS[code]["source"]
     assert "inference" in source or "none, because" in source
 
 
-def test_syriac_ancestry_is_an_inference_from_two_sections():
-    source = RECORDS["Syrc"]["source"]
-    assert "ancestor_scripts [Aramaic, Phoenician] is an inference" in source
-    assert "places the Syriac language, not the script, in the Aramaic branch" in source
-
-
-def test_syriac_is_nearer_to_arabic_and_hebrew_than_to_latin():
-    assert script_distance_by_name("Syrc", "Arab") < script_distance_by_name("Syrc", "Latn")
-    assert script_distance_by_name("Syrc", "Hebr") < script_distance_by_name("Syrc", "Latn")
-    assert script_distance_by_name("Syrc", "Armi") < script_distance_by_name("Syrc", "Latn")
+def test_syriac_has_no_record_because_its_type_is_not_stated():
+    # Section 9.3.1 says «the letters of the alphabet» and states no type. The chapter 9
+    # introduction says Syriac is «normally written with vocalization», so a partial
+    # vowel marking by analogy to Arabic contradicts the source.
+    assert "Syrc" in NO_TYPOLOGY_RECORD and "Syrc" not in RECORDS
+    # For a later record, the ancestor sentences are section 9.5.1 («from a cursivized
+    # form of the Aramaic script (as did the Syriac script)») and section 10.3.1
+    # («Phoenician alphabet is a forerunner of the ... Syriac scripts»).
 
 
 def test_new_tai_lue_ends_its_chain_at_mon():
@@ -417,6 +414,7 @@ def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
 # Codes whose section in a saved chapter lacks a feature, with the chapter file
 # key, the heading of the section and the features it does not state.
 MISSING_FEATURE = {
+    "Syrc": ("9", "#9.3.1 Syriac", ["type"]),
     "Sinh": ("13", "#13.2.1 Sinhala", ["directionality"]),
     "Mtei": ("13", "#13.7.1 Meetei Mayek", ["directionality"]),
     "Cakm": ("13", "#13.13.1 Chakma", ["directionality"]),
@@ -430,7 +428,7 @@ MISSING_FEATURE = {
 }
 FEATURE_WORDS = {
     "directionality": r"(left|right)[ -]to[ -](left|right)|top[ -]to[ -]bottom|directionality",
-    "type": r"\b(alphabet|abugida|syllabary|abjad)\b",
+    "type": r"\b(abugida|syllabary|abjad)\b|(?<!letters of the )\balphabet\b",
 }
 
 

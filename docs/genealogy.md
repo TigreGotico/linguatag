@@ -147,7 +147,7 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 ## Compare writing systems
 
-`script_distance_by_name` compares two of the 60 records of `scripts.json`, which are 59 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and ancestor scripts. A script that the other lists as an ancestor counts as one of its own ancestors. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+`script_distance_by_name` compares two of the 59 records of `scripts.json`, which are 58 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and ancestor scripts. A script that the other lists as an ancestor counts as one of its own ancestors. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
 Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
 
@@ -185,7 +185,7 @@ print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.
 | `places.json` | The latitude and longitude of each tag that has a point. `mwr` has no point of its own: it takes the point of its default member `rwr` (Glottolog 5.4 marw1260) |
 | `times.json` | The start year and end year of each tag that has a period. The start year is the year of the earliest attested distinct variety. The start year of a node is not earlier than the start year of its nearest ancestor that has one. The test data lists the known exceptions. A living language has `null` as its end year. The `sources` table gives the source of a corrected period; `NOT FOUND` marks a period that no source supports: the period is removed, or the record states that it stays as an editorial estimate, and `WIKIPEDIA-ONLY` marks a year with no primary source |
 | `lects.json` | Each private-use lect with its name and the lists `regions`, `islands`, `cities` and `areas` that it covers |
-| `scripts.json` | The 60 records by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
+| `scripts.json` | The 59 records by ISO 15924 code, with their English names and their aliases. A record can name its sources in a `source` field. The distance of each pair of script types, and `type_distances_source`, which says that the order follows Unicode 16.0 section 6.1 and that the numbers are editorial |
 
 Each file names the orthography2ipa commit that it comes from in its `source` field. After a first build, people edit these files in linguatag. An orthography2ipa spec states the regions, islands, cities and areas of a lect in prose only, and the build script copies no prose. So people fill the coverage lists of `lects.json` by hand:
 

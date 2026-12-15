@@ -43,7 +43,7 @@ UCD_SCRIPTS = {
     "Phli": ["Inscriptional_Pahlavi"], "Avst": ["Avestan"], "Xpeo": ["Old_Persian"],
     "Egyp": ["Egyptian_Hieroglyphs"], "Merc": ["Meroitic_Cursive"], "Tagb": ["Tagbanwa"],
     "Batk": ["Batak"],
-    "Syrc": ["Syriac"], "Talu": ["New_Tai_Lue"], "Tavt": ["Tai_Viet"], "Yiii": ["Yi"],
+    "Talu": ["New_Tai_Lue"], "Tavt": ["Tai_Viet"], "Yiii": ["Yi"],
     "Bopo": ["Bopomofo"], "Nkoo": ["Nko"], "Bamu": ["Bamum"],
 }
 
