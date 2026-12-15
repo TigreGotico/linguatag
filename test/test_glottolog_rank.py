@@ -7,7 +7,7 @@ in a closer tier must score above one in a farther tier.
 The test tracks a roadmap target: for leader languages, ``ancestry_similarity``
 follows the Glottolog branch order. ``docs/genealogy.md`` does not promise this
 (it says the shape can differ).
-Pairs in ``TIE_FAIL`` and ``INVERSION_FAIL`` fail today and are strict xfail.
+Pairs in ``INVERSION_FAIL`` fail by design and are strict xfail.
 """
 import json
 from pathlib import Path
@@ -18,21 +18,13 @@ from linguatag import ancestry_similarity
 
 TIERS = json.loads((Path(__file__).parent / "data" / "glottolog_rank.json").read_text())["languages"]
 
-# Pairs that tie: the two relatives part at the same depth, so the rule gives them one value.
-TIE_FAIL = {
-    "pt": "oc>fr",
-    "es": "oc>fr",
-    "mwr": "gu>hi gu>ur",
-}
-# Pairs that invert: a contact link lifts the farther relative past the closer one.
+# A pair that inverts by design: Grierson 1927, LSI I.1, p. 127 puts Nepali under the Avantya Apabhramsa,
+# so mwr and ne share a node below the one that mwr shares with gu.
 INVERSION_FAIL = {
-    "mwr": "gu>ne",
+    "mwr": {"gu>ne"},
 }
-TIE_FAIL = {lang: set(pairs.split()) for lang, pairs in TIE_FAIL.items()}
-INVERSION_FAIL = {lang: set(pairs.split()) for lang, pairs in INVERSION_FAIL.items()}
-OC_REASON = "sources differ: Glottolog and the Occitano-Romance tradition group oc with Catalan"
-GU_REASON = ("sources differ: Glottolog groups gu with Rajasthani [guja1255]; Grierson 1927, LSI I.1, p. 126 derives gu "
-             "from the Gaurjara and Rajasthani from the Avantya Apabhramsa, and p. 127 puts Pahari (ne) under the Avantya")
+NE_REASON = ("kept by design: Grierson 1927, LSI I.1, p. 127 puts Pahari (ne) under the Avantya Apabhramsa, "
+             "the parent of Rajasthani (mwr) on p. 126; Glottolog puts ne under the Northern zone [indo1310]")
 
 
 def _rows():
@@ -43,8 +35,8 @@ def _rows():
                 for a in closer:
                     for b in farther:
                         pair, marks = f"{a}>{b}", []
-                        if pair in TIE_FAIL.get(lang, ()) or pair in INVERSION_FAIL.get(lang, ()):
-                            marks.append(pytest.mark.xfail(strict=True, reason=GU_REASON if lang == "mwr" else OC_REASON))
+                        if pair in INVERSION_FAIL.get(lang, ()):
+                            marks.append(pytest.mark.xfail(strict=True, reason=NE_REASON))
                         yield pytest.param(lang, a, b, marks=marks, id=f"{lang}:{a}>{b}")
 
 

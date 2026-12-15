@@ -139,8 +139,8 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("raj", "inc-x-avantya", "the Āvantya … was the parent of Rājasthānī"),
     ("gu", "inc-x-gaurjara", "yet another, Gaurjara, of the modern Gujarātī"),
     ("psu-x-apabhram", "inc-x-nagara", "which was the parent of Western Hindī"),
-    ("inc-x-nagara", "psu", "«Nāgara Apabhraṁśa»"), ("inc-x-avantya", "inc-x-nagara", "most important progenitor"),
-    ("inc-x-gaurjara", "inc-x-nagara", "Gaurjara"), ("x-clade-indo1310", "inc-x-avantya", "Āvantya Apabhraṁśa"),
+    ("inc-x-nagara", "psu", "«Nāgara Apabhraṁśa»"), ("inc-x-avantya", "x-clade-guja1255", "most important progenitor"),
+    ("inc-x-gaurjara", "x-clade-guja1255", "Gaurjara"), ("x-clade-guja1255", "inc-x-nagara", "Gujarâtî and Mârwârî"), ("x-clade-indo1310", "inc-x-avantya", "Āvantya Apabhraṁśa"),
     ("ne", "x-clade-indo1310", "Turner names no Prakrit stage"),
     ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "raj", "guja1253"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr-x-northern", "Shekhawati"), ("wry", "mwr", "Merwari"),
@@ -590,7 +590,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 195
+    assert len(data["sources"]) == 196
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1444,11 +1444,25 @@ def test_italian_and_romanian_part_above_italian_and_french():
     assert ancestry_similarity("it-IT", "fr-FR") > ancestry_similarity("it-IT", "ro-RO")
 
 
-def test_occitan_stays_under_gallo_romance_and_its_record_cites_its_source_and_the_difference():
-    assert ancestors("oc-provenc")[:3] == ["oc", "x-clade-gallorom", "la-x-gallia"]
-    assert "[sout3183]" in _raw_data("genealogy.json")["sources"]["oc"]
+def test_occitan_hangs_from_the_southwestern_shifted_romance_node_and_its_record_keeps_the_dissent():
+    assert ancestors("oc-provenc")[:3] == ["oc", "la-x-hispania", "x-clade-west2813"]
+    assert family("oc") == family("oc-provenc") == "Indo-European > Italic > Romance"
+    assert catalog_ids("la-x-hispania")["glottolog_code"] == "sout3183"
     record = _raw_data("genealogy.json")["sources"]["oc"]
-    assert "so the sources differ" in record and "Sichel-Bazin, Buthke & Meisenburg 2012" in record
+    assert "occi1239-classification" in record and "sout3183" in record
+    assert "Recorded dissent: Cerquiglini 1999" in record and "Sichel-Bazin, Buthke & Meisenburg 2012" in record
+
+
+def test_gujarati_and_rajasthani_share_the_glottolog_clade_below_the_nagara_apabhramsa():
+    nodes = _raw_data("genealogy.json")["nodes"]
+    assert nodes["x-clade-guja1255"]["parent"] == "inc-x-nagara"
+    assert nodes["x-clade-guja1255"]["glottolog_code"] == "guja1255" and nodes["x-clade-guja1255"]["clade"] is True
+    assert nodes["inc-x-gaurjara"]["parent"] == nodes["inc-x-avantya"]["parent"] == "x-clade-guja1255"
+    assert ancestors("gu")[:3] == ["inc-x-gaurjara", "x-clade-guja1255", "inc-x-nagara"]
+    record = _raw_data("genealogy.json")["sources"]["x-clade-guja1255"]
+    assert "raja1256-classification" in record and "p. 21" in record and "Tessitori 1914" in record
+    assert "inc-x-avantya, which hangs from x-clade-guja1255" in _raw_data("genealogy.json")["sources"]["mwr"]
+    assert "inc-x-owr" not in _raw_data("genealogy.json")["sources"]["mwr"].split("and raj hangs from")[1]
 
 
 @pytest.mark.parametrize("tag", ["la-x-italia"])

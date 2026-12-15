@@ -154,8 +154,8 @@ The `standards` table of `linguatag/data/lects.json` names the standard lects of
 | `gmh-x-wikt` | Middle High German (Wiktionary title-form spelling) | `gmh` | - |
 | `hak-Latn-x-phak-fa-su` | Hakka Chinese — Phák-fa-sṳ | `hak` | - |
 | `hi-x-hindosta` | Hindōstānī (Western Hindi) | `hi` | 3 |
-| `inc-x-avantya` | - | `inc-x-nagara` | - |
-| `inc-x-gaurjara` | - | `inc-x-nagara` | - |
+| `inc-x-avantya` | - | `x-clade-guja1255` | - |
+| `inc-x-gaurjara` | - | `x-clade-guja1255` | - |
 | `inc-x-magadhi` | - | `sa` | - |
 | `inc-x-magadhi-apabhram` | - | `inc-x-magadhi` | - |
 | `inc-x-nagara` | - | `psu` | - |
