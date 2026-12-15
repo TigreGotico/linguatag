@@ -109,3 +109,18 @@ def test_no_code_reads_a_proto_language():
 def test_a_member_is_near_its_collective_code(tag, code):
     node = _lineage._COLLECTIVE_NODES[code]
     assert ancestry_similarity(tag, code) == ancestry_similarity(tag, node) > 0
+
+
+def test_unresolved_codes_read_an_alias_or_no_node():
+    nodes = _nodes()
+    aliased = {"bh": "bho", "bih": "bho", "him": "srx"}
+    unresolved = [code for code, record in _raw_registry("language").items()
+                  if record.get("scope") == "collection"
+                  and code not in nodes and code not in _lineage._COLLECTIVE_NODES]
+    assert len(unresolved) == 53
+    for code, language in aliased.items():
+        assert code in unresolved
+        assert _lineage._key(code) == language
+    bare = [code for code in unresolved if code not in aliased]
+    assert len(bare) == 50
+    assert [code for code in bare if parent(code) is not None or family(code) != ""] == []
