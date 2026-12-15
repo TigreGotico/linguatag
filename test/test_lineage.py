@@ -72,9 +72,9 @@ def test_geographic_distance_by_the_spherical_law_of_cosines():
 
 
 def test_script_distance_of_latin_and_cyrillic():
-    # The two differ only in their lineages: {Latin, Etruscan, Greek, Phoenician}
-    # and {Cyrillic, Greek, Phoenician} share 2 of 5, so 0.25 * (1 - 2/5).
-    assert script_distance_by_name("Latin", "Cyrillic") == pytest.approx(0.25 * 3 / 5)
+    # The two differ only in their ancestor scripts: they share Greek and
+    # Phoenician of Etruscan, Greek and Phoenician, so 0.25 * (1 - 2/3).
+    assert script_distance_by_name("Latin", "Cyrillic") == pytest.approx(0.25 / 3)
     assert script_distance_by_name("Latin", "Latin") == 0.0
 
 

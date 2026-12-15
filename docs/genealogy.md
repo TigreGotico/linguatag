@@ -147,7 +147,7 @@ print(temporal_distance("pt-PT", "qqq-x-nothing"))         # None
 
 ## Compare writing systems
 
-`script_distance_by_name` compares two of the 53 records of `scripts.json`, which are 52 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and lineage (the script and its ancestor scripts). `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
+`script_distance_by_name` compares two of the 53 records of `scripts.json`, which are 52 writing systems and `Qaaa` (the private-use code of the IPA reconstruction), by their type, direction, vowel marking, case and ancestor scripts. A script that the other lists as an ancestor counts as one of its own ancestors. `script_features` gives the typology of one system, and `script_distance` compares two such typologies.
 
 Each call takes the ISO 15924 code of a script (`Deva`) or its English name (`Devanagari`). The result of `likely_script` goes in directly. The code `Kana` (Katakana) reads the record of the two Japanese syllabaries, `Hrkt`.
 
@@ -165,13 +165,13 @@ Many scripts of `likely_script` have no record, for example `Tfng` and `Khmr`. `
 
 ```python
 from linguatag import likely_script, script_distance, script_distance_by_name, script_features
-print(round(script_distance_by_name("Deva", "Beng"), 4))   # 0.1667
+print(script_distance_by_name("Deva", "Beng"))               # 0.05
 print(script_features(likely_script("hi"))["name"])          # Devanagari
 print(script_distance_by_name("Hans", "Hant"))               # 0.0
 print(script_distance_by_name("Odia", "Orya"))               # 0.0
 
-print(round(script_distance_by_name("Latin", "Greek"), 4))   # 0.125
-print(round(script_distance_by_name("Latin", "Arabic"), 4)) # 0.5843
+print(round(script_distance_by_name("Latin", "Greek"), 4))   # 0.0833
+print(round(script_distance_by_name("Latin", "Arabic"), 2))  # 0.57
 print(round(script_distance_by_name("Latin", "Hanzi"), 2))   # 0.81
 print(script_features("Arabic")["type"])                     # abjad
 print(script_distance(script_features("Latin"), script_features("Latin")))  # 0.0

@@ -66,7 +66,7 @@ def test_code_and_name_give_the_same_record(code):
 
 def test_devanagari_and_bengali_are_apart():
     d = script_distance_by_name("Deva", "Beng")
-    assert d == pytest.approx(0.25 * 2 / 3)  # lineages {Deva, Brahmi} and {Beng, Brahmi} share 1 of 3
+    assert d == pytest.approx(0.05)
     assert d == script_distance_by_name("Beng", "Deva") == script_distance_by_name("Bengali", "Devanagari")
 
 
@@ -192,8 +192,8 @@ def test_odia_reads_the_oriya_record():
 
 
 @pytest.mark.parametrize("code", ["Gujr", "Orya", "Mlym", "Mymr", "Khmr"])
-def test_a_brahmic_abugida_is_near_devanagari_and_far_from_latin_and_arabic(code):
-    assert script_distance_by_name(code, "Deva") == pytest.approx(0.25 * 2 / 3)
+def test_a_brahmic_abugida_is_at_the_floor_from_devanagari(code):
+    assert script_distance_by_name(code, "Deva") == pytest.approx(0.05)
     assert script_distance_by_name(code, "Latn") == pytest.approx(0.56)
     assert script_distance_by_name(code, "Arab") == pytest.approx(0.61)
 
@@ -357,17 +357,21 @@ def test_an_ancestor_with_a_record_is_named_like_the_record():
     ("Cyrl", "Grek", "Latn"),
     ("Copt", "Grek", "Latn"),
     ("Prti", "Armi", "Hebr"),
-    ("Cyrl", "Grek", "Armn"),
 ])
 def test_a_script_is_nearer_to_its_ancestor_than_to_a_script_beside_it(child, parent, other):
     assert script_distance_by_name(child, parent) < script_distance_by_name(child, other)
 
 
-def test_cyrillic_and_greek_values():
-    # lineages {Cyrillic, Greek, Phoenician} and {Greek, Phoenician} share 2 of 3
-    assert script_distance_by_name("Cyrl", "Grek") == pytest.approx(0.25 / 3)
-    # with Latin, 2 of 5 are shared
-    assert script_distance_by_name("Cyrl", "Latn") == pytest.approx(0.25 * 3 / 5)
+def test_a_parent_has_full_ancestor_credit_and_sisters_keep_it():
+    # Greek is listed by Cyrillic, so Greek counts it: ancestors {Greek, Phoenician}
+    # on both sides, the term is 0 and the floor 0.05 stays.
+    assert script_distance_by_name("Cyrl", "Grek") == pytest.approx(0.05)
+    # Cyrillic {Greek, Phoenician} vs Latin {Etruscan, Greek, Phoenician}: 2 of 3 shared.
+    assert script_distance_by_name("Cyrl", "Latn") == pytest.approx(0.25 / 3)
+    # Deva and Beng list the same ancestors {Brahmi}: the term is 0 at the floor.
+    assert script_distance_by_name("Deva", "Beng") == pytest.approx(0.05)
+    # Imperial Aramaic is listed as "Aramaic" by Parthian.
+    assert script_distance_by_name("Prti", "Armi") == pytest.approx(0.05)
 
 
 def test_script_distance_is_symmetric_and_zero_on_itself():
