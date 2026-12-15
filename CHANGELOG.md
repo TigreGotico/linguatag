@@ -1,8 +1,8 @@
 # Changelog
 
-## [7.5.12a1](https://github.com/TigreGotico/linguatag/tree/7.5.12a1) (2026-12-15)
+## [7.5.13a1](https://github.com/TigreGotico/linguatag/tree/7.5.13a1) (2026-12-15)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.11a1...7.5.12a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.11a1...7.5.13a1)
 
 **Merged pull requests:**
 
@@ -389,7 +389,6 @@
 **Merged pull requests:**
 
 - fix: support Python 3.10 [\#395](https://github.com/TigreGotico/linguatag/pull/395) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: date Extremaduran from the 1579 Cáceres letter [\#392](https://github.com/TigreGotico/linguatag/pull/392) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.0a1](https://github.com/TigreGotico/linguatag/tree/4.0.0a1) (2026-12-07)
 
