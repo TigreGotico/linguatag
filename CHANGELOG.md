@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.5a1](https://github.com/TigreGotico/linguatag/tree/7.5.5a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.4a1...7.5.5a1)
+
+**Merged pull requests:**
+
+- fix: script records for twelve Unicode scripts and four aliases [\#477](https://github.com/TigreGotico/linguatag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.4a1](https://github.com/TigreGotico/linguatag/tree/7.5.4a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.3a1...7.5.4a1)
@@ -385,10 +393,6 @@
 ## [2.4.0a1](https://github.com/TigreGotico/linguatag/tree/2.4.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.3.0a1...2.4.0a1)
-
-**Merged pull requests:**
-
-- feat: add the Kabyle tribes of Naït-Zerrad 2004 as areas [\#375](https://github.com/TigreGotico/linguatag/pull/375) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.3.0a1](https://github.com/TigreGotico/linguatag/tree/2.3.0a1) (2026-12-07)
 
