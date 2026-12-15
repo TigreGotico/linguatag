@@ -19,12 +19,12 @@ FEATURE_KEYS = {"name", "type", "directionality", "has_case", "vowel_marking", "
 # has no typology record for. A record needs a saved source for each feature.
 # This set can only shrink. Laoo, Mong and Jpan stay in it for a reason that is
 # final, not for a lack of work (see `FINAL_EXCLUSIONS`). Of the other codes,
-# the ones in `MISSING_FEATURE` have a section in Unicode chapters 7 to 19 that
-# lacks a feature, and Cans, Osge, Sgnw and Seal have no section in a saved
-# chapter (see `test_a_script_with_no_saved_section_has_no_record`).
+# the ones in `MISSING_FEATURE` have a section in Unicode chapters 7 to 21 that
+# lacks a feature, and Seal has no section in any saved chapter (see
+# `test_a_script_with_no_saved_section_has_no_record`).
 NO_TYPOLOGY_RECORD = frozenset({
     "Bali", "Brah", "Cakm", "Cans", "Cham", "Goth", "Ital", "Java", "Jpan", "Kali",
-    "Lana", "Laoo", "Lisu", "Mong", "Mtei", "Osge", "Phnx", "Plrd", "Rjng", "Saur",
+    "Lana", "Laoo", "Lisu", "Mong", "Mtei", "Phnx", "Plrd", "Rjng", "Saur",
     "Seal", "Sgnw", "Sinh", "Sogd", "Sora", "Syrc", "Takr", "Tale", "Ugar", "Xsux",
 })
 
@@ -278,6 +278,8 @@ CHAPTER_FILES = {
     "17": "unicode16_core_ch17_southeast_asia_II.md",
     "18": "unicode16_core_ch18_east_asia.md",
     "19": "unicode16_core_ch19_africa.md",
+    "20": "unicode16_core_ch20_americas.md",
+    "21": "unicode16_core_ch21_notational_systems.md",
 }
 STANDARDS = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Reference" / "Standards"
 
@@ -314,7 +316,7 @@ def test_the_saved_mongolian_section_says_vertical_writing():
     assert "written vertically from top to bottom in columns running from left to right" in text
 
 
-SECTIONS_7_TO_17 = {
+SECTIONS_7_TO_20 = {
     "Copt": ("Coptic", "alphabet", "LTR", True, "full", "Coptic", ["Greek", "Phoenician"]),
     "Cprt": ("Cypriot syllabary", "syllabary", "RTL", False, "full", "Cypriot Syllabary", []),
     "Linb": ("Linear B", "syllabary", "LTR", False, "full", "Linear B Syllabary", []),
@@ -328,11 +330,12 @@ SECTIONS_7_TO_17 = {
     "Merc": ("Meroitic Cursive", "alphabet", "RTL", False, "inherent", "Meroitic Cursive", []),
     "Tagb": ("Tagbanwa", "abugida", "LTR", False, "inherent", "Tagbanwa", ["Brahmi"]),
     "Batk": ("Batak", "abugida", "LTR", False, "inherent", "Batak", ["Brahmi"]),
+    "Osge": ("Osage", "alphabet", "LTR", True, "full", "Osage", ["Latin"]),
 }
 
-@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_17))
-def test_a_record_from_chapters_7_to_17_holds_the_stated_features(code):
-    name, type_, direction, case, vowels, block, ancestors = SECTIONS_7_TO_17[code]
+@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_20))
+def test_a_record_from_chapters_7_to_20_holds_the_stated_features(code):
+    name, type_, direction, case, vowels, block, ancestors = SECTIONS_7_TO_20[code]
     assert script_features(code) == {"name": name, "type": type_, "directionality": direction,
                                      "has_case": case, "vowel_marking": vowels,
                                      "unicode_block": block, "ancestor_scripts": ancestors}
@@ -372,7 +375,7 @@ def test_a_record_from_chapters_9_to_19_cites_its_sections(code):
     assert list(dict.fromkeys(cited)) == SECTIONS_9_TO_19_CITED[code]
 
 
-@pytest.mark.parametrize("code", ["Talu", "Yiii", "Bopo", "Nkoo", "Tavt"])
+@pytest.mark.parametrize("code", ["Talu", "Yiii", "Bopo", "Nkoo", "Tavt", "Osge"])
 def test_each_inference_of_a_record_is_stated(code):
     # A feature that no quote gives outright is marked in the source.
     source = RECORDS[code]["source"]
@@ -396,7 +399,7 @@ def test_new_tai_lue_ends_its_chain_at_mon():
 
 
 @pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
-@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_17) + sorted(SECTIONS_9_TO_19))
+@pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_20) + sorted(SECTIONS_9_TO_19))
 def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
     # A quote belongs to the chapter of the section number that precedes it.
     source = RECORDS[code]["source"]
@@ -425,6 +428,8 @@ MISSING_FEATURE = {
     "Cham": ("16", "#16.10.1 Cham", ["directionality"]),
     "Lisu": ("18", "#18.9.1 Lisu", ["directionality"]),
     "Plrd": ("18", "#18.10.1 Miao", ["type"]),
+    "Cans": ("20", "# 20.2.1 Unified Canadian Aboriginal Syllabics", ["directionality"]),
+    "Sgnw": ("21", "# 21.7.1 Sutton SignWriting", ["directionality"]),
 }
 FEATURE_WORDS = {
     "directionality": r"(left|right)[ -]to[ -](left|right)|top[ -]to[ -]bottom|directionality",
@@ -445,7 +450,7 @@ def test_the_saved_section_of_each_of_those_scripts_lacks_the_feature(code):
     chapter, heading, missing = MISSING_FEATURE[code]
     lines = (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8").split("\n")
     start = next(i for i, line in enumerate(lines) if line.strip().startswith(heading))
-    end = next(i for i in range(start + 1, len(lines)) if re.match(r"\s*#\d+\.\d+", lines[i]))
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"\s*#\s*\d+\.\d+", lines[i])), len(lines))
     section = "\n".join(lines[start:end])
     assert len(section) > 1500
     for feature in missing:
@@ -461,20 +466,34 @@ def test_the_saved_sections_that_state_a_direction_match_the_words_of_the_check(
     assert re.search(FEATURE_WORDS["directionality"], "\n".join(lines[start:end]), re.I)
 
 
-NO_SAVED_SECTION = {"Cans": "Canadian Aboriginal", "Osge": "Osage", "Sgnw": "SignWriting"}
-
-
-@pytest.mark.parametrize("code", sorted(NO_SAVED_SECTION) + ["Seal"])
-def test_a_script_with_no_saved_section_has_no_record(code):
-    assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+def test_a_script_with_no_saved_section_has_no_record():
+    assert "Seal" in NO_TYPOLOGY_RECORD and "Seal" not in RECORDS
 
 
 @pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
-@pytest.mark.parametrize("code", sorted(NO_SAVED_SECTION))
-def test_no_saved_chapter_has_a_section_heading_for_those_scripts(code):
+def test_no_saved_chapter_has_a_section_heading_for_seal_and_chapters_20_to_24_do_not_name_it():
+    # Chapter 14 names a seal script of Phags-pa, which is another script.
     for path in STANDARDS.glob("unicode16_core_ch*.md"):
-        for line in path.read_text(encoding="utf-8").split("\n"):
-            assert not (re.match(r"\s*#\d+\.\d+", line) and NO_SAVED_SECTION[code] in line), path.name
+        text = path.read_text(encoding="utf-8")
+        assert not re.search(r"^\s*#\s*\d+\.\d+.*\bSeal\b", text, re.M), path.name
+        if re.search(r"_ch2[0-4]_", path.name):
+            assert not re.search(r"seal script|small seal|large seal", text, re.I), path.name
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+def test_the_saved_sutton_signwriting_section_states_a_featural_system_and_no_direction():
+    text = (STANDARDS / CHAPTER_FILES["21"]).read_text(encoding="utf-8")
+    assert "Sutton SignWriting is a featural writing system" in text
+    assert "arranged in two-dimensional layout" in text
+    assert set(DATA["scripts"][c]["directionality"] for c in RECORDS) == {"LTR", "RTL"}
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+def test_the_saved_osage_names_list_has_vowel_letters():
+    # The vowel_marking of the Osage record rests on these letter names.
+    names = (STANDARDS / "unicode16_NamesList.txt").read_text(encoding="utf-8")
+    for vowel in ("A", "E", "I", "O", "U"):
+        assert f"OSAGE CAPITAL LETTER {vowel}\n" in names, vowel
 
 
 @pytest.mark.parametrize("code, missing", [
@@ -496,8 +515,8 @@ ANCESTOR_RECORD_NAME = {"Aramaic": "Imperial Aramaic"}
 def test_an_ancestor_with_a_record_is_named_like_the_record():
     names = {record["name"] for record in RECORDS.values()}
     ancestors = {a for record in RECORDS.values() for a in record["ancestor_scripts"]}
-    assert {ANCESTOR_RECORD_NAME.get(a, a) for a in ancestors} & names == {"Greek", "Imperial Aramaic", "Tibetan"}
-    assert ancestors & names == {"Greek", "Tibetan"}
+    assert {ANCESTOR_RECORD_NAME.get(a, a) for a in ancestors} & names == {"Greek", "Imperial Aramaic", "Latin", "Tibetan"}
+    assert ancestors & names == {"Greek", "Latin", "Tibetan"}
 
 
 @pytest.mark.parametrize("child,parent,other", [
