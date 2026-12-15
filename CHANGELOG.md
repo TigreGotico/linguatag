@@ -1,5 +1,21 @@
 # Changelog
 
+## [7.5.3a1](https://github.com/TigreGotico/linguatag/tree/7.5.3a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.2a1...7.5.3a1)
+
+**Merged pull requests:**
+
+- fix: source records for the Prakrit, Apabhramsa and Magadhi periods [\#475](https://github.com/TigreGotico/linguatag/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [7.5.2a1](https://github.com/TigreGotico/linguatag/tree/7.5.2a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.1a1...7.5.2a1)
+
+**Merged pull requests:**
+
+- fix: hang Danish and Swedish where Glottolog puts them [\#476](https://github.com/TigreGotico/linguatag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.1a1](https://github.com/TigreGotico/linguatag/tree/7.5.1a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.0a1...7.5.1a1)
@@ -378,17 +394,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.1.0a1...2.2.0a1)
 
-**Merged pull requests:**
-
-- feat: add the Marwari lects of Grierson 1908 with cited places [\#370](https://github.com/TigreGotico/linguatag/pull/370) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [2.1.0a1](https://github.com/TigreGotico/linguatag/tree/2.1.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.0.2a1...2.1.0a1)
-
-**Merged pull requests:**
-
-- feat: lect\_places gives named areas; Hindostani areas from Grierson 1916 [\#371](https://github.com/TigreGotico/linguatag/pull/371) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.0.2a1](https://github.com/TigreGotico/linguatag/tree/2.0.2a1) (2026-12-06)
 

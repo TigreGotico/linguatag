@@ -2,8 +2,8 @@
  "files": [
   [
    "genealogy.json",
-   1125.637,
-   7919
+   1128.466,
+   7927
   ],
   [
    "places.json",
@@ -42,13 +42,13 @@
   ],
   [
    "times.json",
-   25.014,
-   593
+   26.434,
+   596
   ],
   [
    "scripts.json",
-   20.221,
-   75
+   20.106,
+   74
   ],
   [
    "language_matching.json",

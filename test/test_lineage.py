@@ -104,6 +104,29 @@ def test_a_period_record_has_a_source(tag):
     assert sources[_key(tag)]
 
 
+LEADER_LANGUAGES = ["pt", "es", "fr", "it", "de", "nl", "da", "kab", "hi", "bn", "mwr"]
+
+
+@pytest.mark.parametrize("tag", LEADER_LANGUAGES)
+def test_every_dated_node_on_a_leader_chain_has_a_period_record(tag):
+    times = _raw_data("times.json")
+    dated = [node for node in [_key(tag), *ancestors(tag)] if node in times["years"]]
+    assert [node for node in dated if not times["sources"].get(node)] == []
+
+
+def test_a_period_that_starts_before_our_era_counts_its_overlap_in_years():
+    # inc-x-magadhi is [-600, 600] and sa is [-1500, open]: the shared span is
+    # 600 - (-600) = 1200 years of the 2025 - (-1500) = 3525 years in all.
+    assert temporal_distance("inc-x-magadhi", "sa") == pytest.approx(1 - 1200 / 3525)
+    assert temporal_distance("sa", "inc-x-magadhi") == pytest.approx(1 - 1200 / 3525)
+
+
+def test_gem_x_north_has_no_period_without_a_source():
+    assert "gem-x-north" not in _raw_data("times.json")["years"]
+    assert _raw_data("times.json")["sources"]["gem-x-north"].startswith("NOT FOUND")
+    assert temporal_distance("gem-x-north", "da") is None
+
+
 @pytest.mark.parametrize("other", ["pt-PT", "pt"])
 def test_pt_br_is_one_minus_the_shared_span_over_the_whole_span_to_pt_pt(other):
     # pt reads the pt-PT period. Both are open-ended to 2025: the shared span
@@ -139,8 +162,8 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("raj", "inc-x-avantya", "the Āvantya … was the parent of Rājasthānī"),
     ("gu", "inc-x-gaurjara", "yet another, Gaurjara, of the modern Gujarātī"),
     ("psu-x-apabhram", "inc-x-nagara", "which was the parent of Western Hindī"),
-    ("inc-x-nagara", "psu", "«Nāgara Apabhraṁśa»"), ("inc-x-avantya", "inc-x-nagara", "most important progenitor"),
-    ("inc-x-gaurjara", "inc-x-nagara", "Gaurjara"), ("x-clade-indo1310", "inc-x-avantya", "Āvantya Apabhraṁśa"),
+    ("inc-x-nagara", "psu", "«Nāgara Apabhraṁśa»"), ("inc-x-avantya", "x-clade-guja1255", "most important progenitor"),
+    ("inc-x-gaurjara", "x-clade-guja1255", "Gaurjara"), ("x-clade-guja1255", "inc-x-nagara", "Gujarâtî and Mârwârî"), ("x-clade-indo1310", "inc-x-nagara", "Recorded dissent: Grierson 1927"),
     ("ne", "x-clade-indo1310", "Turner names no Prakrit stage"),
     ("bgq", "mwr-x-northern", "bagr1243"), ("gju", "raj", "guja1253"),
     ("dhd", "mwr", "Dhundari"), ("mtr", "mwr", "Mewari"), ("swv", "mwr-x-northern", "Shekhawati"), ("wry", "mwr", "Merwari"),
@@ -590,7 +613,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 195
+    assert len(data["sources"]) == 199
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -610,7 +633,7 @@ def test_no_sourced_lineage_edge_is_not_found():
     ("pt", "pt-PT-x-medieval"), ("pt-BR", "pt-PT-x-medieval"), ("hi", "psu-x-apabhram"),
     ("bn", "inc-x-magadhi-apabhram"), ("mwr", "raj"), ("nl", "dum"), ("de", "gmh"),
     ("es", "es-ES-x-medieval"), ("fr", "x-clade-cent2283"), ("it", "x-clade-italorom"),
-    ("da", "x-clade-eastnord"), ("kab", "ber-x-kabyle-atlas"), ("es-CO", "es-ES"),
+    ("da", "x-clade-sout3248"), ("kab", "ber-x-kabyle-atlas"), ("es-CO", "es-ES"),
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag, expected):
     data = _raw_data("genealogy.json")
@@ -849,17 +872,17 @@ def test_a_weighted_parent_link_follows_the_parent_field():
 @pytest.mark.parametrize("tag, chain", [
     # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
     # icel1247, faro1244, oldn1244 and swed1254. icel1246 is Icelandic-Faroese.
-    ("da", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
+    ("da", ["x-clade-sout3248", "gem-x-north", "gem-x-north-west"]),
     ("no", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
     ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
     ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
     ("is", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("fo", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("non", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
-    ("sv", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
+    ("sv", ["x-clade-east2781", "x-clade-east2780", "x-clade-nort3266"]),
 ])
 def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
-    assert ancestors(tag)[:3] == chain
+    assert ancestors(tag)[:len(chain)] == chain
     assert family(tag) == "Indo-European > Germanic > Northwest Germanic > North Germanic"
 
 
@@ -1131,9 +1154,9 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
      "The normative variety of standard Italian is historically a variety of Central Italo-Romance"),
     ("es-ES", "es-ES-x-medieval", "Melis, Flores & Bogard 2003", "printed p. 1",
      "establecen dos grandes etapas en su evolución: el español medieval y el español moderno"),
-    ("da", "x-clade-eastnord", "Gooskens 2020", "printed p. 761",
-     "subdivided genetically into East Germanic (Danish and Swedish)"),
-    ("sv", "x-clade-eastnord", "Gooskens 2020", "printed p. 763",
+    ("da", "x-clade-sout3248", "dani1285-classification", "nort3160/sout3248",
+     "Recorded dissent: Gooskens 2020"),
+    ("sv", "x-clade-east2781", "swed1254-classification", "nort3266/east2780/east2781",
      "Figure 32.1"),
     ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
      "del andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
@@ -1147,21 +1170,49 @@ def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phra
     assert "Catalog only" not in source
 
 
-def test_danish_and_swedish_hang_from_the_east_nordic_clade():
-    assert parent("da") == parent("sv") == "x-clade-eastnord"
-    assert parent("x-clade-eastnord") == "gem-x-north"
-    assert _genealogy()["x-clade-eastnord"]["clade"] is True
-    assert "x-clade-sout3248" not in _genealogy()
-    assert "x-clade-nort3266" not in _genealogy()
-    assert "East Nordic batch" not in _raw_data("genealogy.json")["sources"]["da"]
+# The rows of Glottolog 5.4 values.csv (cldf-v5.4), `<glottocode>-classification`, from the root down.
+GLOTTOLOG_CLASSIFICATION = {
+    "da": ("dani1285", "indo1319/clas1257/germ1287/nort3152/nort3160/sout3248"),
+    "sv": ("swed1254", "indo1319/clas1257/germ1287/nort3152/nort3160/nort3266/east2780/east2781"),
+    "nb": ("norw1259", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258"),
+    "nn": ("norw1262", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258"),
+    "is": ("icel1247", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/icel1246"),
+    "fo": ("faro1244", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/icel1246"),
+}
+
+
+@pytest.mark.parametrize("tag", sorted(GLOTTOLOG_CLASSIFICATION))
+def test_north_germanic_chain_has_the_glottolog_codes_in_order(tag):
+    own, line = GLOTTOLOG_CLASSIFICATION[tag]
+    nodes = _genealogy()
+    chain = [c for node in [tag, *ancestors(tag)] if (c := nodes[node].get("glottolog_code"))]
+    # The data has no node for Classical Indo-European [clas1257].
+    expected = [own, *reversed([c for c in line.split("/") if c != "clas1257"])]
+    assert chain == expected
+
+
+def test_danish_and_swedish_hang_from_their_glottolog_clades():
+    assert parent("da") == "x-clade-sout3248"
+    assert parent("sv") == "x-clade-east2781"
+    assert parent("x-clade-sout3248") == parent("x-clade-nort3266") == "gem-x-north"
+    assert "x-clade-eastnord" not in _genealogy()
     assert family_path("da") == family_path("sv") == family_path("no")
 
 
-def test_the_east_nordic_clade_is_not_a_glottolog_group():
-    source = _raw_data("genealogy.json")["sources"]["x-clade-eastnord"]
-    assert "Inference:" in source
-    assert "Gooskens 2020" in source and "printed p. 763" in source
-    assert "Inference: Glottolog 5.4 has no East Nordic node" in source
+def test_danish_is_nearer_to_bokmal_than_to_swedish_and_ties_swedish_with_icelandic():
+    assert ancestry_similarity("da", "nb") > ancestry_similarity("da", "sv")
+    assert ancestry_similarity("da", "sv") == ancestry_similarity("da", "is")
+
+
+def test_the_danish_and_swedish_records_quote_glottolog_and_keep_gooskens_as_dissent():
+    sources = _raw_data("genealogy.json")["sources"]
+    for tag in ("da", "sv"):
+        assert "Recorded dissent: Gooskens 2020" in sources[tag]
+        assert "printed p. 763" in sources[tag]
+    for tag, code in [("x-clade-sout3248", "sout3248"), ("x-clade-nort3266", "nort3266"),
+                      ("x-clade-east2780", "east2780"), ("x-clade-east2781", "east2781")]:
+        assert code in sources[tag] and "classification line" in sources[tag]
+        assert _genealogy()[tag]["glottolog_code"] == code and _genealogy()[tag]["clade"] is True
 
 
 def test_colombian_spanish_keeps_its_parent_and_its_lects():
@@ -1444,11 +1495,25 @@ def test_italian_and_romanian_part_above_italian_and_french():
     assert ancestry_similarity("it-IT", "fr-FR") > ancestry_similarity("it-IT", "ro-RO")
 
 
-def test_occitan_stays_under_gallo_romance_and_its_record_cites_its_source_and_the_difference():
-    assert ancestors("oc-provenc")[:3] == ["oc", "x-clade-gallorom", "la-x-gallia"]
-    assert "[sout3183]" in _raw_data("genealogy.json")["sources"]["oc"]
+def test_occitan_hangs_from_the_southwestern_shifted_romance_node_and_its_record_keeps_the_dissent():
+    assert ancestors("oc-provenc")[:3] == ["oc", "la-x-hispania", "x-clade-west2813"]
+    assert family("oc") == family("oc-provenc") == "Indo-European > Italic > Romance"
+    assert catalog_ids("la-x-hispania")["glottolog_code"] == "sout3183"
     record = _raw_data("genealogy.json")["sources"]["oc"]
-    assert "so the sources differ" in record and "Sichel-Bazin, Buthke & Meisenburg 2012" in record
+    assert "occi1239-classification" in record and "sout3183" in record
+    assert "Recorded dissent: Cerquiglini 1999" in record and "Sichel-Bazin, Buthke & Meisenburg 2012" in record
+
+
+def test_gujarati_and_rajasthani_share_the_glottolog_clade_below_the_nagara_apabhramsa():
+    nodes = _raw_data("genealogy.json")["nodes"]
+    assert nodes["x-clade-guja1255"]["parent"] == "inc-x-nagara"
+    assert nodes["x-clade-guja1255"]["glottolog_code"] == "guja1255" and nodes["x-clade-guja1255"]["clade"] is True
+    assert nodes["inc-x-gaurjara"]["parent"] == nodes["inc-x-avantya"]["parent"] == "x-clade-guja1255"
+    assert ancestors("gu")[:3] == ["inc-x-gaurjara", "x-clade-guja1255", "inc-x-nagara"]
+    record = _raw_data("genealogy.json")["sources"]["x-clade-guja1255"]
+    assert "raja1256-classification" in record and "p. 21" in record and "Tessitori 1914" in record
+    assert "inc-x-avantya, which hangs from x-clade-guja1255" in _raw_data("genealogy.json")["sources"]["mwr"]
+    assert "inc-x-owr" not in _raw_data("genealogy.json")["sources"]["mwr"].split("and raj hangs from")[1]
 
 
 @pytest.mark.parametrize("tag", ["la-x-italia"])
@@ -1464,11 +1529,11 @@ def test_no_source_record_runs_a_citation_into_the_next_sentence():
     assert [tag for tag in ("ca-x-medieval", "goh", "lb") if run_together.search(sources[tag])] == []
 
 
-def test_nepali_hangs_from_the_northern_zone_clade_under_the_avantya_apabhramsa():
+def test_nepali_hangs_from_the_northern_zone_clade_under_the_nagara_apabhramsa():
     data = json.loads((Path(__file__).parent.parent / "linguatag" / "data" / "genealogy.json").read_text(encoding="utf-8"))
     nodes, sources = data["nodes"], data["sources"]
     assert nodes["ne"]["parent"] == "x-clade-indo1310"
-    assert nodes["x-clade-indo1310"]["parent"] == "inc-x-avantya"
+    assert nodes["x-clade-indo1310"]["parent"] == "inc-x-nagara"
     assert nodes["x-clade-indo1310"]["glottolog_code"] == "indo1310"
     assert nodes["x-clade-indo1310"]["clade"] is True
     record = sources["x-clade-indo1310"]
@@ -1546,3 +1611,20 @@ def test_tuscan_livorno_cites_the_section_that_names_the_livornese_variety():
     from linguatag._lects import lect_places
     assert lect_places("it-IT-x-toscana")["refs"]["Livorno"] == [
         "Calamai 2011: §4 Vitalità attuale e tendenze nell’uso del dialetto «attribuibili soprattutto alla varietà livornese»"]
+
+
+def test_no_node_under_the_gujarati_rajasthani_clade_is_in_the_glottolog_northern_zone():
+    nodes = _raw_data("genealogy.json")["nodes"]
+
+    def below(root):
+        found, todo = set(), [root]
+        while todo:
+            todo = [tag for tag, node in nodes.items() if node.get("parent") in todo and tag not in found]
+            found.update(todo)
+        return found
+
+    guja, northern = below("x-clade-guja1255"), below("x-clade-indo1310")
+    assert {"gu", "raj", "mwr"} <= guja and "ne" in northern
+    assert not guja & northern
+    assert "x-clade-indo1310" not in guja
+    assert "Recorded dissent: Grierson 1927" in _raw_data("genealogy.json")["sources"]["x-clade-indo1310"]
