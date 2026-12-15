@@ -37,16 +37,20 @@ from linguatag._lineage import _nodes
     ("it", "ru", 0.0422351360),
     ("en-US", "ru", 0.0422351360),
     ("de-DE", "mwr", 0.0422351360),
-    # Shared x-clade-midd1352 (depth 4): 0.75 ** 8 = 0.1001129150390625.
-    ("fa", "lrc", 0.1001129150390625),
+    # Shared x-clade-midd1352 (depth 6): 0.75 ** 6 = 0.177978515625.
+    ("fa", "lrc", 0.177978515625),
+    # Shared x-clade-ira-west (depth 4): 0.75 ** 8 = 0.1001129150390625.
+    ("fa", "mzn", 0.1001129150390625),
     # Shared ira (depth 3): 0.75 ** 9 = 0.07508468627929688.
-    ("fa", "mzn", 0.07508468627929688),
+    # Two Northwestern languages share x-clade-nort3177 (depth 5): 0.75 ** 7.
+    ("mzn", "glk", 0.13348388671875),
     ("fa", "ps", 0.07508468627929688),
+    ("fa", "kho", 0.07508468627929688),
     # Shared gem-x-west (depth 4): 0.75 ** 8. Shared gem-x-north-west (depth 3): 0.75 ** 9.
     ("de-DE", "nl-NL", 0.1001129150390625),
     ("de-DE", "is", 0.07508468627929688),
-    # Two sisters under x-clade-luri1252 (depth 5): 0.75 ** 7.
-    ("lrc", "luz", 0.13348388671875),
+    # Two sisters under x-clade-luri1252 (depth 7): 0.75 ** 5.
+    ("lrc", "luz", 0.2373046875),
     # pt-PT and pt-BR share pt-PT-x-medieval (depth 9): 0.75 ** 3.
     ("pt-PT", "pt-BR", 0.421875),
     ("es-PE-x-andino", "es-BO-x-andino", 0.421875),
@@ -88,9 +92,14 @@ def test_a_deeper_subtree_does_not_lower_a_value():
     assert sim("pt-PT", "fr-FR") == sim("pt-PT", "es-ES") * 0.75 ** 2
 
 
-@pytest.mark.xfail(strict=True, reason="ira holds the members of Iranian [iran1269] at one level; mzn and ps part at ira until the data has a Western Iranian level")
 def test_persian_is_nearer_to_luri_than_to_mazanderani_than_to_pashto():
     assert sim("fa", "lrc") > sim("fa", "mzn") > sim("fa", "ps")
+
+
+def test_persian_is_nearer_to_the_western_languages_than_to_the_eastern_ones():
+    assert sim("fa", "mzn") > sim("fa", "kho")
+    assert sim("fa", "mzn") > sim("fa", "ps")
+    assert min(sim("fa", w) for w in ("mzn", "glk", "tly", "ku", "bal", "peo")) > max(sim("fa", e) for e in ("kho", "ps", "sog", "os"))
 
 
 def test_german_is_nearer_to_dutch_than_to_icelandic_than_to_marwari():
