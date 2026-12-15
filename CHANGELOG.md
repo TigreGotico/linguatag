@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.11a1](https://github.com/TigreGotico/linguatag/tree/7.5.11a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.10a1...7.5.11a1)
+
+**Merged pull requests:**
+
+- fix: Georgian and Cherokee have case \(audit C3\) [\#493](https://github.com/TigreGotico/linguatag/pull/493) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.10a1](https://github.com/TigreGotico/linguatag/tree/7.5.10a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.9a1...7.5.10a1)
@@ -385,10 +393,6 @@
 ## [3.0.0a1](https://github.com/TigreGotico/linguatag/tree/3.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a2...3.0.0a1)
-
-**Breaking changes:**
-
-- feat!: reparent Nordic, Persian, Luri, Hindi and Marwari nodes by their sources [\#388](https://github.com/TigreGotico/linguatag/pull/388) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.4.3a2](https://github.com/TigreGotico/linguatag/tree/2.4.3a2) (2026-12-07)
 
