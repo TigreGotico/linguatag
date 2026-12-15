@@ -118,18 +118,24 @@ def test_every_alias_reads_a_record_and_hides_none():
 
 
 # Unicode Character Database 16.0.0: a script has case when one of its code
-# points has the derived property Cased. Georgian (Mtavruli) and Cherokee
-# (lowercase letters) have Cased code points; their records say no case.
-CASE_DISAGREES_WITH_UCD = {"Geor": 173, "Cher": 172}
-
-
+# points has the derived property Cased.
 @pytest.mark.parametrize("code", sorted(set(RECORDS) - {"Qaaa"}))
 def test_has_case_agrees_with_the_unicode_cased_count(code):
-    if code in CASE_DISAGREES_WITH_UCD:
-        assert CASED[code] == CASE_DISAGREES_WITH_UCD[code]
-        assert RECORDS[code]["has_case"] is False
-    else:
-        assert RECORDS[code]["has_case"] == (CASED[code] > 0)
+    assert RECORDS[code]["has_case"] == (CASED[code] > 0)
+
+
+@pytest.mark.parametrize("code,count", [("Geor", 173), ("Cher", 172)])
+def test_georgian_and_cherokee_have_case(code, count):
+    assert CASED[code] == count
+    assert script_features(code)["has_case"] is True
+
+
+@pytest.mark.parametrize("a,b,expected", [("Geor", "Latn", 0.25 / 3), ("Cher", "Latn", 0.45),
+                                          ("Geor", "Grek", 0.05)])
+def test_case_counts_in_the_distance_of_georgian_and_cherokee(a, b, expected):
+    # Case weighs 0.05; Latn has case. Geor/Latn: ancestors {Greek, Phoenician} vs
+    # {Etruscan, Greek, Phoenician} gives 0.25/3 with no case term, was 0.25/3 + 0.05.
+    assert script_distance_by_name(a, b) == pytest.approx(expected)
 
 
 def test_the_cased_counts_cover_every_record_but_the_reconstruction():
@@ -412,6 +418,20 @@ def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
         text = (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8")
         assert part.group(2) in text, part.group(2)
     assert quotes >= 3
+
+
+@pytest.mark.skipif(not STANDARDS.is_dir(), reason="the saved Unicode chapters are not on this machine")
+@pytest.mark.parametrize("code", ["Geor", "Cher"])
+def test_every_quote_of_the_georgian_and_cherokee_case_statement_is_verbatim(code):
+    source = RECORDS[code]["source"]
+    chapter, quotes = None, 0
+    for part in re.finditer(r"section (\d+)\.\d+|«(.*?)»", source):
+        if part.group(1):
+            chapter = part.group(1)
+            continue
+        quotes += 1
+        assert part.group(2) in (STANDARDS / CHAPTER_FILES[chapter]).read_text(encoding="utf-8"), part.group(2)
+    assert quotes == 3
 
 
 # Codes whose section in a saved chapter lacks a feature, with the chapter file
