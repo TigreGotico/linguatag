@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.6a1](https://github.com/TigreGotico/linguatag/tree/7.5.6a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.5a1...7.5.6a1)
+
+**Merged pull requests:**
+
+- fix: script records for thirteen Unicode scripts from chapters 7 to 17 [\#483](https://github.com/TigreGotico/linguatag/pull/483) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.5a1](https://github.com/TigreGotico/linguatag/tree/7.5.5a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.4a1...7.5.5a1)
@@ -385,10 +393,6 @@
 ## [2.4.0a2](https://github.com/TigreGotico/linguatag/tree/2.4.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.0a1...2.4.0a2)
-
-**Merged pull requests:**
-
-- test: no node starts before its parent [\#377](https://github.com/TigreGotico/linguatag/pull/377) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.4.0a1](https://github.com/TigreGotico/linguatag/tree/2.4.0a1) (2026-12-07)
 
