@@ -590,7 +590,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 195
+    assert len(data["sources"]) == 198
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -610,7 +610,7 @@ def test_no_sourced_lineage_edge_is_not_found():
     ("pt", "pt-PT-x-medieval"), ("pt-BR", "pt-PT-x-medieval"), ("hi", "psu-x-apabhram"),
     ("bn", "inc-x-magadhi-apabhram"), ("mwr", "raj"), ("nl", "dum"), ("de", "gmh"),
     ("es", "es-ES-x-medieval"), ("fr", "x-clade-cent2283"), ("it", "x-clade-italorom"),
-    ("da", "x-clade-eastnord"), ("kab", "ber-x-kabyle-atlas"), ("es-CO", "es-ES"),
+    ("da", "x-clade-sout3248"), ("kab", "ber-x-kabyle-atlas"), ("es-CO", "es-ES"),
 ])
 def test_a_leader_language_has_a_sourced_edge_to_its_parent(tag, expected):
     data = _raw_data("genealogy.json")
@@ -849,17 +849,17 @@ def test_a_weighted_parent_link_follows_the_parent_field():
 @pytest.mark.parametrize("tag, chain", [
     # Glottolog 5.4 classification lines dani1285, norw1258, norw1259,
     # icel1247, faro1244, oldn1244 and swed1254. icel1246 is Icelandic-Faroese.
-    ("da", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
+    ("da", ["x-clade-sout3248", "gem-x-north", "gem-x-north-west"]),
     ("no", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
     ("nb", ["no", "x-clade-west2805", "gem-x-north"]),
     ("nn", ["no", "x-clade-west2805", "gem-x-north"]),
     ("is", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("fo", ["x-clade-icel1246", "x-clade-west2805", "gem-x-north"]),
     ("non", ["x-clade-west2805", "gem-x-north", "gem-x-north-west"]),
-    ("sv", ["x-clade-eastnord", "gem-x-north", "gem-x-north-west"]),
+    ("sv", ["x-clade-east2781", "x-clade-east2780", "x-clade-nort3266"]),
 ])
 def test_north_germanic_follows_the_glottolog_subgroups(tag, chain):
-    assert ancestors(tag)[:3] == chain
+    assert ancestors(tag)[:len(chain)] == chain
     assert family(tag) == "Indo-European > Germanic > Northwest Germanic > North Germanic"
 
 
@@ -1131,9 +1131,9 @@ def test_the_es_es_start_year_is_a_century_bound_with_a_competing_view():
      "The normative variety of standard Italian is historically a variety of Central Italo-Romance"),
     ("es-ES", "es-ES-x-medieval", "Melis, Flores & Bogard 2003", "printed p. 1",
      "establecen dos grandes etapas en su evolución: el español medieval y el español moderno"),
-    ("da", "x-clade-eastnord", "Gooskens 2020", "printed p. 761",
-     "subdivided genetically into East Germanic (Danish and Swedish)"),
-    ("sv", "x-clade-eastnord", "Gooskens 2020", "printed p. 763",
+    ("da", "x-clade-sout3248", "dani1285-classification", "nort3160/sout3248",
+     "Recorded dissent: Gooskens 2020"),
+    ("sv", "x-clade-east2781", "swed1254-classification", "nort3266/east2780/east2781",
      "Figure 32.1"),
     ("es-CO", "es-ES", "Montes Giraldo 1982", "printed p. 50, note 11",
      "del andaluz y las variantes americanas, derivados, en lo esencial, del sistema castellano"),
@@ -1147,21 +1147,49 @@ def test_edge_record_cites_work_page_and_quote(tag, parent_tag, work, page, phra
     assert "Catalog only" not in source
 
 
-def test_danish_and_swedish_hang_from_the_east_nordic_clade():
-    assert parent("da") == parent("sv") == "x-clade-eastnord"
-    assert parent("x-clade-eastnord") == "gem-x-north"
-    assert _genealogy()["x-clade-eastnord"]["clade"] is True
-    assert "x-clade-sout3248" not in _genealogy()
-    assert "x-clade-nort3266" not in _genealogy()
-    assert "East Nordic batch" not in _raw_data("genealogy.json")["sources"]["da"]
+# The rows of Glottolog 5.4 values.csv (cldf-v5.4), `<glottocode>-classification`, from the root down.
+GLOTTOLOG_CLASSIFICATION = {
+    "da": ("dani1285", "indo1319/clas1257/germ1287/nort3152/nort3160/sout3248"),
+    "sv": ("swed1254", "indo1319/clas1257/germ1287/nort3152/nort3160/nort3266/east2780/east2781"),
+    "nb": ("norw1259", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258"),
+    "nn": ("norw1262", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/norw1258"),
+    "is": ("icel1247", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/icel1246"),
+    "fo": ("faro1244", "indo1319/clas1257/germ1287/nort3152/nort3160/west2805/icel1246"),
+}
+
+
+@pytest.mark.parametrize("tag", sorted(GLOTTOLOG_CLASSIFICATION))
+def test_north_germanic_chain_has_the_glottolog_codes_in_order(tag):
+    own, line = GLOTTOLOG_CLASSIFICATION[tag]
+    nodes = _genealogy()
+    chain = [c for node in [tag, *ancestors(tag)] if (c := nodes[node].get("glottolog_code"))]
+    # The data has no node for Classical Indo-European [clas1257].
+    expected = [own, *reversed([c for c in line.split("/") if c != "clas1257"])]
+    assert chain == expected
+
+
+def test_danish_and_swedish_hang_from_their_glottolog_clades():
+    assert parent("da") == "x-clade-sout3248"
+    assert parent("sv") == "x-clade-east2781"
+    assert parent("x-clade-sout3248") == parent("x-clade-nort3266") == "gem-x-north"
+    assert "x-clade-eastnord" not in _genealogy()
     assert family_path("da") == family_path("sv") == family_path("no")
 
 
-def test_the_east_nordic_clade_is_not_a_glottolog_group():
-    source = _raw_data("genealogy.json")["sources"]["x-clade-eastnord"]
-    assert "Inference:" in source
-    assert "Gooskens 2020" in source and "printed p. 763" in source
-    assert "Inference: Glottolog 5.4 has no East Nordic node" in source
+def test_danish_is_nearer_to_bokmal_than_to_swedish_and_ties_swedish_with_icelandic():
+    assert ancestry_similarity("da", "nb") > ancestry_similarity("da", "sv")
+    assert ancestry_similarity("da", "sv") == ancestry_similarity("da", "is")
+
+
+def test_the_danish_and_swedish_records_quote_glottolog_and_keep_gooskens_as_dissent():
+    sources = _raw_data("genealogy.json")["sources"]
+    for tag in ("da", "sv"):
+        assert "Recorded dissent: Gooskens 2020" in sources[tag]
+        assert "printed p. 763" in sources[tag]
+    for tag, code in [("x-clade-sout3248", "sout3248"), ("x-clade-nort3266", "nort3266"),
+                      ("x-clade-east2780", "east2780"), ("x-clade-east2781", "east2781")]:
+        assert code in sources[tag] and "classification line" in sources[tag]
+        assert _genealogy()[tag]["glottolog_code"] == code and _genealogy()[tag]["clade"] is True
 
 
 def test_colombian_spanish_keeps_its_parent_and_its_lects():

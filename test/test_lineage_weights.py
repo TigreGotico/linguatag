@@ -10,8 +10,8 @@ from linguatag import ancestry_similarity
     ("nb", "no", 0.9),
     # shared gem-x-north (depth 4): 0.75 ** 8 = 0.1001129150390625, then the nb superstrate link of weight 0.12: * (1 + 0.12 / 3)
     ("da", "nb", 0.104117),
-    # shared x-clade-eastnord (depth 5): 0.75 ** 7
-    ("da", "sv", 0.1334839),
+    # shared gem-x-north (depth 4): 0.75 ** 8, no contact link
+    ("da", "sv", 0.100113),
     # shared gem-x-west (depth 4): 0.75 ** 8
     ("de", "nl", 0.100113),
     # shared x-clade-iberrom (depth 7): 0.75 ** 5
