@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.5.10a1](https://github.com/TigreGotico/linguatag/tree/7.5.10a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.9a1...7.5.10a1)
+
+**Merged pull requests:**
+
+- fix: script record for Osage; Cans and Sgnw stay out \(audit C3\) [\#491](https://github.com/TigreGotico/linguatag/pull/491) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.9a1](https://github.com/TigreGotico/linguatag/tree/7.5.9a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.8a1...7.5.9a1)
@@ -386,17 +394,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.3a1...2.4.3a2)
 
-**Merged pull requests:**
-
-- test: pin the family\(\) strings of the leader languages [\#386](https://github.com/TigreGotico/linguatag/pull/386) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [2.4.3a1](https://github.com/TigreGotico/linguatag/tree/2.4.3a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/2.4.2a1...2.4.3a1)
-
-**Merged pull requests:**
-
-- fix: rewrite the source records of it-IT, es-ES, da and es-CO [\#385](https://github.com/TigreGotico/linguatag/pull/385) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.4.2a1](https://github.com/TigreGotico/linguatag/tree/2.4.2a1) (2026-12-07)
 
