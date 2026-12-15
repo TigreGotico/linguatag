@@ -1213,20 +1213,13 @@ ALVAREZ = PAPERS / "Languages" / "Romance" / "lineage" / "alvarez_rodriguez2000_
 
 @pytest.mark.skipif(not ALVAREZ.is_file(), reason="the saved Álvarez Rodríguez 2000 text is not on this machine")
 def test_the_saved_alvarez_text_has_the_quotes_on_the_printed_pages():
-    lines = ALVAREZ.read_text(encoding="utf-8").splitlines()
-    # A page header is the first line that holds only the page number; later such lines are footnote numbers.
-    marks = {}
-    for i, line in enumerate(lines):
-        if line.strip() in {"4", "5", "10", "11"}:
-            marks.setdefault(line.strip(), i)
-    page4 = re.sub(r"\s+", " ", " ".join(lines[marks["4"]:marks["5"]]))
-    assert "de castellano pasa a ser y a llamarse español" in page4
-    page10 = re.sub(r"\s+", " ", " ".join(lines[marks["10"]:marks["11"]]))
-    assert "el español moderno es español expandido, y las áreas leonesa y aragonesa no cambiaron de lengua con la creciente castellanización" in page10
-    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in page10
-    assert "ha de llamarse española desde sus orígenes" in re.sub(r"\s+", " ", " ".join(lines[marks["11"]:]))
-    abstract = re.sub(r"\s+", " ", " ".join(lines[:marks["4"]]))
-    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in abstract
+    pages = ALVAREZ.read_text(encoding="utf-8").split("\f")  # the first page is printed p. 3
+    page = {number: re.sub(r"\s+", " ", pages[number - 3]) for number in (3, 4, 10, 11)}
+    assert "de castellano pasa a ser y a llamarse español" in page[4]
+    assert "el español moderno es español expandido, y las áreas leonesa y aragonesa no cambiaron de lengua con la creciente castellanización" in page[10]
+    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in page[10]
+    assert "ha de llamarse española desde sus orígenes" in page[11]
+    assert "no se originó solamente al norte de Burgos, sino también en la Rioja. León y Aragón" in page[3]
 
 
 # The rows of Glottolog 5.4 values.csv (cldf-v5.4), `<glottocode>-classification`, from the root down.
