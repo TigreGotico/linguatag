@@ -330,7 +330,7 @@ SECTIONS_7_TO_20 = {
     "Merc": ("Meroitic Cursive", "alphabet", "RTL", False, "inherent", "Meroitic Cursive", []),
     "Tagb": ("Tagbanwa", "abugida", "LTR", False, "inherent", "Tagbanwa", ["Brahmi"]),
     "Batk": ("Batak", "abugida", "LTR", False, "inherent", "Batak", ["Brahmi"]),
-    "Osge": ("Osage", "alphabet", "LTR", True, "full", "Osage", ["Latin"]),
+    "Osge": ("Osage", "alphabet", "LTR", True, "full", "Osage", ["Latin", "Etruscan", "Greek", "Phoenician"]),
 }
 
 @pytest.mark.parametrize("code", sorted(SECTIONS_7_TO_20))
@@ -517,6 +517,25 @@ def test_an_ancestor_with_a_record_is_named_like_the_record():
     ancestors = {a for record in RECORDS.values() for a in record["ancestor_scripts"]}
     assert {ANCESTOR_RECORD_NAME.get(a, a) for a in ancestors} & names == {"Greek", "Imperial Aramaic", "Latin", "Tibetan"}
     assert ancestors & names == {"Greek", "Latin", "Tibetan"}
+
+
+def test_a_record_lists_the_whole_chain_of_each_ancestor_that_has_a_record():
+    by_name = {record["name"]: record for record in RECORDS.values()}
+    checked = 0
+    for code, record in RECORDS.items():
+        for ancestor in record["ancestor_scripts"]:
+            parent = by_name.get(ANCESTOR_RECORD_NAME.get(ancestor, ancestor))
+            if parent is None:
+                continue
+            checked += 1
+            missing = [a for a in parent["ancestor_scripts"] if a not in record["ancestor_scripts"]]
+            assert not missing, (code, ancestor, missing)
+    assert checked == 13
+
+
+def test_osage_is_as_near_to_latin_as_a_direct_child_and_nearer_than_to_greek():
+    assert script_distance_by_name("Osge", "Latn") == pytest.approx(0.05)
+    assert script_distance_by_name("Osge", "Latn") < script_distance_by_name("Osge", "Grek")
 
 
 @pytest.mark.parametrize("child,parent,other", [
