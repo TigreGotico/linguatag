@@ -281,14 +281,14 @@ def test_lao_and_mongolian_have_no_record_for_a_stated_reason(code):
 
 
 SECTIONS_7_TO_17 = {
-    "Copt": ("Coptic", "alphabet", "LTR", True, "full", "Coptic", ["Greek"]),
+    "Copt": ("Coptic", "alphabet", "LTR", True, "full", "Coptic", ["Greek", "Phoenician"]),
     "Cprt": ("Cypriot syllabary", "syllabary", "RTL", False, "full", "Cypriot Syllabary", []),
     "Linb": ("Linear B", "syllabary", "LTR", False, "full", "Linear B Syllabary", []),
     "Runr": ("Runic", "alphabet", "LTR", False, "full", "Runic", []),
     "Armi": ("Imperial Aramaic", "abjad", "RTL", False, "none", "Imperial Aramaic", ["Phoenician"]),
-    "Prti": ("Inscriptional Parthian", "abjad", "RTL", False, "none", "Inscriptional Parthian", ["Aramaic"]),
-    "Phli": ("Inscriptional Pahlavi", "abjad", "RTL", False, "none", "Inscriptional Pahlavi", ["Aramaic"]),
-    "Avst": ("Avestan", "alphabet", "RTL", False, "full", "Avestan", ["Aramaic"]),
+    "Prti": ("Inscriptional Parthian", "abjad", "RTL", False, "none", "Inscriptional Parthian", ["Aramaic", "Phoenician"]),
+    "Phli": ("Inscriptional Pahlavi", "abjad", "RTL", False, "none", "Inscriptional Pahlavi", ["Aramaic", "Phoenician"]),
+    "Avst": ("Avestan", "alphabet", "RTL", False, "full", "Avestan", ["Aramaic", "Phoenician"]),
     "Xpeo": ("Old Persian", "alphabet", "LTR", False, "full", "Old Persian", []),
     "Egyp": ("Egyptian hieroglyphs", "mixed", "LTR", False, "none", "Egyptian Hieroglyphs", []),
     "Merc": ("Meroitic Cursive", "alphabet", "RTL", False, "inherent", "Meroitic Cursive", []),
@@ -337,4 +337,5 @@ def test_every_quote_of_a_new_record_is_verbatim_in_the_saved_chapter(code):
 ])
 def test_a_script_with_a_missing_feature_has_no_record(code, missing):
     # The section of each code states no value for the feature in `missing`.
+    assert missing in RECORDS["Latn"]  # a feature that every record holds
     assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
