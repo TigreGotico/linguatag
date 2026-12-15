@@ -42,6 +42,8 @@ from linguatag._lineage import _nodes
     # Shared x-clade-ira-west (depth 4): 0.75 ** 8 = 0.1001129150390625.
     ("fa", "mzn", 0.1001129150390625),
     # Shared ira (depth 3): 0.75 ** 9 = 0.07508468627929688.
+    # Two Northwestern languages share x-clade-nort3177 (depth 5): 0.75 ** 7.
+    ("mzn", "glk", 0.13348388671875),
     ("fa", "ps", 0.07508468627929688),
     ("fa", "kho", 0.07508468627929688),
     # Shared gem-x-west (depth 4): 0.75 ** 8. Shared gem-x-north-west (depth 3): 0.75 ** 9.

@@ -151,12 +151,13 @@ def test_the_pt_br_start_year_is_a_century_bound_from_one_study():
     ("pt-AO", "pt-PT", "norma padrão europeia"), ("pt-MZ", "pt-PT", "a norma de referência em Moçambique"),
     ("x-clade-ira-west", "ira", "most fundamental division"), ("x-clade-ira-east", "ira", "most fundamental division"),
     ("x-clade-sout3157", "x-clade-ira-west", "southwestern and northwestern"),
+    ("x-clade-nort3177", "x-clade-ira-west", "Baluchi (North-Western Iranian)"),
     ("peo", "x-clade-sout3157", "typical representative of South-Western Iranian"),
-    ("mzn", "x-clade-ira-west", "North-Western or Median branch"),
-    ("glk", "x-clade-ira-west", "Gilaki in Gilān"), ("tly", "x-clade-ira-west", "Ṭāleši"),
-    ("zza", "x-clade-ira-west", "Zaza (Dimli)"), ("diq", "x-clade-ira-west", "Zaza (Dimli)"),
-    ("ku", "x-clade-ira-west", "Kurdish dialects found in western Persia"), ("ckb", "x-clade-ira-west", "Kurdish dialects found in western Persia"),
-    ("bal", "x-clade-ira-west", "Baluchi found in West Pakistan"), ("xpr", "x-clade-ira-west", "Parthian (North-Western)"),
+    ("mzn", "x-clade-nort3177", "North-Western or Median branch"),
+    ("glk", "x-clade-nort3177", "Gilaki in Gilān"), ("tly", "x-clade-nort3177", "Ṭāleši"),
+    ("zza", "x-clade-nort3177", "Zaza (Dimli)"), ("diq", "x-clade-nort3177", "Zaza (Dimli)"),
+    ("ku", "x-clade-nort3177", "Kurdish dialects found in western Persia"), ("ckb", "x-clade-nort3177", "Kurdish dialects found in western Persia"),
+    ("bal", "x-clade-nort3177", "Baluchi (North-Western Iranian)"), ("xpr", "x-clade-nort3177", "Parthian (North-Western)"),
     ("kho", "x-clade-ira-east", "chief Eastern Middle Iranian languages are Khotanese"),
     ("ps", "x-clade-ira-east", "most widely spread of the eastern Iranian languages"),
     ("sog", "x-clade-ira-east", "Bactrian, Chorasmian, and Sogdian (North-Eastern)"),
@@ -625,7 +626,7 @@ def test_a_retired_variety_has_no_node():
 
 def test_no_sourced_lineage_edge_is_not_found():
     data = _raw_data("genealogy.json")
-    assert len(data["sources"]) == 215
+    assert len(data["sources"]) == 216
     assert not [tag for tag, source in data["sources"].items() if source.startswith("NOT FOUND")]
 
 
@@ -1319,7 +1320,8 @@ def test_cantonese_period_starts_in_1828():
     ("x-clade-sout3157", "x-clade-ira-west"),
     ("x-clade-ira-west", "ira"),
     # Borjian 2004, p. 296: Mazandarani is Northwestern, not Southwestern.
-    ("mzn", "x-clade-ira-west"),
+    ("mzn", "x-clade-nort3177"),
+    ("x-clade-nort3177", "x-clade-ira-west"),
 ])
 def test_luri_sits_under_southwestern_iranian_beside_persian(tag, parent_tag):
     assert linguatag.parent(tag) == parent_tag
@@ -1658,3 +1660,19 @@ def test_the_iranian_branch_clades_have_no_glottolog_code(tag):
     assert _raw_data("genealogy.json")["nodes"][tag]["glottolog_code"] is None
     assert _raw_data("genealogy.json")["nodes"][tag]["clade"] is True
     assert linguatag.parent(tag) == "ira"
+
+
+@pytest.mark.parametrize("tag, code", [
+    ("mzn", "maza1291"), ("glk", "gila1241"), ("tly", "taly1247"), ("zza", "zaza1246"), ("diq", "diml1238"),
+    ("ku", "nort2641"), ("ckb", "cent1972"), ("bal", "balo1260"), ("xpr", "part1239"),
+])
+def test_northwestern_members_cite_their_glottolog_line(tag, code):
+    # Glottolog 5.4 values.csv: each <code>-classification line passes through nort3177.
+    assert f"{code}-classification" in _raw_data("genealogy.json")["sources"][tag]
+    assert _raw_data("genealogy.json")["nodes"]["x-clade-nort3177"]["glottolog_code"] == "nort3177"
+
+
+def test_the_sogdian_record_keeps_the_glottolog_dissent():
+    source = _raw_data("genealogy.json")["sources"]["sog"]
+    assert "Recorded dissent: Glottolog 5.4 puts sogd1245 under cent2317" in source
+    assert "sogd1245-classification" in source
