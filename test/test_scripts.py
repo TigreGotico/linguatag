@@ -1,4 +1,5 @@
 """The script calls take ISO 15924 codes and English names, and keep two scripts apart."""
+import itertools
 import json
 import re
 import sys
@@ -339,3 +340,43 @@ def test_a_script_with_a_missing_feature_has_no_record(code, missing):
     # The section of each code states no value for the feature in `missing`.
     assert missing in RECORDS["Latn"]  # a feature that every record holds
     assert code in NO_TYPOLOGY_RECORD and code not in RECORDS
+
+
+# The ancestor name that differs from the record name of the same script.
+ANCESTOR_RECORD_NAME = {"Aramaic": "Imperial Aramaic"}
+
+
+def test_an_ancestor_with_a_record_is_named_like_the_record():
+    names = {record["name"] for record in RECORDS.values()}
+    ancestors = {a for record in RECORDS.values() for a in record["ancestor_scripts"]}
+    assert {ANCESTOR_RECORD_NAME.get(a, a) for a in ancestors} & names == {"Greek", "Imperial Aramaic", "Tibetan"}
+    assert ancestors & names == {"Greek", "Tibetan"}
+
+
+@pytest.mark.parametrize("child,parent,other", [
+    ("Cyrl", "Grek", "Latn"),
+    ("Copt", "Grek", "Latn"),
+    ("Prti", "Armi", "Hebr"),
+])
+def test_a_script_is_nearer_to_its_ancestor_than_to_a_script_beside_it(child, parent, other):
+    assert script_distance_by_name(child, parent) < script_distance_by_name(child, other)
+
+
+def test_a_parent_has_full_ancestor_credit_and_sisters_keep_it():
+    # Greek is listed by Cyrillic, so Greek counts it: ancestors {Greek, Phoenician}
+    # on both sides, the term is 0 and the floor 0.05 stays.
+    assert script_distance_by_name("Cyrl", "Grek") == pytest.approx(0.05)
+    # Cyrillic {Greek, Phoenician} vs Latin {Etruscan, Greek, Phoenician}: 2 of 3 shared.
+    assert script_distance_by_name("Cyrl", "Latn") == pytest.approx(0.25 / 3)
+    # Deva and Beng list the same ancestors {Brahmi}: the term is 0 at the floor.
+    assert script_distance_by_name("Deva", "Beng") == pytest.approx(0.05)
+    # Imperial Aramaic is listed as "Aramaic" by Parthian.
+    assert script_distance_by_name("Prti", "Armi") == pytest.approx(0.05)
+
+
+def test_script_distance_is_symmetric_and_zero_on_itself():
+    codes = sorted(RECORDS)
+    for a, b in itertools.combinations(codes, 2):
+        assert script_distance_by_name(a, b) == script_distance_by_name(b, a)
+    for code in codes:
+        assert script_distance_by_name(code, code) == 0.0

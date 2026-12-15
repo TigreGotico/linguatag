@@ -14,6 +14,9 @@ _VOWEL_ORDER = {"full": 0, "partial": 1, "inherent": 2, "none": 3}
 # The case weight, the smallest feature weight: two different scripts are
 # never closer than a difference in case alone.
 _DIFFERENT_SCRIPT_FLOOR = 0.05
+# Record name -> the spelling of the ancestor lists: the Prti, Phli and Avst
+# records list "Aramaic" and the Armi record is named "Imperial Aramaic".
+_ANCESTOR_SPELLING = {"Imperial Aramaic": "Aramaic"}
 
 
 @lru_cache(maxsize=None)
@@ -56,9 +59,10 @@ def script_distance(a: dict, b: dict) -> float:
     feature dicts of :func:`script_features`.
 
     The weights are 0.40 for the type, 0.15 for the direction, 0.15 for the
-    vowel marking, 0.05 for case and 0.25 for the scripts that the two do not
-    share as ancestors. Two systems with different names are at least 0.05
-    apart.
+    vowel marking, 0.05 for case and 0.25 for the share of the ancestor scripts
+    that the two do not have in common. A script that the other lists as an
+    ancestor counts as one of its own ancestors, so a parent has full credit.
+    Two systems with different names are at least 0.05 apart.
     """
     for features in (a, b):
         if not isinstance(features, dict):
@@ -69,8 +73,13 @@ def script_distance(a: dict, b: dict) -> float:
     direction_d = 0.0 if a["directionality"] == b["directionality"] else 1.0
     vowel_d = abs(_VOWEL_ORDER[a["vowel_marking"]] - _VOWEL_ORDER[b["vowel_marking"]]) / 3.0
     case_d = 0.0 if a["has_case"] == b["has_case"] else 1.0
-    roots_a, roots_b = set(a["ancestor_scripts"]), set(b["ancestor_scripts"])
-    shared = len(roots_a & roots_b) / len(roots_a | roots_b) if roots_a and roots_b else 0.0
+    own_a, own_b = set(a["ancestor_scripts"]), set(b["ancestor_scripts"])
+    name_a = _ANCESTOR_SPELLING.get(a["name"], a["name"])
+    name_b = _ANCESTOR_SPELLING.get(b["name"], b["name"])
+    roots_a = own_a | ({name_a} if name_a in own_b else set())
+    roots_b = own_b | ({name_b} if name_b in own_a else set())
+    union = roots_a | roots_b
+    shared = len(roots_a & roots_b) / len(union) if union else 0.0
     combined = 0.40 * type_d + 0.15 * direction_d + 0.15 * vowel_d + 0.05 * case_d + 0.25 * (1.0 - shared)
     return min(max(combined, _DIFFERENT_SCRIPT_FLOOR), 1.0)
 

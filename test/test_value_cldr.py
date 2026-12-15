@@ -49,13 +49,13 @@ def test_maximize_matches_cldr_49(tag, expected):
 
 
 # script_distance = 0.40 type + 0.15 direction + 0.15 vowel + 0.05 case
-# + 0.25 (1 - Jaccard of ancestor scripts); the type distance is from the
+# + 0.25 (1 - Jaccard of ancestor scripts; a script that the other lists counts as its own ancestor); the type distance is from the
 # type_distances rows, the vowel distance is the order full 0, partial 1,
 # inherent 2, none 3 over 3.
 SCRIPT_PAIRS = [
     # types 0, direction 0, vowel 0, case 0; ancestors {Etruscan,Greek,Phoenician}
-    # vs {Phoenician}: Jaccard 1/3; 0.25 * 2/3
-    ("Latin", "Greek", 0.25 * 2 / 3),
+    # vs {Phoenician}, plus Greek, which Latin lists: {Greek,Phoenician}; Jaccard 2/3; 0.25 * 1/3
+    ("Latin", "Greek", 0.25 / 3),
     # alphabet/abjad 0.3 -> 0.12; RTL 0.15; full/partial 1/3 -> 0.05; case 0.05;
     # ancestors share only Phoenician of 5: 0.25 * 4/5 = 0.20; sum 0.57
     ("Latin", "Arabic", 0.57),
