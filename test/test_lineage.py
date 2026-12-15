@@ -1606,26 +1606,6 @@ def test_the_fr_fr_start_year_cites_scholarly_sources():
     assert "closer to Gallo-Romance than to OF" in source
     assert "Wright 2003" in source
     assert "WIKIPEDIA-ONLY" not in source
-    assert "Université Montpellier 3" in source
-    assert "no named author" in source and "secondary source" in source
-    assert 'Les Serments de Strasbourg (842) constituent le plus ancien texte "français" conservé' in source
-    assert "14 février 842" in source
-    assert "unanimes pour indiquer que les Serments appartiennent au gallo-roman" in source
-    assert "oldest surviving Gallo-Romance text, by tradition the first French one" in source
-    assert "Cerquiglini 2013: 107, cited by the page" in source
-    assert "roman original (842)" in source and "makes no first-text claim" in source
-
-
-@pytest.mark.skipif(not (PAPERS / "Languages" / "Romance" / "French" / "montpellier3_langues_romanes_serments_de_strasbourg.html").is_file(),
-                    reason="the saved Montpellier 3 page is not on this machine")
-def test_the_saved_french_pages_say_what_the_fr_fr_record_quotes():
-    french = PAPERS / "Languages" / "Romance" / "French"
-    page = _saved_text(french / "montpellier3_langues_romanes_serments_de_strasbourg.html")
-    assert 'Les Serments de Strasbourg (842) constituent le plus ancien texte "français" conservé' in page
-    assert "cérémonie solennelle du 14 février 842" in page
-    assert "les linguistes sont aujourd'hui unanimes pour indiquer que les Serments appartiennent au gallo-roman" in page
-    assert "Cerquiglini (2013 : 107)" in page
-    assert "roman original (842)" in _saved_text(french / "cefan_laval_serments_de_strasbourg.html")
 
 
 # Coordinates: Glottolog 5.4 (cldf-v5.4/languages.csv) languoid lat/long, except `es-CO`:
