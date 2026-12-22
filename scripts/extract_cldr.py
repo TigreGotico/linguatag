@@ -32,11 +32,15 @@ field:
   members. A match variable such as `$americas` (`019`) is the set of regions
   that its macroregions contain.
 
+- `language_names.json`: the English names of languages, scripts and regions,
+  from the CLDR `cldr-localenames-full/main/en` files.
+
 Each source is a file or a URL. The defaults are the CLDR 49 release of
 `cldr-json` and the IANA registry:
 
     python scripts/extract_cldr.py [likelySubtags.json] [aliases.json] [registry] \
-        [languageMatching.json] [territoryContainment.json]
+        [languageMatching.json] [territoryContainment.json] [territoryInfo.json] \
+        [languages.json] [scripts.json] [territories.json]
 
 Run it again after a CLDR release or an IANA registry change. It prints the
 number of entries in and out for each file.
@@ -50,6 +54,8 @@ DATA = Path(__file__).resolve().parent.parent / "linguatag" / "data"
 CLDR_JSON = "49.0.0"
 CLDR_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
             "/cldr-json/cldr-core/supplemental/{}.json")
+NAMES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
+             "/cldr-json/cldr-localenames-full/main/en/{}.json")
 IANA_URL = "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
 ALIAS_KINDS = {"languageAlias": "language", "scriptAlias": "script",
                "territoryAlias": "region", "variantAlias": "variant"}
@@ -181,14 +187,29 @@ def territory_members(text: str) -> None:
     print(f"territoryInfo: {len(table)} in, {len(members)} out", file=sys.stderr)
 
 
+def language_names(languages: str, scripts: str, territories: str) -> None:
+    """The English names, without the `-alt-` forms and without the names of
+    whole tags such as `pt-BR`. The locale name files hold no version field."""
+    payload = {"source": f"CLDR {CLDR_JSON.removesuffix('.0.0')}, cldr-json "
+                         "cldr-localenames-full/main/en/{languages,scripts,territories}.json"}
+    for name, cldr_name, text in (("language", "languages", languages), ("script", "scripts", scripts),
+                                  ("region", "territories", territories)):
+        entries = json.loads(text)["main"]["en"]["localeDisplayNames"][cldr_name]
+        payload[name] = {code: value for code, value in sorted(entries.items()) if "-" not in code}
+        print(f"{cldr_name}: {len(entries)} in, {len(payload[name])} out", file=sys.stderr)
+    write("language_names.json", payload)
+
+
 def main() -> None:
-    sources = sys.argv[1:] + [None] * (6 - len(sys.argv[1:]))
+    sources = sys.argv[1:] + [None] * (9 - len(sys.argv[1:]))
     likely_subtags(read(sources[0] or CLDR_URL.format(CLDR_JSON, "likelySubtags")))
     aliases(read(sources[1] or CLDR_URL.format(CLDR_JSON, "aliases")))
     subtags(read(sources[2] or IANA_URL))
     language_matching(read(sources[3] or CLDR_URL.format(CLDR_JSON, "languageMatching")))
     territory_containment(read(sources[4] or CLDR_URL.format(CLDR_JSON, "territoryContainment")))
     territory_members(read(sources[5] or CLDR_URL.format(CLDR_JSON, "territoryInfo")))
+    language_names(*(read(source or NAMES_URL.format(CLDR_JSON, name))
+                     for source, name in zip(sources[6:], ("languages", "scripts", "territories"))))
 
 
 if __name__ == "__main__":

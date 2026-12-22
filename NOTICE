@@ -31,6 +31,10 @@ release 49 (cldr-json 49.0.0): Copyright (C) 2015-2024 Unicode, Inc., under
 the Unicode License v3. LICENSE-CLDR holds the full copyright and permission
 notice, as the cldr-json 49.0.0 LICENSE file gives it.
 
+linguatag/data/language_names.json holds the English names of the Unicode
+CLDR, release 49 (cldr-json 49.0.0, cldr-localenames-full), under the same
+licence. linguatag/data/LICENSE-CLDR is a copy of the notice that goes with it.
+
 linguatag/data/subtags.json and linguatag/data/language_subtags.json hold
 data from the IANA Language Subtag Registry
 (https://www.iana.org/assignments/language-subtag-registry). IANA

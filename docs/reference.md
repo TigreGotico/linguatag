@@ -210,6 +210,18 @@ print(is_arabic_variety("arz-EG"))   # True
 print(is_arabic_variety("ur"))       # False
 ```
 
+## Name a language
+
+`language_name(tag: str) -> Optional[str]` is the English name of a tag, with its script and region in parentheses. The names come from CLDR 49. Variants and private-use subtags add nothing. The result is `None` when CLDR has no name for the language, when the tag is `und` or is not a language tag. A script or region with no name is left out. A member with no name of its own takes the name of its macrolanguage.
+
+```python
+from linguatag import language_name
+
+print(language_name("pt-BR"))    # Portuguese (Brazil)
+print(language_name("sr-Latn"))  # Serbian (Latin)
+print(language_name("qaa"))      # None
+```
+
 ## Renamed tags
 
 `renamed_tags() -> Dict[str, str]` maps each data key that linguatag renamed to its current key. It reads `linguatag/data/renames.tsv` and returns a read-only view.
@@ -227,6 +239,7 @@ print(renamed_tags()["pmh-x-apabhram"])  # inc-x-magadhi-apabhram
 | `standardize_lang`, `parse_tag`, `LanguageTag`, `LanguageTagError` | [Parsing and normalising tags](parsing.md) |
 | `default_region`, `with_default_region`, `likely_script`, `maximize`, `OVERRIDES` | [Likely subtags and default regions](likely-subtags.md) |
 | `lang_distance`, `lang_matches`, `closest_lang`, `DEFAULT_MAX_LANGUAGE_DISTANCE` | [Matching](matching.md) |
+| `language_name` | [Name a language](#name-a-language) |
 | `is_arabic_variety` | [Getting started](getting-started.md#tell-whether-a-tag-names-arabic) |
 | `LECT_MODES`, `lect_steps` | [Dialects](dialects.md) |
 | `renamed_tags` | [Data and licence](data-and-licence.md#renamed-tags) |

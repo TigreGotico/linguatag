@@ -8,6 +8,7 @@ from linguatag._lects import LECT_MODES, lect_places, lect_steps, lookup_tags
 from linguatag._lineage import (ancestors, ancestry_similarity, catalog_ids, family, family_path,
                                geographic_distance, parent, temporal_distance)
 from linguatag._macrolanguage import default_member, macrolanguage_members
+from linguatag._names import language_name
 from linguatag._matching import (DEFAULT_MAX_LANGUAGE_DISTANCE, closest_lang,
                                 is_arabic_variety, lang_distance, lang_matches)
 from linguatag._regions import (OVERRIDES, default_region, likely_script, region_contains,
@@ -34,6 +35,7 @@ __all__ = [
     "is_arabic_variety",
     "lang_distance",
     "lang_matches",
+    "language_name",
     "language_scope",
     "lect_places",
     "lect_steps",
