@@ -37,3 +37,40 @@ def test_the_cldr_licence_ships_beside_the_names():
     package = Path(linguatag.__file__).parent
     root = Path(__file__).resolve().parent.parent
     assert (package / "data" / "LICENSE-CLDR").read_text() == (root / "LICENSE-CLDR").read_text()
+
+
+@pytest.mark.parametrize("tag,in_language,name", [
+    ("de", "es", "alemán"),
+    ("pt-BR", "pt-PT", "português"),
+    ("ja", "an", None),
+    ("ja", "ja", None),
+    ("qaa", "es", None),
+])
+def test_language_name_in_another_language(tag, in_language, name):
+    assert language_name(tag, in_language) == name
+
+
+def test_autonym():
+    assert linguatag.autonym("pt-BR") == "português"
+    assert linguatag.autonym("de") == "Deutsch"
+    assert linguatag.autonym("qaa") is None
+
+
+def test_find_language():
+    assert linguatag.find_language("Alemán", "es") == "de"
+    assert linguatag.find_language("German") == "de"
+    assert linguatag.find_language("banana", "es") is None
+    assert linguatag.find_language("German", "ja") is None
+
+
+@pytest.mark.parametrize("tag,code", [
+    ("de-AT", "deu"), ("fr", "fra"), ("zh", "zho"), ("eu", "eus"), ("tl", "tgl"),
+    ("ak", "aka"), ("tw", "twi"), ("yue", "yue"), ("qaa", None), ("und", None), ("x-foo", None),
+])
+def test_alpha3(tag, code):
+    assert linguatag.alpha3(tag) == code
+
+
+def test_every_two_letter_code_has_an_alpha3_code():
+    two = [code for code in linguatag._bcp47.registry("language") if len(code) == 2]
+    assert [code for code in two if linguatag.alpha3(code) is None] == []

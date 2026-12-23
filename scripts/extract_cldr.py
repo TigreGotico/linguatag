@@ -56,6 +56,8 @@ CLDR_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
             "/cldr-json/cldr-core/supplemental/{}.json")
 NAMES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
              "/cldr-json/cldr-localenames-full/main/en/{}.json")
+CLDR_LOCALES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
+                    "/cldr-json/cldr-core/availableLocales.json")
 IANA_URL = "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
 ALIAS_KINDS = {"languageAlias": "language", "scriptAlias": "script",
                "territoryAlias": "region", "variantAlias": "variant"}
@@ -200,6 +202,31 @@ def language_names(languages: str, scripts: str, territories: str) -> None:
     write("language_names.json", payload)
 
 
+# The languages that have a table of language names: CLDR has no `an`.
+NAME_LANGUAGES = "ar ast bg ca da de es eu fr fy gl hr it kab nl oc pt ro sk".split()
+
+
+def native_names() -> None:
+    """Each language's name in itself, and the language names in
+    ``NAME_LANGUAGES``, without the `-alt-` forms and the names of whole tags."""
+    def names(locale: str) -> dict:
+        url = NAMES_URL.replace("/en/", f"/{locale}/").format(CLDR_JSON, "languages")
+        entries = json.loads(read(url))["main"][locale]["localeDisplayNames"]["languages"]
+        return {code: value for code, value in sorted(entries.items()) if "-" not in code}
+
+    available = json.loads(read(CLDR_LOCALES_URL.format(CLDR_JSON)))["availableLocales"]["full"]
+    locales = sorted(locale for locale in available if "-" not in locale and locale != "und")
+    tables = {locale: names(locale) for locale in locales}
+    autonym = {locale: table[locale] for locale, table in tables.items() if locale in table}
+    write("native_names.json", {
+        "source": f"CLDR {CLDR_JSON.removesuffix('.0.0')}, cldr-json "
+                  "cldr-localenames-full/main/*/languages.json",
+        "autonym": autonym,
+        "names": {locale: tables[locale] for locale in NAME_LANGUAGES}})
+    print(f"autonyms: {len(locales)} in, {len(autonym)} out; "
+          f"names: {sum(len(tables[x]) for x in NAME_LANGUAGES)} out", file=sys.stderr)
+
+
 def main() -> None:
     sources = sys.argv[1:] + [None] * (9 - len(sys.argv[1:]))
     likely_subtags(read(sources[0] or CLDR_URL.format(CLDR_JSON, "likelySubtags")))
@@ -210,6 +237,7 @@ def main() -> None:
     territory_members(read(sources[5] or CLDR_URL.format(CLDR_JSON, "territoryInfo")))
     language_names(*(read(source or NAMES_URL.format(CLDR_JSON, name))
                      for source, name in zip(sources[6:], ("languages", "scripts", "territories"))))
+    native_names()
 
 
 if __name__ == "__main__":
