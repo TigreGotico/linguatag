@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.7.0a1](https://github.com/TigreGotico/linguatag/tree/7.7.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.6.0a1...7.7.0a1)
+
+**Merged pull requests:**
+
+- feat: names in other languages, name lookup and ISO 639-3 codes [\#502](https://github.com/TigreGotico/linguatag/pull/502) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.6.0a1](https://github.com/TigreGotico/linguatag/tree/7.6.0a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.13a1...7.6.0a1)
@@ -385,10 +393,6 @@
 ## [5.0.0a1](https://github.com/TigreGotico/linguatag/tree/5.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.2a1...5.0.0a1)
-
-**Breaking changes:**
-
-- feat!: replace the rule of ancestry\_similarity with the branch-point descent rule \(B6\) [\#396](https://github.com/TigreGotico/linguatag/pull/396) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.2a1](https://github.com/TigreGotico/linguatag/tree/4.0.2a1) (2026-12-07)
 
