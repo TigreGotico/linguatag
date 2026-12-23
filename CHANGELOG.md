@@ -1,8 +1,20 @@
 # Changelog
 
+## [7.6.0a1](https://github.com/TigreGotico/linguatag/tree/7.6.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.13a1...7.6.0a1)
+
+**Merged pull requests:**
+
+- feat: name a language in English with language\_name [\#501](https://github.com/TigreGotico/linguatag/pull/501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.5.13a1](https://github.com/TigreGotico/linguatag/tree/7.5.13a1) (2026-12-15)
 
-[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.11a1...7.5.13a1)
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.12a1...7.5.13a1)
+
+## [7.5.12a1](https://github.com/TigreGotico/linguatag/tree/7.5.12a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.5.11a1...7.5.12a1)
 
 **Merged pull requests:**
 
@@ -385,10 +397,6 @@
 ## [4.0.1a1](https://github.com/TigreGotico/linguatag/tree/4.0.1a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/4.0.0a1...4.0.1a1)
-
-**Merged pull requests:**
-
-- fix: support Python 3.10 [\#395](https://github.com/TigreGotico/linguatag/pull/395) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.0a1](https://github.com/TigreGotico/linguatag/tree/4.0.0a1) (2026-12-07)
 
