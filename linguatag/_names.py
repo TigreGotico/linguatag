@@ -1,8 +1,10 @@
 """Names of languages, from the CLDR names, and the three-letter codes."""
+import unicodedata
 from functools import lru_cache
 from typing import Dict, Optional
 
 from linguatag._bcp47 import LanguageTag, LanguageTagError, _raw_data, _raw_registry, parse
+from linguatag._regions import default_region
 from linguatag._standardize import has_empty_subtag, standardize_lang
 
 # Codes that stand for "not known"; they have CLDR names but name nothing.
@@ -29,14 +31,37 @@ def _name_of(tag: str, language: str, names: dict) -> Optional[str]:
     return name
 
 
-def _names_in(in_language: str) -> Optional[dict]:
-    """The language names written in ``in_language``, or ``None``."""
+@lru_cache(maxsize=1024)
+def _tables(in_language: str) -> tuple:
+    """The language names written in ``in_language``: the table of its region,
+    then of each CLDR parent, then of the language. Empty when there is none. A
+    tag with no region takes its default region, so ``pt`` is ``pt-PT``."""
     parsed = _parsed(in_language)
     if parsed is None:
-        return None
-    if parsed.language == "en":
-        return _raw_data("language_names.json")["language"]
-    return _raw_data("native_names.json")["names"].get(parsed.language)
+        return ()
+    native = _raw_data("native_names.json")
+    language = parsed.language
+    base = (_raw_data("language_names.json")["language"] if language == "en"
+            else native["names"].get(language))
+    if base is None:
+        return ()
+    tables = []
+    region = parsed.region or default_region(language)
+    locale = f"{language}-{region}" if region else language
+    while locale != language:
+        if locale in native["regions"]:
+            tables.append(native["regions"][locale])
+        locale = native["parents"].get(locale) or locale.rpartition("-")[0]
+    return (*tables, base)
+
+
+@lru_cache(maxsize=1024)
+def _names_in(in_language: str) -> Optional[dict]:
+    """The names of :func:`_tables` as one table, or ``None``."""
+    merged: Dict[str, str] = {}
+    for table in reversed(_tables(in_language)):
+        merged.update(table)
+    return merged or None
 
 
 def language_name(tag: str, in_language: str = "en") -> Optional[str]:
@@ -53,7 +78,7 @@ def language_name(tag: str, in_language: str = "en") -> Optional[str]:
     if parsed is None or names is None:
         return None
     name = _name_of(tag, parsed.language, names)
-    if name is None or names is not _raw_data("language_names.json")["language"]:
+    if name is None or _parsed(in_language).language != "en":
         return name
     english = _raw_data("language_names.json")
     qualifiers = [english[kind][code] for kind, code in (("script", parsed.script), ("region", parsed.region))
@@ -66,24 +91,29 @@ def autonym(tag: str) -> Optional[str]:
     parsed = _parsed(tag)
     if parsed is None:
         return None
-    return _name_of(tag, parsed.language, _raw_data("native_names.json")["autonym"])
+    return (_name_of(tag, parsed.language, _names_in(tag) or {})
+            if parsed.language in _raw_data("native_names.json")["names"]
+            else _name_of(tag, parsed.language, _raw_data("native_names.json")["autonym"]))
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=1024)
 def _codes_by_name(in_language: str) -> Dict[str, str]:
     codes: Dict[str, str] = {}
-    # Two codes can share a name: the shorter, then the first, keeps it.
-    for code, name in sorted((_names_in(in_language) or {}).items(), key=lambda item: (len(item[0]), item[0])):
-        codes.setdefault(name.casefold(), code)
+    # The names of the region come first, then the names that it replaces. Two
+    # codes can share a name: the shorter, then the first, keeps it.
+    for table in _tables(in_language):
+        for code, name in sorted(table.items(), key=lambda item: (len(item[0]), item[0])):
+            codes.setdefault(unicodedata.normalize("NFC", name).casefold(), code)
     return codes
 
 
 def find_language(name: str, in_language: str = "en") -> Optional[str]:
     """The language code that ``name`` names in ``in_language``.
 
-    The match is exact, without regard to letter case. ``None`` for a name that
-    the table does not hold, and for an ``in_language`` with no table."""
-    return _codes_by_name(in_language).get(name.strip().casefold())
+    The match is exact, without regard to letter case or Unicode composition.
+    A name of a parent locale is found too: ``pt`` finds the ``pt-BR`` form.
+    ``None`` for a name that no table holds."""
+    return _codes_by_name(in_language).get(unicodedata.normalize("NFC", name.strip()).casefold())
 
 
 @lru_cache(maxsize=1)

@@ -47,6 +47,8 @@ number of entries in and out for each file.
 """
 import json
 import sys
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -58,6 +60,8 @@ NAMES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
              "/cldr-json/cldr-localenames-full/main/en/{}.json")
 CLDR_LOCALES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
                     "/cldr-json/cldr-core/availableLocales.json")
+PARENTS_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
+               "/cldr-json/cldr-core/supplemental/parentLocales.json")
 IANA_URL = "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
 ALIAS_KINDS = {"languageAlias": "language", "scriptAlias": "script",
                "territoryAlias": "region", "variantAlias": "variant"}
@@ -207,24 +211,51 @@ NAME_LANGUAGES = "ar ast bg ca da de es eu fr fy gl hr it kab nl oc pt ro sk".sp
 
 
 def native_names() -> None:
-    """Each language's name in itself, and the language names in
-    ``NAME_LANGUAGES``, without the `-alt-` forms and the names of whole tags."""
+    """Each language's name in itself, the language names in
+    ``NAME_LANGUAGES``, and what each of their region locales, and each English
+    one, changes against its CLDR parent. No `-alt-` forms and no names of
+    whole tags. Every name is NFC."""
     def names(locale: str) -> dict:
         url = NAMES_URL.replace("/en/", f"/{locale}/").format(CLDR_JSON, "languages")
         entries = json.loads(read(url))["main"][locale]["localeDisplayNames"]["languages"]
-        return {code: value for code, value in sorted(entries.items()) if "-" not in code}
+        return {code: unicodedata.normalize("NFC", value)
+                for code, value in sorted(entries.items()) if "-" not in code}
 
     available = json.loads(read(CLDR_LOCALES_URL.format(CLDR_JSON)))["availableLocales"]["full"]
+    declared = json.loads(read(PARENTS_URL.format(CLDR_JSON)))["supplemental"]["parentLocales"]["parentLocale"]
     locales = sorted(locale for locale in available if "-" not in locale and locale != "und")
-    tables = {locale: names(locale) for locale in locales}
-    autonym = {locale: table[locale] for locale, table in tables.items() if locale in table}
+    with_regions = sorted(locale for locale in available
+                          if "-" in locale and locale.split("-")[0] in ("en", *NAME_LANGUAGES))
+    with ThreadPoolExecutor(4) as pool:
+        tables = dict(zip(locales + with_regions, pool.map(names, locales + with_regions)))
+    autonym = {locale: tables[locale][locale] for locale in locales if locale in tables[locale]}
+
+    def parent(locale: str) -> str:
+        above = declared.get(locale)
+        if above in (None, "root"):
+            above = locale.rpartition("-")[0]
+        return above if above in tables else above.split("-")[0]
+
+    regions, parents = {}, {}
+    for locale in with_regions:
+        above = parent(locale)
+        if above != locale.rpartition("-")[0]:
+            parents[locale] = above
+        changes = {code: name for code, name in tables[locale].items() if tables[above].get(code) != name}
+        if changes:
+            regions[locale] = changes
     write("native_names.json", {
         "source": f"CLDR {CLDR_JSON.removesuffix('.0.0')}, cldr-json "
-                  "cldr-localenames-full/main/*/languages.json",
+                  "cldr-localenames-full/main/*/languages.json and "
+                  "cldr-core/supplemental/parentLocales.json",
         "autonym": autonym,
-        "names": {locale: tables[locale] for locale in NAME_LANGUAGES}})
+        "names": {locale: tables[locale] for locale in NAME_LANGUAGES},
+        "regions": regions,
+        "parents": parents})
     print(f"autonyms: {len(locales)} in, {len(autonym)} out; "
-          f"names: {sum(len(tables[x]) for x in NAME_LANGUAGES)} out", file=sys.stderr)
+          f"names: {sum(len(tables[x]) for x in NAME_LANGUAGES)} out; "
+          f"region locales: {len(with_regions)} in, {len(regions)} with changes, "
+          f"{sum(map(len, regions.values()))} names", file=sys.stderr)
 
 
 def main() -> None:

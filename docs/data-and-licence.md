@@ -21,7 +21,7 @@ This page lists the data files that linguatag reads, shows how to regenerate the
 | `alias_rules.json` | `scripts/build_alias_rules.py` compiles `aliases.json` and the IANA Preferred-Values into the UTS #35 alias rules, with and without the macrolanguage rules | canonical form, so that a first call reads the rules and does not build them |
 | `subtags.json` | the IANA Language Subtag Registry, without the language records: each extlang, script, region and variant subtag and each grandfathered and redundant tag, with its Deprecated, Preferred-Value, Prefix, Suppress-Script and Macrolanguage fields | parsing and canonical form (RFC 5646) |
 | `language_names.json` | CLDR 49 `cldr-localenames-full/main/en`: the English names of languages, scripts and regions. The licence notice `LICENSE-CLDR` is beside it | `language_name` |
-| `native_names.json` | CLDR 49 `cldr-localenames-full/main/*/languages.json`: each language's name in itself, and the names in 19 languages | `autonym`, `language_name`, `find_language` |
+| `native_names.json` | CLDR 49 `cldr-localenames-full/main/*/languages.json`: each language's name in itself, the names in 19 languages, and what each region locale of those languages and of English changes against its CLDR parent | `autonym`, `language_name`, `find_language` |
 | `language_subtags.json` | the language records of the same registry, a file of their own so that a caller who reads no language record does not parse them | `standardize` (Suppress-Script), `closest_lang` and `standardize_lang` (Preferred-Value) |
 | `language_matching.json` | CLDR 49 `supplemental/languageMatching.json`, `written-new`: paradigm locales, match variables and `languageMatch` rules | `lang_distance` (UTS #35 section 4.4) |
 | `territory_containment.json` | CLDR 49 `supplemental/territoryContainment.json`: the regions in each macroregion | the region clusters of `lang_distance` |
@@ -36,7 +36,7 @@ The figure shows the size of each file and how many records it holds.
 
 ![Horizontal bars of the size and record count of the 17 JSON data files. The largest is genealogy.json, 1143 kB and 7,947 records, and genealogy.json and native_names.json hold 61 percent of the bytes.](figures/data-files.png)
 
-*Figure: the data files by size. `scripts/docs_figures.py` draws it from the files in `linguatag/data`. `genealogy.json` and `places.json` are the two largest.*
+*Figure: the data files by size. `scripts/docs_figures.py` draws it from the files in `linguatag/data`. `genealogy.json` and `native_names.json` are the two largest.*
 
 To see the source of each file:
 
@@ -51,7 +51,7 @@ language_names.json | CLDR 49, cldr-json cldr-localenames-full/main/en/{language
 language_subtags.json | IANA Language Subtag Registry, File-Date: 2026-11-18
 lects.json | TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5
 likely_subtags.json | CLDR 49, cldr-json cldr-core/supplemental/likelySubtags.json
-native_names.json | CLDR 49, cldr-json cldr-localenames-full/main/*/languages.json
+native_names.json | CLDR 49, cldr-json cldr-localenames-full/main/*/languages.json and cldr-core/supplemental/parentLocales.json
 genealogy.json | TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5
 places.json | TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5
 scripts.json | TigreGotico/orthography2ipa@1c30a9d4af3f335653f08ffdd836c4fbb4ff98e5

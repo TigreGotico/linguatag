@@ -222,14 +222,15 @@ print(language_name("sr-Latn"))  # Serbian (Latin)
 print(language_name("qaa"))      # None
 ```
 
-`language_name(tag, in_language)` gives the name of the language, without a script or region, in one of `ar ast bg ca da de es eu fr fy gl hr it kab nl oc pt ro sk`. Another `in_language` gives `None`.
+`language_name(tag, in_language)` gives the name of the language, without a script or region, in one of `ar ast bg ca da de es eu fr fy gl hr it kab nl oc pt ro sk`. Another `in_language` gives `None`. A region has its own names where CLDR gives them, and `in_language` with no region takes its default region, so `pt` is `pt-PT`.
 
-`autonym(tag: str) -> Optional[str]` is the name of a language in that language. `find_language(name: str, in_language: str = "en") -> Optional[str]` is the code that a name stands for, with an exact match that ignores letter case. `alpha3(tag: str) -> Optional[str]` is the ISO 639-3 code.
+`autonym(tag: str) -> Optional[str]` is the name of a language in that language. `find_language(name: str, in_language: str = "en") -> Optional[str]` is the code that a name stands for, with an exact match that ignores letter case and Unicode composition. It finds the names of a parent locale too. `alpha3(tag: str) -> Optional[str]` is the ISO 639-3 code.
 
 ```python
 from linguatag import alpha3, autonym, find_language, language_name
 
 print(language_name("de", "es"))     # alemán
+print(language_name("pl", "pt"))     # polaco
 print(autonym("pt-BR"))              # português
 print(find_language("alemán", "es")) # de
 print(alpha3("de-AT"))               # deu

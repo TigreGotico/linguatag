@@ -1,3 +1,4 @@
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -74,3 +75,25 @@ def test_alpha3(tag, code):
 def test_every_two_letter_code_has_an_alpha3_code():
     two = [code for code in linguatag._bcp47.registry("language") if len(code) == 2]
     assert [code for code in two if linguatag.alpha3(code) is None] == []
+
+
+@pytest.mark.parametrize("tag,in_language,name", [
+    ("pl", "pt", "polaco"),
+    ("pl", "pt-AO", "polaco"),
+    ("pl", "pt-BR", "polonês"),
+    ("cs", "pt_PT", "checo"),
+])
+def test_a_region_has_its_own_names_and_bare_pt_is_portugal(tag, in_language, name):
+    assert language_name(tag, in_language) == name
+
+
+def test_find_language_reads_the_region_and_its_parents():
+    assert linguatag.find_language("polaco", "pt") == "pl"
+    assert linguatag.find_language("checo", "pt") == "cs"
+    assert linguatag.find_language("polonês", "pt") == "pl"
+
+
+def test_find_language_ignores_unicode_composition():
+    decomposed = unicodedata.normalize("NFD", "alemán")
+    assert decomposed != "alemán"
+    assert linguatag.find_language(decomposed, "es") == "de"
