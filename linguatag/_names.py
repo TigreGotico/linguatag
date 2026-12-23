@@ -1,9 +1,9 @@
-"""Names of languages, from the CLDR names, and the three-letter codes."""
+"""Names of languages and their regions, from the CLDR names, and the three-letter codes."""
 import unicodedata
 from functools import lru_cache
 from typing import Dict, Optional
 
-from linguatag._bcp47 import LanguageTag, LanguageTagError, _raw_data, _raw_registry, parse
+from linguatag._bcp47 import LanguageTag, LanguageTagError, _raw_data, _raw_registry, maximize, parse
 from linguatag._regions import default_region
 from linguatag._standardize import has_empty_subtag, standardize_lang
 
@@ -91,9 +91,37 @@ def autonym(tag: str) -> Optional[str]:
     parsed = _parsed(tag)
     if parsed is None:
         return None
-    return (_name_of(tag, parsed.language, _names_in(tag) or {})
-            if parsed.language in _raw_data("native_names.json")["names"]
-            else _name_of(tag, parsed.language, _raw_data("native_names.json")["autonym"]))
+    native = _raw_data("native_names.json")
+    if parsed.language in native["names"]:
+        return _name_of(tag, parsed.language, _names_in(tag) or {})
+    full = maximize(standardize_lang(tag))
+    return (native["autonym"].get(f"{full.language}-{full.script}")
+            or _name_of(tag, parsed.language, native["autonym"]))
+
+
+def native_name(tag: str) -> Optional[str]:
+    """The name of ``tag`` in its own language, with the script and the region
+    that ``tag`` gives: ``pt-BR`` is ``português (Brasil)``.
+
+    The brackets and commas are those of the language: ``zh-CN`` is
+    ``中文（中国）``. A script or a region with no name in the data shows its
+    code. ``None`` when :func:`autonym` gives none."""
+    name = autonym(tag)
+    if name is None:
+        return None
+    data = _raw_data("native_regions.json")
+    given, full = _parsed(tag), maximize(standardize_lang(tag))
+    key = f"{full.language}-{full.script}"
+    qualifiers = []
+    if given.script and given.script not in _UNKNOWN:
+        qualifiers.append(data["script"].get(key, full.script))
+    if given.region and given.region not in _UNKNOWN:
+        qualifiers.append(data["region"].get(f"{key}-{full.region}", full.region))
+    if not qualifiers:
+        return name
+    brackets, separator = data["pattern"].get(key, ("{0} ({1})", "{0}, {1}"))
+    inside = qualifiers[0] if len(qualifiers) == 1 else separator.format(*qualifiers)
+    return brackets.format(name, inside)
 
 
 @lru_cache(maxsize=1024)

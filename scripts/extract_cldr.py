@@ -35,6 +35,11 @@ field:
 - `language_names.json`: the English names of languages, scripts and regions,
   from the CLDR `cldr-localenames-full/main/en` files.
 
+- `native_names.json`: the name of each language in itself, and the language
+  names in ``NAME_LANGUAGES``.
+- `native_regions.json`: the name of each region and script of a language in
+  that language.
+
 Each source is a file or a URL. The defaults are the CLDR 49 release of
 `cldr-json` and the IANA registry:
 
@@ -45,10 +50,12 @@ Each source is a file or a URL. The defaults are the CLDR 49 release of
 Run it again after a CLDR release or an IANA registry change. It prints the
 number of entries in and out for each file.
 """
+import io
 import json
 import sys
+import tarfile
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -62,6 +69,7 @@ CLDR_LOCALES_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
                     "/cldr-json/cldr-core/availableLocales.json")
 PARENTS_URL = ("https://raw.githubusercontent.com/unicode-org/cldr-json/{}"
                "/cldr-json/cldr-core/supplemental/parentLocales.json")
+LOCALE_NAMES_URL = "https://registry.npmjs.org/cldr-localenames-full/-/cldr-localenames-full-{}.tgz"
 IANA_URL = "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
 ALIAS_KINDS = {"languageAlias": "language", "scriptAlias": "script",
                "territoryAlias": "region", "variantAlias": "variant"}
@@ -75,6 +83,22 @@ def read(source: str) -> str:
         with urlopen(source) as response:
             return response.read().decode("utf-8")
     return Path(source).read_text(encoding="utf-8")
+
+
+@lru_cache(maxsize=1)
+def locale_names() -> tarfile.TarFile:
+    """The release of cldr-localenames-full, one download for all its locales."""
+    with urlopen(LOCALE_NAMES_URL.format(CLDR_JSON)) as response:
+        return tarfile.open(fileobj=io.BytesIO(response.read()))
+
+
+def display_names(locale: str, name: str) -> dict:
+    """The names in one file of a locale. A locale without translated scripts has no such file."""
+    path = f"package/main/{locale}/{name}.json"
+    if path not in locale_names().getnames():
+        return {}
+    with locale_names().extractfile(path) as file:
+        return json.load(file)["main"][locale]["localeDisplayNames"]
 
 
 def write(name: str, payload: dict) -> None:
@@ -216,8 +240,7 @@ def native_names() -> None:
     one, changes against its CLDR parent. No `-alt-` forms and no names of
     whole tags. Every name is NFC."""
     def names(locale: str) -> dict:
-        url = NAMES_URL.replace("/en/", f"/{locale}/").format(CLDR_JSON, "languages")
-        entries = json.loads(read(url))["main"][locale]["localeDisplayNames"]["languages"]
+        entries = display_names(locale, "languages")["languages"]
         return {code: unicodedata.normalize("NFC", value)
                 for code, value in sorted(entries.items()) if "-" not in code}
 
@@ -226,9 +249,15 @@ def native_names() -> None:
     locales = sorted(locale for locale in available if "-" not in locale and locale != "und")
     with_regions = sorted(locale for locale in available
                           if "-" in locale and locale.split("-")[0] in ("en", *NAME_LANGUAGES))
-    with ThreadPoolExecutor(4) as pool:
-        tables = dict(zip(locales + with_regions, pool.map(names, locales + with_regions)))
+    tables = {locale: names(locale) for locale in locales + with_regions}
     autonym = {locale: tables[locale][locale] for locale in locales if locale in tables[locale]}
+    autonym.update(CITED_AUTONYMS)
+    # The locale of a second script writes the name in that script: sr-Latn is srpski.
+    for locale in sorted(locale for locale in available if len(locale.partition("-")[2]) == 4):
+        language = locale.split("-")[0]
+        name = names(locale).get(language)
+        if name and name != autonym.get(language):
+            autonym[locale] = name
 
     def parent(locale: str) -> str:
         above = declared.get(locale)
@@ -247,8 +276,9 @@ def native_names() -> None:
     write("native_names.json", {
         "source": f"CLDR {CLDR_JSON.removesuffix('.0.0')}, cldr-json "
                   "cldr-localenames-full/main/*/languages.json and "
-                  "cldr-core/supplemental/parentLocales.json",
-        "autonym": autonym,
+                  "cldr-core/supplemental/parentLocales.json; "
+                  "CITED_AUTONYMS in scripts/extract_cldr.py for an, mwl and mwr",
+        "autonym": dict(sorted(autonym.items())),
         "names": {locale: tables[locale] for locale in NAME_LANGUAGES},
         "regions": regions,
         "parents": parents})
@@ -256,6 +286,63 @@ def native_names() -> None:
           f"names: {sum(len(tables[x]) for x in NAME_LANGUAGES)} out; "
           f"region locales: {len(with_regions)} in, {len(regions)} with changes, "
           f"{sum(map(len, regions.values()))} names", file=sys.stderr)
+
+
+# Names that cldr-json does not have, each with its source.
+CITED_AUTONYMS = {
+    # CLDR 49 common/main/an.xml, an approved value; the title of Academia Aragonesa
+    # de la Lengua, "Ortografía de l'aragonés".
+    "an": "aragonés",
+    # Convenção Ortográfica da Língua Mirandesa, 1999, PDF p. 9, in a list of Mirandese words.
+    "mwl": "mirandés",
+    # Lalas, Rājasthānī Sabad Kos, Khaṇḍ 1 (archive.org in.ernet.dli.2015.400718, image n43),
+    # cites the primer of Rāmkaraṇ Āsopā, "मारवाड़ी री पैली पोथी".
+    "mwr": "मारवाड़ी",
+}
+CITED_REGIONS = {
+    # Academia Aragonesa de la Lengua, Ortografía de l'aragonés, PDF p. 4: "as familias
+    # lexicas d'Espanya". CLDR 49 an.xml has the same form, as an unconfirmed value.
+    "an-Latn-ES": "Espanya",
+    # Quarteu and Frías Conde 2002, "L Mirandês: ũa lhéngua minoritária an Pertual", cited in
+    # Martins 2006, PDF p. 22.
+    "mwl-Latn-PT": "Pertual",
+}
+PLAIN_PATTERN = ["{0} ({1})", "{0}, {1}"]
+
+
+def native_regions() -> None:
+    """The names of the scripts and the regions of each CLDR locale in the
+    language of that locale. The full set of regions in every language is some
+    50 times as large, so a language has only the regions that CLDR gives it a
+    locale for. A key has the likely script and region: `pt` is `pt-Latn-BR`."""
+    from linguatag import maximize
+
+    available = json.loads(read(CLDR_LOCALES_URL.format(CLDR_JSON)))["availableLocales"]["full"]
+    locales = [locale for locale in available if locale != "und" and not maximize(locale).variants]
+
+    names, script_names, brackets = dict(CITED_REGIONS), {}, {}
+    # The locale with the shortest tag is the one of the script: zh-Hant before zh-Hant-HK.
+    for locale in sorted(locales, key=lambda locale: (locale.count("-"), locale)):
+        regions = display_names(locale, "territories").get("territories", {})
+        script = display_names(locale, "scripts").get("scripts", {})
+        pattern = display_names(locale, "localeDisplayNames")["localeDisplayPattern"]
+        full = maximize(locale)
+        key = f"{full.language}-{full.script}"
+        if full.region in regions:
+            names.setdefault(f"{key}-{full.region}", unicodedata.normalize("NFC", regions[full.region]))
+        if full.script in script:
+            script_names.setdefault(key, unicodedata.normalize("NFC", script[full.script]))
+        brackets.setdefault(key, [pattern["localePattern"], pattern["localeSeparator"]])
+    brackets = {key: pattern for key, pattern in brackets.items() if pattern != PLAIN_PATTERN}
+    write("native_regions.json", {
+        "source": f"CLDR {CLDR_JSON.removesuffix('.0.0')}, cldr-json cldr-localenames-full/main/*/"
+                  "{territories,scripts,localeDisplayNames}.json; "
+                  "CITED_REGIONS in scripts/extract_cldr.py for an and mwl",
+        "region": dict(sorted(names.items())),
+        "script": dict(sorted(script_names.items())),
+        "pattern": dict(sorted(brackets.items()))})
+    print(f"native regions: {len(locales)} locales in, {len(names)} regions, {len(script_names)} scripts "
+          f"and {len(brackets)} patterns out", file=sys.stderr)
 
 
 def main() -> None:
@@ -269,6 +356,7 @@ def main() -> None:
     language_names(*(read(source or NAMES_URL.format(CLDR_JSON, name))
                      for source, name in zip(sources[6:], ("languages", "scripts", "territories"))))
     native_names()
+    native_regions()
 
 
 if __name__ == "__main__":

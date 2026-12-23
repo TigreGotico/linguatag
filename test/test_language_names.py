@@ -57,6 +57,49 @@ def test_autonym():
     assert linguatag.autonym("qaa") is None
 
 
+def test_autonym_in_the_script_of_the_tag():
+    # sr_Latn.xml and uz_Cyrl.xml of CLDR 49
+    assert linguatag.autonym("sr") == "српски"
+    assert linguatag.autonym("sr-Latn") == "srpski"
+    assert linguatag.autonym("uz-Cyrl") == "ўзбекча"
+
+
+@pytest.mark.parametrize("tag,name", [
+    # Read from common/main/*.xml of the CLDR release 49, which the package does not read
+    ("pt", "português"),
+    ("pt-BR", "português (Brasil)"),
+    ("pt_PT.UTF-8", "português (Portugal)"),
+    ("de-DE", "Deutsch (Deutschland)"),
+    ("es-419", "español (Latinoamérica)"),
+    ("eu-ES", "euskara (Espainia)"),
+    ("kab-DZ", "Taqbaylit (Lezzayer)"),
+    ("ar-SA", "العربية (المملكة العربية السعودية)"),
+    ("sr-RS", "српски (Србија)"),
+    ("sr-Latn-RS", "srpski (latinica, Srbija)"),
+    ("ko-KR", "한국어(대한민국)"),
+    ("zh-CN", "中文（中国）"),
+    ("cmn-CN", "中文（中国）"),
+    ("zh-Hant-TW", "中文（繁體，台灣）"),
+    # The sources are beside CITED_AUTONYMS and CITED_REGIONS in scripts/extract_cldr.py
+    ("an-ES", "aragonés (Espanya)"),
+    ("mwl", "mirandés"),
+    ("mwl-PT", "mirandés (Pertual)"),
+    ("mwr", "मारवाड़ी"),
+    # No name in the data: the code
+    ("mwr-IN", "मारवाड़ी (IN)"),
+    ("pt-ZW", "português (ZW)"),
+    ("en-ZZ", "English"),
+    ("arz-EG", None),
+    ("qaa", None),
+    ("und", None),
+    ("x-foo", None),
+    ("pt-PT-", None),
+    ("", None),
+])
+def test_native_name(tag, name):
+    assert linguatag.native_name(tag) == (name and unicodedata.normalize("NFC", name))
+
+
 def test_find_language():
     assert linguatag.find_language("Alemán", "es") == "de"
     assert linguatag.find_language("German") == "de"
