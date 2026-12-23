@@ -222,6 +222,20 @@ print(language_name("sr-Latn"))  # Serbian (Latin)
 print(language_name("qaa"))      # None
 ```
 
+`language_name(tag, in_language)` gives the name of the language, without a script or region, in one of `ar ast bg ca da de es eu fr fy gl hr it kab nl oc pt ro sk`. Another `in_language` gives `None`. A region has its own names where CLDR gives them, and `in_language` with no region takes its default region, so `pt` is `pt-PT`.
+
+`autonym(tag: str) -> Optional[str]` is the name of a language in that language. `find_language(name: str, in_language: str = "en") -> Optional[str]` is the code that a name stands for, with an exact match that ignores letter case and Unicode composition. It finds the names of a parent locale too. `alpha3(tag: str) -> Optional[str]` is the ISO 639-3 code.
+
+```python
+from linguatag import alpha3, autonym, find_language, language_name
+
+print(language_name("de", "es"))     # alemán
+print(language_name("pl", "pt"))     # polaco
+print(autonym("pt-BR"))              # português
+print(find_language("alemán", "es")) # de
+print(alpha3("de-AT"))               # deu
+```
+
 ## Renamed tags
 
 `renamed_tags() -> Dict[str, str]` maps each data key that linguatag renamed to its current key. It reads `linguatag/data/renames.tsv` and returns a read-only view.
@@ -239,7 +253,7 @@ print(renamed_tags()["pmh-x-apabhram"])  # inc-x-magadhi-apabhram
 | `standardize_lang`, `parse_tag`, `LanguageTag`, `LanguageTagError` | [Parsing and normalising tags](parsing.md) |
 | `default_region`, `with_default_region`, `likely_script`, `maximize`, `OVERRIDES` | [Likely subtags and default regions](likely-subtags.md) |
 | `lang_distance`, `lang_matches`, `closest_lang`, `DEFAULT_MAX_LANGUAGE_DISTANCE` | [Matching](matching.md) |
-| `language_name` | [Name a language](#name-a-language) |
+| `language_name`, `autonym`, `find_language`, `alpha3` | [Name a language](#name-a-language) |
 | `is_arabic_variety` | [Getting started](getting-started.md#tell-whether-a-tag-names-arabic) |
 | `LECT_MODES`, `lect_steps` | [Dialects](dialects.md) |
 | `renamed_tags` | [Data and licence](data-and-licence.md#renamed-tags) |

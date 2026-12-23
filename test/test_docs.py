@@ -23,3 +23,11 @@ def test_the_figures_are_fresh():
     result = subprocess.run([sys.executable, "scripts/docs_figures.py", "--check"],
                             capture_output=True, text=True, cwd=ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_data_caption_names_the_two_largest_files():
+    root = Path(__file__).resolve().parent.parent
+    page = (root / "docs" / "data-and-licence.md").read_text(encoding="utf-8")
+    caption = next(line for line in page.splitlines() if line.startswith("*Figure: the data files by size"))
+    largest = sorted((root / "linguatag" / "data").glob("*.json"), key=lambda p: p.stat().st_size, reverse=True)
+    assert [name for name in (p.name for p in largest[:2]) if f"`{name}`" not in caption] == []
