@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.8.0a1](https://github.com/TigreGotico/linguatag/tree/7.8.0a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.7.0a1...7.8.0a1)
+
+**Merged pull requests:**
+
+- feat: name a tag with its region in its own language with native\_name [\#506](https://github.com/TigreGotico/linguatag/pull/506) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [7.7.0a1](https://github.com/TigreGotico/linguatag/tree/7.7.0a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.6.0a1...7.7.0a1)
