@@ -94,7 +94,7 @@ def autonym(tag: str) -> Optional[str]:
     native = _raw_data("native_names.json")
     if parsed.language in native["names"]:
         return _name_of(tag, parsed.language, _names_in(tag) or {})
-    full = maximize(standardize_lang(tag))
+    full = maximize(standardize_lang(tag)) or parsed
     return (native["autonym"].get(f"{full.language}-{full.script}")
             or _name_of(tag, parsed.language, native["autonym"]))
 
