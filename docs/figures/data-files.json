@@ -7,8 +7,8 @@
   ],
   [
    "native_names.json",
-   243.996,
-   445
+   244.747,
+   468
   ],
   [
    "places.json",
@@ -49,6 +49,11 @@
    "subtags.json",
    39.875,
    1022
+  ],
+  [
+   "native_regions.json",
+   27.513,
+   855
   ],
   [
    "times.json",
