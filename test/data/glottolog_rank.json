@@ -1,0 +1,252 @@
+{
+ "glottolog_release": "v5.4",
+ "languages_csv_sha256": "ecadbfd440f3d0c28182f676b7e49c6e38fd3d40774c7ae3d90bf28ca137fe90",
+ "values_csv_sha256": "f7f39813ed2ff80f71172a1f962b7ac19fb5306ac8aea55af168ad1219e330d7",
+ "languages": {
+  "pt": {
+   "glottocode": "port1283",
+   "tiers": [
+    [
+     "gl"
+    ],
+    [
+     "es"
+    ],
+    [
+     "ca",
+     "oc"
+    ],
+    [
+     "fr"
+    ],
+    [
+     "it"
+    ],
+    [
+     "ro"
+    ],
+    [
+     "de",
+     "en",
+     "ru"
+    ]
+   ]
+  },
+  "es": {
+   "glottocode": "stan1288",
+   "tiers": [
+    [
+     "gl",
+     "pt"
+    ],
+    [
+     "ca",
+     "oc"
+    ],
+    [
+     "fr"
+    ],
+    [
+     "it"
+    ],
+    [
+     "ro"
+    ],
+    [
+     "de",
+     "en",
+     "ru"
+    ]
+   ]
+  },
+  "fr": {
+   "glottocode": "stan1290",
+   "tiers": [
+    [
+     "ca",
+     "oc",
+     "pt",
+     "es"
+    ],
+    [
+     "it"
+    ],
+    [
+     "ro"
+    ],
+    [
+     "de",
+     "en",
+     "nl",
+     "ru"
+    ]
+   ]
+  },
+  "it": {
+   "glottocode": "ital1282",
+   "tiers": [
+    [
+     "ca",
+     "fr",
+     "oc",
+     "pt",
+     "es"
+    ],
+    [
+     "ro"
+    ],
+    [
+     "de",
+     "en",
+     "ru"
+    ]
+   ]
+  },
+  "de": {
+   "glottocode": "stan1295",
+   "tiers": [
+    [
+     "lb",
+     "yi"
+    ],
+    [
+     "en",
+     "fy",
+     "nl"
+    ],
+    [
+     "da",
+     "is",
+     "nb",
+     "sv"
+    ]
+   ]
+  },
+  "nl": {
+   "glottocode": "dutc1256",
+   "tiers": [
+    [
+     "af"
+    ],
+    [
+     "de",
+     "en",
+     "fy",
+     "lb"
+    ],
+    [
+     "da",
+     "is",
+     "nb",
+     "sv"
+    ]
+   ]
+  },
+  "da": {
+   "glottocode": "dani1285",
+   "tiers": [
+    [
+     "fo",
+     "is",
+     "nb",
+     "sv"
+    ],
+    [
+     "de",
+     "en",
+     "nl",
+     "yi"
+    ]
+   ]
+  },
+  "hi": {
+   "glottocode": "hind1269",
+   "tiers": [
+    [
+     "ur"
+    ],
+    [
+     "gu",
+     "ne"
+    ],
+    [
+     "bn",
+     "mr",
+     "pa"
+    ],
+    [
+     "fa"
+    ],
+    [
+     "en",
+     "ru"
+    ]
+   ]
+  },
+  "bn": {
+   "glottocode": "beng1280",
+   "tiers": [
+    [
+     "as"
+    ],
+    [
+     "or"
+    ],
+    [
+     "hi",
+     "mr",
+     "ne",
+     "ur"
+    ],
+    [
+     "fa"
+    ],
+    [
+     "en"
+    ]
+   ]
+  },
+  "mwr": {
+   "glottocode": "marw1260",
+   "tiers": [
+    [
+     "gu"
+    ],
+    [
+     "hi",
+     "ne",
+     "ur"
+    ],
+    [
+     "bn",
+     "mr",
+     "pa",
+     "sd"
+    ],
+    [
+     "en"
+    ]
+   ]
+  },
+  "kab": {
+   "glottocode": "kaby1243",
+   "tiers": [
+    [
+     "shi",
+     "tzm",
+     "zgh"
+    ],
+    [
+     "rif"
+    ],
+    [
+     "am",
+     "ar",
+     "ha",
+     "he",
+     "so"
+    ]
+   ]
+  }
+ }
+}
