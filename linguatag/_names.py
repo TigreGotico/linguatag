@@ -110,7 +110,8 @@ def native_name(tag: str) -> Optional[str]:
     if name is None:
         return None
     data = _raw_data("native_regions.json")
-    given, full = _parsed(tag), maximize(standardize_lang(tag))
+    given = _parsed(tag)
+    full = maximize(standardize_lang(tag)) or given  # "en-U" has no maximized form
     key = f"{full.language}-{full.script}"
     qualifiers = []
     if given.script and given.script not in _UNKNOWN:

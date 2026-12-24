@@ -92,6 +92,10 @@ def test_autonym_in_the_script_of_the_tag():
     ("mwr-IN", "मारवाड़ी (IN)"),
     ("pt-ZW", "português (ZW)"),
     ("en-ZZ", "English"),
+    # A malformed part after the language adds nothing
+    ("en-U", "English"),
+    ("hr_O", "hrvatski"),
+    ("IT-2", "italiano"),
     ("arz-EG", None),
     ("qaa", None),
     ("qaa-BR", None),
