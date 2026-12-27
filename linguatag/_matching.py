@@ -320,8 +320,13 @@ def _closest_within_language(target: str, available: Sequence[str],
         return "-".join(part for i, part in enumerate(parts)
                         if i == 0 or i >= end or part.casefold() not in names)
 
+    full = without(set())
     reduced = without(drop)
-    for spelled in (without(set()), reduced):
+    # A region can imply the requested script. Dropping Hant from zh-Hant
+    # would measure zh-TW against the default Hans script instead.
+    if drop and in_script and _stated_or_likely_script(reduced) != wanted_script:
+        reduced = full
+    for spelled in (full, reduced):
         spelling = [c for c in same
                     if standardize_lang(c.strip()).casefold() == spelled.casefold()
                     and lang_distance(reduced, c.strip()) <= max_distance]
