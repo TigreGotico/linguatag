@@ -23,6 +23,11 @@ ARABIC = ["ar", "arz-EG", "afb-AE", "apc-LB", "ar-SA"]
     ("zh-Hant-TW", ["zh-Hans", "zh-Hant"], "zh-Hant"),
     ("zh-TW", ["zh-Hans", "zh-Hant"], "zh-Hant"),
     ("zh-HK", ["zh-Hans", "zh-Hant-TW"], "zh-Hant-TW"),
+    ("zh-Hant", ["zh-TW"], "zh-TW"),
+    ("zh-Hant", ["zh-HK"], "zh-HK"),
+    ("zh-Hant", ["zh-CN", "zh-HK", "zh-TW"], "zh-TW"),
+    ("zh-Hant", ["zh-CN"], None),
+    ("pa-Arab", ["pa-PK"], "pa-PK"),
     ("sr-Cyrl-ME", ["sr-Latn-ME", "sr"], "sr"),
     ("en-US", ["en-US-JennyNeural", "en"], "en-US-JennyNeural"),
     ("en-GB", ["en-US-JennyNeural", "en-AU"], "en-AU"),
@@ -47,6 +52,11 @@ def test_default_call_is_unchanged():
 
 def test_max_distance_bounds_the_returned_candidate():
     assert closest_lang("pt-BR", ["pt"], max_distance=0, within_language=True) is None
+
+
+def test_distance_uses_the_requested_script_when_the_region_implies_it():
+    assert closest_lang("zh-Hant", ["zh-HK"], max_distance=4, within_language=True) is None
+    assert closest_lang("zh-Hant", ["zh-HK"], max_distance=5, within_language=True) == "zh-HK"
 
 
 def test_invalid_lects_raise_like_the_default_call():
