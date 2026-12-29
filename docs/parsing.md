@@ -40,6 +40,7 @@ Each line applies one rule:
 | `eng` | `en` | An ISO 639-2 code becomes its two-letter code, from the CLDR alias rules. |
 | `sh` | `sr-Latn` | A legacy code becomes its CLDR replacement. |
 | `en-Latn` | `en` | A script that the IANA registry suppresses for the language goes (RFC 5646 section 3.1.9). |
+| `pa-Guru-PK` | `pa-Guru-PK` | `Guru` stays because the likely script of `pa-PK` is `Arab`. |
 | `cmn` | `cmn` | An encompassed language keeps its own code. It does not become its macrolanguage `zh`. |
 | `tgl` | `tl` | Tagalog stays `tl`. CLDR replaces it with Filipino, `fil`, and linguatag does not. |
 | `por-PT-x-porto` | `pt-PT-x-porto` | The language folds to its two-letter code, and every other subtag stays, the private-use dialect subtag too. |
@@ -150,7 +151,7 @@ A grandfathered tag has no subtag structure, so `parse_tag` reads it whole.
 2. It replaces a grandfathered or redundant tag with its IANA Preferred-Value.
 3. It replaces each subtag with its Preferred-Value. For an extlang, the Preferred-Value replaces the language subtag too.
 
-The replacements are the IANA Preferred-Values and the CLDR 49 alias rules, which apply as UTS #35 Annex C applies them. When the two give different values for one subtag, the IANA value wins. Then the script that the IANA `Suppress-Script` field names for the language goes (RFC 5646 section 3.1.9), and the variants go into alphabetical order (UTS #35 section 5).
+The replacements are the IANA Preferred-Values and the CLDR 49 alias rules, which apply as UTS #35 Annex C applies them. When the two give different values for one subtag, the IANA value wins. Then the script that the IANA `Suppress-Script` field names for the language goes (RFC 5646 section 3.1.9), unless CLDR gives the language a different likely script in that region. The variants go into alphabetical order (UTS #35 section 5).
 
 UTS #35 Annex C also replaces an individual language with its macrolanguage. `standardize_lang` does this only with `macro=True`. `maximize` always does it, because UTS #35 section 4.3 tells it to. CLDR makes `twi` into `ak` through `tw`, and `bih` into `bho` through `bh`. Without the macrolanguage step, `twi` becomes `tw` and `bih` stays `bih`.
 

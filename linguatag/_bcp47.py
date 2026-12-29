@@ -505,14 +505,18 @@ def _canonical(tag: LanguageTag, macrolanguage: bool) -> LanguageTag:
 @lru_cache(maxsize=1 << 15)
 def standardize(tag: str, macrolanguage: bool = False) -> str:
     """``tag`` in canonical form (RFC 5646 section 4.5) with the CLDR alias
-    rules (the macrolanguage ones only with ``macrolanguage``) and without a
-    script that IANA suppresses for its language. Raises ``LanguageTagError``
-    for a tag that is not well-formed."""
+    rules (the macrolanguage ones only with ``macrolanguage``). An IANA
+    Suppress-Script stays when the region implies another script. Raises
+    ``LanguageTagError`` for a tag that is not well-formed."""
     canonical = _canonical(parse(tag), macrolanguage=macrolanguage)
     if canonical.language and canonical.script:
         record = _raw_registry("language").get(canonical.language, {})
         if record.get("suppress_script") == canonical.script:
-            canonical = replace(canonical, script=None)
+            # Dropping Guru from pa-Guru-PK would make pa-PK imply Arab.
+            without_script = replace(canonical, script=None)
+            likely = _lookup(without_script) if canonical.region else None
+            if likely is None or likely.script == canonical.script:
+                canonical = without_script
     return str(canonical)
 
 
