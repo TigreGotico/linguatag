@@ -1,0 +1,14 @@
+{
+  "source": "Glottolog 5.4 and SIL ISO 639-3 macrolanguage table; CLDR 49 aliases.json is the fallback for default_member",
+  "members": {
+    "mwr": "rwr",
+    "no": "nb"
+  },
+  "member_codes": {
+    "mwr": ["dhd", "mtr", "mve", "rwr", "swv", "wry"]
+  },
+  "sources": {
+    "mwr": "SIL ISO 639-3 macrolanguage mwr has members dhd, mtr, mve, rwr, swv, wry; Grierson, Linguistic Survey of India Vol IX part 2 (1908), p.16: «Standard Marwari is spoken in the centre of the Marwar State» (the same page places Marwar in the Rajputana State of Marwar-Mallani, so Marwari (India), rwr); the point of mwr in places.json is the point of its default member rwr, Glottolog 5.4 marw1260 (lat 27.002, lon 75.0656), and the same page says: «Standard Mārwāṛī is spoken on the Rajputana State of Marwar-Mallani.»",
+    "no": "SIL ISO 639-3 macrolanguage no has members nb, nn; Statistisk sentralbyrå, «Kor mange har nynorsk som hovudmål i Noreg?» (https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg): «11,1 prosent av alle elevar i grunnskolen har nynorsk som hovudmål i 2025»; «Andelen elevar med bokmål som hovudmål har auka i tråd med nedgangen av nynorsk.» So Bokmål (nb) is the main written form of most pupils."
+  }
+}

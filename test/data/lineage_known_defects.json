@@ -1,0 +1,31 @@
+{
+ "parent_vs_first_link": {
+  "bew": "conflict: parent poz, first weighted link ms; the owner has not chosen",
+  "bi": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "cbk-PH-x-cavite": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
+  "cbk-PH-x-ternate": "conflict: parent cbk-PH, first weighted link es-ES; the owner has not chosen",
+  "ext-PT-x-barranco": "no-parent: the node has weighted links and no parent; the first link is pt-PT",
+  "gcr": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
+  "gpe": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "ht": "no-parent: the node has weighted links and no parent; the first link is fr-FR",
+  "ist": "conflict: parent x-clade-italorom, first weighted link la; the owner has not chosen",
+  "jam": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "lb": "conflict: parent x-clade-fran1268, first weighted link goh; the owner has not chosen",
+  "nrf": "conflict: parent x-clade-oila1234, first weighted link la; the owner has not chosen",
+  "pcd": "conflict: parent x-clade-cent2283, first weighted link la; the owner has not chosen",
+  "pcm": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "pih": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "pis": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "rmy": "conflict: parent x-clade-indo1321, first weighted link ine; the owner has not chosen",
+  "rom": "conflict: parent x-clade-indo1321, first weighted link ine; the owner has not chosen",
+  "ruo": "conflict: parent x-clade-east2714, first weighted link la; the owner has not chosen",
+  "rup": "conflict: parent x-clade-east2714, first weighted link la; the owner has not chosen",
+  "srn": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "sxc": "no-parent: the node has weighted links and no parent; the first link is grc",
+  "tet": "conflict: parent x-clade-mala1545, first weighted link id; the owner has not chosen",
+  "tpi": "no-parent: the node has weighted links and no parent; the first link is en-GB",
+  "yi": "conflict: parent x-clade-fran1268, first weighted link goh; the owner has not chosen"
+ },
+ "starts_before_parent": {},
+ "parent_link_off_the_tree": {}
+}
