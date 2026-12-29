@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.8.1a1](https://github.com/TigreGotico/linguatag/tree/7.8.1a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.8.0a1...7.8.1a1)
+
+**Merged pull requests:**
+
+- fix: publish the alpha after the merge of a fork pull request [\#513](https://github.com/TigreGotico/linguatag/pull/513) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: keep the requested script when a candidate's region implies it [\#510](https://github.com/TigreGotico/linguatag/pull/510) ([Debykyl88](https://github.com/Debykyl88))
+
 ## [7.8.0a1](https://github.com/TigreGotico/linguatag/tree/7.8.0a1) (2026-12-24)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/7.7.0a1...7.8.0a1)
@@ -386,17 +395,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/6.0.0a1...7.0.0a1)
 
-**Breaking changes:**
-
-- feat!: put oc, Italian and ne under their Glottolog 5.4 levels \(B6c\) [\#402](https://github.com/TigreGotico/linguatag/pull/402) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [6.0.0a1](https://github.com/TigreGotico/linguatag/tree/6.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/linguatag/compare/5.0.0a1...6.0.0a1)
-
-**Breaking changes:**
-
-- feat!: put ca, lb, yi and the Berber languages under their Glottolog 5.4 levels \(B6b\) [\#400](https://github.com/TigreGotico/linguatag/pull/400) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [5.0.0a1](https://github.com/TigreGotico/linguatag/tree/5.0.0a1) (2026-12-07)
 
