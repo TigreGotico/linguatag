@@ -1,6 +1,20 @@
 import pytest
 
-from linguatag import standard_tag, standardize_lang
+from linguatag import closest_lang, standard_tag, standardize_lang
+
+
+@pytest.mark.parametrize("tag, requested", [
+    ("pa-Guru-PK", "pa-Arab"), ("kk-Cyrl-CN", "kk-Arab"), ("ms-Latn-CC", "ms-Arab")])
+def test_suppressed_script_stays_when_the_region_implies_another(tag, requested):
+    assert standardize_lang(tag) == tag
+    assert closest_lang(requested, [tag], within_language=True) is None
+
+
+@pytest.mark.parametrize("tag, expected", [
+    ("pa-Guru-IN", "pa-IN"), ("kk-Cyrl-KZ", "kk-KZ"), ("ms-Latn-MY", "ms-MY"),
+    ("pa-Guru", "pa"), ("pan_Guru_PK_x_TEST", "pa-Guru-PK-x-test"), ("kk-Cyrl-156", "kk-Cyrl-CN")])
+def test_script_suppression_uses_the_canonical_language_and_region(tag, expected):
+    assert standardize_lang(tag) == expected
 
 
 @pytest.mark.parametrize("tag, expected", [
